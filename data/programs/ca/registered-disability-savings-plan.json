@@ -60,6 +60,10 @@
         "fr": "Faites approuver le crédit d’impôt pour personnes handicapées."
       },
       {
+        "en": "For an adult who may not be able to sign a contract and has no legal representative: a spouse, partner, parent or adult sibling can open the plan only until December 31, 2026. After that, a legal representative is needed unless the rule is extended.",
+        "fr": "Pour un adulte qui pourrait ne pas être en mesure de signer un contrat et qui n’a pas de représentant légal : un époux, conjoint de fait, parent, frère ou sœur adulte peut ouvrir le régime seulement jusqu’au 31 décembre 2026. Ensuite, un représentant légal est nécessaire, sauf si la règle est prolongée."
+      },
+      {
         "en": "Open a Registered Disability Savings Plan at a bank or other financial organization that offers it.",
         "fr": "Ouvrez un régime enregistré d’épargne-invalidité dans une banque ou un autre établissement financier qui l’offre."
       },
@@ -153,8 +157,16 @@
       "fields": [
         "claim"
       ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/opening-rdsp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can open a plan for an adult; the family member rule ends December 31, 2026",
+      "fields": [
+        "claim"
+      ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

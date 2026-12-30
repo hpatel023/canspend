@@ -30,13 +30,48 @@
         "input": "person.province",
         "is": "neq",
         "value": "qc"
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person"
+        ]
+      },
+      {
+        "not": {
+          "input": "person.isHighSchoolStudent",
+          "is": "eq",
+          "value": true
+        }
+      },
+      {
+        "not": {
+          "input": "person.restrictedFromStudentAid",
+          "is": "eq",
+          "value": true
+        }
+      },
+      {
+        "input": "person.apprenticeLoanPeriodsFunded",
+        "is": "lt",
+        "value": 5
+      },
+      {
+        "discretionary": "First-time applicants must pass a credit check"
       }
     ]
   },
   "inputsNeeded": [
+    "person.apprenticeLoanPeriodsFunded",
+    "person.immigrationStatus",
     "person.inTechnicalTraining",
     "person.isApprenticeInRedSealTrade",
-    "person.province"
+    "person.isHighSchoolStudent",
+    "person.province",
+    "person.restrictedFromStudentAid"
   ],
   "assessedOn": "person",
   "claimant": {
@@ -50,8 +85,8 @@
     "minCents": 0,
     "maxCents": 400000,
     "duration": {
-      "en": "For each period of technical training",
-      "fr": "Pour chaque période de formation technique"
+      "en": "For each period of technical training, up to 5 periods",
+      "fr": "Pour chaque période de formation technique, jusqu’à 5 périodes"
     }
   },
   "incomeYearUsed": null,
@@ -63,25 +98,38 @@
         "fr": "Faites la demande au moyen du service en ligne du Prêt canadien aux apprentis, accessible depuis la page officielle."
       }
     ],
-    "applyUrl": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/loan.html",
+    "applyUrl": "https://www.pca-cal.ca/en/apprentice-loan-information/apply-for-a-loan",
     "automaticTrigger": null,
     "forms": [],
     "documents": [],
     "submitTo": {
-      "en": "Canada Apprentice Loan Online Service",
-      "fr": "Service en ligne du Prêt canadien aux apprentis"
+      "en": "Online, or by mail to Canada Apprentice Loan Service Centre, P.O. Box 2061, Mississauga ON L5A 4M4",
+      "fr": "En ligne, ou par la poste au Centre de service du Prêt canadien aux apprentis, C.P. 2061, Mississauga (Ontario) L5A 4M4"
     },
-    "phone": null,
+    "phone": "1-855-844-5670",
     "processingTime": null,
     "ifRefused": {
-      "en": "Contact the Canada Apprentice Loan service. The official page does not describe a formal review.",
-      "fr": "Communiquez avec le service du Prêt canadien aux apprentis. La page officielle ne décrit pas de révision officielle."
+      "en": "Call 1-855-844-5670. The official pages do not describe a formal review.",
+      "fr": "Appelez le 1-855-844-5670. Les pages officielles ne décrivent pas de révision officielle."
     },
-    "barriers": []
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper application.",
+          "fr": "Postez la demande papier."
+        }
+      }
+    ]
   },
-  "deadline": null,
+  "deadline": {
+    "en": "From 3 months before your technical training starts until its last day",
+    "fr": "De 3 mois avant le début de votre formation technique jusqu’à son dernier jour"
+  },
   "lookback": null,
-  "excludes": [],
+  "excludes": [
+    "canada-student-loans"
+  ],
   "reduces": [],
   "unlocks": [],
   "sources": [
@@ -95,8 +143,35 @@
         "amount",
         "claim"
       ]
+    },
+    {
+      "url": "https://www.pca-cal.ca/en/apprentice-loan-information/determine-your-eligibility",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and who does not; 5-period limit",
+      "fields": [
+        "eligibility",
+        "amount",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.pca-cal.ca/en/apprentice-loan-information/apply-for-a-loan",
+      "checkedOn": "2026-12-30",
+      "supports": "How and when to apply",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.pca-cal.ca/en/canada-apprentice-loan-online-service-help/contact-us",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number and address",
+      "fields": [
+        "claim"
+      ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

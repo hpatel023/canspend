@@ -94,7 +94,7 @@
     "automaticTrigger": null,
     "forms": [
       {
-        "number": "RAP",
+        "number": "SDE0080",
         "title": {
           "en": "Repayment Assistance Plan Application",
           "fr": "Demande au Programme d’aide au remboursement"
@@ -162,8 +162,16 @@
       "fields": [
         "claim"
       ]
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/canada/employment-social-development/migration/documents/assets/portfolio/docs/en/student_loans/forms/Repayment-Assistance-Plan-Application_EN.pdf",
+      "checkedOn": "2026-12-30",
+      "supports": "Form number; family income asked for the month of signing and the month before",
+      "fields": [
+        "claim"
+      ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

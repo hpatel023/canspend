@@ -22,6 +22,11 @@
         "value": true
       },
       {
+        "input": "person.unableToRepayStudentLoan",
+        "is": "eq",
+        "value": true
+      },
+      {
         "input": "person.disabilityPreventsSubstantialWork",
         "is": "eq",
         "value": true
@@ -39,7 +44,8 @@
   "inputsNeeded": [
     "person.disabilityIsLifelong",
     "person.disabilityPreventsSubstantialWork",
-    "person.hasFederalStudentLoan"
+    "person.hasFederalStudentLoan",
+    "person.unableToRepayStudentLoan"
   ],
   "assessedOn": "person",
   "claimant": {
@@ -59,16 +65,20 @@
   "claim": {
     "steps": [
       {
-        "en": "Before you apply: once you get this benefit, you can no longer get Canada Student Grants or Loans.",
-        "fr": "Avant de faire la demande : une fois cette prestation reçue, vous ne pouvez plus obtenir de bourses ni de prêts d’études canadiens."
+        "en": "Before you apply: once you get this benefit, you can no longer get Canada Student Grants or Loans, or a Canada Apprentice Loan.",
+        "fr": "Avant de faire la demande : une fois cette prestation reçue, vous ne pouvez plus obtenir de bourses ni de prêts d’études canadiens, ni de Prêt canadien aux apprentis."
       },
       {
-        "en": "Fill out the application and have a doctor or nurse complete the medical report.",
-        "fr": "Remplissez la demande et faites remplir le rapport médical par un médecin ou une infirmière."
+        "en": "Fill out the application and have a licensed doctor or nurse practitioner complete the medical report.",
+        "fr": "Remplissez la demande et faites remplir le rapport médical par un médecin ou une infirmière praticienne autorisés."
       },
       {
         "en": "Mail both signed originals with supporting documents.",
         "fr": "Postez les deux originaux signés avec les pièces justificatives."
+      },
+      {
+        "en": "Keep making your loan payments while you wait for the decision.",
+        "fr": "Continuez de rembourser votre prêt en attendant la décision."
       }
     ],
     "applyUrl": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/severe-disability.html",
@@ -102,8 +112,8 @@
           {
             "who": "doctor",
             "part": {
-              "en": "All of it, by a doctor or nurse. Any fee is not refunded.",
-              "fr": "Au complet, par un médecin ou une infirmière. Les frais ne sont pas remboursés."
+              "en": "All of it, by a licensed doctor or nurse practitioner. Any fee is not refunded.",
+              "fr": "Au complet, par un médecin ou une infirmière praticienne autorisés. Les frais ne sont pas remboursés."
             }
           }
         ]
@@ -131,7 +141,8 @@
     "canada-student-grant-full-time-dependants",
     "canada-student-grant-part-time-dependants",
     "canada-student-grant-disabilities",
-    "canada-student-grant-services-equipment-disabilities"
+    "canada-student-grant-services-equipment-disabilities",
+    "canada-apprentice-loan"
   ],
   "reduces": [],
   "unlocks": [],
@@ -149,6 +160,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

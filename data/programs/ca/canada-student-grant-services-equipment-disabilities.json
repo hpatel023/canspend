@@ -54,6 +54,18 @@
         "input": "person.needsEducationServicesOrEquipment",
         "is": "eq",
         "value": true
+      },
+      {
+        "input": "person.schoolEligibleForFederalAid",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "not": {
+          "input": "person.restrictedFromStudentAid",
+          "is": "eq",
+          "value": true
+        }
       }
     ]
   },
@@ -63,6 +75,8 @@
     "person.inDesignatedProgram",
     "person.needsEducationServicesOrEquipment",
     "person.province",
+    "person.restrictedFromStudentAid",
+    "person.schoolEligibleForFederalAid",
     "person.studentStatus"
   ],
   "assessedOn": "person",
@@ -205,8 +219,25 @@
         "eligibility",
         "claim"
       ]
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/canada/employment-social-development/migration/documents/assets/portfolio/docs/en/student_loans/forms/SDE0031_EN_.pdf",
+      "checkedOn": "2026-12-30",
+      "supports": "Part-time rules: status, 12 months of residence, $10,000 loan limit; not in default on a student or apprentice loan",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/programs/designated-schools.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Schools whose students cannot get federal aid",
+      "fields": [
+        "eligibility"
+      ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }
