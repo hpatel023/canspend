@@ -83,6 +83,18 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-25e.pdf": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/gst191/gst191-26e.pdf": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/xe8/xe8-24e.pdf": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/cpp-qpp-addntl-01-26e.csv": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -112,6 +124,10 @@
     "changedOn": null
   },
   "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-26e.csv": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/department-finance/news/2026/04/temporarily-suspending-the-federal-fuel-excise-tax.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -279,6 +295,18 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/gst190.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/gst191.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/gst370.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc151.html": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -287,7 +315,31 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc725.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc96.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1-m.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1032.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1036.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1223.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2200.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -299,11 +351,27 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2222.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t777.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t778.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
   "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t929.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/tl2.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/xe8.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -319,6 +387,10 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4044/employment-expenses.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-d1.html": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -331,7 +403,19 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s2.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s5.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s7.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s9.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -340,6 +424,38 @@
     "changedOn": null
   },
   "https://www.canada.ca/en/revenue-agency/services/forms-publications/td1-personal-tax-credits-returns/td1-forms-pay-received-on-january-1-later/td1on.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/individual-payments/income-tax-instalments/due-dates.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/employees-partners/file.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate/after-apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate/how-apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate/how-apply/home-purchased-from-builder.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate/what-rebate.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate/who-can-apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/new-housing-rebate.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -371,11 +487,31 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/excise-gasoline-tax-refund.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/federal-political-contributions-line-40900-total-contributions-line-41000-tax-credit.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-20800-rrsp-deduction.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21000-deduction-elected-split-pension-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21200-annual-union-professional-like-dues.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -388,6 +524,30 @@
     "changedOn": null
   },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21900-moving-expenses.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22100-carrying-charges-interest-expenses.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22900-other-employment-expenses.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23100-clergy-residence-deduction.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-24400-canadian-forces-personnel-police-deduction.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25500-northern-residents-deductions.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30000-basic-personal-amount.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -407,11 +567,23 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31220-volunteer-firefighters-amount-line-31240-search-rescue-volunteers-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31260-canada-employment-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31270-home-buyers-amount.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31285-home-accessibility-expenses.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31300-adoption-expenses.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -436,6 +608,22 @@
     "changedOn": null
   },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-32300-your-tuition-education-textbook-amounts/transferring-carrying-forward-amounts.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-32600-amounts-transferred-your-spouse-common-law-partner.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-34900-donations-gifts/how-much-claim.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-34900-donations-gifts/who-claim.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-34990-top-up-tax-credit.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -471,7 +659,19 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45700-employee-partner-gst-hst-rebate.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/lines-21999-22000-support-payments-made.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/lines-33099-33199-eligible-medical-expenses-you-claim-on-your-tax-return.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/lines-46800-46900-eligible-educator-school-supply-tax-credit.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -479,7 +679,27 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/withdrawals-transfers-out-your-fhsas.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals/filing-dates-tax-return.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/pension-income-splitting.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -495,6 +715,38 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/lifelong-learning-plan/participate.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/lifelong-learning-plan/who-participate.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan/participate-home-buyers-plan.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/folio-1-health-medical/income-tax-folio-s1-f1-c3-disability-supports-deduction.html": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -504,6 +756,10 @@
     "changedOn": null
   },
   "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/series-1-individuals-1/income-tax-folio-s1-f4-c2-basic-personal-dependant-tax-credits.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/calendar.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -876,6 +1132,26 @@
     "changedOn": null
   },
   "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/loan.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/life-events/retirement/sources-income.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/dates-importantes-particuliers/dates-limites-production-declaration-revenus.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/reer-regimes-connexes/dates-importantes-reer-reei-reep.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/fr/agence-revenu/services/paiements/paiements-arc/paiements-particuliers/impots-acomptes-provisionnels/dates-limites.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/fr/services/prestations/calendrier.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },

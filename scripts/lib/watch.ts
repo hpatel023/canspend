@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { Program, TaxYear } from '@charles/data-schema';
+import type { KeyDate, Program, TaxYear } from '@charles/data-schema';
 
 /** The part of a page a reader sees, one line per block. Page dates are dropped: they change without the facts changing. */
 export function meaningfulText(html: string): string {
@@ -104,7 +104,7 @@ export interface WatchedPage {
   linkFor: string[];
 }
 
-export function pagesToWatch(programs: readonly Program[], taxYears: readonly TaxYear[]): WatchedPage[] {
+export function pagesToWatch(programs: readonly Program[], taxYears: readonly TaxYear[], dates: readonly KeyDate[] = []): WatchedPage[] {
   const pages = new Map<string, WatchedPage>();
   const add = (raw: string, list: 'usedBy' | 'linkFor', id: string): void => {
     const url = raw.replace(/#.*$/, '');
@@ -117,6 +117,7 @@ export function pagesToWatch(programs: readonly Program[], taxYears: readonly Ta
     if (p.claim) for (const url of [p.claim.applyUrl, ...p.claim.forms.map((f) => f.pageUrl)]) add(url, 'linkFor', p.id);
   }
   for (const t of taxYears) for (const s of t.sources) add(s.url, 'usedBy', `tax/${String(t.year)}/${t.jurisdiction}`);
+  for (const d of dates) for (const url of [d.url.en, d.url.fr]) add(url, 'usedBy', `dates/${d.id}`);
   return [...pages.values()].sort((a, b) => a.url.localeCompare(b.url, 'en'));
 }
 

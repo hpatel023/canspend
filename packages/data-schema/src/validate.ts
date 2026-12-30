@@ -1,6 +1,6 @@
 import type { z } from 'zod';
 import { OfficialHosts, isOfficial, matchesHost } from './common.ts';
-import { Excluded, Merchants } from './lists.ts';
+import { Excluded, KeyDates, Merchants } from './lists.ts';
 import { Program } from './program.ts';
 import { TaxYear } from './tax.ts';
 
@@ -42,6 +42,8 @@ export function validateData(files: readonly DataFile[], today: string): string[
   const excluded = required('excluded.json', Excluded) ?? [];
   const merchants = required('merchants.json', Merchants) ?? [];
 
+  const dates = required('dates.json', KeyDates) ?? [];
+
   const checkDate = (path: string, date: string): void => {
     if (date > today) report(path, `date ${date} is in the future`);
   };
@@ -60,6 +62,12 @@ export function validateData(files: readonly DataFile[], today: string): string[
   }
   for (const m of merchants) checkDate('merchants.json', m.checkedOn);
   checkUnique('merchants.json', merchants.map((m) => m.id));
+  for (const d of dates) {
+    checkDate('dates.json', d.checkedOn);
+    checkOfficial('dates.json', d.url.en);
+    checkOfficial('dates.json', d.url.fr);
+  }
+  checkUnique('dates.json', dates.map((d) => d.id));
   for (const e of excluded) {
     checkDate('excluded.json', e.checkedOn);
     checkOfficial('excluded.json', e.url);
@@ -68,7 +76,7 @@ export function validateData(files: readonly DataFile[], today: string): string[
 
   const programs = new Map<string, { path: string; program: Program }>();
   for (const file of files) {
-    if (['official-hosts.json', 'excluded.json', 'merchants.json'].includes(file.path)) continue;
+    if (['official-hosts.json', 'excluded.json', 'merchants.json', 'dates.json'].includes(file.path)) continue;
     const [kind, folder, name, ...rest] = file.path.split('/');
     if (rest.length > 0 || !folder || !name?.endsWith('.json') || (kind !== 'tax' && kind !== 'programs')) {
       report(file.path, 'is not in a recognized place');
@@ -122,5 +130,6 @@ export function validateData(files: readonly DataFile[], today: string): string[
       }
     }
   }
+  for (const d of dates) for (const id of d.programs) if (!programs.has(id)) report('dates.json', `${d.id} refers to "${id}", which does not exist`);
   return errors;
 }

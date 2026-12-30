@@ -66,6 +66,12 @@
       "url": "https://www.canada.ca/en/services/life-events/retirement/sources-income.html",
       "checkedOn": "2026-12-30",
       "supports": "Work income that does not reduce the Guaranteed Income Supplement"
+    },
+    {
+      "id": "bill-c-15",
+      "url": "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-15/royal-assent",
+      "checkedOn": "2026-12-30",
+      "supports": "Top-up tax credit, section 125: formula, and 7.14% for the years 2026 to 2030"
     }
   ],
   "brackets": [
@@ -348,6 +354,17 @@
         "rate": "0.090301"
       },
       "source": "worksheet"
+    },
+    {
+      "id": "top-up-rate",
+      "label": {
+        "en": "Top-up tax credit rate",
+        "fr": "Taux du crédit d’impôt compensatoire"
+      },
+      "value": {
+        "rate": "0.0714"
+      },
+      "source": "bill-c-15"
     }
   ],
   "contributions": [

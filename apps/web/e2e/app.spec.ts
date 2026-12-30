@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { type Page, expect, test } from '@playwright/test';
 import { type Locale, MESSAGES } from '../lib/i18n.ts';
@@ -106,6 +107,15 @@ test('a refused claim shows what to do next, and money received can go to a goal
   await card.getByLabel('Track this claim').selectOption('received');
   await card.getByLabel('Amount received').fill('300');
   await expect(page.getByText('Received since you started')).toBeVisible();
+});
+
+test('dates can be saved to a calendar, without amounts', async ({ page }) => {
+  await begin(page, SINGLE);
+  await expect(page.getByText('March 1, 2027')).toBeVisible();
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: MESSAGES.en.overview.calendar }).click()]);
+  const text = await readFile(await file.path(), 'utf8');
+  expect(text).toContain('DTSTART;VALUE=DATE:20270301');
+  expect(text).not.toContain('$');
 });
 
 test('contributing more than the room left gives a warning', async ({ page }) => {

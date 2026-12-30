@@ -69,6 +69,7 @@ const base = [
   file('official-hosts.json', { government: ['canada.ca'], named: [] }),
   file('excluded.json', []),
   file('merchants.json', []),
+  file('dates.json', []),
 ];
 const check = (...extra: DataFile[]) => validateData([...base, ...extra], TODAY);
 const checkTax = (change: object, path = 'tax/2026/ca.json') => check(file(path, { ...taxFile, ...change }));
@@ -161,5 +162,5 @@ describe('programs', () => {
 
 it('reports broken JSON and missing lists', () => {
   expect(check(file('tax/2026/ca.json', '{')).join()).toContain('not valid JSON');
-  expect(validateData([], TODAY)).toHaveLength(3);
+  expect(validateData([], TODAY)).toHaveLength(4);
 });

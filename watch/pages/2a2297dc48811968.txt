@@ -1,0 +1,22 @@
+Line 45700 – Employee and partner GST/HST rebate
+If you deducted expenses from your income as an employee (line 21200 or line 22900) or as a partner (lines 13499 to 14300), you may be eligible for a rebate of the GST/HST you paid on those expenses.
+Generally, you can claim this rebate if either:
+Your employer is a GST/HST registrant, other than a listed financial institution
+You are a member of a GST/HST-registered partnership, and reported your share of the income from that partnership on your return
+For more information, see Guide T4044, Employment Expenses.
+To claim this rebate, complete Form GST370, Employee and Partner GST/HST Rebate Application.
+Notes
+Generally, report any GST/HST rebate received, on line 10400 of your return, in the year you received it. For example, you may claim a rebate on your return for 2025. If the CRA allows your claim and assesses that return in 2026, you must report the rebate on your tax return for 2026.
+If you received a GST/HST rebate in 2025 and you were an employee, see line 10400.
+If you were a partner, call our business enquiries line.
+Completing your tax return
+Claim on line 45700 of your return the rebate you calculated on Form GST370.
+Forms and publications
+Income Tax Package
+Guide T4044, Employment Expenses
+Form GST370, Employee and Partner GST/HST Rebate Application
+Related topics
+Line 10400 – Other employment income
+Lines 13499 to 14300 – Self-employment income
+Line 21200 – Annual union, professional, or like dues
+Line 22900 – Other employment expenses

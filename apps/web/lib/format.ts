@@ -20,3 +20,13 @@ export function rateFromPercent(text: string): string | null {
   if (!match) return null;
   return `0.${(match[1] ?? '').padStart(2, '0')}${match[2] ?? ''}`;
 }
+
+/** Gives the visitor a file made in the browser. Nothing is sent. */
+export function save(name: string, type: string, text: string): void {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  URL.revokeObjectURL(url);
+}

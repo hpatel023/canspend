@@ -47,6 +47,12 @@ describe('matches the 2025 forms', () => {
   });
 });
 
+it('large credits in 2026 get the top-up credit at 7.14%', () => {
+  const [a] = run({ adults: [worker(200_000)], medicalExpenses: dollars(80_000) }, 2026).adults;
+  // Credit amounts 16,084.75 + 3,519.45 + 1,123.07 + 1,501 + 77,110 = 99,338.27. (99,338.27 - 58,523) x 14% x 7.14% = 407.99.
+  expect(line(a, '34990')).toBe(407.99);
+});
+
 describe('household situations', () => {
   it('two earners each pay their own tax when no credit moves between them', () => {
     // Above the income where Ontario's LIFT credit, which looks at family income, has ended.

@@ -12,6 +12,7 @@ A static bilingual site, public tax and program data files, and build tooling. T
 | Form to the browser's own storage | All answers, budget, imported transactions, claim progress | Never sent: tests check that every request goes to this site and that none is a POST. Undo, full delete and a shared-computer warning. Not encrypted, so anyone who can open this browser profile can read it |
 | Bank file to browser | Transactions | Read in the browser with a 10 MB limit. Nothing is saved until the user agrees |
 | Backup file to and from browser | A full copy of the answers, unencrypted | Made only when the user asks. A restored file is parsed as data, its outer shape is checked, and a damaged one leads to a recovery page |
+| Calendar file from browser | Program names and dates, no amounts | Made only when the user asks, with a note that people who see the calendar can read it |
 | Site to browser (`/data/*.json`) | Public program and tax facts. The same files for everyone, so the request says nothing about the person | Built from validated records; drafts are left out |
 | Browser to an official page | Only that a link was followed | New tab with `noopener noreferrer`; no answers in the address |
 | Data files to website | Public facts | Schema validation, official-source allowlist, review before merge |

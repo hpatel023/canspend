@@ -3,7 +3,8 @@ import { summarize } from '@charles/budget';
 import { householdQuestions, householdTotal, yearAhead } from '@charles/eligibility';
 import Link from 'next/link';
 import { useMemo } from 'react';
-import { longDate, money } from '../lib/format.ts';
+import { type CalendarEvent, calendarFile, datesFor } from '../lib/calendar.ts';
+import { longDate, money, save } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { adultNames } from '../lib/people.ts';
 import { kept } from '../lib/results.ts';
@@ -37,7 +38,27 @@ function Answers() {
   const [question] = householdQuestions(all);
   const names = adultNames(saved, t);
   const unfiled = saved.people.slice(0, adults).some((p) => p.answers['person.filedLatestReturn'] === false);
+  const has = (test: (a: (typeof all)[number]) => boolean): Set<string> => new Set(all.filter(test).map((a) => a.program.id));
+  const official = datesFor(facts.dates, {
+    province: saved.province,
+    selfEmployed: saved.people.slice(0, adults).some((p) => p.selfEmploymentCents > 0),
+    receiving: has((a) => a.receiving), likely: has((a) => a.outcome === 'likely'),
+  }, today, locale);
   const nameOf = (id: string): string => facts.programs.find((p) => p.id === id)?.name[locale] ?? id;
+
+  const changes = ahead.map((c): CalendarEvent => {
+    const adult = /:a(\d)/.exec(c.key)?.[1];
+    const to = c.to === 'not-available' ? 'not-eligible' : c.to;
+    return { id: `${c.key.replaceAll(':', '-')}-${c.date}`, date: c.date, title: `${nameOf(c.id)}${adult !== undefined && names.length > 1 ? ` (${names[Number(adult)] ?? ''})` : ''}`, note: o.change[to] };
+  });
+  const events = [...official, ...changes].sort((a, b) => a.date.localeCompare(b.date));
+  const row = (e: CalendarEvent) => (
+    <li key={e.id}>
+      <strong>{longDate(e.date, locale)}</strong><br />{e.title}
+      {e.note ? <><br /><span className="hint">{e.note}</span></> : null}
+      {e.url ? <><br /><Out href={e.url}>{o.dateSource}</Out></> : null}
+    </li>
+  );
 
   return (
     <>
@@ -90,19 +111,13 @@ function Answers() {
       {question ? <section className="card"><h2>{o.nextQuestion}</h2><NextQuestion /></section> : null}
       <section>
         <h2>{o.coming}</h2>
-        {ahead.length === 0 ? <p>{o.comingNone}</p> : (
-          <ul className="rows">
-            {ahead.slice(0, 8).map((c) => {
-              const adult = /:a(\d)/.exec(c.key)?.[1];
-              const to = c.to === 'not-available' ? 'not-eligible' : c.to;
-              return (
-                <li key={`${c.date}${c.key}`}>
-                  <strong>{nameOf(c.id)}</strong>{adult !== undefined && names.length > 1 ? ` (${names[Number(adult)] ?? ''})` : ''}<br />
-                  <span className="hint">{o.change[to]} {longDate(c.date, locale)}</span>
-                </li>
-              );
-            })}
-          </ul>
+        {events.length === 0 ? <p>{o.comingNone}</p> : (
+          <>
+            <ul className="rows">{events.slice(0, 6).map(row)}</ul>
+            {events.length > 6 ? <details><summary>{o.allDates} ({String(events.length)})</summary><ul className="rows">{events.slice(6).map(row)}</ul></details> : null}
+            <p><button type="button" className="second" onClick={() => { save('canspend.ics', 'text/calendar', calendarFile(events, today)); }}>{o.calendar}</button></p>
+            <p className="hint">{o.calendarNote}</p>
+          </>
         )}
         <p className="note">{o.report}</p>
         <p className="hint">{o.notSupported} <Out href={LINKS.tax[locale]}>{o.officialHelp}</Out></p>

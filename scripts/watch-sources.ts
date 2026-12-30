@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { OfficialHosts, Program, TaxYear, isOfficial } from '@charles/data-schema';
+import { KeyDates, OfficialHosts, Program, TaxYear, isOfficial } from '@charles/data-schema';
 import {
   type Fetched,
   type FigureChange,
@@ -73,7 +73,7 @@ if (reviewed !== -1) {
 } else {
   const programs = folder(join(root, 'data', 'programs')).map((f) => Program.parse(json(f)));
   const taxYears = folder(join(root, 'data', 'tax')).map((f) => TaxYear.parse(json(f)));
-  const pages = pagesToWatch(programs, taxYears);
+  const pages = pagesToWatch(programs, taxYears, KeyDates.parse(json(join(root, 'data', 'dates.json'))));
 
   const counts = { new: 0, unchanged: 0, changed: 0, gone: 0, 'not-checked': 0 };
   const changed: string[] = [];

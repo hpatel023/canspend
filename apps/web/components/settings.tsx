@@ -2,6 +2,7 @@
 import { QUESTIONS, TOPICS, type TopicId, topicState } from '@charles/eligibility';
 import Link from 'next/link';
 import { useId, useState } from 'react';
+import { save } from '../lib/format.ts';
 import { adultNames, kidName } from '../lib/people.ts';
 import { readSaved } from '../lib/saved.ts';
 import { type Asked, readAnswer, writeAnswer } from './questions.tsx';
@@ -55,14 +56,7 @@ export function Settings() {
       <section>
         <h2>{s.copy}</h2>
         <p>{s.copyNote}</p>
-        <button type="button" className="second" onClick={() => {
-          const url = URL.createObjectURL(new Blob([JSON.stringify(saved, null, 2)], { type: 'application/json' }));
-          const link = document.createElement('a');
-          link.href = url;
-          link.download = `canspend-${today}.json`;
-          link.click();
-          URL.revokeObjectURL(url);
-        }}>{s.copy}</button>
+        <button type="button" className="second" onClick={() => { save(`canspend-${today}.json`, 'application/json', JSON.stringify(saved, null, 2)); }}>{s.copy}</button>
         <div className="field">
           <label htmlFor={id}>{s.restore}</label>
           <input id={id} type="file" accept=".json" onChange={(e) => {

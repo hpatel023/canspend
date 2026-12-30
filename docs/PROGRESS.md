@@ -49,7 +49,7 @@ On 2026-12-30 the owner asked the lead engineer to make all decisions. Spending,
 ## Known limits of the tax engine
 
 Reported in `omissions` when they apply:
-- 2026 and 2027 top-up tax credit, and Ontario credit for other than eligible dividends: rates not confirmed.
+- Ontario credit for other than eligible dividends in 2026 and 2027: rate not confirmed.
 - 2027 EI repayment, LIFT credit, and Ontario medical and child disability amounts: not published yet.
 - Ontario child care (CARE) credit, foreign tax credit, alternative minimum tax.
 - Child care when someone studied or could not care for children and the weeks were not entered, or when both partners studied.
@@ -94,7 +94,7 @@ Not asked for yet, so not included: political contributions, other Ontario refun
 - `parl.ca` was added to the official hosts: Finance Canada's news release on Bill C-15 links to it.
 - Pending law, not recorded: Bill C-43 would change the medical expense list for 2026 (in House committee on 2026-12-07). Budget 2026 proposes changes to caregiver, home accessibility and moving rules from 2027. Recheck both in Phase 13.
 - Watching official pages (part of Phase 13, built early because rates change on January 1): `npm run watch` reads every source and application page, compares it with the last reviewed text in `watch/pages`, and writes `watch/report.md`. Where a recorded dollar amount changed in an otherwise identical line, it drafts the new record in `watch/drafts`. It never edits `data/`. After a recheck, `npm run watch -- --reviewed <url>` accepts the new text. `.github/workflows/watch.yml` runs it weekly and opens a pull request once the repository is on GitHub. Still to do in Phase 13: owner console approval, alerts, and hiding stale amounts on the site.
-- For the tax engine: Bill C-15 gives the formula of the top-up tax credit for 2025 to 2030 (rate 3.45% for 2025, then 7.14%). Use it to close the open item on that credit.
+- The top-up tax credit for 2026 and 2027 uses the formula and the 7.14% rate in Bill C-15, section 125. That section depends on Bill C-4, which received royal assent on 2026-03-12.
 - For the eligibility engine: in shared custody, each parent gets half of what full custody would pay on their own family income. The recorded child benefit formula is for full custody.
 
 ### Phase 4: eligibility engine (built 2026-12-30, federal programs)
@@ -106,6 +106,11 @@ Not asked for yet, so not included: political contributions, other Ontario refun
 - The disability benefit's income limit for July 2026 to June 2027 is not published. Below the 2025-2026 limit the result is "likely"; above it the site says the limit is unknown.
 - Shared custody: half of the child benefit when every child is shared. With both kinds of custody, a range.
 - If last year's net income was not entered, this year's estimate is used, the result says so and confidence drops.
+
+### Deadlines and payment dates (2026-12-30)
+
+- `data/dates.json` holds them. All ten 2027 payment calendars on canada.ca were read in English and compared by script with the French page: every date matches. `npm run watch` now reads these pages too.
+- CRA has not posted the 2027 filing, self-employed and instalment dates. The site shows the usual days, says they are not confirmed, and a test checks that none falls on a weekend. Recheck in January 2027, then set `confirmed`.
 
 **Order of work.** The product (phases 5 to 11) is built next on the verified federal data. The rest of Phase 3 (remaining federal programs, Ontario, Quebec) follows.
 

@@ -1,0 +1,467 @@
+[
+  {
+    "id": "rdsp-2026",
+    "kind": "deadline",
+    "name": {
+      "en": "Last day to open an RDSP, contribute or ask for its grant and bond for 2026",
+      "fr": "Dernier jour pour ouvrir un REEI, y cotiser ou demander la subvention et le bon pour 2026"
+    },
+    "dates": [
+      "2026-12-31"
+    ],
+    "confirmed": true,
+    "note": null,
+    "who": "program",
+    "provinces": null,
+    "programs": [
+      "registered-disability-savings-plan"
+    ],
+    "url": {
+      "en": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "fr": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/reer-regimes-connexes/dates-importantes-reer-reei-reep.html"
+    },
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "fhsa-2026",
+    "kind": "deadline",
+    "name": {
+      "en": "Last day for FHSA contributions that count for 2026",
+      "fr": "Dernier jour pour les cotisations au CELIAPP qui comptent pour 2026"
+    },
+    "dates": [
+      "2026-12-31"
+    ],
+    "confirmed": true,
+    "note": null,
+    "who": "program",
+    "provinces": null,
+    "programs": [
+      "first-home-savings-account"
+    ],
+    "url": {
+      "en": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "fr": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/reer-regimes-connexes/dates-importantes-reer-reei-reep.html"
+    },
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "rrsp-2026",
+    "kind": "deadline",
+    "name": {
+      "en": "Last day for RRSP contributions that count for 2026",
+      "fr": "Dernier jour pour les cotisations au REER qui comptent pour 2026"
+    },
+    "dates": [
+      "2027-03-01"
+    ],
+    "confirmed": true,
+    "note": null,
+    "who": "everyone",
+    "provinces": null,
+    "programs": [],
+    "url": {
+      "en": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "fr": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/reer-regimes-connexes/dates-importantes-reer-reei-reep.html"
+    },
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "file-2026",
+    "kind": "deadline",
+    "name": {
+      "en": "File your 2026 tax return and pay any balance",
+      "fr": "Produire votre déclaration de 2026 et payer tout solde"
+    },
+    "dates": [
+      "2027-04-30"
+    ],
+    "confirmed": false,
+    "note": {
+      "en": "CRA has not posted this 2027 date yet. This is the usual date.",
+      "fr": "L’ARC n’a pas encore affiché cette date pour 2027. C’est la date habituelle."
+    },
+    "who": "everyone",
+    "provinces": null,
+    "programs": [],
+    "url": {
+      "en": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals/filing-dates-tax-return.html",
+      "fr": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/dates-importantes-particuliers/dates-limites-production-declaration-revenus.html"
+    },
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "file-self-employed-2026",
+    "kind": "deadline",
+    "name": {
+      "en": "File your 2026 return if you or your partner is self-employed (any balance is still due April 30)",
+      "fr": "Produire votre déclaration de 2026 si vous ou votre conjoint êtes travailleur autonome (tout solde reste dû le 30 avril)"
+    },
+    "dates": [
+      "2027-06-15"
+    ],
+    "confirmed": false,
+    "note": {
+      "en": "CRA has not posted this 2027 date yet. This is the usual date.",
+      "fr": "L’ARC n’a pas encore affiché cette date pour 2027. C’est la date habituelle."
+    },
+    "who": "self-employed",
+    "provinces": null,
+    "programs": [],
+    "url": {
+      "en": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals/filing-dates-tax-return.html",
+      "fr": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/dates-importantes-particuliers/dates-limites-production-declaration-revenus.html"
+    },
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "instalments-2027",
+    "kind": "deadline",
+    "name": {
+      "en": "Tax instalment, if CRA asked you to pay by instalments",
+      "fr": "Acompte provisionnel, si l’ARC vous a demandé d’en verser"
+    },
+    "dates": [
+      "2027-03-15",
+      "2027-06-15",
+      "2027-09-15",
+      "2027-12-15"
+    ],
+    "confirmed": false,
+    "note": {
+      "en": "CRA’s page still shows 2026. These are the same days each year.",
+      "fr": "La page de l’ARC montre encore 2026. Les jours sont les mêmes chaque année."
+    },
+    "who": "self-employed",
+    "provinces": null,
+    "programs": [],
+    "url": {
+      "en": "https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/individual-payments/income-tax-instalments/due-dates.html",
+      "fr": "https://www.canada.ca/fr/agence-revenu/services/paiements/paiements-arc/paiements-particuliers/impots-acomptes-provisionnels/dates-limites.html"
+    },
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "pay-cdb",
+    "kind": "payment",
+    "name": {
+      "en": "Canada Disability Benefit payment",
+      "fr": "Versement de la Prestation canadienne pour les personnes handicapées"
+    },
+    "dates": [
+      "2027-01-21",
+      "2027-02-18",
+      "2027-03-18",
+      "2027-04-15",
+      "2027-05-20",
+      "2027-06-17",
+      "2027-07-15",
+      "2027-08-19",
+      "2027-09-16",
+      "2027-10-21",
+      "2027-11-18",
+      "2027-12-16"
+    ],
+    "confirmed": true,
+    "note": null,
+    "who": "program",
+    "provinces": null,
+    "programs": [
+      "canada-disability-benefit"
+    ],
+    "url": {
+      "en": "https://www.canada.ca/en/services/benefits/calendar.html",
+      "fr": "https://www.canada.ca/fr/services/prestations/calendrier.html"
+    },
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "pay-cpp",
+    "kind": "payment",
+    "name": {
+      "en": "CPP payment",
+      "fr": "Versement du RPC"
+    },
+    "dates": [
+      "2027-01-27",
+      "2027-02-24",
+      "2027-03-25",
+      "2027-04-28",
+      "2027-05-27",
+      "2027-06-28",
+      "2027-07-28",
+      "2027-08-27",
+      "2027-09-27",
+      "2027-10-27",
+      "2027-11-26",
+      "2027-12-22"
+    ],
+    "confirmed": true,
+    "note": null,
+    "who": "program",
+    "provinces": null,
+    "programs": [
+      "cpp-retirement-pension",
+      "cpp-disability-benefit",
+      "cpp-survivors-pension",
+      "cpp-childrens-benefit",
+      "cpp-post-retirement-disability-benefit"
+    ],
+    "url": {
+      "en": "https://www.canada.ca/en/services/benefits/calendar.html",
+      "fr": "https://www.canada.ca/fr/services/prestations/calendrier.html"
+    },
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "pay-oas",
+    "kind": "payment",
+    "name": {
+      "en": "OAS, GIS and Allowance payment",
+      "fr": "Versement de la SV, du SRG et de l’Allocation"
+    },
+    "dates": [
+      "2027-01-27",
+      "2027-02-24",
+      "2027-03-25",
+      "2027-04-28",
+      "2027-05-27",
+      "2027-06-28",
+      "2027-07-28",
+      "2027-08-27",
+      "2027-09-27",
+      "2027-10-27",
+      "2027-11-26",
+      "2027-12-22"
+    ],
+    "confirmed": true,
+    "note": null,
+    "who": "program",
+    "provinces": null,
+    "programs": [
+      "old-age-security-pension",
+      "guaranteed-income-supplement",
+      "allowance",
+      "allowance-for-the-survivor"
+    ],
+    "url": {
+      "en": "https://www.canada.ca/en/services/benefits/calendar.html",
+      "fr": "https://www.canada.ca/fr/services/prestations/calendrier.html"
+    },
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "pay-veterans",
+    "kind": "payment",
+    "name": {
+      "en": "Veteran disability pension payment",
+      "fr": "Versement de la pension d’invalidité d’Anciens Combattants"
+    },
+    "dates": [
+      "2027-01-28",
+      "2027-02-25",
+      "2027-03-30",
+      "2027-04-29",
+      "2027-05-28",
+      "2027-06-29",
+      "2027-07-29",
+      "2027-08-30",
+      "2027-09-28",
+      "2027-10-28",
+      "2027-11-29",
+      "2027-12-23"
+    ],
+    "confirmed": true,
+    "note": null,
+    "who": "program",
+    "provinces": null,
+    "programs": [
+      "veterans-disability-pension"
+    ],
+    "url": {
+      "en": "https://www.canada.ca/en/services/benefits/calendar.html",
+      "fr": "https://www.canada.ca/fr/services/prestations/calendrier.html"
+    },
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "pay-nldb",
+    "kind": "payment",
+    "name": {
+      "en": "Newfoundland and Labrador disability benefit payment, if you receive it",
+      "fr": "Versement de la prestation pour personnes handicapées de Terre-Neuve-et-Labrador, si vous la recevez"
+    },
+    "dates": [
+      "2027-01-25",
+      "2027-02-25",
+      "2027-03-25",
+      "2027-04-23",
+      "2027-05-25",
+      "2027-06-25",
+      "2027-07-23",
+      "2027-08-25",
+      "2027-09-24",
+      "2027-10-25",
+      "2027-11-25",
+      "2027-12-24"
+    ],
+    "confirmed": true,
+    "note": null,
+    "who": "everyone",
+    "provinces": [
+      "nl"
+    ],
+    "programs": [],
+    "url": {
+      "en": "https://www.canada.ca/en/services/benefits/calendar.html",
+      "fr": "https://www.canada.ca/fr/services/prestations/calendrier.html"
+    },
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "pay-groceries",
+    "kind": "payment",
+    "name": {
+      "en": "Canada Groceries and Essentials Benefit payment",
+      "fr": "Versement de l’Allocation canadienne pour l’épicerie et les besoins essentiels"
+    },
+    "dates": [
+      "2027-01-05",
+      "2027-04-05",
+      "2027-07-05",
+      "2027-10-05"
+    ],
+    "confirmed": true,
+    "note": null,
+    "who": "program",
+    "provinces": null,
+    "programs": [
+      "canada-groceries-essentials-benefit"
+    ],
+    "url": {
+      "en": "https://www.canada.ca/en/services/benefits/calendar.html",
+      "fr": "https://www.canada.ca/fr/services/prestations/calendrier.html"
+    },
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "pay-ccb",
+    "kind": "payment",
+    "name": {
+      "en": "Canada child benefit payment",
+      "fr": "Versement de l’Allocation canadienne pour enfants"
+    },
+    "dates": [
+      "2027-01-20",
+      "2027-02-19",
+      "2027-03-19",
+      "2027-04-20",
+      "2027-05-20",
+      "2027-06-18",
+      "2027-07-20",
+      "2027-08-20",
+      "2027-09-20",
+      "2027-10-20",
+      "2027-11-19",
+      "2027-12-13"
+    ],
+    "confirmed": true,
+    "note": null,
+    "who": "program",
+    "provinces": null,
+    "programs": [
+      "canada-child-benefit",
+      "child-disability-benefit"
+    ],
+    "url": {
+      "en": "https://www.canada.ca/en/services/benefits/calendar.html",
+      "fr": "https://www.canada.ca/fr/services/prestations/calendrier.html"
+    },
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "pay-acfb",
+    "kind": "payment",
+    "name": {
+      "en": "Alberta child and family benefit payment, if you receive it",
+      "fr": "Versement de la Prestation pour enfants et familles de l’Alberta, si vous la recevez"
+    },
+    "dates": [
+      "2027-02-26",
+      "2027-05-27",
+      "2027-08-27",
+      "2027-11-26"
+    ],
+    "confirmed": true,
+    "note": null,
+    "who": "everyone",
+    "provinces": [
+      "ab"
+    ],
+    "programs": [],
+    "url": {
+      "en": "https://www.canada.ca/en/services/benefits/calendar.html",
+      "fr": "https://www.canada.ca/fr/services/prestations/calendrier.html"
+    },
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "pay-otb",
+    "kind": "payment",
+    "name": {
+      "en": "Ontario trillium benefit payment, if you receive it",
+      "fr": "Versement de la prestation Trillium de l’Ontario, si vous la recevez"
+    },
+    "dates": [
+      "2027-01-08",
+      "2027-02-10",
+      "2027-03-10",
+      "2027-04-09",
+      "2027-05-10",
+      "2027-06-10",
+      "2027-07-09",
+      "2027-08-10",
+      "2027-09-10",
+      "2027-10-08",
+      "2027-11-10",
+      "2027-12-10"
+    ],
+    "confirmed": true,
+    "note": null,
+    "who": "everyone",
+    "provinces": [
+      "on"
+    ],
+    "programs": [],
+    "url": {
+      "en": "https://www.canada.ca/en/services/benefits/calendar.html",
+      "fr": "https://www.canada.ca/fr/services/prestations/calendrier.html"
+    },
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "pay-acwb",
+    "kind": "payment",
+    "name": {
+      "en": "Advance workers benefit payment",
+      "fr": "Versement anticipé de l’allocation pour les travailleurs"
+    },
+    "dates": [
+      "2027-01-12",
+      "2027-07-12",
+      "2027-10-12"
+    ],
+    "confirmed": true,
+    "note": null,
+    "who": "program",
+    "provinces": null,
+    "programs": [
+      "canada-workers-benefit"
+    ],
+    "url": {
+      "en": "https://www.canada.ca/en/services/benefits/calendar.html",
+      "fr": "https://www.canada.ca/fr/services/prestations/calendrier.html"
+    },
+    "checkedOn": "2026-12-30"
+  }
+]

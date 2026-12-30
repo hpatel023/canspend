@@ -1,0 +1,154 @@
+Personal income tax
+Adoption expenses – Personal income tax
+Federal: Line 31300
+Provincial or territorial: Line 58330
+Tax year: 2025| Prior tax years: 2024 and earlier
+You may be able to claim an amount for eligible adoption expenses related to the adoption of an eligible child.
+On this page
+Who can claim adoption expenses
+Eligible child
+Adoption period
+Expenses you can claim
+How much you can claim
+How to claim this amount
+References
+Who can claim adoption expenses
+Start of question
+Generally, you can claim adoption expenses if both of the following conditions are met (tick the boxes that apply):
+You adopted an eligible child
+You have eligible adoption expenses related to the eligible child
+You must meet both of the conditions above to claim adoption expenses.
+Based on your selections above:
+You may not meet all of the criteria
+To claim adoption expenses, you must meet all of the conditions above.
+Based on your selections above:
+You can claim adoption expenses
+You meet the conditions to claim eligible adoption expenses. You may be able to claim up to the maximum claim amounts for each eligible child.
+Eligible child
+An eligible child is a child under 18 years of age at the time that an adoption order is issued or recognized by a government in Canada.
+Adoption period
+When claiming eligible adoption expenses, your claim must be made for the tax year that includes the end of the adoption period for the eligible child, even if the adoption process took more than one year.
+Start of adoption period
+The adoption period starts at the earliest of the following dates:
+When an application is made for registration with either:
+a provincial or territorial ministry responsible for adoption
+an adoption agency licensed by a provincial or territorial government
+When an application related to the adoption is made to a Canadian court
+End of adoption period
+The adoption period ends at the latest of the following dates:
+When an adoption order is issued or recognized by a government in Canada for the eligible child
+When the eligible child first starts to live permanently with you
+Expenses you can claim
+Eligible adoption expenses include:
+fees paid to an adoption agency licensed by a provincial or territorial government
+court costs and legal and administrative expenses related to an adoption order for the child
+reasonable and necessary travel and living expenses of the child and the adoptive parents
+document translation fees
+mandatory fees paid to a foreign institution
+mandatory expenses paid for the child's immigration
+any other reasonable expenses related to the adoption required by a provincial or territorial government, or an adoption agency licensed by a provincial or territorial government
+You cannot claim the portion of eligible adoption expenses that you or another person:
+were reimbursed for (or were entitled to be reimbursed for)
+received assistance for (or were entitled to receive assistance for)
+How much you can claim
+You can claim the total amount of eligible adoption expenses for the entire adoption period, minus any reimbursements or other forms of assistance that you or anyone else received, or is entitled to receive, up to the maximum claim amounts for each eligible child.
+Calculate the amount you can claim for each eligible child
+Total eligible adoption expenses for the eligible child for the entire adoption period
+−
+Reimbursements or other forms of assistance that you or anyone else received (or is entitled to receive)
+=
+Amount you can claim for the eligible child (up to the maximum claim amounts below)
+If you have eligible adoption expenses for more than one eligible child, you must complete the calculation above for each child to get the total amount you can claim for all eligible children.
+If more than one individual can claim an amount for eligible adoption expenses for an eligible child, the total combined claim cannot be more than the maximum amount allowed for the eligible child.
+Maximum claim amounts for each eligible child
+Federal amount for 2025
+Maximum claim amount for each eligible child:
+Federal tax return
+Amount
+Federal
+$19,580
+Provincial and territorial amounts for 2025
+Maximum claim amount for each eligible child, by province or territory, based on where you resided at the end of the year of the tax year the adoption was finalized in:
+Province or territory
+Amount
+Alberta
+$19,354
+British Columbia
+$19,580
+Manitoba
+$10,000
+New Brunswick
+$0
+Newfoundland and Labrador
+$14,935
+Northwest Territories
+$0
+Nova Scotia
+$0
+Nunavut
+$0
+Ontario
+$15,551
+Prince Edward Island
+$0
+Quebec
+Refer to:
+Revenu Québec
+Saskatchewan
+$0
+Yukon
+$19,580
+How to claim this amount
+You can only claim eligible adoption expenses in the tax year that the adoption period ends, even if the adoption process took more than one year.
+Claim the total amount for all eligible children on your federal tax return and provincial or territorial Form 428.
+Federal tax return
+On line 31300 of your federal tax return, enter the federal amount you can claim for all eligible children.
+Provincial or territorial Form 428
+Residents of a province or territory other than Quebec
+On line 58330 of your provincial or territorial Form 428, enter the provincial or territorial amount you can claim for all eligible children if you resided in any of the following provinces or territories at the end of the year:
+Province or territory
+Form
+Alberta
+Form AB428
+British Columbia
+Form BC428
+Manitoba
+Form MB428
+Newfoundland and Labrador
+Form NL428
+Ontario
+Form ON428
+Yukon
+Form YK428
+Residents of Quebec
+Province or territory
+Form
+Quebec
+Refer to:
+Revenu Québec
+Keep your supporting documents
+Do not send any supporting documents when you file your tax return.
+Keep them in case the CRA asks to see them later.
+References
+Forms and publications
+Form 5009-C, AB428 – Alberta Tax and Credits
+Form 5010-C, BC428 – British Columbia Tax
+Form 5007-C, MB428 – Manitoba Tax
+Form 5001-C, NL428 – Newfoundland and Labrador Tax
+Form 5006-C, ON428 – Ontario Tax
+Form 5011-C, YT428 – Yukon Tax
+Legislation
+ITA: 118.01
+Adoption expense tax credit
+Alberta Personal ITA: 13.1
+Child adoption credit
+ITA (BC): 4.33
+Adoption expense credit
+ITA (Manitoba): 4.6(10.1)
+Adoption costs
+Taxation Act, 2007 (Ontario): 9(11)
+Adoption expense tax credit
+ITA, 2000 (NL): 17.1
+Adoption credit
+ITA (Yukon): 6(12)
+Adoption expense tax credit

@@ -1,0 +1,140 @@
+Personal income tax
+Volunteer firefighters' amount and Search and rescue volunteers' amount – Personal income tax
+Federal: Line 31220 (VFA) and Line 31240 (SRVA)
+Provincial or territorial: Applicable line (except Quebec)
+Tax year: 2025| Prior tax years: 2024 and earlier
+You may be able to claim the volunteer firefighters' amount (VFA) (line 31220) or the search and rescue volunteers' amount (SRVA) (line 31240) if you provided eligible volunteer services during the year.
+You can claim the VFA or the SRVA, but not both in the same year.
+On this page
+Who can claim the VFA or SRVA
+How much you can claim
+How to claim
+References
+Who can claim the VFA or SRVA
+Generally, you can claim the VFA or SRVA if you meet all of the following conditions:
+You were a volunteer firefighter or search and rescue volunteer during the year
+You completed at least 200 hours of eligible volunteer firefighting services or eligible search and rescue volunteer services in the year
+What is considered eligible volunteer firefighting services
+Eligible volunteer firefighting services with a fire department include:
+responding to, and being on call for, firefighting and related emergency calls
+attending meetings held by the fire department
+participating in required training related to preventing or suppressing fires
+What is considered eligible search and rescue volunteer services
+Eligible search and rescue volunteer services with an eligible search and rescue organization include:
+responding to, and being on call for, search and rescue and related emergency calls
+attending meetings held by the search and rescue organization
+participating in required training related to search and rescue services
+To be eligible, a search and rescue organization must be a member of the Search and Rescue Volunteer Association of Canada, the Civil Air Search and Rescue Association, or the Canadian Coast Guard Auxiliary, or must be recognized as a search and rescue organization by a provincial, municipal, or public authority. Your search and rescue organization can tell you if it is eligible.
+How to determine your eligible hours
+You must have at least 200 hours of eligible volunteer services in the year. You can combine hours from volunteer firefighting and search and rescue activities. However, you cannot include hours if you were employed by the same organization and you performed the same or similar duties as paid work.
+You may be eligible for a $1,000 income exemption for each eligible employer. However, if you choose to claim this exemption, you cannot claim the VFA or SRVA. For more information, go to Emergency services volunteers.
+How much you can claim
+Federal amount for 2025
+You can claim $6,000 for either:
+the volunteer firefighters' amount
+the search and rescue volunteers' amount
+Provincial or territorial amount for 2025
+The provincial or territorial volunteer firefighters' or search and rescue volunteers' amount varies depending on the province or territory you lived in at the end of the year :
+Alberta
+There is no equivalent tax credit available.
+British Columbia
+You can claim $3,000 for either:
+the volunteer firefighters' amount
+the search and rescue volunteers' amount
+Manitoba
+You can claim $6,000 for either:
+the volunteer firefighters' amount
+the search and rescue volunteers' amount
+New Brunswick
+You can claim $5,000 for either:
+the volunteer firefighters' amount
+the search and rescue volunteers' amount
+Newfoundland and Labrador
+You can claim $3,000 for either:
+the volunteer firefighters' amount
+the search and rescue volunteers' amount
+Northwest Territories
+There is no equivalent tax credit available.
+Nova Scotia
+Go to Volunteer firefighters and ground search and rescue tax credit to find out if you can claim one of these amounts and how much.
+Nunavut
+Go to Line 65 – Tax credit for volunteer firefighters and search and rescue volunteers to find out if you can claim one of these amounts and how much.
+Ontario
+There is no equivalent tax credit available.
+Prince Edward Island
+You can claim $1,000.
+Quebec
+Refer to: Revenu Québec
+Saskatchewan
+Go to Line 58315 – Volunteer firefighters' amount,
+Line 58316 – Search and rescue volunteers' amount to find out if you can claim one of these amounts and how much.
+Yukon
+There is no equivalent tax credit available.
+How to claim
+Claim the VFA or the SRVA on your federal tax return and provincial or territorial form.
+Federal tax return
+Enter $6,000 on line 31220 (VFA) or line 31240 (SRVA) of your federal tax return.
+Also include any payments reported in box 87 and box 14 of your T4 slips on line 10100 of your federal tax return.
+Provincial or territorial form
+Residents of a province or territory other than Quebec
+On the applicable line of your provincial or territorial Form 428 or Form 479, enter the provincial or territorial VFA or SRVA you determined under How much you can claim.
+Province or territory
+Form
+Alberta
+Not applicable
+British Columbia
+Form BC428
+Manitoba
+Form MB428
+New Brunswick
+Form NB428
+Newfoundland and Labrador
+Form NL428
+Northwest Territories
+Not applicable
+Nova Scotia
+Form NS479
+Nunavut
+Form NU428
+Ontario
+Not applicable
+Prince Edward Island
+Form PE428
+Saskatchewan
+Form SK428
+Yukon
+Not applicable
+Residents of Quebec
+Province or territory
+Form
+Quebec
+Refer to:
+Revenu Québec
+Supporting documents
+Do not send any supporting documents when you file your tax return.
+Keep them in case the Canada Revenue Agency (CRA) asks to see them later.
+The CRA may ask you to provide certification from the fire department or search and rescue organization to confirm the number of hours of eligible volunteer firefighting or search and rescue volunteer services you performed.
+References
+Forms and publications
+Form 5010-C, BC428 – British Columbia Tax
+Form 5007-C, MB428 – Manitoba Tax
+Form 5004-C, NB428 – New Brunswick Tax and Credits
+Form 5001-C, NL428 – Newfoundland and Labrador Tax
+Form 5003-C, NS479 – Nova Scotia Credits
+Form 5014-C, NU428 – Nunavut Tax
+Form 5002-C, PE428 – Prince Edward Island Tax and Credits
+Form 5008-C, SK428 – Saskatchewan Tax
+T4 Slip, Statement of Remuneration Paid
+Related topics
+Line 10100 – Employment income
+Legislation
+ITA: 81(4)
+Payments for volunteer services
+ITA: 118.06(1)
+Definition of eligible volunteer firefighting services
+ITA: 118.06(2)
+Volunteer firefighter tax credit
+ITA: 118.07(1)
+Definitions
+ITA: 118.07(2)
+Search and rescue volunteer tax credit
