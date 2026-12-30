@@ -121,8 +121,9 @@ test('dates can be saved to a calendar, without amounts', async ({ page }) => {
 test('contributing more than the room left gives a warning', async ({ page }) => {
   await begin(page, SINGLE);
   await page.getByRole('link', { name: 'Tax time', exact: true }).click();
+  await page.getByRole('button', { name: MESSAGES.en.taxes.roomAdd }).click();
   await page.getByLabel(MESSAGES.en.taxes.roomLeft).fill('1000');
-  await page.getByLabel(MESSAGES.en.taxes.planned).fill('1500');
+  await page.getByLabel(MESSAGES.en.taxes.added).fill('1500');
   await expect(page.getByText(MESSAGES.en.taxes.over('$500'))).toBeVisible();
 });
 
@@ -149,6 +150,53 @@ test('a submitted claim moves to its own list on the next visit', async ({ page 
   await card.getByLabel(MESSAGES.en.benefits.submittedOn).fill('2026-12-29');
   await page.reload();
   await expect(page.locator(`section[data-group=claimed] article[data-program=${id}]`)).toBeVisible();
+});
+
+test('a benefit amount shows its inputs and steps, and a reminder reaches the calendar', async ({ page }) => {
+  await begin(page, FAMILY);
+  await page.goto('/en/benefits');
+  const card = page.locator('article[data-program=canada-child-benefit]');
+  if (!await card.isVisible()) await page.locator('details[data-group]').filter({ has: card }).locator('summary').first().click();
+  await card.getByText('Details and how to claim').click();
+  await expect(card.getByText(MESSAGES.en.benefits.working)).toBeVisible();
+  const claim = page.locator('section[data-group] article').first();
+  const name = await claim.getByRole('heading', { level: 3 }).innerText();
+  await claim.getByText('Details and how to claim').click();
+  await claim.getByLabel('Track this claim').selectOption('submitted');
+  await claim.getByLabel(MESSAGES.en.benefits.remindOn).fill('2027-02-10');
+  await page.goto('/en/overview');
+  await expect(page.getByText(MESSAGES.en.overview.checkOn(name))).toBeVisible();
+  // Each adult can be seen alone.
+  await page.getByRole('radio', { name: MESSAGES.en.common.secondPerson }).check();
+  await page.getByRole('button', { name: `Hide: ${MESSAGES.en.overview.ahead}` }).click();
+  await expect(page.getByRole('heading', { name: MESSAGES.en.overview.ahead })).toHaveCount(0);
+});
+
+test('sensitive questions appear only after agreeing', async ({ page }) => {
+  await begin(page, SINGLE);
+  await page.goto('/en/settings');
+  const status = page.getByText('What is your status in Canada?');
+  await page.getByText('About you', { exact: true }).click();
+  await expect(status).toHaveCount(0);
+  await page.getByRole('checkbox', { name: MESSAGES.en.onboarding.sensitiveAgree('You') }).check();
+  await expect(status).toBeVisible();
+});
+
+test('goals, rentals and net worth can be kept over time', async ({ page }) => {
+  await begin(page, SINGLE);
+  await page.goto('/en/plans');
+  await page.getByRole('button', { name: MESSAGES.en.plans.tabs.home, exact: true }).click();
+  await page.getByRole('button', { name: MESSAGES.en.plans.rental.add }).click();
+  await page.getByLabel(MESSAGES.en.plans.rental.rent).fill('2000');
+  await page.getByLabel(MESSAGES.en.plans.rental.interest).fill('9000');
+  await page.getByLabel(MESSAGES.en.plans.rental.principal).fill('10000');
+  await expect(page.getByRole('row', { name: MESSAGES.en.plans.rental.cash })).toContainText('$5,000');
+  await expect(page.getByRole('row', { name: MESSAGES.en.plans.rental.taxable })).toContainText('$15,000');
+  await page.getByRole('button', { name: MESSAGES.en.plans.tabs.worth, exact: true }).click();
+  await page.getByRole('button', { name: MESSAGES.en.plans.worth.add, exact: true }).click();
+  await page.getByLabel('Amount').fill('700');
+  await page.getByRole('button', { name: MESSAGES.en.plans.history.save }).click();
+  await expect(page.getByRole('row', { name: /December 30, 2026/ })).toContainText('$700');
 });
 
 test('choosing single by mistake does not delete the partner', async ({ page }) => {

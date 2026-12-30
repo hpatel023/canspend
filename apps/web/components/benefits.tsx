@@ -10,6 +10,7 @@ import { type Group, claimFrom, groupOf } from '../lib/results.ts';
 import type { ClaimStatus, Tracked } from '../lib/saved.ts';
 import { ClaimRecord } from './claim.tsx';
 import { NextQuestion } from './questions.tsx';
+import { HowAmount } from './working.tsx';
 import { useResults, useStore } from './store.tsx';
 import { Cents, DateField, Gate, MoneyField, Out, Select } from './ui.tsx';
 
@@ -83,7 +84,7 @@ function Plan() {
   );
 }
 
-function valueText(a: HouseholdAssessment, locale: 'en' | 'fr', t: ReturnType<typeof useStore>['t']): string {
+export function amountText(a: HouseholdAssessment, locale: 'en' | 'fr', t: ReturnType<typeof useStore>['t']): string {
   const v = a.value;
   const per = (p: Period): string => (p === 'once' ? t.benefits.value.once : t.period[p]);
   if (v.kind === 'exact') return `${money(v.cents, locale)} ${per(v.period)}`;
@@ -119,7 +120,7 @@ function Card({ a, group, onTrack }: { a: HouseholdAssessment; group: Group; onT
       <h3>{p.name[locale]}</h3>
       <p className="tags"><span className={`tag ${a.outcome}`}>{t.outcome[a.outcome]}</span> <span className="tag">{t.types[p.type]}</span>{who ? <> <span className="tag">{b.forWhom} {who}</span></> : null}</p>
       {a.outcome === 'not-eligible' || a.outcome === 'not-available' ? null : (
-        <p><strong>{p.amount.kind === 'unknown' ? p.amount.reason[locale] : valueText(a, locale, t)}</strong>{a.outcome === 'likely' ? <span className="hint"> {t.confidence[a.confidence]}</span> : null}</p>
+        <p><strong>{p.amount.kind === 'unknown' ? p.amount.reason[locale] : amountText(a, locale, t)}</strong>{a.outcome === 'likely' ? <span className="hint"> {t.confidence[a.confidence]}</span> : null}</p>
       )}
       {a.incomeEstimated && a.outcome !== 'not-eligible' && a.program.incomeYearUsed !== null ? <p className="hint">{b.incomeEstimated(a.incomeYear ?? 0)}</p> : null}
       {p.unlocks.length > 0 && active ? <p className="hint">{b.unlocks}: {p.unlocks.map((id) => facts?.programs.find((x) => x.id === id)?.name[locale] ?? id).join(', ')}</p> : null}
@@ -133,13 +134,19 @@ function Card({ a, group, onTrack }: { a: HouseholdAssessment; group: Group; onT
           <>
             <h4>{b.amountHow}</h4>
             <p>{a.incomeYear === null ? null : `${b.incomeYear(a.incomeYear)} `}{a.value.kind === 'range' ? b.range : null}{p.amount.kind === 'range' && a.value.kind === 'exact' ? b.fromTax : null}</p>
+            <HowAmount a={a} />
           </>
         )}
         {group === 'no' ? null : <ClaimRecord program={p} locale={locale} done={tracked.done} onTick={(i) => { track({ done: tracked.done.includes(i) ? tracked.done.filter((x) => x !== i) : [...tracked.done, i] }); }} />}
         {active || saved.tracked[a.key] ? (
           <div className="group">
             <Select label={b.tracker} value={tracked.status} options={STATUSES.map((s) => [s, b.statuses[s]] as const)} onChange={(status: ClaimStatus) => { track({ status }); }} />
-            {tracked.status === 'submitted' || tracked.status === 'waiting' ? <DateField label={b.submittedOn} value={tracked.submittedOn ?? ''} onChange={(submittedOn) => { track({ submittedOn }); }} /> : null}
+            {tracked.status === 'submitted' || tracked.status === 'waiting' ? (
+              <>
+                <DateField label={b.submittedOn} value={tracked.submittedOn ?? ''} onChange={(submittedOn) => { track({ submittedOn }); }} />
+                <DateField label={b.remindOn} hint={p.claim?.processingTime ? b.remindNote(p.claim.processingTime[locale]) : undefined} value={tracked.remindOn ?? ''} onChange={(remindOn) => { track({ remindOn }); }} />
+              </>
+            ) : null}
             {tracked.status === 'refused' ? <p className="note">{p.claim?.ifRefused[locale]} {b.refusedHelp}</p> : null}
             {tracked.status === 'received' ? <Received claimKey={a.key} cents={tracked.receivedCents ?? 0} onChange={(receivedCents) => { track({ receivedCents }); }} /> : null}
           </div>

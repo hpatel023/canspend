@@ -2,7 +2,7 @@ import type { Program } from '@charles/data-schema';
 import { type Adult, type Dependant, Exact, type Household, type HouseholdResult, type IncomeKind, type Province, type Table, calculateYear } from '@charles/tax-engine';
 import { type Assessment, type Change, type Unclaimed, assess, unclaimedTotal } from './programs.ts';
 import { QUESTIONS, type Question, type TopicId, answerWhenNotApplicable, topicState } from './questions.ts';
-import type { Answer, Answers } from './rules.ts';
+import { type Answer, type Answers, type Explanation, calculate, explain } from './rules.ts';
 
 export type Relationship = 'single' | 'couple' | 'separated' | 'divorced' | 'widowed';
 /** Share of the child's time in this home: over 60%, 40% to 60%, or less than 40%. */
@@ -182,6 +182,12 @@ export function incomeYear(used: Program['incomeYearUsed'], date: string): numbe
   if (used === 'two-years-before') return year - 2;
   if (used === 'benefit-year') return date.slice(5) < '07-01' ? year - 2 : year - 1;
   return year;
+}
+
+/** The lines of the return a tax claim goes on: from the official steps in its record, or from the tax estimate. */
+export function returnLines(program: Program): string[] {
+  const steps = (program.claim?.steps ?? []).flatMap((s) => [...s.en.matchAll(/\blines? (\d{5})\b/gi)].map((m) => m[1] ?? ''));
+  return [...new Set(steps.length > 0 ? steps : (CREDIT_LINES[program.id] ?? []))];
 }
 
 /** CRA line that holds each credit in the tax estimate, so its worth can be compared with the tax owed without it. */
@@ -473,6 +479,22 @@ export interface HouseholdAssessment extends Assessment {
   ask: Missing[];
   /** Rests on this year's estimate because last year's figure was not entered. */
   incomeEstimated: boolean;
+  /** Every input as this program saw it. */
+  answers: Answers;
+}
+
+/** The inputs and steps behind a calculated amount. Null for a published range or when an answer is missing. */
+export function explainAmount(a: HouseholdAssessment): Explanation | null {
+  const { amount } = a.program;
+  if (amount.kind !== 'formula' || a.value.kind !== 'exact') return null;
+  const out = explain(amount.formula, a.answers);
+  const plain = calculate(amount.formula, a.answers);
+  if (!out || !('cents' in plain)) return null;
+  const cents = Math.max(0, plain.cents);
+  if (cents === a.value.cents) return out;
+  // Shared custody pays half. Any other difference comes from the tax estimate, which has its own steps.
+  const half = Exact.of(cents).over(Exact.of(2)).round();
+  return a.value.cents === half ? { ...out, steps: [...out.steps, { op: 'half', of: cents, cents: half }] } : null;
 }
 
 /** Payments the user has already told us about, as an answer or as income. */
@@ -542,7 +564,10 @@ function subjectsOf(program: Program, s: Situation): Subject[][] {
 
 /** Every program for every person it is assessed on. For couples and families, the adult with the best result claims. */
 export function assessHousehold(programs: readonly Program[], situation: Situation): HouseholdAssessment[] {
-  const run = (s: Situation, program: Program, subject: Subject): Assessment => withSharedCustody(s, withTaxEstimate(s, assess(program, answersFor(s, program, subject), s.date)), subject);
+  const run = (s: Situation, program: Program, subject: Subject): Assessment & { answers: Answers } => {
+    const answers = answersFor(s, program, subject);
+    return { ...withSharedCustody(s, withTaxEstimate(s, assess(program, answers, s.date)), subject), answers };
+  };
   const supplement = programs.find((p) => p.id === 'guaranteed-income-supplement');
   const s: Situation = { ...situation };
   if (supplement) s.gis = s.profile.adults.map((_, adult) => run(s, supplement, { adult }).outcome === 'likely');

@@ -1,13 +1,14 @@
 'use client';
 import { FREQUENCIES, type Frequency } from '@charles/budget';
-import { rank, type HouseholdAssessment } from '@charles/eligibility';
+import { rank, returnLines, type HouseholdAssessment } from '@charles/eligibility';
 import { type IncomeKind, calculatePay } from '@charles/tax-engine';
 import { useState } from 'react';
 import { longDate, money } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
-import { adultNames, newId } from '../lib/people.ts';
+import { adultNames, kidName, newId, patch } from '../lib/people.ts';
 import { claimsFor } from '../lib/results.ts';
-import type { LogKind } from '../lib/saved.ts';
+import type { LogKind, Room as RoomRow, RoomPlan } from '../lib/saved.ts';
+import { amountText } from './benefits.tsx';
 import { useResults, useStore } from './store.tsx';
 import { Cents, DateField, Gate, MoneyField, Out, Scroll, Select, TextField } from './ui.tsx';
 
@@ -69,7 +70,7 @@ function Summary() {
             <h3>{name}</h3>
             {slips.length > 0 ? <><h4>{x.slips}</h4><ul>{slips.map((s) => <li key={s}>{s}</li>)}</ul></> : null}
             <h4>{x.summary}</h4>
-            <ul>{mine.map((a) => <li key={a.key}><a href={`/${locale}/programs/${a.program.id}`}>{a.program.name[locale]}</a>{a.program.claim?.documents[0] ? <><br /><span className="hint">{a.program.claim.documents[0].item[locale]}</span></> : null}</li>)}</ul>
+            <ul>{mine.map((a) => <li key={a.key}><a href={`/${locale}/programs/${a.program.id}`}>{a.program.name[locale]}</a> <span className="hint">{returnLines(a.program).length > 0 ? `${t.benefits.returnLine(returnLines(a.program).length)} ${returnLines(a.program).join(', ')}` : ''}</span>{a.program.claim?.documents[0] ? <><br /><span className="hint">{a.program.claim.documents[0].item[locale]}</span></> : null}</li>)}</ul>
             <details><summary>{x.lines}</summary><p className="hint">{x.lineNote}</p><table className="sum"><tbody>{lines.map((l) => <tr key={l.line}><th scope="row">{t.pay.line} {l.line}</th><td><Cents value={l.cents} /></td></tr>)}</tbody></table></details>
           </div>
         );
@@ -151,22 +152,42 @@ function CheckPay() {
 }
 
 const ROOMS = ['tfsa', 'rrsp', 'fhsa', 'resp'] as const;
+const GRANTS = new Set(['canada-education-savings-grant', 'canada-learning-bond']);
 function Room() {
-  const { t, locale } = useStore();
+  const { t, locale, saved, update } = useStore();
+  const results = useResults();
   const x = t.taxes;
-  const [plan, setPlan] = useState<(typeof ROOMS)[number]>('tfsa');
-  const [room, setRoom] = useState(0);
-  const [add, setAdd] = useState(0);
+  const names = adultNames(saved, t);
+  const people = (plan: RoomPlan): [string, string][] => (plan === 'resp' && saved.kids.length > 0 ? saved.kids.map((k, i) => [`c${k.id}`, kidName(saved, i, t)]) : names.map((n, i) => [`a${String(i)}`, n]));
+  const change = (id: string, next: Partial<RoomRow>): void => { update((s) => ({ ...s, room: patch(s.room, id, next) })); };
+  const grants = (results?.all ?? []).filter((a) => a.subject.child !== undefined && GRANTS.has(a.program.id) && (a.outcome === 'likely' || a.outcome === 'needs-info') && !a.receiving);
   return (
     <section>
       <h2>{x.room}</h2>
       <p>{x.roomNote}</p>
-      <div className="grid">
-        <Select label={x.plan} value={plan} options={ROOMS.map((r) => [r, x.plansNames[r]] as const)} onChange={setPlan} />
-        <MoneyField label={x.roomLeft} value={room} onChange={setRoom} />
-        <MoneyField label={x.planned} value={add} onChange={setAdd} />
-      </div>
-      {add > 0 ? <p role="status" className={add > room ? 'note warn' : 'note'}>{add > room ? x.over(money(add - room, locale)) : x.ok}</p> : null}
+      <ul className="cards">
+        {saved.room.map((r) => {
+          const left = r.roomCents - r.addedCents;
+          return (
+            <li key={r.id} className="card">
+              <Select label={x.plan} value={r.plan} options={ROOMS.map((k) => [k, x.plansNames[k]] as const)} onChange={(plan) => { change(r.id, { plan, whose: people(plan)[0]?.[0] ?? 'a0' }); }} />
+              {people(r.plan).length > 1 ? <Select label={x.roomWhose} value={r.whose} options={people(r.plan)} onChange={(whose) => { change(r.id, { whose }); }} /> : null}
+              <MoneyField label={x.roomLeft} value={r.roomCents} onChange={(roomCents) => { change(r.id, { roomCents }); }} />
+              <MoneyField label={x.added} value={r.addedCents} onChange={(addedCents) => { change(r.id, { addedCents }); }} />
+              {r.addedCents > 0 || r.roomCents > 0 ? <p role="status" className={left < 0 ? 'note warn' : 'note'}>{left < 0 ? x.over(money(-left, locale)) : <>{x.roomAfter}: <strong><Cents value={left} /></strong></>}</p> : null}
+              <button type="button" className="quiet" onClick={() => { update((s) => ({ ...s, room: s.room.filter((y) => y.id !== r.id) }), t.common.removed(x.plansNames[r.plan])); }}>{t.common.remove}</button>
+            </li>
+          );
+        })}
+      </ul>
+      <button type="button" className="second" onClick={() => { update((s) => ({ ...s, room: [...s.room, { id: newId(), plan: 'tfsa', whose: 'a0', roomCents: 0, addedCents: 0 }] })); }}>{x.roomAdd}</button>
+      {grants.length > 0 ? (
+        <>
+          <h3>{x.schoolGrants}</h3>
+          <p className="hint">{x.schoolNote}</p>
+          <ul className="rows">{grants.map((a) => <li key={a.key}><a href={`/${locale}/programs/${a.program.id}`}>{a.program.name[locale]}</a> ({kidName(saved, a.subject.child ?? 0, t)})<br /><span className="hint">{t.outcome[a.outcome]}. {amountText(a, locale, t)}</span></li>)}</ul>
+        </>
+      ) : null}
       <h3>{x.work}</h3>
       <ul>{x.workItems.map((w) => <li key={w}>{w}</li>)}</ul>
     </section>

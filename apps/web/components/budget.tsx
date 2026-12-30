@@ -7,6 +7,7 @@ import { adultNames, newId, patch } from '../lib/people.ts';
 import { budgetMoney, kept, receivedBenefits } from '../lib/results.ts';
 import { type Saved, isCouple } from '../lib/saved.ts';
 import { CheckIn } from './checkin.tsx';
+import { HiddenRows, RowTools } from './rows.tsx';
 import { useResults, useStore } from './store.tsx';
 import { Cents, DateField, Gate, MoneyField, NumberField, Radios, Scroll, Select, TextField } from './ui.tsx';
 import { WhatIf } from './whatif.tsx';
@@ -209,7 +210,7 @@ function Goals() {
     <section data-kind="goals">
       <h2>{b.goals}</h2>
       <ul className="rows">
-        {saved.goals.map((g) => {
+        {saved.goals.filter((g) => !g.hidden).map((g) => {
           const p = plan.goals.find((x) => x.goal.id === g.id);
           return (
             <li key={g.id} className={g.paused ? 'paused' : undefined}>
@@ -231,6 +232,7 @@ function Goals() {
                   <div className="actions">
                     <button type="button" onClick={() => { setEditing(null); }}>{t.common.done}</button>
                     <button type="button" className="quiet" onClick={() => { update((s) => ({ ...s, goals: patch(s.goals, g.id, { paused: !g.paused }) }), t.common.changed); }}>{g.paused ? b.resume : b.pause}</button>
+                    <RowTools list={saved.goals} row={g} onChange={(change) => { update((s) => ({ ...s, goals: change(s.goals) }), t.common.changed); }} />
                     <button type="button" className="quiet" onClick={() => { update((s) => ({ ...s, goals: s.goals.filter((x) => x.id !== g.id) }), t.common.removed(g.name)); }}>{t.common.remove}</button>
                   </div>
                 </div>
@@ -239,6 +241,7 @@ function Goals() {
           );
         })}
       </ul>
+      <HiddenRows list={saved.goals} onChange={(change) => { update((s) => ({ ...s, goals: change(s.goals) })); }} />
       {plan.expenseCents > 0 && !saved.goals.some((g) => g.name === b.emergency) ? (
         <p className="hint">{b.emergencyNote(money(plan.expenseCents * 3, locale, true))} <button type="button" className="quiet" onClick={() => { add(b.emergency, plan.expenseCents * 3); }}>{t.common.add}: {b.emergency}</button></p>
       ) : null}

@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { longDate } from '../lib/format.ts';
 import { patch } from '../lib/people.ts';
 import { groupOf } from '../lib/results.ts';
-import { isCouple } from '../lib/saved.ts';
+import { isCouple, recordWorth } from '../lib/saved.ts';
 import { useResults, useStore } from './store.tsx';
 import { Check, MoneyField, Select } from './ui.tsx';
 
@@ -45,7 +45,7 @@ export function CheckIn() {
           ) : null}
           <h3>{c.next}</h3>
           <p>{next ? <Link href={`/${locale}/benefits`}>{next.program.name[locale]}</Link> : c.noNext}</p>
-          <button type="button" onClick={() => { update((s) => ({ ...s, checkedIn: today }), t.common.changed); }}>{c.finish}</button>
+          <button type="button" onClick={() => { update((s) => ({ ...(s.things.length + s.debts.length > 0 ? recordWorth(s, today) : s), checkedIn: today }), t.common.changed); }}>{c.finish}</button>
         </>
       )}
     </details>

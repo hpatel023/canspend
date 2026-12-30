@@ -1,5 +1,5 @@
 import type { Adult, IncomeKind, Province } from '@charles/tax-engine';
-import { type Frequency, type Goal, type Item, type Debt, type Split, type Subscription, type Transaction, yearly } from '@charles/budget';
+import { type Frequency, type Goal, type Item, type Debt, type Rental, type Split, type Subscription, type Transaction, yearly } from '@charles/budget';
 import type { Answers, Claim, Custody, Profile, Relationship, TopicId } from '@charles/eligibility';
 
 /** One person's details as typed. Everything stays in this browser. */
@@ -19,6 +19,10 @@ export interface Person {
   net: Record<string, number>;
   topics: Partial<Record<TopicId, boolean>>;
   answers: Answers;
+  /** Agreed to answer about health, disability, immigration and prison. */
+  sensitive: boolean;
+  /** Older years with no return filed yet. */
+  unfiled: string[];
 }
 export interface Kid {
   /** Keeps claims with this child when another is removed. */
@@ -34,6 +38,8 @@ export interface Tracked {
   /** Steps ticked off. */
   done: number[];
   submittedOn?: string;
+  /** The day to check on it, chosen from the usual processing time. */
+  remindOn?: string;
   receivedCents?: number;
 }
 export type LogKind = 'medical' | 'child-care' | 'donation' | 'moving' | 'tuition' | 'work' | 'business';
@@ -49,12 +55,30 @@ export interface Thing {
   name: string;
   side: 'owned' | 'owed';
   cents: number;
+  /** Hidden rows still count. */
+  hidden?: boolean;
+}
+export interface Property extends Rental {
+  id: string;
+  name: string;
+}
+export type RoomPlan = 'tfsa' | 'rrsp' | 'fhsa' | 'resp';
+/** Contribution room copied from an official statement, and what was added since. */
+export interface Room {
+  id: string;
+  plan: RoomPlan;
+  /** The adult whose plan it is, or the child for an RESP. */
+  whose: string;
+  roomCents: number;
+  addedCents: number;
 }
 
 export interface Saved {
   version: 1;
   province: Province;
   relationship: Relationship;
+  /** When this status began. Empty: not given. */
+  relationshipSince: string;
   /** The partner agreed that their details are entered here. */
   partnerAgreed: boolean;
   people: Person[];
@@ -72,6 +96,12 @@ export interface Saved {
   subscriptions: Subscription[];
   debts: Debt[];
   things: Thing[];
+  /** Net worth on days the user saved it, oldest first. */
+  worth: { date: string; cents: number }[];
+  properties: Property[];
+  room: Room[];
+  /** Overview sections the user hid. */
+  hiddenSections: string[];
   log: LogEntry[];
   bankCents: number;
   /** The day of the last monthly check-in. Empty: none yet. */
@@ -79,11 +109,11 @@ export interface Saved {
 }
 
 export const newPerson = (): Person => ({
-  name: '', birthDate: '', pays: [], selfEmploymentCents: 0, others: [], retirementPlanCents: 0, rrspCents: 0, fhsaCents: 0, incomeDone: false, net: {}, topics: {}, answers: {},
+  name: '', birthDate: '', pays: [], selfEmploymentCents: 0, others: [], retirementPlanCents: 0, rrspCents: 0, fhsaCents: 0, incomeDone: false, net: {}, topics: {}, answers: {}, sensitive: false, unfiled: [],
 });
 export const EMPTY: Saved = {
-  version: 1, province: 'on', relationship: 'single', partnerAgreed: false, people: [newPerson()], kids: [], answers: {}, ready: false, claims: {}, tracked: {}, items: [], goals: [], split: { by: 'equal' },
-  transactions: [], corrections: {}, subscriptions: [], debts: [], things: [], log: [], bankCents: 0, checkedIn: '',
+  version: 1, province: 'on', relationship: 'single', relationshipSince: '', partnerAgreed: false, people: [newPerson()], kids: [], answers: {}, ready: false, claims: {}, tracked: {}, items: [], goals: [], split: { by: 'equal' },
+  transactions: [], corrections: {}, subscriptions: [], debts: [], things: [], worth: [], properties: [], room: [], hiddenSections: [], log: [], bankCents: 0, checkedIn: '',
 };
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -108,6 +138,11 @@ export function readSaved(text: string): Saved | null {
   const kids = saved.kids.filter(isObject).map((k, i) => ({ ...k, id: typeof k.id === 'string' ? k.id : String(i) }));
   return { ...saved, kids, people: people.length === 0 ? [newPerson()] : people.slice(0, 2) };
 }
+
+/** What is owned, less what is owed. */
+export const netWorth = (s: Saved): number => s.things.reduce((n, x) => n + (x.side === 'owned' ? x.cents : -x.cents), 0) - s.debts.reduce((n, d) => n + d.balanceCents, 0);
+/** Keeps one figure for each day. */
+export const recordWorth = (s: Saved, today: string): Saved => ({ ...s, worth: [...s.worth.filter((w) => w.date !== today), { date: today, cents: netWorth(s) }].sort((a, b) => (a.date < b.date ? -1 : 1)) });
 
 /** Yearly income as the tax engine reads it. */
 export function taxIncome(p: Person): Omit<Adult, 'birthDate' | 'disability' | 'infirm'> {

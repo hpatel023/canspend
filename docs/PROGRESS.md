@@ -9,7 +9,7 @@
 | 3. Benefits research | Federal: 119 programs recorded in six batches, 117 verified. Nothing is published. Provinces not started |
 | 4. Eligibility engine | Built for federal programs; spec review done and its bugs fixed |
 | 5. Design and onboarding | Built in the browser. Accounts wait for the owner's hosting decision |
-| 6 to 9, 11. Budget, bills, plans, tax time, results | First version built in the browser; spec review done, its bugs fixed, missing features listed below |
+| 6 to 9, 11. Budget, bills, plans, tax time, results | First version built in the browser; spec review done, its bugs fixed and missing features built |
 | 10. Kids and students | Teen page built; the rest of the phase is still to do |
 | 12 to 14 | Not started, except the page watcher of Phase 13 |
 
@@ -127,7 +127,13 @@ A separate review found 23 bugs and two groups of missing features. Each bug fix
 
 Also added: "What if?", a monthly check-in, official searches for money already owed, and nine checked cancellation pages (`data/merchants.json`).
 
-**Still missing from the spec:** steps and inputs behind each benefit amount; a reminder after the normal processing time; one-person view on the overview; date of a relationship change and years filed; separate consent for sensitive answers; why each question is asked; clearing a yes/no answer; bill owner and sharing; sending a saving to a goal; hiding and reordering goals, debts and assets; net worth history; rental property view; saved contribution room.
+**Missing features from the review, now built:** inputs and steps behind each calculated benefit amount; a reminder date for a submitted claim; one-adult view and hidden sections on the overview; date of a status change, older unfiled years and benefits already received at the start; separate agreement for questions on health, disability, immigration and prison; why each question is asked; "Not sure" for yes/no answers; bill owner and split; savings sent to a goal; hiding and reordering goals, debts and assets; net worth history; rental property; saved contribution room; return lines beside each tax claim. The site can also be installed on a phone.
+
+Choices made: the reminder date is picked by the user, because official processing times are text and vary by case. Sensitive topics that nobody agreed to answer stay "need more information", never "not eligible".
+
+Not built yet: a contact address for "Report a mistake" (owner), and claims for past years.
+
+Browser tests need spare CPU. On a busy computer use `npx playwright test --workers=3` in `apps/web`; with a load average of 75, five tests timed out and then passed unchanged.
 
 **Order of work.** The product (phases 5 to 11) is built next on the verified federal data. The rest of Phase 3 (remaining federal programs, Ontario, Quebec) follows.
 

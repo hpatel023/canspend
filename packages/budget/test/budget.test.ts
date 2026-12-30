@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  type Goal, type Item, type Split, addDays, addMonths, allocate, cashForecast, divideWindfall, goalFlows, monthly, monthsBetween, occurrences, perPeriod, planGoal, project, rentOrBuy, startingSplit, studentWeeks, sum, summarize,
+  type Goal, type Item, type Split, addDays, addMonths, allocate, cashForecast, divideWindfall, goalFlows, monthly, monthsBetween, occurrences, perPeriod, planGoal, project, rental, rentOrBuy, startingSplit, studentWeeks, sum, summarize, yearInterest, yourYear,
 } from '../src/index.ts';
 
 const $ = (d: number): number => Math.round(d * 100);
@@ -97,6 +97,14 @@ describe('looking ahead', () => {
     const r = rentOrBuy({ ...none, years: 5, rentMonthlyCents: $(1000), priceCents: $(300000), downCents: $(60000), closingCents: 0, mortgageYearsCents: Array<number>(5).fill($(12000)), balanceCents: $(200000), ownYearCents: $(3000) });
     // Renting keeps 60,000 and saves 3,000 a year. Buying keeps 300,000 - 200,000.
     expect(r).toMatchObject({ rentCents: $(75000), buyCents: $(100000), rentPaidCents: $(60000), ownPaidCents: $(135000) });
+  });
+  it('keeps rental cash and taxable income apart', () => {
+    expect(rental({ rentMonthlyCents: $(2000), costsMonthlyCents: $(500), interestYearCents: $(9000), principalYearCents: $(10000) })).toEqual({ cashCents: -$(1000), taxableCents: $(9000) });
+  });
+  it('counts the interest a debt adds in a year, and only your part of a shared bill', () => {
+    expect(yearInterest({ id: 'd', name: 'Card', balanceCents: $(1000), yearlyRate: '0.12', minimumCents: 0 })).toBe(12_684); // each month rounded to the cent, added by hand
+    expect(yearInterest({ id: 'd', name: 'Card', balanceCents: $(100), yearlyRate: '0.12', minimumCents: $(200) })).toBe($(1));
+    expect(yourYear({ id: 's', name: 'Music', category: 'subscriptions', cents: $(10), every: 'monthly', splitBy: 3 })).toBe($(40));
   });
   it('stops counting a mortgage once it is repaid', () => {
     const none = { rentRaise: '0', costRaise: '0', homeGrowth: '0', savingsGrowth: '0', sellingRate: '0' };

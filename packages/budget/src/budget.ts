@@ -29,6 +29,8 @@ export interface Goal {
   monthlyCents?: number;
   owner: Owner;
   paused?: boolean;
+  /** Hidden goals still count. */
+  hidden?: boolean;
 }
 
 export interface GoalPlan {

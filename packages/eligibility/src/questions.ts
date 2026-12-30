@@ -427,6 +427,11 @@ export function topicState(question: Question, topics: Partial<Record<TopicId, b
   return each.includes(true) ? true : each.every((t) => t === false) ? false : undefined;
 }
 
+/** Topics and questions about health, disability, prison and immigration. They are asked only after a separate yes. */
+export const SENSITIVE_TOPICS: ReadonlySet<TopicId> = new Set<TopicId>(['leave', 'disability', 'health', 'caregiver', 'custody']);
+const SENSITIVE_INPUTS = new Set(['person.immigrationStatus', 'person.sponsorshipAgreementActive', 'child.hasDisabilityTaxCredit']);
+export const isSensitive = (q: Question): boolean => SENSITIVE_TOPICS.has(q.topic) || SENSITIVE_INPUTS.has(q.input);
+
 /** The answer that "this topic does not apply to me" gives to one of its questions. */
 export function answerWhenNotApplicable(question: Question): Answer {
   if (question.whenOff !== undefined) return question.whenOff;

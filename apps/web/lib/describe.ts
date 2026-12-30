@@ -8,7 +8,7 @@ const BY_INPUT = new Map(QUESTIONS.map((q) => [q.input, q]));
 /** The words for one input: the question it comes from, or the name of a worked-out fact. */
 export const wordsFor = (input: string, locale: Locale): string => BY_INPUT.get(input)?.text[locale] ?? WORKED_OUT[input]?.[locale] ?? input;
 
-function valueText(input: string, value: boolean | number | string | { cents: number }, locale: Locale, t: Messages): string {
+export function valueText(input: string, value: boolean | number | string | { cents: number }, locale: Locale, t: Messages): string {
   if (typeof value === 'object') return money(value.cents, locale);
   if (typeof value === 'boolean') return value ? t.programs.yesText : t.programs.noText;
   if (typeof value === 'number') return String(value);

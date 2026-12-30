@@ -101,7 +101,7 @@ export function Select<T extends string>({ label, hint, value, options, onChange
     </div>
   );
 }
-export function Radios<T extends string>({ legend, hint, value, options, onChange }: { legend: ReactNode; hint?: string; value: T | undefined; options: readonly (readonly [T, string])[]; onChange: (value: T) => void }) {
+export function Radios<T extends string>({ legend, hint, value, options, onChange }: { legend: ReactNode; hint?: string | undefined; value: T | undefined; options: readonly (readonly [T, string])[]; onChange: (value: T) => void }) {
   const name = useId();
   return (
     <fieldset className="field">
@@ -128,19 +128,20 @@ export function Check({ label, checked, onChange }: { label: ReactNode; checked:
 }
 
 /** One catalogue question. Clearing a number or choosing "Not sure" leaves it unanswered. */
-export function Ask({ question: q, value, onAnswer, whose }: { question: Question; value: boolean | number | string | undefined; onAnswer: (value: boolean | number | string | undefined) => void; whose?: string | undefined }) {
+export function Ask({ question: q, value, onAnswer, whose, why }: { question: Question; value: boolean | number | string | undefined; onAnswer: (value: boolean | number | string | undefined) => void; whose?: string | undefined; why?: string | undefined }) {
   const { locale, t } = useStore();
+  const [unsure, setUnsure] = useState(false);
   const text = whose ? `${whose}: ${q.text[locale]}` : q.text[locale];
   if (q.kind === 'yesno') {
-    const now = value === undefined ? undefined : value === true ? 'yes' : 'no';
-    return <Radios legend={text} value={now} options={[['yes', t.common.yes], ['no', t.common.no]]} onChange={(v) => { onAnswer(v === 'yes'); }} />;
+    const now = value === undefined ? (unsure ? 'unsure' : undefined) : value === true ? 'yes' : 'no';
+    return <Radios legend={text} hint={why} value={now} options={[['yes', t.common.yes], ['no', t.common.no], ['unsure', t.common.notSure]]} onChange={(v) => { setUnsure(v === 'unsure'); onAnswer(v === 'unsure' ? undefined : v === 'yes'); }} />;
   }
   if (q.kind === 'choice') {
     const options: [string, string][] = [['', t.common.choose], ...(q.choices ?? []).map((c): [string, string] => [c.value, c.label[locale]])];
-    return <Select label={text} value={typeof value === 'string' ? value : ''} options={options} onChange={(v) => { onAnswer(v === '' ? undefined : v); }} />;
+    return <Select label={text} hint={why} value={typeof value === 'string' ? value : ''} options={options} onChange={(v) => { onAnswer(v === '' ? undefined : v); }} />;
   }
-  if (q.kind === 'money') return <MoneyField label={text} value={typeof value === 'number' ? value : 0} onChange={onAnswer} />;
-  return <NumberField label={text} value={typeof value === 'number' ? value : undefined} onChange={onAnswer} />;
+  if (q.kind === 'money') return <MoneyField label={text} hint={why} value={typeof value === 'number' ? value : 0} onChange={onAnswer} />;
+  return <NumberField label={text} hint={why} value={typeof value === 'number' ? value : undefined} onChange={onAnswer} />;
 }
 export function NumberField({ label, hint, value, onChange }: FieldProps & { value: number | undefined; onChange: (value: number | undefined) => void }) {
   const id = useId();

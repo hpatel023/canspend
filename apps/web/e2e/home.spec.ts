@@ -36,6 +36,14 @@ test('the first page follows the browser language', async ({ request }) => {
   expect(await visit('en-CA,en;q=0.9,fr;q=0.8')).toBe('/en');
 });
 
+test('the site can be installed', async ({ request }) => {
+  for (const locale of ['en', 'fr']) {
+    const manifest = await (await request.get(`/${locale}/manifest.webmanifest`)).json() as { start_url: string; icons: { src: string }[] };
+    expect(manifest.start_url).toBe(`/${locale}/overview`);
+    for (const { src } of manifest.icons) expect((await request.get(src)).headers()['content-type']).toBe('image/png');
+  }
+});
+
 test('security headers are set', async ({ request }) => {
   const headers = (await request.get('/en')).headers();
   expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");

@@ -1,6 +1,6 @@
 'use client';
 import { FREQUENCIES, type Frequency } from '@charles/budget';
-import { QUESTIONS, TOPICS, type TopicId, ageOn } from '@charles/eligibility';
+import { QUESTIONS, SENSITIVE_TOPICS, TOPICS, type TopicId, ageOn, isSensitive } from '@charles/eligibility';
 import { INCOME_KINDS, type Province } from '@charles/tax-engine';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -12,11 +12,20 @@ import { Ask, Check, DateField, MoneyField, Radios, Select, TextField } from './
 const CORE = QUESTIONS.filter((q) => q.topic === 'core' && q.input.startsWith('person.'));
 const CORE_CHILD = QUESTIONS.filter((q) => q.topic === 'core' && q.input.startsWith('child.'));
 const TOPIC_IDS = (Object.keys(TOPICS) as TopicId[]).filter((id) => id !== 'core');
+/** Common benefits, with the question that also records each one. */
+const RECEIVES: { id: string; answer?: string; from: number; to: number; kids?: boolean }[] = [
+  { id: 'canada-child-benefit', from: 18, to: 200, kids: true },
+  { id: 'canada-groceries-essentials-benefit', from: 18, to: 200 },
+  { id: 'old-age-security-pension', answer: 'person.receivesOldAgeSecurity', from: 65, to: 200 },
+  { id: 'guaranteed-income-supplement', answer: 'person.receivesGuaranteedIncomeSupplement', from: 65, to: 200 },
+  { id: 'cpp-retirement-pension', answer: 'person.receivesCppRetirementPension', from: 60, to: 200 },
+  { id: 'ei-regular-benefits', from: 18, to: 200 },
+];
 const RELATIONSHIPS = ['single', 'couple', 'separated', 'divorced', 'widowed'] as const;
 const CUSTODY = ['full', 'shared', 'less'] as const;
 
 export function Start() {
-  const { t, locale, saved, update, loaded, today } = useStore();
+  const { t, locale, saved, update, loaded, today, facts } = useStore();
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [problem, setProblem] = useState<string | null>(null);
@@ -44,6 +53,22 @@ export function Start() {
   const setPerson = (i: number, change: Partial<Person>): void => { update((s) => ({ ...s, people: replace(everyone(s), i, change) })); };
   const setKid = (i: number, change: Partial<Kid>): void => { set({ kids: replace(saved.kids, i, change) }); };
 
+  /** Topics left unticked do not apply. Sensitive ones stay open until the person agrees to see them. */
+  const settle = (p: Person): Person => ({ ...p, topics: Object.fromEntries(TOPIC_IDS.filter((id) => p.sensitive || !SENSITIVE_TOPICS.has(id) || p.topics[id] !== undefined).map((id) => [id, p.topics[id] === true])) });
+  const age = person?.birthDate ? ageOn(person.birthDate, today) : 0;
+  const receives = RECEIVES.flatMap((r) => {
+    const program = facts?.programs.find((x) => x.id === r.id);
+    const mine = program?.assessedOn === 'person';
+    return !program || age < r.from || age > r.to || (r.kids && saved.kids.length === 0) || (!mine && adult > 0) ? [] : [{ ...r, key: mine ? `${r.id}:a${String(adult)}` : r.id, name: program.name[locale] }];
+  });
+  const setReceives = (r: (typeof receives)[number], on: boolean): void => {
+    update((s) => ({
+      ...s,
+      claims: on ? { ...s.claims, [r.key]: 'receiving' } : without(s.claims, r.key),
+      people: r.answer === undefined ? s.people : replace(s.people, adult, { answers: { ...s.people[adult]?.answers, [r.answer]: on } }),
+    }));
+  };
+
   const badBirth = (date: string): boolean => date === '' || date > today || date < '1900-01-01';
   const next = (): void => {
     let found: string | null = null;
@@ -55,10 +80,7 @@ export function Start() {
     setProblem(found);
     if (found !== null) return;
     if (step >= 2 && step % 2 === 0) setPerson(adult, { incomeDone: true });
-    if (step >= 3 && step % 2 === 1 && person) {
-      // Topics left unticked do not apply.
-      setPerson(adult, { topics: Object.fromEntries(TOPIC_IDS.map((id) => [id, person.topics[id] === true])) });
-    }
+    if (step >= 3 && step % 2 === 1 && person) setPerson(adult, { topics: settle(person).topics });
     if (step + 1 < steps) {
       setStep(step + 1);
       window.scrollTo(0, 0);
@@ -66,13 +88,15 @@ export function Start() {
     }
     update((s) => ({
       ...s, ready: true,
-      people: everyone(s).map((p, i) => (i === adult ? { ...p, topics: Object.fromEntries(TOPIC_IDS.map((id) => [id, p.topics[id] === true])) } : p)),
+      people: everyone(s).map((p, i) => (i === adult ? settle(p) : p)),
     }));
     router.push(`/${locale}/overview`);
   };
 
   const title = step === 0 ? o.where : step === 1 ? o.who : step % 2 === 0 ? o.income(names[adult] ?? '') : o.quick(names[adult] ?? '');
   const year = Number(today.slice(0, 4));
+
+  const topicBox = (id: TopicId) => person ? <Check key={id} label={TOPICS[id][locale]} checked={person.topics[id] === true} onChange={(on) => { setPerson(adult, { topics: { ...person.topics, [id]: on } }); }} /> : null;
 
   return (
     <form className="flow" onSubmit={(e) => { e.preventDefault(); next(); }} noValidate>
@@ -85,6 +109,7 @@ export function Start() {
           <Select label={t.pay.provinceTitle} value={saved.province} options={Object.entries(t.provinces) as [Province, string][]} onChange={(province) => { set({ province }); }} />
           <Radios legend={o.relationship} hint={o.commonLaw} value={saved.relationship} options={RELATIONSHIPS.map((r) => [r, t.relationships[r]] as const)}
             onChange={(relationship) => { set({ relationship, partnerAgreed: relationship === 'couple' && saved.partnerAgreed, people: relationship === 'couple' && saved.people.length < 2 ? [...saved.people, newPerson()] : saved.people }); }} />
+          {saved.relationship === 'single' ? null : <DateField label={`${o.since} (${t.common.optional})`} hint={o.sinceNote} value={saved.relationshipSince} onChange={(relationshipSince) => { set({ relationshipSince }); }} />}
           {couple ? <Check label={o.consent} checked={saved.partnerAgreed} onChange={(partnerAgreed) => { set({ partnerAgreed }); }} /> : null}
         </>
       ) : null}
@@ -106,7 +131,7 @@ export function Start() {
               <TextField label={`${o.nickname} (${t.common.optional})`} value={k.name} max={30} onChange={(name) => { setKid(i, { name }); }} />
               <DateField label={o.birthDate} value={k.birthDate} onChange={(birthDate) => { setKid(i, { birthDate }); }} />
               <Select label={o.custody} value={k.custody} options={CUSTODY.map((c) => [c, t.custody[c]] as const)} onChange={(custody) => { setKid(i, { custody }); }} />
-              {CORE_CHILD.map((q) => <Ask key={q.input} question={q} value={k.answers[q.input]} onAnswer={(v) => { setKid(i, { answers: { ...k.answers, [q.input]: v } }); }} />)}
+              {CORE_CHILD.filter((q) => !isSensitive(q) || saved.people[0]?.sensitive).map((q) => <Ask key={q.input} question={q} value={k.answers[q.input]} onAnswer={(v) => { setKid(i, { answers: { ...k.answers, [q.input]: v } }); }} />)}
               <button type="button" className="quiet" onClick={() => { update((s) => ({ ...s, kids: s.kids.filter((x) => x.id !== k.id) }), t.common.removed(kidName(saved, i, t))); }}>{t.common.remove}</button>
             </fieldset>
           ))}
@@ -156,15 +181,34 @@ export function Start() {
 
       {step >= 3 && step % 2 === 1 && person ? (
         <>
-          {CORE.map((q) => <Ask key={`${String(adult)}${q.input}`} question={q} value={person.answers[q.input]} onAnswer={(v) => { setPerson(adult, { answers: { ...person.answers, [q.input]: v } }); }} />)}
+          {CORE.filter((q) => !isSensitive(q)).map((q) => <Ask key={`${String(adult)}${q.input}`} question={q} value={person.answers[q.input]} onAnswer={(v) => { setPerson(adult, { answers: { ...person.answers, [q.input]: v } }); }} />)}
           <fieldset className="field">
             <legend><h2>{o.applies(names[adult] ?? '')}</h2></legend>
             <span className="hint">{o.appliesNote}</span>
             <div className="choices">
-              {TOPIC_IDS.map((id) => (
-                <Check key={id} label={TOPICS[id][locale]} checked={person.topics[id] === true} onChange={(on) => { setPerson(adult, { topics: { ...person.topics, [id]: on } }); }} />
-              ))}
+              {TOPIC_IDS.filter((id) => !SENSITIVE_TOPICS.has(id)).map(topicBox)}
             </div>
+          </fieldset>
+          <h2>{o.sensitiveTitle}</h2>
+          <p className="hint">{o.sensitiveNote}</p>
+          <Check label={o.sensitiveAgree(names[adult] ?? '')} checked={person.sensitive} onChange={(sensitive) => { setPerson(adult, { sensitive }); }} />
+          {person.sensitive ? (
+            <div className="group">
+              {CORE.filter(isSensitive).map((q) => <Ask key={`${String(adult)}${q.input}`} question={q} value={person.answers[q.input]} onAnswer={(v) => { setPerson(adult, { answers: { ...person.answers, [q.input]: v } }); }} />)}
+              <div className="choices">{TOPIC_IDS.filter((id) => SENSITIVE_TOPICS.has(id)).map(topicBox)}</div>
+            </div>
+          ) : null}
+          {receives.length > 0 ? (
+            <fieldset className="field">
+              <legend><h2>{o.receives}</h2></legend>
+              <span className="hint">{o.receivesNote}</span>
+              <div className="choices">{receives.map((r) => <Check key={r.key} label={r.name} checked={saved.claims[r.key] === 'receiving'} onChange={(on) => { setReceives(r, on); }} />)}</div>
+            </fieldset>
+          ) : null}
+          <fieldset className="field">
+            <legend><h2>{o.unfiled}</h2></legend>
+            <span className="hint">{o.unfiledNote}</span>
+            <div className="choices">{[year - 2, year - 3, year - 4].map(String).map((y) => <Check key={y} label={y} checked={person.unfiled.includes(y)} onChange={(on) => { setPerson(adult, { unfiled: on ? [...person.unfiled, y].sort() : person.unfiled.filter((x) => x !== y) }); }} />)}</div>
           </fieldset>
         </>
       ) : null}

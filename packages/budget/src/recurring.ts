@@ -1,6 +1,7 @@
 import { addDays, addMonths, daysBetween } from './dates.ts';
 import { type Transaction, categorize, merchantKey } from './imports.ts';
-import type { Frequency } from './money.ts';
+import type { Owner } from './budget.ts';
+import { type Frequency, yearly } from './money.ts';
 
 export interface Recurring {
   key: string;
@@ -114,9 +115,16 @@ export interface Subscription {
   trialEnds?: string;
   rarelyUsed?: boolean;
   state?: 'keep' | 'paused' | 'cancelling' | 'cancelled';
+  /** Whose it is. Left out: not said. */
+  owner?: Owner;
+  /** How many people split the cost, counting the user. Left out: nobody else. */
+  splitBy?: number;
   /** The day the user confirmed that it stopped. */
   cancelledOn?: string;
 }
+/** What the user pays for a bill in a year, after others pay their part. */
+export const yourYear = (s: Subscription): number => Math.ceil(yearly(s.cents, s.every) / Math.max(1, s.splitBy ?? 1));
+
 export type Flag = 'duplicate' | 'trial-ending' | 'rarely-used' | 'still-charging';
 
 const sameCompany = (a: string, b: string): boolean => {

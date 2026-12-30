@@ -143,6 +143,19 @@ export interface Debt {
   /** Yearly rate, compounded monthly here. */
   yearlyRate: string;
   minimumCents: number;
+  /** Hidden debts still count. */
+  hidden?: boolean;
+}
+/** Interest a debt adds over the next year if only the minimum is paid. */
+export function yearInterest(debt: Debt): number {
+  const factor = growth(debt.yearlyRate, 12, 12);
+  let [left, total] = [debt.balanceCents, 0];
+  for (let month = 0; month < 12 && left > 0; month += 1) {
+    const cost = interestOn(left, factor);
+    total += cost;
+    left = Math.max(0, left + cost - debt.minimumCents);
+  }
+  return total;
 }
 export type DebtOrder = 'highest-rate' | 'smallest-balance';
 export interface DebtPlan {

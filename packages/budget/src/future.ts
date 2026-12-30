@@ -161,5 +161,19 @@ export function divideWindfall(totalCents: number, taxCents: number, parts: Read
   return { leftCents: Math.max(0, totalCents - used), overCents: Math.max(0, used - totalCents) };
 }
 
+export interface Rental {
+  rentMonthlyCents: number;
+  /** Property tax, insurance, repairs, fees and utilities each month. */
+  costsMonthlyCents: number;
+  /** Mortgage payments over a year, split as on the lender's statement. */
+  interestYearCents: number;
+  principalYearCents: number;
+}
+/** Money left in a year, and the income to report. Principal is paid but cannot be deducted (CRA guide T4036, checked 2026-12-30). */
+export function rental(r: Rental): { cashCents: number; taxableCents: number } {
+  const taxableCents = (r.rentMonthlyCents - r.costsMonthlyCents) * 12 - r.interestYearCents;
+  return { cashCents: taxableCents - r.principalYearCents, taxableCents };
+}
+
 /** Whether a dated amount belongs to the next 12 months. */
 export const withinYear = (date: string, today: string): boolean => date >= today && date <= addMonths(today, 12);

@@ -1,14 +1,14 @@
 'use client';
 import {
-  FREQUENCIES, type Flow, type Frequency, type ImportResult, type Recurring, type Subscription, addDays, cashForecast, categorize, findRecurring, flagSubscriptions, lastDays, matchCharges, mergeTransactions, merchantKey, parseBankFile, swapSigns, yearly,
+  FREQUENCIES, type Flow, type Frequency, type ImportResult, type Recurring, type Subscription, addDays, cashForecast, categorize, findRecurring, flagSubscriptions, lastDays, matchCharges, mergeTransactions, merchantKey, parseBankFile, swapSigns, yearInterest, yourYear,
 } from '@charles/budget';
 import Link from 'next/link';
 import { useId, useMemo, useState } from 'react';
 import { longDate, money, shortDate } from '../lib/format.ts';
-import { newId, patch } from '../lib/people.ts';
+import { adultNames, newId, patch } from '../lib/people.ts';
 import { isCouple } from '../lib/saved.ts';
 import { useStore } from './store.tsx';
-import { Cents, Check, DateField, Gate, MoneyField, Out, Select, TextField } from './ui.tsx';
+import { Cents, Check, DateField, Gate, MoneyField, NumberField, Out, Select, TextField } from './ui.tsx';
 
 export function Bills() {
   const { t } = useStore();
@@ -30,8 +30,7 @@ function List() {
   const known = new Set([...charges.values()].map((c) => c.key));
   const fresh = found.filter((f) => !known.has(f.key));
   const live = saved.subscriptions.filter((s) => s.state !== 'cancelled' && s.state !== 'paused');
-  const total = live.reduce((n, s) => n + yearly(s.cents, s.every), 0);
-  const rarely = live.filter((s) => s.rarelyUsed).reduce((n, s) => n + yearly(s.cents, s.every), 0);
+  const total = live.reduce((n, s) => n + yourYear(s), 0);
 
   const flows: Flow[] = [
     ...live.map((s): Flow => ({ name: s.name, cents: -s.cents, every: s.every, start: s.nextDate ?? addDays(today, 1) })),
@@ -66,12 +65,12 @@ function List() {
       <section>
         <h2>{b.list}</h2>
         {saved.subscriptions.length === 0 ? <p className="hint">{b.none}</p> : <p className="big"><Cents value={total} whole /> <small>{b.perYear}</small></p>}
-        {rarely > 0 ? <p className="note">{b.saveIdea} <strong><Cents value={rarely} whole /></strong> {b.perYear}.</p> : null}
         <ul className="cards">
           {saved.subscriptions.map((s) => <li key={s.id}><One s={s} flags={flags.get(s.id) ?? []} raised={charges.get(s.id)?.raisedFrom ?? null} /></li>)}
         </ul>
         <AddBill />
       </section>
+      <Ways />
 
       {live.length > 0 ? (
         <section>
@@ -84,6 +83,40 @@ function List() {
       ) : null}
       <Transactions />
     </>
+  );
+}
+
+/** Savings found in the user's own figures. Nothing here is paid for or ranked by anyone. */
+function Ways() {
+  const { t, locale, saved, update, today } = useStore();
+  const b = t.bills;
+  const [goal, setGoal] = useState('');
+  const rare = saved.subscriptions.filter((s) => s.rarelyUsed && s.state !== 'cancelled' && s.state !== 'paused');
+  const fees = lastDays(saved.transactions, today, 365).filter((x) => x.cents < 0 && categorize(x.name, saved.corrections) === 'bank-fees').reduce((n, x) => n - x.cents, 0);
+  const costly = [...saved.debts].filter((d) => d.balanceCents > 0).sort((x, y) => Number(y.yearlyRate) - Number(x.yearlyRate))[0];
+  const ways: { id: string; text: string; cents: number }[] = [
+    ...rare.map((s) => ({ id: s.id, text: `${b.saveRare}: ${s.name}`, cents: yourYear(s) })),
+    { id: 'fees', text: b.saveFees, cents: fees },
+    ...(costly ? [{ id: costly.id, text: b.saveDebt(costly.name), cents: yearInterest(costly) }] : []),
+  ].filter((w) => w.cents > 0);
+  if (ways.length === 0) return null;
+  // A goal with a date already works out its own monthly amount.
+  const goals = saved.goals.filter((g) => !g.paused && g.date === undefined);
+  return (
+    <section>
+      <h2>{b.ways}</h2>
+      <p className="hint">{b.waysNote}</p>
+      {goals.length > 0 ? <Select label={b.sendMonthly} value={goal} options={[['', t.common.choose], ...goals.map((g): [string, string] => [g.id, g.name])]} onChange={setGoal} /> : <p className="hint">{b.noOpenGoal} <Link href={`/${locale}/budget`}>{t.budget.addGoal}</Link></p>}
+      <ul className="rows">
+        {ways.map((w) => (
+          <li key={w.id} className="line">
+            <span>{w.text}</span>
+            <span><Cents value={w.cents} whole /><br /><span className="hint">{b.perYear}</span></span>
+            {goals.length > 0 ? <button type="button" className="second" disabled={goal === ''} aria-label={`${b.sendIt}: ${w.text}`} onClick={() => { update((s) => ({ ...s, goals: s.goals.map((g) => (g.id === goal ? { ...g, monthlyCents: (g.monthlyCents ?? 0) + Math.floor(w.cents / 12) } : g)) }), t.benefits.sent); }}>{b.sendIt}</button> : null}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -128,7 +161,8 @@ function Import() {
 }
 
 function One({ s, flags, raised }: { s: Subscription; flags: string[]; raised: number | null }) {
-  const { t, locale, update, facts, today } = useStore();
+  const { t, locale, update, facts, today, saved } = useStore();
+  const names = adultNames(saved, t);
   const b = t.bills;
   const plain = s.name.toLowerCase();
   const company = facts?.merchants.find((m) => m.match.some((word) => plain.includes(word)));
@@ -137,10 +171,12 @@ function One({ s, flags, raised }: { s: Subscription; flags: string[]; raised: n
     <article className={s.state === 'cancelled' || s.state === 'paused' ? 'card paused' : 'card'} aria-label={s.name}>
       <div className="line">
         <span><strong>{s.name}</strong><br /><span className="hint">{money(s.cents, locale)} {t.frequency[s.every]}{s.nextDate ? ` · ${b.next} ${shortDate(s.nextDate, locale)}` : ''}</span></span>
-        <span><Cents value={yearly(s.cents, s.every)} whole /><br /><span className="hint">{b.perYear}</span></span>
+        <span><Cents value={yourYear(s)} whole /><br /><span className="hint">{b.perYear}</span></span>
       </div>
       <p className="tags">
         {s.state === 'cancelled' ? <span className="tag">{b.cancelled}</span> : s.state === 'paused' ? <span className="tag">{t.budget.paused}</span> : null}
+        {names.length > 1 && s.owner !== undefined ? <span className="tag">{s.owner === 'shared' ? t.common.shared : names[s.owner]}</span> : null}
+        {(s.splitBy ?? 1) > 1 ? <span className="tag">{b.shared(s.splitBy ?? 1)}</span> : null}
         {flags.map((f) => <span className="tag needs-info" key={f}>{b.flags[f as keyof typeof b.flags]}</span>)}
         {raised === null ? null : <span className="tag needs-info">{b.raised(money(raised, locale))}</span>}
       </p>
@@ -151,6 +187,8 @@ function One({ s, flags, raised }: { s: Subscription; flags: string[]; raised: n
         <TextField label={t.common.name} value={s.name} onChange={(name) => { set({ name }); }} />
         <MoneyField label={t.common.amount} value={s.cents} onChange={(cents) => { set({ cents }); }} />
         <Select label={t.common.howOften} value={s.every} options={(Object.keys(FREQUENCIES) as Frequency[]).map((f) => [f, t.frequency[f]] as const)} onChange={(every) => { set({ every }); }} />
+        {names.length > 1 ? <Select label={t.budget.whose} value={String(s.owner ?? '')} options={[['', t.common.choose], ['0', names[0] ?? ''], ['1', names[1] ?? ''], ['shared', t.common.shared]]} onChange={(v) => { if (v !== '') set({ owner: v === 'shared' ? 'shared' : v === '1' ? 1 : 0 }); }} /> : null}
+        <NumberField label={b.splitBy} hint={b.splitNote} value={s.splitBy} onChange={(n) => { set({ splitBy: Math.max(1, Math.min(20, n ?? 1)) }); }} />
         <DateField label={b.next} value={s.nextDate ?? ''} onChange={(nextDate) => { if (nextDate !== '') set({ nextDate }); }} />
         <DateField label={`${b.trial} (${t.common.optional})`} value={s.trialEnds ?? ''} onChange={(trialEnds) => { if (trialEnds !== '') set({ trialEnds }); }} />
       </details>

@@ -26,6 +26,10 @@ export const LINKS = {
     en: 'https://www.canada.ca/en/financial-consumer-agency/services/banking/unclaimed-balances.html',
     fr: 'https://www.canada.ca/fr/agence-consommation-matiere-financiere/services/activites-bancaires/soldes-non-reclames.html',
   },
+  rental: {
+    en: 'https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4036/rental-income.html',
+    fr: 'https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/t4036/revenus-location.html',
+  },
   tax: {
     en: 'https://www.canada.ca/en/services/taxes/income-tax/personal-income-tax.html',
     fr: 'https://www.canada.ca/fr/services/impots/impot-sur-le-revenu/impot-sur-le-revenu-des-particuliers.html',

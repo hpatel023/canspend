@@ -1,9 +1,11 @@
 'use client';
-import { type DebtOrder, type Flow, type MortgageInput, type PaymentPlan, addDays, addMonths, cashForecast, divideWindfall, goalFlows, mortgage, payDebts, project, rentOrBuy } from '@charles/budget';
+import { type DebtOrder, type Flow, type MortgageInput, type PaymentPlan, addDays, addMonths, cashForecast, divideWindfall, goalFlows, mortgage, payDebts, project, rental, rentOrBuy } from '@charles/budget';
 import { useState } from 'react';
 import { longDate, money, percentText, rateFromPercent } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { newId, patch } from '../lib/people.ts';
+import { type Property, netWorth, recordWorth } from '../lib/saved.ts';
+import { HiddenRows, RowTools } from './rows.tsx';
 import { useResults, useStore } from './store.tsx';
 import { Cents, Check, Gate, MoneyField, NumberField, Out, Scroll, Select, TextField } from './ui.tsx';
 
@@ -53,16 +55,18 @@ function Debts() {
     <section>
       <h2>{d.title}</h2>
       <ul className="cards">
-        {saved.debts.map((x) => (
+        {saved.debts.filter((x) => !x.hidden).map((x) => (
           <li key={x.id} className="card">
             <TextField label={t.common.name} value={x.name} onChange={(name) => { update((s) => ({ ...s, debts: patch(s.debts, x.id, { name }) })); }} />
             <MoneyField label={d.balance} value={x.balanceCents} onChange={(balanceCents) => { update((s) => ({ ...s, debts: patch(s.debts, x.id, { balanceCents }) })); }} />
             <RateField label={d.rate} value={x.yearlyRate} onChange={(yearlyRate) => { update((s) => ({ ...s, debts: patch(s.debts, x.id, { yearlyRate }) })); }} />
             <MoneyField label={d.minimum} value={x.minimumCents} onChange={(minimumCents) => { update((s) => ({ ...s, debts: patch(s.debts, x.id, { minimumCents }) })); }} />
             <button type="button" className="quiet" onClick={() => { update((s) => ({ ...s, debts: s.debts.filter((y) => y.id !== x.id) }), t.common.removed(x.name)); }}>{t.common.remove}</button>
+            <RowTools list={saved.debts} row={x} onChange={(change) => { update((s) => ({ ...s, debts: change(s.debts) }), t.common.changed); }} />
           </li>
         ))}
       </ul>
+      <HiddenRows list={saved.debts} onChange={(change) => { update((s) => ({ ...s, debts: change(s.debts) })); }} />
       <button type="button" className="second" onClick={() => { update((s) => ({ ...s, debts: [...s.debts, { id: newId(), name: `${t.budget.categories.debt ?? ''} ${String(s.debts.length + 1)}`, balanceCents: 0, yearlyRate: '0', minimumCents: 0 }] })); }}>{d.add}</button>
       {ready ? (
         <>
@@ -157,7 +161,42 @@ function Home() {
       </div>
       {compare ? <table className="sum"><tbody><tr><th scope="row">{h.renting}</th><td><Cents value={compare.rentCents} whole /></td></tr><tr><th scope="row">{h.buying}</th><td><Cents value={compare.buyCents} whole /></td></tr></tbody></table> : null}
       <p className="hint">{h.rentNote}</p>
+      <Rentals />
     </section>
+  );
+}
+
+function Rentals() {
+  const { t, locale, saved, update } = useStore();
+  const r = t.plans.rental;
+  const change = (id: string, next: Partial<Property>): void => { update((s) => ({ ...s, properties: patch(s.properties, id, next) })); };
+  return (
+    <>
+      <h2>{r.title}</h2>
+      <ul className="cards">
+        {saved.properties.map((x) => {
+          const { cashCents, taxableCents } = rental(x);
+          return (
+            <li key={x.id} className="card">
+              <TextField label={t.common.name} value={x.name} onChange={(name) => { change(x.id, { name }); }} />
+              <div className="grid">
+                <MoneyField label={r.rent} value={x.rentMonthlyCents} onChange={(rentMonthlyCents) => { change(x.id, { rentMonthlyCents }); }} />
+                <MoneyField label={r.costs} value={x.costsMonthlyCents} onChange={(costsMonthlyCents) => { change(x.id, { costsMonthlyCents }); }} />
+                <MoneyField label={r.interest} value={x.interestYearCents} onChange={(interestYearCents) => { change(x.id, { interestYearCents }); }} />
+                <MoneyField label={r.principal} value={x.principalYearCents} onChange={(principalYearCents) => { change(x.id, { principalYearCents }); }} />
+              </div>
+              <table className="sum"><tbody>
+                <tr><th scope="row">{r.cash}</th><td><Cents value={cashCents} whole /></td></tr>
+                <tr><th scope="row">{r.taxable}</th><td><Cents value={taxableCents} whole /></td></tr>
+              </tbody></table>
+              <button type="button" className="quiet" onClick={() => { update((s) => ({ ...s, properties: s.properties.filter((y) => y.id !== x.id) }), t.common.removed(x.name)); }}>{t.common.remove}</button>
+            </li>
+          );
+        })}
+      </ul>
+      <button type="button" className="second" onClick={() => { update((s) => ({ ...s, properties: [...s.properties, { id: newId(), name: `${r.title} ${String(s.properties.length + 1)}`, rentMonthlyCents: 0, costsMonthlyCents: 0, interestYearCents: 0, principalYearCents: 0 }] })); }}>{r.add}</button>
+      <p className="hint">{r.note} <Out href={LINKS.rental[locale]}>{r.source}</Out></p>
+    </>
   );
 }
 
@@ -197,25 +236,35 @@ function Windfall() {
 }
 
 function Worth() {
-  const { t, saved, update } = useStore();
+  const { t, locale, saved, update, today } = useStore();
   const w = t.plans.worth;
-  const side = (s: 'owned' | 'owed'): number => saved.things.filter((x) => x.side === s).reduce((n, x) => n + x.cents, 0);
-  const net = side('owned') - side('owed') - saved.debts.reduce((n, d) => n + d.balanceCents, 0);
+  const h = t.plans.history;
+  const net = netWorth(saved);
   return (
     <section>
       <h2>{w.title}</h2>
       <p>{w.net}</p>
       <p className="big"><Cents value={net} whole /></p>
       {saved.debts.length > 0 ? <p className="hint">{w.note}</p> : null}
-      <ul className="cards">{saved.things.map((x) => (
+      <ul className="cards">{saved.things.filter((x) => !x.hidden).map((x) => (
         <li key={x.id} className="card">
           <TextField label={t.common.name} value={x.name} onChange={(name) => { update((s) => ({ ...s, things: patch(s.things, x.id, { name }) })); }} />
           <Select label={w.title} value={x.side} options={[['owned', w.owned], ['owed', w.owed]]} onChange={(to) => { update((s) => ({ ...s, things: patch(s.things, x.id, { side: to }) })); }} />
           <MoneyField label={t.common.amount} value={x.cents} onChange={(cents) => { update((s) => ({ ...s, things: patch(s.things, x.id, { cents }) })); }} />
           <button type="button" className="quiet" onClick={() => { update((s) => ({ ...s, things: s.things.filter((y) => y.id !== x.id) }), t.common.removed(x.name)); }}>{t.common.remove}</button>
+          <RowTools list={saved.things} row={x} onChange={(change) => { update((s) => ({ ...s, things: change(s.things) }), t.common.changed); }} />
         </li>
       ))}</ul>
+      <HiddenRows list={saved.things} onChange={(change) => { update((s) => ({ ...s, things: change(s.things) })); }} />
       <button type="button" className="second" onClick={() => { update((s) => ({ ...s, things: [...s.things, { id: newId(), name: t.common.other, side: 'owned', cents: 0 }] })); }}>{w.add}</button>
+      <h2>{h.title}</h2>
+      {saved.worth.length === 0 ? <p className="hint">{h.empty}</p> : (
+        <Scroll label={h.title}><table>
+          <thead><tr><th scope="col">{t.common.date}</th><th scope="col">{w.net}</th><th scope="col">{h.change}</th></tr></thead>
+          <tbody>{saved.worth.map((x, i) => { const before = saved.worth[i - 1]; return <tr key={x.date}><th scope="row">{longDate(x.date, locale)}</th><td><Cents value={x.cents} whole /></td><td>{before ? <Cents value={x.cents - before.cents} whole /> : null}</td></tr>; }).reverse()}</tbody>
+        </table></Scroll>
+      )}
+      <button type="button" className="second" onClick={() => { update((s) => recordWorth(s, today), t.common.changed); }}>{h.save}</button>
     </section>
   );
 }

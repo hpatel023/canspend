@@ -1,13 +1,13 @@
 'use client';
-import { QUESTIONS, TOPICS, type TopicId, topicState, topicsOn } from '@charles/eligibility';
+import { QUESTIONS, TOPICS, type TopicId, isSensitive, topicState, topicsOn } from '@charles/eligibility';
 import Link from 'next/link';
 import { useId, useState } from 'react';
 import { save } from '../lib/format.ts';
-import { adultNames, kidName } from '../lib/people.ts';
+import { adultNames, kidName, replace } from '../lib/people.ts';
 import { readSaved, toProfile } from '../lib/saved.ts';
 import { type Asked, readAnswer, writeAnswer } from './questions.tsx';
 import { useStore } from './store.tsx';
-import { Ask } from './ui.tsx';
+import { Ask, Check } from './ui.tsx';
 
 const TOPIC_IDS = Object.keys(TOPICS) as TopicId[];
 
@@ -26,11 +26,12 @@ export function Settings() {
   /** The questions of one topic, for each person they are about. */
   const rows = (topic: TopicId): { ask: Asked; whose: string | undefined }[] =>
     QUESTIONS.filter((q) => q.topic === topic).flatMap((q): { ask: Asked; whose: string | undefined }[] => {
+      const agreed = (i: number): boolean => !isSensitive(q) || saved.people[i]?.sensitive === true;
       const base = { need: 'question' as const, input: q.input };
-      if (q.input.startsWith('child.')) return saved.kids.map((_, child) => ({ ask: { ...base, child }, whose: kidName(saved, child, t) }));
-      if (/^(household|family|couple)\./.test(q.input)) return names.some((_, i) => topicState(q, topics(i)) !== false) ? [{ ask: base, whose: undefined }] : [];
+      if (q.input.startsWith('child.')) return !agreed(0) ? [] : saved.kids.map((_, child) => ({ ask: { ...base, child }, whose: kidName(saved, child, t) }));
+      if (/^(household|family|couple)\./.test(q.input)) return names.some((_, i) => agreed(i) && topicState(q, topics(i)) !== false) ? [{ ask: base, whose: undefined }] : [];
       if (q.input.startsWith('partner.') && names.length === 1) return [];
-      return names.flatMap((name, adult) => (topicState(q, topics(adult)) !== false ? [{ ask: { ...base, adult }, whose: names.length > 1 ? name : undefined }] : []));
+      return names.flatMap((name, adult) => (agreed(adult) && topicState(q, topics(adult)) !== false ? [{ ask: { ...base, adult }, whose: names.length > 1 ? name : undefined }] : []));
     });
 
   return (
@@ -42,6 +43,9 @@ export function Settings() {
         <section>
           <h2>{s.answers}</h2>
           <p>{s.answersNote}</p>
+          <h3>{t.onboarding.sensitiveTitle}</h3>
+          <p className="hint">{t.onboarding.sensitiveNote}</p>
+          {names.map((name, i) => <Check key={i} label={t.onboarding.sensitiveAgree(name)} checked={saved.people[i]?.sensitive ?? false} onChange={(sensitive) => { update((x) => ({ ...x, people: replace(x.people, i, { sensitive }) })); }} />)}
           {TOPIC_IDS.map((topic) => {
             const list = rows(topic);
             return list.length === 0 ? null : (

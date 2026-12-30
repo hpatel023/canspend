@@ -13,7 +13,7 @@ interface Props {
 }
 
 export const dynamicParams = false;
-export const viewport: Viewport = { colorScheme: 'light dark' };
+export const viewport: Viewport = { colorScheme: 'light dark', themeColor: '#0b5a44' };
 
 export function generateStaticParams(): { locale: string }[] {
   return LOCALES.map((locale) => ({ locale }));
@@ -22,7 +22,7 @@ export function generateStaticParams(): { locale: string }[] {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return { title: { default: PRODUCT_NAME, template: `%s | ${PRODUCT_NAME}` }, description: MESSAGES[locale].description };
+  return { title: { default: PRODUCT_NAME, template: `%s | ${PRODUCT_NAME}` }, description: MESSAGES[locale].description, manifest: `/${locale}/manifest.webmanifest`, icons: { icon: '/icon.svg', apple: '/icon-180.png' } };
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
