@@ -22,3 +22,20 @@ The engine was checked against hand calculations on the 2025 forms. A second che
 | Couple, one salary of $90,000, children born 2018 and 2022 | $9,253.77 | $5,304.22 | |
 | Single parent, salary $40,000, child born 2020, child care $6,000 | $0.00 | $300.00 | Canada workers benefit $2,363.60 |
 | Self-employed, born 1980, profit $80,000 | $9,023.50 | $4,593.62 | CPP payable $8,764.20 |
+
+## Mortgage calculator (Phase 8)
+
+Please enter these ten cases in the Financial Consumer Agency of Canada's Mortgage Calculator. The payment should match within $1. Our figures come from `packages/budget/src/loans.ts`, which matches the standard formula to the cent in tests. All cases are fixed-rate, compounded twice a year.
+
+| Amount ($) | Rate | Years | Frequency | Our payment ($) |
+|---|---|---|---|---|
+| 300,000 | 5.00% | 25 | monthly | 1744.81 |
+| 450,000 | 4.79% | 30 | monthly | 2345.48 |
+| 250,000 | 6.15% | 20 | monthly | 1801.57 |
+| 600,000 | 3.94% | 25 | biweekly | 1446.41 |
+| 600,000 | 3.94% | 25 | accelerated-biweekly | 1568.32 |
+| 350,000 | 5.25% | 25 | weekly | 480.52 |
+| 350,000 | 5.25% | 25 | accelerated-weekly | 521.43 |
+| 800,000 | 4.59% | 30 | semi-monthly | 2035.93 |
+| 150,000 | 6.99% | 10 | monthly | 1733.16 |
+| 500,000 | 2.34% | 25 | monthly | 2200.19 |
