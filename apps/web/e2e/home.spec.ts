@@ -36,6 +36,13 @@ test('the first page follows the browser language', async ({ request }) => {
   expect(await visit('en-CA,en;q=0.9,fr;q=0.8')).toBe('/en');
 });
 
+test('every kind of page says that this is not advice', async ({ page }) => {
+  for (const [path, text] of [['en', 'not financial, tax or legal advice'], ['fr/programs', 'pas un conseil financier'], ['en/start', 'not financial, tax or legal advice']] as const) {
+    await page.goto(`/${path}`);
+    await expect(page.getByRole('contentinfo').getByText(text)).toBeVisible();
+  }
+});
+
 test('the site can be installed', async ({ request }) => {
   for (const locale of ['en', 'fr']) {
     const manifest = await (await request.get(`/${locale}/manifest.webmanifest`)).json() as { start_url: string; icons: { src: string }[] };

@@ -218,6 +218,7 @@ export function Start() {
         {step > 0 ? <button type="button" className="second" onClick={() => { setProblem(null); setStep(step - 1); }}>{t.common.back}</button> : null}
         <button type="submit">{step + 1 === steps ? o.finish : t.common.next}</button>
       </div>
+      <p className="hint">{t.notAdvice}</p>
       <p className="hint">{t.never}</p>
     </form>
   );

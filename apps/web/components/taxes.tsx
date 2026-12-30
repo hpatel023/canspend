@@ -55,6 +55,7 @@ function Summary() {
     <section>
       <h2>{x.summary}</h2>
       <p>{x.summaryNote} <button type="button" className="quiet" onClick={() => { window.print(); }}>{t.benefits.print}</button></p>
+      <p className="note">{t.notAdvice}</p>
       {names.map((name, i) => {
         const person = saved.people[i];
         const kinds = new Set(person?.others.map((o) => o.kind));
