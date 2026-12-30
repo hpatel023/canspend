@@ -1,0 +1,278 @@
+{
+  "id": "tuition-tax-credit",
+  "name": {
+    "en": "Tuition tax credit",
+    "fr": "Crédit d’impôt pour frais de scolarité"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.eligibleTuitionFees",
+        "is": "gt",
+        "value": {
+          "cents": 10000
+        }
+      },
+      {
+        "any": [
+          {
+            "input": "person.coursesArePostSecondary",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "input": "person.coursesBuildJobSkills",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "person.ageAtYearEnd",
+                "is": "gte",
+                "value": 16
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input": "person.tuitionPaidByEmployerOrProgram",
+        "is": "eq",
+        "value": false
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.ageAtYearEnd",
+    "person.coursesArePostSecondary",
+    "person.coursesBuildJobSkills",
+    "person.eligibleTuitionFees",
+    "person.federalTaxBeforeThisCredit",
+    "person.trainingCreditClaimed",
+    "person.tuitionPaidByEmployerOrProgram"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student, even if someone else paid. Up to $5,000 of unused fees can go to a partner, parent or grandparent.",
+    "fr": "L’étudiant, même si une autre personne a payé. Jusqu’à 5 000 $ de frais inutilisés peuvent être transférés à un conjoint, un parent ou un grand-parent."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "min": [
+        {
+          "input": "person.federalTaxBeforeThisCredit"
+        },
+        {
+          "times": {
+            "max": [
+              {
+                "cents": 0
+              },
+              {
+                "subtract": [
+                  {
+                    "input": "person.eligibleTuitionFees"
+                  },
+                  {
+                    "input": "person.trainingCreditClaimed"
+                  }
+                ]
+              }
+            ]
+          },
+          "rate": "0.14"
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get your tuition certificate from your school. Fees at each school must be over $100.",
+        "fr": "Obtenez votre certificat de frais de scolarité auprès de votre école. Les frais de chaque école doivent dépasser 100 $."
+      },
+      {
+        "en": "Complete Schedule 11 and file it, even with no tax to pay, so unused amounts carry forward.",
+        "fr": "Remplissez et produisez l’annexe 11, même sans impôt à payer, pour reporter les montants inutilisés."
+      },
+      {
+        "en": "Claim it on line 32300 of your tax return.",
+        "fr": "Demandez-le à la ligne 32300 de votre déclaration."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-32300-your-tuition-education-textbook-amounts.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "5000-S11",
+        "title": {
+          "en": "Schedule 11, Federal Tuition Amount and Canada Training Credit",
+          "fr": "Annexe 11, Montant fédéral pour frais de scolarité et crédit canadien pour la formation"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s11.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "T2202",
+        "title": {
+          "en": "Tuition and Enrolment Certificate",
+          "fr": "Certificat pour frais de scolarité et d’inscription"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2202.html",
+        "completedBy": [
+          {
+            "who": "school",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Tuition certificate or official tax receipt",
+          "fr": "Certificat de frais de scolarité ou reçu officiel"
+        },
+        "whereToGet": {
+          "en": "Your school",
+          "fr": "Votre école"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-32300-your-tuition-education-textbook-amounts/eligible-tuition-fees.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Which fees qualify",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-32300-your-tuition-education-textbook-amounts/transferring-carrying-forward-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Transfer up to $5,000 and carry forward",
+      "fields": [
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-32300-your-tuition-education-textbook-amounts/completing-schedule-11.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to claim",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s11.html",
+      "checkedOn": "2026-12-30",
+      "supports": "The training credit is subtracted from the fees",
+      "fields": [
+        "amount",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Credits are worth 14% in 2026; 2026 maximum amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

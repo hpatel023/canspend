@@ -1,0 +1,323 @@
+{
+  "id": "eligible-dependant-credit",
+  "name": {
+    "en": "Eligible dependant credit",
+    "fr": "Crédit pour personne à charge admissible"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.withoutSupportingPartnerAtSomeTimeInYear",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.livedWithAndSupportedDependantInOwnHome",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.eligibleDependantRelationship",
+            "is": "in",
+            "value": [
+              "parent",
+              "grandparent"
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.eligibleDependantRelationship",
+                "is": "in",
+                "value": [
+                  "child",
+                  "grandchild",
+                  "sibling"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "input": "person.eligibleDependantAge",
+                    "is": "lt",
+                    "value": 18
+                  },
+                  {
+                    "input": "person.eligibleDependantHasInfirmity",
+                    "is": "eq",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "any": [
+          {
+            "input": "person.eligibleDependantNetIncome",
+            "is": "lt",
+            "value": {
+              "cents": 1645200
+            }
+          },
+          {
+            "all": [
+              {
+                "input": "person.eligibleDependantHasInfirmity",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "person.eligibleDependantNetIncome",
+                "is": "lt",
+                "value": {
+                  "cents": 1919200
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input": "person.paysChildSupportForEligibleDependant",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "household.someoneElseClaimsEligibleDependant",
+        "is": "eq",
+        "value": false
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.someoneElseClaimsEligibleDependant",
+    "person.basicPersonalAmount",
+    "person.eligibleDependantAge",
+    "person.eligibleDependantHasInfirmity",
+    "person.eligibleDependantNetIncome",
+    "person.eligibleDependantRelationship",
+    "person.federalTaxBeforeThisCredit",
+    "person.livedWithAndSupportedDependantInOwnHome",
+    "person.paysChildSupportForEligibleDependant",
+    "person.withoutSupportingPartnerAtSomeTimeInYear"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A single, separated, divorced or widowed person. Only one claim per household.",
+    "fr": "Une personne célibataire, séparée, divorcée ou veuve. Une seule demande par ménage."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "min": [
+        {
+          "input": "person.federalTaxBeforeThisCredit"
+        },
+        {
+          "times": {
+            "max": [
+              {
+                "cents": 0
+              },
+              {
+                "subtract": [
+                  {
+                    "if": {
+                      "input": "person.eligibleDependantHasInfirmity",
+                      "is": "eq",
+                      "value": true
+                    },
+                    "then": {
+                      "add": [
+                        {
+                          "input": "person.basicPersonalAmount"
+                        },
+                        {
+                          "cents": 274000
+                        }
+                      ]
+                    },
+                    "else": {
+                      "input": "person.basicPersonalAmount"
+                    }
+                  },
+                  {
+                    "input": "person.eligibleDependantNetIncome"
+                  }
+                ]
+              }
+            ]
+          },
+          "rate": "0.14"
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "With shared custody, agree on who will claim. If you cannot agree, neither can.",
+        "fr": "En garde partagée, convenez de qui fera la demande. Sans entente, personne ne peut la faire."
+      },
+      {
+        "en": "Complete Schedule 5, then claim it on line 30400.",
+        "fr": "Remplissez l’annexe 5, puis demandez-le à la ligne 30400."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30400-amount-eligible-dependant.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "5000-S5",
+        "title": {
+          "en": "Schedule 5, Amounts for Spouse or Common-Law Partner and Dependants",
+          "fr": "Annexe 5, Montants pour époux ou conjoint de fait et pour personnes à charge"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s5.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Signed statement from a medical practitioner, only if CRA asks and has no approved T2201",
+          "fr": "Attestation signée d’un professionnel de la santé, seulement si l’ARC la demande et n’a pas de T2201 approuvé"
+        },
+        "whereToGet": {
+          "en": "Your doctor or nurse practitioner",
+          "fr": "Votre médecin ou infirmière praticienne"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [
+    "spouse-or-partner-credit"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30400-amount-eligible-dependant.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, exceptions and shared custody",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s5.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Calculation",
+      "fields": [
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2026 indexed amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Credits are worth 14% in 2026; 2026 maximum amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

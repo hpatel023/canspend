@@ -1,0 +1,204 @@
+{
+  "id": "disability-supports-deduction",
+  "name": {
+    "en": "Disability supports deduction",
+    "fr": "Déduction pour produits et services de soutien aux personnes handicapées"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "deduction",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.hasPhysicalOrMentalImpairment",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.unreimbursedDisabilitySupportExpenses",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      },
+      {
+        "input": "person.disabilitySupportsNeededForWorkSchoolOrResearch",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.disabilitySupportsNeededForWorkSchoolOrResearch",
+    "person.hasPhysicalOrMentalImpairment",
+    "person.unreimbursedDisabilitySupportExpenses"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Only the person with the impairment",
+    "fr": "Seulement la personne ayant la déficience"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It lowers your taxable income, so the value depends on your tax rate. The most you can deduct depends on what you earn and, for students, on weeks of study.",
+      "fr": "Elle réduit votre revenu imposable; sa valeur dépend donc de votre taux d’imposition. Le maximum déductible dépend de vos gains et, pour les étudiants, des semaines d’études."
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Check the list of eligible supports. Many need a prescription or a written certificate.",
+        "fr": "Consultez la liste des produits et services admissibles. Beaucoup exigent une ordonnance ou une attestation écrite."
+      },
+      {
+        "en": "Do not claim the same cost as a medical expense. You can split it between the two.",
+        "fr": "Ne demandez pas les mêmes frais comme frais médicaux. Vous pouvez les répartir entre les deux."
+      },
+      {
+        "en": "Complete form T929, then claim it on line 21500 for the year you paid.",
+        "fr": "Remplissez le formulaire T929, puis demandez-la à la ligne 21500 pour l’année du paiement."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21500-disability-supports-deduction.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "T929",
+        "title": {
+          "en": "Disability Supports Deduction",
+          "fr": "Déduction pour produits et services de soutien aux personnes handicapées"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t929.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Receipts",
+          "fr": "Reçus"
+        },
+        "whereToGet": {
+          "en": "The person or business you paid",
+          "fr": "La personne ou l’entreprise que vous avez payée"
+        }
+      },
+      {
+        "item": {
+          "en": "Prescription or written certificate, if the list requires it",
+          "fr": "Ordonnance ou attestation écrite, si la liste l’exige"
+        },
+        "whereToGet": {
+          "en": "Your medical practitioner",
+          "fr": "Votre professionnel de la santé"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "refundable-medical-expense-supplement"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21500-disability-supports-deduction.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, eligible supports and how to claim",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/folio-1-health-medical/income-tax-folio-s1-f1-c3-disability-supports-deduction.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Limits on the deduction",
+      "fields": [
+        "amount",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

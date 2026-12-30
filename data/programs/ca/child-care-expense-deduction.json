@@ -1,0 +1,214 @@
+{
+  "id": "child-care-expense-deduction",
+  "name": {
+    "en": "Child care expense deduction",
+    "fr": "Déduction pour frais de garde d’enfants"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "deduction",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "family.unreimbursedChildCareExpenses",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      },
+      {
+        "any": [
+          {
+            "input": "family.childrenUnder16DuringYear",
+            "is": "gte",
+            "value": 1
+          },
+          {
+            "input": "family.dependentChildrenWithInfirmity",
+            "is": "gte",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "input": "person.childCareLetsParentsWorkStudyOrResearch",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.earnedIncome",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.childrenUnder16DuringYear",
+    "family.dependentChildrenWithInfirmity",
+    "family.unreimbursedChildCareExpenses",
+    "person.childCareLetsParentsWorkStudyOrResearch",
+    "person.earnedIncome"
+  ],
+  "assessedOn": "couple",
+  "claimant": {
+    "en": "Usually the parent with the lower net income. The other parent can claim in some cases, such as when the first is a student, in hospital or in prison.",
+    "fr": "Habituellement le parent dont le revenu net est le plus bas. L’autre parent peut la demander dans certains cas, par exemple si le premier est étudiant, hospitalisé ou en prison."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It lowers your taxable income, so the value depends on your tax rate. You can deduct what you paid, up to $8,000 for each child under 7, $5,000 for each child 7 to 16, and $11,000 for a child with the disability tax credit, and no more than two-thirds of your earned income.",
+      "fr": "Elle réduit votre revenu imposable; sa valeur dépend donc de votre taux d’imposition. Vous pouvez déduire ce que vous avez payé, jusqu’à 8 000 $ par enfant de moins de 7 ans, 5 000 $ par enfant de 7 à 16 ans et 11 000 $ par enfant ayant droit au crédit pour personnes handicapées, sans dépasser les deux tiers de votre revenu gagné."
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get receipts. If you paid an individual, the receipt must show their Social Insurance Number. Never enter it on this site.",
+        "fr": "Obtenez des reçus. Si vous avez payé un particulier, le reçu doit indiquer son numéro d’assurance sociale. Ne l’inscrivez jamais sur ce site."
+      },
+      {
+        "en": "Complete form T778, then claim it on line 21400.",
+        "fr": "Remplissez le formulaire T778, puis demandez-la à la ligne 21400."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21400-child-care-expenses.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "T778",
+        "title": {
+          "en": "Child Care Expenses Deduction",
+          "fr": "Déduction pour frais de garde d’enfants"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t778.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Child care receipts",
+          "fr": "Reçus de frais de garde"
+        },
+        "whereToGet": {
+          "en": "The person or business you paid",
+          "fr": "La personne ou l’entreprise que vous avez payée"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21400-child-care-expenses.html",
+      "checkedOn": "2026-12-30",
+      "supports": "What it is",
+      "fields": [
+        "status",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t778.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Limits, two-thirds rule and who claims",
+      "fields": [
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/folio-3-family-unit-issues/income-tax-folio-s1-f3-c1-child-care-expense-deduction.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Detailed rules",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

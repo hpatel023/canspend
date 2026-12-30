@@ -54,7 +54,7 @@ Not asked for yet, so not included: political contributions, other Ontario refun
 
 ## Phase 3, federal: where to resume
 
-- Discovery, first pass: three searches write to `docs/research/federal-by-person.json`, `federal-by-agency.json` and `federal-by-form.json`. All three searches are done (109, 287 and 256 entries, with many duplicates). Next: combine them, record `data/excluded.json`, and choose batch 4 (planned: common tax credits and deductions).
+- Discovery, first pass: three searches write to `docs/research/federal-by-person.json`, `federal-by-agency.json` and `federal-by-form.json`. All three searches are done (109, 287 and 256 entries, with many duplicates). Next: combine them, record `data/excluded.json`, and confirm the list for batch 5.
 - Batch 1 drafts: child benefit, child disability benefit, groceries and essentials benefit, workers benefit, disability benefit, OAS pension, GIS, Allowance, Allowance for the Survivor, learning bond, education savings grant.
 - Checked so far: the child benefit formula matches CRA's eight worked examples within one cent, and the groceries benefit formula matches all 27 rows of CRA's chart.
 - Batches 1 and 2 were compared with blind checks on 2026-12-30: 25 of 28 records are verified. No recorded amount was wrong, but the checks led to fixes: exclusions for the groceries benefit, provincial income limits and maximums for the workers benefit, the income limit, late-start increase and recovery tax for OAS, residence in Canada for both Allowances, and the age 25 cut-off for the CPP children's benefit.
@@ -73,6 +73,12 @@ Not asked for yet, so not included: political contributions, other Ontario refun
 - Official pages that disagree: the RDSP pages of CRA and ESDC on the period after losing the disability tax credit, and the apprentice loan pages on when repayment starts (6 or 18 months). The records do not state either.
 - `pca-cal.ca` was added to the official hosts: the Canada Apprentice Loan page on canada.ca links to it.
 - Dates to recheck: student grant amounts are set only until 2027-07-31; dental renewals for 2027-2028 open in spring 2027.
+- Batch 4 drafts (17): medical expenses and the refundable supplement, tuition, training credit, student loan interest, child care, moving, disability supports, caregiver, partner, eligible dependant, age, pension income, home buyers, home accessibility, multigenerational renovation, personal support workers. All 49 links opened and 24 of 24 calculations match on 2026-12-30. Still to do: independent verification.
+- Batch 4 decisions: amounts are for the 2026 tax year at the 14% credit rate, which a June 2026 Finance report states. A non-refundable credit is capped at the tax owed (`person.federalTaxBeforeThisCredit`), so it never promises money the person cannot get. Deductions show no dollar value, because it depends on the tax rate.
+- Batch 4 limits: the income limits of the refundable medical supplement ($64,640) and the age amount ($107,819), and the caregiver limit ($29,374), are calculated from the 2026 indexed amounts. The same method gives exactly the limits CRA prints for 2025. Replace them when the 2026 forms are published.
+- CRA pages that are out of date: the home accessibility page still allows a double claim with medical expenses, which section 42 of Bill C-15 ended on 2026-01-01; the renovation credit page shows the 2025 rate (14.5%, $7,250), and 14% gives $7,000 for 2026. The records follow the law.
+- `parl.ca` was added to the official hosts: Finance Canada's news release on Bill C-15 links to it.
+- For the tax engine: Bill C-15 gives the formula of the top-up tax credit for 2025 to 2030 (rate 3.45% for 2025, then 7.14%). Use it to close the open item on that credit.
 - For the eligibility engine: in shared custody, each parent gets half of what full custody would pay on their own family income. The recorded child benefit formula is for full custody.
 
 ## Owner tasks

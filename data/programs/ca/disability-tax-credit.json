@@ -58,7 +58,7 @@
     "kind": "range",
     "period": "year",
     "minCents": 0,
-    "maxCents": 232754
+    "maxCents": 229222
   },
   "incomeYearUsed": null,
   "delivery": "application",
@@ -208,6 +208,14 @@
       "supports": "Needed for the child disability benefit",
       "fields": [
         "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2026 amounts ($10,341, and up to $6,032 more for a child) and the 14% credit rate",
+      "fields": [
+        "amount"
       ]
     }
   ],

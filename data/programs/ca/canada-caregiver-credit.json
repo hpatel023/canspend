@@ -1,0 +1,232 @@
+{
+  "id": "canada-caregiver-credit",
+  "name": {
+    "en": "Canada caregiver credit",
+    "fr": "Crédit canadien pour aidant naturel"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.supportsPersonWithInfirmity",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.relationshipToPersonSupported",
+        "is": "in",
+        "value": [
+          "partner",
+          "child",
+          "grandchild",
+          "parent",
+          "grandparent",
+          "sibling",
+          "aunt-uncle",
+          "niece-nephew"
+        ]
+      },
+      {
+        "any": [
+          {
+            "input": "person.ageOfPersonSupported",
+            "is": "lt",
+            "value": 18
+          },
+          {
+            "input": "person.netIncomeOfPersonSupported",
+            "is": "lt",
+            "value": {
+              "cents": 2937400
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.ageOfPersonSupported",
+    "person.netIncomeOfPersonSupported",
+    "person.relationshipToPersonSupported",
+    "person.supportsPersonWithInfirmity"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who gives support. For some dependants the claim can be shared.",
+    "fr": "La personne qui apporte le soutien. Pour certaines personnes à charge, la demande peut être partagée."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 122822,
+    "duration": {
+      "en": "For each person you support. Up to $1,228.22 for an adult, depending on their net income, or $383.60 for a child under 18.",
+      "fr": "Pour chaque personne soutenue. Jusqu’à 1 228,22 $ pour un adulte, selon son revenu net, ou 383,60 $ pour un enfant de moins de 18 ans."
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Complete Schedule 5. Use lines 30300 or 30400 and 30425 for a partner or eligible dependant, line 30450 for another adult, and line 30500 for a child under 18.",
+        "fr": "Remplissez l’annexe 5. Utilisez les lignes 30300 ou 30400 et 30425 pour un conjoint ou une personne à charge admissible, la ligne 30450 pour un autre adulte et la ligne 30500 pour un enfant de moins de 18 ans."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "5000-S5",
+        "title": {
+          "en": "Schedule 5, Amounts for Spouse or Common-Law Partner and Dependants",
+          "fr": "Annexe 5, Montants pour époux ou conjoint de fait et pour personnes à charge"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s5.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Signed statement from a medical practitioner, only if CRA asks and has no approved T2201",
+          "fr": "Attestation signée d’un professionnel de la santé, seulement si l’ARC la demande et n’a pas de T2201 approuvé"
+        },
+        "whereToGet": {
+          "en": "Your doctor or nurse practitioner",
+          "fr": "Votre médecin ou infirmière praticienne"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "home-accessibility-tax-credit"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who you can claim, lines and documents",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30450-caregiver-infirm-dependant.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Rules for other adults, including sharing the claim",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s5.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Calculation and income limits",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2026 indexed amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Credits are worth 14% in 2026; 2026 maximum amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

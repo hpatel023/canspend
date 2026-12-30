@@ -1,0 +1,184 @@
+{
+  "id": "home-buyers-amount",
+  "name": {
+    "en": "Home buyers’ amount",
+    "fr": "Montant pour l’achat d’une habitation"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.boughtQualifyingHomeInCanadaThisYear",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.willLiveInHomeWithinOneYear",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "household.livedInOwnedHomeThisYearOrPast4Years",
+            "is": "eq",
+            "value": false
+          },
+          {
+            "input": "person.homeIsForPersonWithDisabilityTaxCredit",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.livedInOwnedHomeThisYearOrPast4Years",
+    "person.boughtQualifyingHomeInCanadaThisYear",
+    "person.federalTaxBeforeThisCredit",
+    "person.homeIsForPersonWithDisabilityTaxCredit",
+    "person.willLiveInHomeWithinOneYear"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The buyer. Eligible buyers of the same home share one maximum.",
+    "fr": "L’acheteur. Les acheteurs admissibles d’une même habitation se partagent un seul maximum."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "once",
+    "formula": {
+      "min": [
+        {
+          "input": "person.federalTaxBeforeThisCredit"
+        },
+        {
+          "times": {
+            "cents": 1000000
+          },
+          "rate": "0.14"
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Claim it on line 31270 of your tax return.",
+        "fr": "Demandez-le à la ligne 31270 de votre déclaration."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31270-home-buyers-amount.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Proof of the purchase",
+          "fr": "Preuve de l’achat"
+        },
+        "whereToGet": {
+          "en": "Your lawyer or notary",
+          "fr": "Votre avocat ou notaire"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31270-home-buyers-amount.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, sharing and how to claim",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Credits are worth 14% in 2026; 2026 maximum amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

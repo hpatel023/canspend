@@ -1,0 +1,228 @@
+{
+  "id": "age-amount-credit",
+  "name": {
+    "en": "Age amount",
+    "fr": "Montant en raison de l’âge"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.ageAtYearEnd",
+        "is": "gte",
+        "value": 65
+      },
+      {
+        "input": "person.netIncome",
+        "is": "lt",
+        "value": {
+          "cents": 10781900
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.ageAtYearEnd",
+    "person.federalTaxBeforeThisCredit",
+    "person.netIncome"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person aged 65 or older. A spouse or partner can use the part they do not need.",
+    "fr": "La personne de 65 ans ou plus. Son conjoint peut utiliser la partie dont elle n’a pas besoin."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "min": [
+        {
+          "input": "person.federalTaxBeforeThisCredit"
+        },
+        {
+          "times": {
+            "max": [
+              {
+                "cents": 0
+              },
+              {
+                "subtract": [
+                  {
+                    "cents": 920800
+                  },
+                  {
+                    "times": {
+                      "max": [
+                        {
+                          "cents": 0
+                        },
+                        {
+                          "subtract": [
+                            {
+                              "input": "person.netIncome"
+                            },
+                            {
+                              "cents": 4643200
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "rate": "0.15"
+                  }
+                ]
+              }
+            ]
+          },
+          "rate": "0.14"
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Claim it on line 30100 of your tax return.",
+        "fr": "Demandez-le à la ligne 30100 de votre déclaration."
+      },
+      {
+        "en": "To move the unused part to your partner, they use Schedule 2 and line 32600.",
+        "fr": "Pour transférer la partie inutilisée à votre conjoint, il utilise l’annexe 2 et la ligne 32600."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30100-amount.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "5000-D1",
+        "title": {
+          "en": "Federal Worksheet",
+          "fr": "Feuille de travail fédérale"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-d1.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30100-amount.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Age, income limit and transfer",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2026 indexed amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Credits are worth 14% in 2026; 2026 maximum amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-d1.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Federal Worksheet: the amount falls by 15% of income over the threshold",
+      "fields": [
+        "amount",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

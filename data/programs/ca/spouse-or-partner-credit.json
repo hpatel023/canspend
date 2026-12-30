@@ -1,0 +1,253 @@
+{
+  "id": "spouse-or-partner-credit",
+  "name": {
+    "en": "Spouse or common-law partner credit",
+    "fr": "Crédit pour époux ou conjoint de fait"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.supportedPartnerDuringYear",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "partner.netIncome",
+            "is": "lt",
+            "value": {
+              "cents": 1645200
+            }
+          },
+          {
+            "all": [
+              {
+                "input": "partner.dependsOnPersonDueToInfirmity",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "partner.netIncome",
+                "is": "lt",
+                "value": {
+                  "cents": 1919200
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "partner.dependsOnPersonDueToInfirmity",
+    "partner.netIncome",
+    "person.basicPersonalAmount",
+    "person.federalTaxBeforeThisCredit",
+    "person.supportedPartnerDuringYear"
+  ],
+  "assessedOn": "couple",
+  "claimant": {
+    "en": "One partner only, usually the one with the higher income",
+    "fr": "Un seul des conjoints, habituellement celui dont le revenu est le plus élevé"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "min": [
+        {
+          "input": "person.federalTaxBeforeThisCredit"
+        },
+        {
+          "times": {
+            "max": [
+              {
+                "cents": 0
+              },
+              {
+                "subtract": [
+                  {
+                    "if": {
+                      "input": "partner.dependsOnPersonDueToInfirmity",
+                      "is": "eq",
+                      "value": true
+                    },
+                    "then": {
+                      "add": [
+                        {
+                          "input": "person.basicPersonalAmount"
+                        },
+                        {
+                          "cents": 274000
+                        }
+                      ]
+                    },
+                    "else": {
+                      "input": "person.basicPersonalAmount"
+                    }
+                  },
+                  {
+                    "input": "partner.netIncome"
+                  }
+                ]
+              }
+            ]
+          },
+          "rate": "0.14"
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Complete Schedule 5 with your partner’s net income.",
+        "fr": "Remplissez l’annexe 5 avec le revenu net de votre conjoint."
+      },
+      {
+        "en": "Claim it on line 30300 of your tax return.",
+        "fr": "Demandez-le à la ligne 30300 de votre déclaration."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30300-spouse-common-law-partner-amount.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "5000-S5",
+        "title": {
+          "en": "Schedule 5, Amounts for Spouse or Common-Law Partner and Dependants",
+          "fr": "Annexe 5, Montants pour époux ou conjoint de fait et pour personnes à charge"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s5.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [
+    "eligible-dependant-credit"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30300-spouse-common-law-partner-amount.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and special situations",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s5.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Calculation",
+      "fields": [
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2026 indexed amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Credits are worth 14% in 2026; 2026 maximum amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

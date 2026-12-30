@@ -1,0 +1,184 @@
+{
+  "id": "personal-support-workers-tax-credit",
+  "name": {
+    "en": "Personal support workers tax credit",
+    "fr": "Crédit d’impôt pour les préposés aux services de soutien à la personne"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "refundable-credit",
+  "status": "active",
+  "effectiveFrom": "2026-01-01",
+  "effectiveTo": "2030-12-31",
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.worksAsPersonalSupportWorker",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.employerIsRegulatedHealthCareEstablishment",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.pswEarningsOutsideBcNlNt",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.employerIsRegulatedHealthCareEstablishment",
+    "person.pswEarningsOutsideBcNlNt",
+    "person.worksAsPersonalSupportWorker"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The personal support worker",
+    "fr": "Le préposé aux services de soutien à la personne"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "min": [
+        {
+          "cents": 110000
+        },
+        {
+          "times": {
+            "input": "person.pswEarningsOutsideBcNlNt"
+          },
+          "rate": "0.05"
+        }
+      ]
+    },
+    "duration": {
+      "en": "For the 2026 to 2030 tax years",
+      "fr": "Pour les années d’imposition 2026 à 2030"
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Check that your employer certified your eligible earnings on your T4 slip. If not, ask them, then contact CRA.",
+        "fr": "Vérifiez que votre employeur a attesté vos gains admissibles sur votre feuillet T4. Sinon, demandez-lui, puis communiquez avec l’ARC."
+      },
+      {
+        "en": "Claim it on your tax return, starting with 2026.",
+        "fr": "Demandez-le dans votre déclaration de revenus, à partir de 2026."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/federal-government-budgets/budget-2025-cra-information-select-measures.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "T4 slip with certified earnings",
+          "fr": "Feuillet T4 avec gains attestés"
+        },
+        "whereToGet": {
+          "en": "Your employer",
+          "fr": "Votre employeur"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/federal-government-budgets/budget-2025-cra-information-select-measures.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, eligible earnings, amount and employer certification",
+      "fields": [
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-15/royal-assent",
+      "checkedOn": "2026-12-30",
+      "supports": "Section 45: the credit is law for tax years 2026 to 2030",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}
