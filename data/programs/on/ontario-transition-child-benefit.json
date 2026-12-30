@@ -53,8 +53,8 @@
   "amount": {
     "kind": "unknown",
     "reason": {
-      "en": "It depends on what you get from the Ontario Child Benefit and Canada Child Benefit.",
-      "fr": "Elle dépend de ce que vous recevez de la Prestation ontarienne pour enfants et de l’Allocation canadienne pour enfants."
+      "en": "Up to $230 a month for each child on Ontario Works, or up to $207 on ODSP, less any Ontario Child Benefit you get. It usually lasts up to four months while you wait for that benefit.",
+      "fr": "Jusqu’à 230 $ par mois par enfant avec Ontario au travail, ou jusqu’à 207 $ avec le POSPH, moins la Prestation ontarienne pour enfants reçue. Elle dure habituellement jusqu’à quatre mois, en attendant cette prestation."
     }
   },
   "incomeYearUsed": null,
@@ -84,8 +84,8 @@
     "phone": null,
     "processingTime": null,
     "ifRefused": {
-      "en": "Ask for an internal review within 30 days. After that, you may be able to appeal to the Social Benefits Tribunal.",
-      "fr": "Demandez une révision interne dans les 30 jours. Ensuite, vous pourriez faire appel au Tribunal de l’aide sociale."
+      "en": "Ask for an internal review within 30 days of the decision. If you still disagree, appeal to the Social Benefits Tribunal within 30 days of the review decision.",
+      "fr": "Demandez une révision interne dans les 30 jours suivant la décision. Si vous êtes toujours en désaccord, faites appel au Tribunal de l’aide sociale dans les 30 jours suivant la décision de révision."
     },
     "barriers": []
   },
@@ -102,11 +102,26 @@
       "fields": [
         "status",
         "eligibility",
-        "amount",
         "claim"
+      ]
+    },
+    {
+      "url": "https://www.ontario.ca/document/ontario-works-policy-directives/76-transition-child-benefit",
+      "checkedOn": "2026-12-30",
+      "supports": "Up to $230 a month for each child on Ontario Works; up to four months while waiting",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/920-transition-child",
+      "checkedOn": "2026-12-30",
+      "supports": "Up to $207 a month for each child on ODSP",
+      "fields": [
+        "amount"
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

@@ -105,11 +105,13 @@ Not asked for yet, so not included: political contributions, other Ontario refun
 
 ### Phase 3, Ontario: where to resume
 
-- Batch 1 (18): sales tax, energy and property tax, and Northern energy credits; child benefit; senior homeowners' grant; GAINS; four drug programs; Ontario Works; ODSP; two child benefits for families on assistance or with a child who has a severe disability; four Ontario tax credits. Records are in `data/programs/on/`. Tests compare the amounts with figures and examples that CRA and Ontario publish.
-- Discovery: `docs/research/ontario-by-form.json` is done. The searches by person and by agency come next.
+- Batch 1 (18 verified): sales tax, energy and property tax, and Northern energy credits; child benefit; senior homeowners' grant; GAINS; four drug programs; Ontario Works; ODSP; two child benefits for families on assistance or with a child who has a severe disability; four Ontario tax credits. Records are in `data/programs/on/`. Tests compare the amounts with figures and examples that CRA and Ontario publish. All 39 links loaded on 2026-12-30.
+- The blind check matched every amount. It corrected: GAINS stops at $4,416 and $8,832 of private income, not above them; people with a CPP disability benefit need not prove disability again for ODSP; the Transition Child Benefit has published maximums ($230 on Ontario Works, $207 on ODSP); time limits for appeals; line numbers.
+- Sources disagree or are silent on: the yearly amount below which the Trillium Benefit is paid at once (CRA's guide says $360, its program pages say $500; the record uses $500); whether income exactly at the Seniors Co-Payment limit qualifies, and for which year; Trillium drug income (the page says "after tax" but points to line 23600, which is before tax).
+- Discovery: `docs/research/ontario-by-form.json` and `ontario-by-agency.json` (292 leads, 21 blocked sites) are done. The search by person is running. Next: combine them, then batch 2.
 - Every Ontario record has the rule "lives in Ontario", and a test proves that nobody in another province sees one.
 - Site rules: ontario.ca asks for one second between requests, and canada.ca closes CRA's form files to automated readers. `npm run watch` now obeys each site's `robots.txt`. Earlier work had read some of those CRA files; `docs/manual-checks.md` lists them for the owner to confirm.
-- Known limits: the GAINS tables did not load as text, so only the $92 maximum is recorded. Ontario Works and ODSP show the single-person maximum, because family amounts are in policy directives not read yet.
+- Known limits: GAINS shows its rule and $92 maximum, not a personal amount. Ontario Works and ODSP show the single-person maximum; family amounts are in policy directives 6.1 to 6.4.
 - Dates to recheck: the credits change each July; the Seniors Co-Payment limits change each August 1; new-home HST rebates change after 2027-03-31.
 
 ### Phase 4: eligibility engine (built 2026-12-30, federal programs)

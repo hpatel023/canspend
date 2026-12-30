@@ -52,7 +52,7 @@
               },
               {
                 "input": "household.privateIncomeLastYear",
-                "is": "lte",
+                "is": "lt",
                 "value": {
                   "cents": 441600
                 }
@@ -68,7 +68,7 @@
               },
               {
                 "input": "household.privateIncomeLastYear",
-                "is": "lte",
+                "is": "lt",
                 "value": {
                   "cents": 883200
                 }
@@ -118,8 +118,8 @@
   "amount": {
     "kind": "unknown",
     "reason": {
-      "en": "Up to $92 a month, tax-free, for July 2026 to June 2027. The less private income you have, the more you get.",
-      "fr": "Jusqu’à 92 $ par mois, non imposables, de juillet 2026 à juin 2027. Moins vous avez de revenu privé, plus vous recevez."
+      "en": "Up to $92 a month, tax-free, for July 2026 to June 2027. It drops by $0.50 a month for each $24 of private income a year, or each $48 for a couple.",
+      "fr": "Jusqu’à 92 $ par mois, non imposables, de juillet 2026 à juin 2027. Elle baisse de 0,50 $ par mois pour chaque tranche de 24 $ de revenu privé par année, ou de 48 $ pour un couple."
     }
   },
   "incomeYearUsed": "benefit-year",
@@ -170,8 +170,17 @@
         "amount",
         "claim"
       ]
+    },
+    {
+      "url": "https://data.ontario.ca/dataset/ontario-guaranteed-annual-income-system-benefit-rates",
+      "checkedOn": "2026-12-30",
+      "supports": "Monthly amount for each level of private income, October to December 2026",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

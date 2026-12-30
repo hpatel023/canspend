@@ -176,8 +176,8 @@
       "fr": "Une décision dans les quatre jours ouvrables suivant la réception de tous les renseignements"
     },
     "ifRefused": {
-      "en": "Ask for an internal review within 30 days. After that, you may be able to appeal to the Social Benefits Tribunal.",
-      "fr": "Demandez une révision interne dans les 30 jours. Ensuite, vous pourriez faire appel au Tribunal de l’aide sociale."
+      "en": "Ask for an internal review within 30 days of the decision. If you still disagree, appeal to the Social Benefits Tribunal within 30 days of the review decision.",
+      "fr": "Demandez une révision interne dans les 30 jours suivant la décision. Si vous êtes toujours en désaccord, faites appel au Tribunal de l’aide sociale dans les 30 jours suivant la décision de révision."
     },
     "barriers": [
       {
@@ -223,6 +223,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

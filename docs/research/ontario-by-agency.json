@@ -1,0 +1,2655 @@
+{
+  "checkedOn": "2026-12-30",
+  "coverageNote": "Every program and namedOn page was opened on the date checked. One-line descriptions are leads for the catalogue, not verified rules: amounts and eligibility still need the project's own verification. The two Ontario Health work-incentive pages are linked from ontario.ca under their old healthforceontario.ca address, which redirects to ontariohealth.ca. manage-energy-costs-your-home names the Home Renovation Savings Program but links to it through saveonenergy.ca. For TVO Mathify, the WSIB, Ontario Parks, Metrolinx, GO Transit and similar bodies, namedOn shows the agency, not always the specific program. No Ontario unclaimed-property program for individuals was found. SkillsAdvance Ontario has no public page that was found. Municipal programs were not searched.",
+  "programs": [
+    {
+      "name": "Ontario Trillium Benefit",
+      "agency": "Ministry of Finance",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Tax-free payment that combines the Ontario Sales Tax Credit, the Ontario Energy and Property Tax Credit and the Northern Ontario Energy Credit.",
+      "url": "https://www.ontario.ca/page/ontario-trillium-benefit"
+    },
+    {
+      "name": "Ontario Sales Tax Credit",
+      "agency": "Ministry of Finance",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Part of the Ontario Trillium Benefit that gives low- to moderate-income people relief on sales tax.",
+      "url": "https://www.ontario.ca/page/ontario-trillium-benefit"
+    },
+    {
+      "name": "Ontario Energy and Property Tax Credit",
+      "agency": "Ministry of Finance",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Part of the Ontario Trillium Benefit that helps with property tax or rent and energy costs.",
+      "url": "https://www.ontario.ca/page/ontario-trillium-benefit"
+    },
+    {
+      "name": "Northern Ontario Energy Credit",
+      "agency": "Ministry of Finance",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Part of the Ontario Trillium Benefit that helps Northern Ontario residents with energy costs.",
+      "url": "https://www.ontario.ca/page/ontario-trillium-benefit"
+    },
+    {
+      "name": "Ontario Senior Homeowners' Property Tax Grant",
+      "agency": "Ministry of Finance",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Yearly grant of up to $500 to help low- to moderate-income senior homeowners with property tax.",
+      "url": "https://www.ontario.ca/page/senior-homeowners-property-tax-grant"
+    },
+    {
+      "name": "Guaranteed Annual Income System (GAINS)",
+      "agency": "Ministry of Finance",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Monthly top-up, up to $92 from July 2026 to June 2027, for low-income seniors.",
+      "url": "https://www.ontario.ca/page/guaranteed-annual-income-system-payments-seniors"
+    },
+    {
+      "name": "Ontario Child Care Tax Credit (CARE)",
+      "agency": "Ministry of Finance",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Refundable credit of up to 75% of eligible child care expenses for families with income up to $150,000.",
+      "url": "https://www.ontario.ca/page/ontario-child-care-tax-credit"
+    },
+    {
+      "name": "Low-income Individuals and Families Tax (LIFT) Credit",
+      "agency": "Ministry of Finance",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Non-refundable credit that lowers or removes Ontario income tax for low-income workers.",
+      "url": "https://www.ontario.ca/page/low-income-workers-tax-credit"
+    },
+    {
+      "name": "Ontario Tax Reduction",
+      "agency": "Ministry of Finance",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Lowers or removes Ontario income tax for people who owe little tax or have dependants.",
+      "url": "https://www.ontario.ca/page/ontario-tax-reduction"
+    },
+    {
+      "name": "Ontario Fertility Treatment Tax Credit",
+      "agency": "Ministry of Finance",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Refundable credit of 25% of eligible fertility expenses, up to $5,000 a year.",
+      "url": "https://www.ontario.ca/page/ontario-fertility-treatment-tax-credit"
+    },
+    {
+      "name": "Ontario Seniors Care at Home Tax Credit",
+      "agency": "Ministry of Finance",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Refundable credit of up to $1,500 for medical expenses of people who turned 70 or older or whose spouse did.",
+      "url": "https://www.ontario.ca/page/ontario-seniors-care-home-tax-credit"
+    },
+    {
+      "name": "Ontario Seniors' Public Transit Tax Credit",
+      "agency": "Ministry of Finance",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Refundable credit of up to $450 a year on eligible public transit costs for people 65 or older.",
+      "url": "https://www.ontario.ca/page/ontario-seniors-public-transit-tax-credit"
+    },
+    {
+      "name": "Ontario Dividend Tax Credit",
+      "agency": "Ministry of Finance",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit against Ontario tax on dividends from Canadian corporations.",
+      "url": "https://www.ontario.ca/page/ontario-dividend-tax-credit"
+    },
+    {
+      "name": "Ontario Political Contribution Tax Credit",
+      "agency": "Ministry of Finance",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit for contributions to registered Ontario political parties, candidates and similar recipients.",
+      "url": "https://www.ontario.ca/page/political-contribution-tax-credit-individuals"
+    },
+    {
+      "name": "Ontario Focused Flow-Through Share Tax Credit",
+      "agency": "Ministry of Finance",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Refundable credit for people who invest in flow-through shares that fund mineral exploration in Ontario.",
+      "url": "https://www.ontario.ca/page/ontario-focused-flow-through-share-tax-credit"
+    },
+    {
+      "name": "Community Food Program Donation Tax Credit for Farmers",
+      "agency": "Ministry of Finance",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Non-refundable credit of 25% of the value of farm products donated to community food programs.",
+      "url": "https://www.ontario.ca/page/community-food-program-donation-tax-credit-farmers"
+    },
+    {
+      "name": "Ontario Opportunities Fund",
+      "agency": "Ministry of Finance",
+      "type": "other",
+      "status": "active",
+      "oneLine": "Lets a taxpayer donate some or all of a refund to reduce the province's debt; the gift can be claimed as a donation.",
+      "url": "https://www.ontario.ca/page/ontario-opportunities-fund"
+    },
+    {
+      "name": "Ontario taxpayer rebate",
+      "agency": "Ministry of Finance",
+      "type": "payment",
+      "status": "ended",
+      "oneLine": "One-time $200 payment sent in 2025.",
+      "url": "https://www.ontario.ca/page/ontario-taxpayer-rebate"
+    },
+    {
+      "name": "Seniors' Home Safety Tax Credit",
+      "agency": "Ministry of Finance",
+      "type": "credit",
+      "status": "ended",
+      "oneLine": "Temporary refundable credit for safety renovations, claimed for the 2021 and 2022 tax years.",
+      "url": "https://www.ontario.ca/page/seniors-home-safety-tax-credit"
+    },
+    {
+      "name": "Land transfer tax refund for first-time homebuyers",
+      "agency": "Ministry of Finance",
+      "type": "refund",
+      "status": "active",
+      "oneLine": "Refund of up to $4,000 of Ontario land transfer tax for eligible first-time buyers.",
+      "url": "https://www.ontario.ca/document/land-transfer-tax/land-transfer-tax-refunds-first-time-homebuyers"
+    },
+    {
+      "name": "Land transfer tax refunds (overpaid or paid in error)",
+      "agency": "Ministry of Finance",
+      "type": "refund",
+      "status": "active",
+      "oneLine": "Refund process for land transfer tax or non-resident speculation tax that was overpaid.",
+      "url": "https://www.ontario.ca/document/land-transfer-tax/refunds-land-transfer-tax-including-non-resident-speculation-tax-and"
+    },
+    {
+      "name": "Non-Resident Speculation Tax rebates and refunds",
+      "agency": "Ministry of Finance",
+      "type": "refund",
+      "status": "active",
+      "oneLine": "Returns the non-resident speculation tax in set cases, such as a buyer who later becomes a permanent resident.",
+      "url": "https://www.ontario.ca/document/non-resident-speculation-tax/non-resident-speculation-tax-rebates-and-refunds"
+    },
+    {
+      "name": "Land transfer tax exemption: transfers between spouses",
+      "agency": "Ministry of Finance",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "Certain transfers of land between spouses can be free of land transfer tax.",
+      "url": "https://www.ontario.ca/document/land-transfer-tax/transfers-land-between-spouses"
+    },
+    {
+      "name": "Land transfer tax exemption: life leases",
+      "agency": "Ministry of Finance",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "Certain life lease purchases can be exempt from land transfer tax.",
+      "url": "https://www.ontario.ca/document/land-transfer-tax/life-lease-exemptions"
+    },
+    {
+      "name": "Land transfer tax exemption: family farm transfers",
+      "agency": "Ministry of Finance",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "Certain transfers of farmed land within a family can be exempt from land transfer tax.",
+      "url": "https://www.ontario.ca/document/land-transfer-tax/exemption-certain-transfers-farmed-land"
+    },
+    {
+      "name": "Land transfer tax exemption: farmed land passed on by an estate",
+      "agency": "Ministry of Finance",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "Certain transfers of farmed land from an estate to an individual can be exempt from land transfer tax.",
+      "url": "https://www.ontario.ca/document/land-transfer-tax/transfers-personal-representative-estate-individual"
+    },
+    {
+      "name": "Retail sales tax exemption on family gifts of used vehicles",
+      "agency": "Ministry of Finance",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "No retail sales tax when an eligible family member gives a used vehicle, with a sworn statement.",
+      "url": "https://www.ontario.ca/page/transfer-ownership-vehicle-family-member"
+    },
+    {
+      "name": "Ontario HST point-of-sale rebates",
+      "agency": "Ministry of Finance",
+      "type": "rebate",
+      "status": "active",
+      "oneLine": "The 8% Ontario part of HST is taken off at the till on items such as books, children's clothing, car seats and diapers.",
+      "url": "https://www.ontario.ca/document/harmonized-sales-tax-hst/hst-ontario-point-sale-rebates"
+    },
+    {
+      "name": "Ontario First Nations HST rebate",
+      "agency": "Ministry of Finance",
+      "type": "rebate",
+      "status": "active",
+      "oneLine": "Rebate of the 8% Ontario part of HST on qualifying off-reserve purchases by eligible First Nations people.",
+      "url": "https://www.ontario.ca/document/harmonized-sales-tax-hst/hst-ontario-first-nations-rebate"
+    },
+    {
+      "name": "Tax-exempt gasoline for First Nations",
+      "agency": "Ministry of Finance",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "First Nations individuals can buy gasoline on reserve without Ontario gasoline tax.",
+      "url": "https://www.ontario.ca/document/gasoline-tax/first-nations-purchases-tax-exempt-gas"
+    },
+    {
+      "name": "Gasoline tax refunds",
+      "agency": "Ministry of Finance",
+      "type": "refund",
+      "status": "active",
+      "oneLine": "Refund or rebate of Ontario gasoline tax for eligible uses or tax paid in error; claim within four years.",
+      "url": "https://www.ontario.ca/document/gasoline-tax/ontario-gasoline-tax-refund-program"
+    },
+    {
+      "name": "Provincial Land Tax deferral for low-income seniors and people with disabilities",
+      "agency": "Ministry of Finance",
+      "type": "deferral",
+      "status": "active",
+      "oneLine": "Defers part of a provincial land tax increase for eligible owners in unincorporated Northern areas.",
+      "url": "https://www.ontario.ca/document/provincial-land-tax/provincial-land-tax-deferral-program-low-income-seniors-and-low-income"
+    },
+    {
+      "name": "Ontario New Home Affordability Payment",
+      "agency": "Ministry of Finance",
+      "type": "payment",
+      "status": "upcoming",
+      "oneLine": "Top-up of up to $50,000 on eligible new or substantially renovated homes; no separate application, payments expected to begin in early 2027.",
+      "url": "https://www.ontario.ca/page/ontario-new-home-affordability-payment"
+    },
+    {
+      "name": "Ontario Enhanced New Housing Rebate",
+      "agency": "Ministry of Finance",
+      "type": "rebate",
+      "status": "active",
+      "oneLine": "Temporary HST rebate of up to $80,000 on new or substantially renovated homes, run by the CRA.",
+      "url": "https://www.ontario.ca/page/ontario-new-home-affordability-payment"
+    },
+    {
+      "name": "Ontario Enhanced New Residential Rental Property Rebate",
+      "agency": "Ministry of Finance",
+      "type": "rebate",
+      "status": "active",
+      "oneLine": "Temporary HST rebate of up to $80,000 on new rental homes, run by the CRA.",
+      "url": "https://www.ontario.ca/page/ontario-new-home-affordability-payment"
+    },
+    {
+      "name": "Ontario First-Time Home Buyers' HST rebate",
+      "agency": "Ministry of Finance",
+      "type": "rebate",
+      "status": "active",
+      "oneLine": "Rebate of the Ontario part of HST for eligible first-time buyers of new homes valued up to $1 million.",
+      "url": "https://budget.ontario.ca/2026/fallstatement/chapter-1b-costs.html"
+    },
+    {
+      "name": "Ontario New Housing Rebate and New Residential Rental Property Rebate (existing)",
+      "agency": "Ministry of Finance",
+      "type": "rebate",
+      "status": "active",
+      "oneLine": "Existing rebate of up to $24,000 of the Ontario part of HST; to be eliminated for new agreements from April 1, 2027.",
+      "url": "https://budget.ontario.ca/2026/fallstatement/annex.html"
+    },
+    {
+      "name": "Estate Administration Tax: no tax on estates of $50,000 or less",
+      "agency": "Ministry of Finance",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "No tax is owed on an estate valued at $50,000 or less, though an information return is still required.",
+      "url": "https://www.ontario.ca/page/estate-administration-tax"
+    },
+    {
+      "name": "Tax exemption for homes adapted for seniors or people with disabilities (MPAC)",
+      "agency": "Ministry of Finance",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "Property assessment exemption for changes or additions that let a senior or person with a disability live at home.",
+      "url": "https://www.mpac.ca/en/MakingChangesUpdates/ExemptionSeniorsandPersonsDisability",
+      "namedOn": "https://www.ontario.ca/page/seniors-home-and-housing"
+    },
+    {
+      "name": "Ontario Child Benefit",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Tax-free monthly payment of up to $1,760 a year per child for low- to moderate-income families.",
+      "url": "https://www.ontario.ca/page/ontario-child-benefit"
+    },
+    {
+      "name": "Ontario Works",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Money for basic needs and shelter, plus job help, for people in financial need.",
+      "url": "https://www.ontario.ca/page/ontario-works"
+    },
+    {
+      "name": "Ontario Works health-related benefits",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Help with drugs, dental, vision and other health costs for people on Ontario Works.",
+      "url": "https://www.ontario.ca/page/ontario-works-health-related-benefits"
+    },
+    {
+      "name": "Ontario Disability Support Program income support",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Monthly income support for people with disabilities in financial need.",
+      "url": "https://www.ontario.ca/page/income-support-odsp"
+    },
+    {
+      "name": "ODSP health and disability benefits",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Drug, dental, vision, hearing aid, mobility and other health benefits for ODSP recipients.",
+      "url": "https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits"
+    },
+    {
+      "name": "ODSP Special Diet Allowance",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Extra monthly money for a diet needed because of a medical condition.",
+      "url": "https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits"
+    },
+    {
+      "name": "ODSP Mandatory Special Necessities",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Covers diabetic supplies, surgical supplies, incontinence supplies and travel to medical appointments.",
+      "url": "https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits"
+    },
+    {
+      "name": "ODSP Pregnancy and Breastfeeding Nutritional Allowance",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Extra monthly money for ODSP recipients who are pregnant or breastfeeding.",
+      "url": "https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits"
+    },
+    {
+      "name": "ODSP Guide Dog Benefit",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Monthly help with the cost of caring for a guide dog.",
+      "url": "https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits"
+    },
+    {
+      "name": "ODSP Extended Health Benefit and Transitional Health Benefit",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Keeps health coverage for some people who leave ODSP with high health costs or because of work.",
+      "url": "https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits"
+    },
+    {
+      "name": "ODSP employment supports and work benefits",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Help to find and keep work, and work-related benefits, for people on ODSP.",
+      "url": "https://www.ontario.ca/page/working-and-earning-ontario-disability-support-program"
+    },
+    {
+      "name": "Transition Child Benefit",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Monthly help for social assistance families who are not getting the full child benefits.",
+      "url": "https://www.ontario.ca/page/transition-child-benefit"
+    },
+    {
+      "name": "Emergency Assistance",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Short-term money for people in a crisis who do not have enough for food and housing.",
+      "url": "https://www.ontario.ca/page/apply-emergency-assistance"
+    },
+    {
+      "name": "Temporary Care Assistance",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Help for an adult who is temporarily caring for a child in financial need.",
+      "url": "https://www.ontario.ca/page/social-assistance"
+    },
+    {
+      "name": "Assistance for Children with Severe Disabilities",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Monthly help with extra costs for low- to moderate-income parents of a child with a severe disability.",
+      "url": "https://www.ontario.ca/page/assistance-children-severe-disabilities-program"
+    },
+    {
+      "name": "Special Services at Home",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Funding for special services and respite for families of a child with a developmental or physical disability.",
+      "url": "https://www.ontario.ca/page/special-services-home"
+    },
+    {
+      "name": "Passport Program",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Funding for community activities, support workers and caregiver respite for adults with a developmental disability.",
+      "url": "https://www.ontario.ca/page/passport-program-adults-developmental-disability"
+    },
+    {
+      "name": "Services for adults with developmental disabilities (Developmental Services Ontario)",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "One access point for housing, day programs, respite and other adult developmental services.",
+      "url": "https://www.ontario.ca/page/programs-and-services-adults-developmental-disabilities-ontario"
+    },
+    {
+      "name": "Ontario Autism Program",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Services and funding for children and youth under 18 with an autism diagnosis.",
+      "url": "https://www.ontario.ca/page/ontario-autism-program"
+    },
+    {
+      "name": "Ontario Autism Program core clinical services",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Needs-based funding for clinical services for children and youth in the Ontario Autism Program.",
+      "url": "https://www.ontario.ca/page/ontario-autism-program-core-clinical-services"
+    },
+    {
+      "name": "Ontario Autism Program interim one-time funding",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "payment",
+      "status": "active",
+      "oneLine": "One-time $5,500 or $22,000 for invited families who registered by March 31, 2021; closed to later registrants.",
+      "url": "https://www.ontario.ca/page/ontario-autism-program-interim-one-time-funding"
+    },
+    {
+      "name": "Interpreting and intervenor services for people who are Deaf or deafblind",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Government-funded interpreting and intervenor services.",
+      "url": "https://www.ontario.ca/page/services-people-who-are-deaf-or-deafblind"
+    },
+    {
+      "name": "Family support and respite for children with special needs",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Respite and family support for parents of children with special needs.",
+      "url": "https://www.ontario.ca/page/family-support-and-respite-children-and-youth-special-needs"
+    },
+    {
+      "name": "Children's rehabilitation services",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Physiotherapy, occupational therapy and speech-language therapy for children with special needs.",
+      "url": "https://www.ontario.ca/page/childrens-rehabilitation-services"
+    },
+    {
+      "name": "Fetal Alcohol Spectrum Disorder programs",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Support for people with fetal alcohol spectrum disorder and their caregivers.",
+      "url": "https://www.ontario.ca/page/fetal-alcohol-spectrum-disorder-fasd-programs-and-services"
+    },
+    {
+      "name": "Preschool Speech and Language Program",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free speech and language help for young children before they start school.",
+      "url": "https://www.ontario.ca/page/preschool-speech-and-language-program"
+    },
+    {
+      "name": "Infant Hearing Program",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free newborn hearing screening, and services for children with permanent hearing loss.",
+      "url": "https://www.ontario.ca/page/infant-hearing-program"
+    },
+    {
+      "name": "Blind-Low Vision Early Intervention Program",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free support for young children who are blind or have low vision, and their families.",
+      "url": "https://www.ontario.ca/page/blind-low-vision-early-intervention-program"
+    },
+    {
+      "name": "Infant and Child Development Program",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Support for young children who have, or are at risk of, a developmental delay.",
+      "url": "https://www.ontario.ca/page/infant-child-development-program"
+    },
+    {
+      "name": "Healthy Babies Healthy Children",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free screening and home visits for pregnant people and families with young children.",
+      "url": "https://www.ontario.ca/page/healthy-babies-healthy-children-program"
+    },
+    {
+      "name": "Young parent services",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Prenatal, parenting and residential support for young parents.",
+      "url": "https://www.ontario.ca/page/young-parent-services"
+    },
+    {
+      "name": "Adoption subsidies and supports",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Monthly subsidies and free supports for eligible families who adopt children from extended society care.",
+      "url": "https://www.ontario.ca/page/adoption-services-and-supports"
+    },
+    {
+      "name": "Ready, Set, Go Program",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Monthly money and life-skills support for youth aged 18 to 22 leaving the child welfare system.",
+      "url": "https://www.ontario.ca/page/support-youth-child-welfare-system"
+    },
+    {
+      "name": "Living and Learning Grant",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Up to $2,000 a semester for living costs for eligible former youth in care who are studying full time.",
+      "url": "https://www.ontario.ca/page/support-youth-child-welfare-system"
+    },
+    {
+      "name": "Aftercare Benefits Initiative",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Health, dental and counselling benefits for eligible youth who have left care.",
+      "url": "https://www.ontario.ca/page/support-youth-child-welfare-system"
+    },
+    {
+      "name": "Funding for kinship and customary caregivers",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Money for relatives and community members who care for children who need protection.",
+      "url": "https://www.ontario.ca/page/funding-caregivers-children-need-protection"
+    },
+    {
+      "name": "Foster parenting support",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Foster parents get an allowance, training and support to care for a child.",
+      "url": "https://www.ontario.ca/page/become-foster-parent"
+    },
+    {
+      "name": "Soldiers' Aid Commission",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Up to $3,000 in 12 months for eligible Ontario veterans and their families in financial need.",
+      "url": "https://www.ontario.ca/page/soldiers-aid-commission"
+    },
+    {
+      "name": "Student Nutrition Program",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free breakfasts, snacks and meals for children and youth in schools and community places.",
+      "url": "https://www.ontario.ca/page/student-nutrition-program"
+    },
+    {
+      "name": "Community programs for at-risk children and youth",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Community programs for children, youth and families facing barriers.",
+      "url": "https://www.ontario.ca/page/community-programs-risk-and-high-risk-children-and-youth"
+    },
+    {
+      "name": "Black Youth Action Plan programs",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Mentoring, skills, justice and family programs for Black children, youth and families.",
+      "url": "https://www.ontario.ca/page/black-youth-action-plan"
+    },
+    {
+      "name": "Student and Family Advocates Initiative",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Advocates who help Black students and families with school issues.",
+      "url": "https://www.ontario.ca/page/student-and-family-advocates-initiative"
+    },
+    {
+      "name": "Indigenous children and youth programs",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Culture-based programs for Indigenous children, youth and families.",
+      "url": "https://www.ontario.ca/page/indigenous-children-and-youth-programs"
+    },
+    {
+      "name": "Indigenous Healing and Wellness Strategy",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Healing, health and anti-violence services for Indigenous people and families.",
+      "url": "https://www.ontario.ca/page/indigenous-healing-and-wellness-strategy"
+    },
+    {
+      "name": "Investing in Women's Futures",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free employment, safety and support services for women.",
+      "url": "https://www.ontario.ca/page/investing-womens-futures-iwf"
+    },
+    {
+      "name": "Women's Economic Security Program",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free training to help low-income women get jobs or start a business.",
+      "url": "https://www.ontario.ca/page/womens-economic-security-program-wesp"
+    },
+    {
+      "name": "Family Responsibility Office",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Collects and pays out child and spousal support.",
+      "url": "https://www.ontario.ca/page/child-and-spousal-support"
+    },
+    {
+      "name": "Online Child Support Service",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "unclear",
+      "oneLine": "Sets up or updates child support without court; the page still carries an offline alert dating from 2022.",
+      "url": "https://www.ontario.ca/page/set-up-or-update-child-support-online"
+    },
+    {
+      "name": "Supports for survivors of violence",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Shelters, counselling and crisis lines for people who have faced violence.",
+      "url": "https://www.ontario.ca/page/connect-supports-survivors-violence"
+    },
+    {
+      "name": "Anti-human trafficking services",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free help and support for people who have been trafficked or are at risk.",
+      "url": "https://www.ontario.ca/page/anti-human-trafficking-services-and-supports"
+    },
+    {
+      "name": "Protection services for 16- and 17-year-olds",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Housing, money and other support through a voluntary agreement for youth who need protection.",
+      "url": "https://www.ontario.ca/page/protection-services-16-and-17-year-olds"
+    },
+    {
+      "name": "Child and Parent Resource Institute",
+      "agency": "Ministry of Children, Community and Social Services",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Specialized assessment and treatment for children and youth with complex special needs.",
+      "url": "https://www.ontario.ca/page/child-and-parent-resource-institute-cpri"
+    },
+    {
+      "name": "Home and Vehicle Modification Program",
+      "agency": "Ministry of Children, Community and Social Services (administered by Disability Can)",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Funding for basic home or vehicle changes for people with a disability that limits mobility.",
+      "url": "https://www.ontario.ca/page/home-and-vehicle-modification-program"
+    },
+    {
+      "name": "Ontario Health Insurance Plan (OHIP)",
+      "agency": "Ministry of Health",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Public coverage for medically needed doctor visits, hospital care and other listed services.",
+      "url": "https://www.ontario.ca/page/what-ohip-covers"
+    },
+    {
+      "name": "OHIP coverage for eye care",
+      "agency": "Ministry of Health",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Covers set eye exams, such as for children, seniors and people with certain conditions.",
+      "url": "https://www.ontario.ca/page/what-ohip-covers"
+    },
+    {
+      "name": "OHIP coverage in other provinces",
+      "agency": "Ministry of Health",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Covers many insured health services received elsewhere in Canada.",
+      "url": "https://www.ontario.ca/page/ohip-coverage-outside-ontario"
+    },
+    {
+      "name": "OHIP coverage outside Canada",
+      "agency": "Ministry of Health",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Pays set amounts for emergency care abroad, and for some care approved ahead of time.",
+      "url": "https://www.ontario.ca/page/ohip-coverage-while-outside-canada"
+    },
+    {
+      "name": "Ontario Drug Benefit",
+      "agency": "Ministry of Health",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Covers most of the cost of listed prescription drugs for seniors, social assistance recipients and other groups.",
+      "url": "https://www.ontario.ca/page/get-coverage-prescription-drugs"
+    },
+    {
+      "name": "Seniors Co-Payment Program",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Removes the drug deductible and lowers prescription co-payments for low-income seniors.",
+      "url": "https://www.ontario.ca/page/seniors-ontario-drug-benefit-deductible-and-prescription-co-payment"
+    },
+    {
+      "name": "Trillium Drug Program",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps people whose prescription drug costs are high compared with household income.",
+      "url": "https://www.ontario.ca/page/get-help-high-prescription-drug-costs"
+    },
+    {
+      "name": "OHIP+: free prescriptions for children and youth",
+      "agency": "Ministry of Health",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Free listed drugs for people aged 24 or under who have no private drug plan.",
+      "url": "https://www.ontario.ca/page/learn-about-ohip-plus"
+    },
+    {
+      "name": "Exceptional Access Program",
+      "agency": "Ministry of Health",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Covers drugs that are not on the regular list when set conditions are met.",
+      "url": "https://www.ontario.ca/page/applying-exceptional-access-program"
+    },
+    {
+      "name": "New Drug Funding Program for cancer care",
+      "agency": "Ministry of Health",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Covers certain injectable cancer drugs given in hospitals and cancer centres.",
+      "url": "https://www.ontario.ca/page/new-drug-funding-program-cancer-care"
+    },
+    {
+      "name": "Special Drugs Program",
+      "agency": "Ministry of Health",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Covers the full cost of certain outpatient drugs for specific conditions.",
+      "url": "https://www.ontario.ca/page/special-drugs-program"
+    },
+    {
+      "name": "Inherited Metabolic Diseases Program",
+      "agency": "Ministry of Health",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Covers the full cost of certain drugs, supplements and special foods for listed metabolic disorders.",
+      "url": "https://www.ontario.ca/page/inherited-metabolic-diseases-program"
+    },
+    {
+      "name": "Visudyne Program",
+      "agency": "Ministry of Health",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Covers a drug used for certain eye conditions.",
+      "url": "https://www.ontario.ca/page/get-full-coverage-certain-drugs"
+    },
+    {
+      "name": "Healthy Smiles Ontario",
+      "agency": "Ministry of Health",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Free dental care for eligible children and youth 17 and under from low-income households.",
+      "url": "https://www.ontario.ca/page/get-dental-care"
+    },
+    {
+      "name": "Ontario Seniors Dental Care Program",
+      "agency": "Ministry of Health",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Free routine dental care for low-income seniors 65 and older without other dental coverage.",
+      "url": "https://www.ontario.ca/page/dental-care-seniors"
+    },
+    {
+      "name": "Cleft Lip and Palate and Craniofacial Dental Program",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Help with the cost of specialized dental treatment for children and young adults with a cleft or craniofacial difference.",
+      "url": "https://www.ontario.ca/page/ontario-cleft-lip-and-palate-and-craniofacial-dental-program"
+    },
+    {
+      "name": "Oral and Maxillofacial Rehabilitation Program",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Funding for implants that hold a specialized prosthetic device when no other treatment works.",
+      "url": "https://www.ontario.ca/page/oral-and-maxillofacial-rehabilitation-program"
+    },
+    {
+      "name": "Assistive Devices Program",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps pay for equipment and supplies for people with long-term physical disabilities.",
+      "url": "https://www.ontario.ca/page/assistive-devices-program"
+    },
+    {
+      "name": "Assistive Devices Program: mobility aids",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps pay for wheelchairs, walkers and other mobility aids.",
+      "url": "https://www.ontario.ca/page/mobility-aids"
+    },
+    {
+      "name": "Assistive Devices Program: hearing devices",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps pay for hearing aids and other hearing devices.",
+      "url": "https://www.ontario.ca/page/hearing-devices"
+    },
+    {
+      "name": "Assistive Devices Program: visual aids",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps pay for aids for people with low vision or blindness.",
+      "url": "https://www.ontario.ca/page/visual-aids"
+    },
+    {
+      "name": "Assistive Devices Program: communication aids",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps pay for devices that help people speak or write.",
+      "url": "https://www.ontario.ca/page/communication-aids"
+    },
+    {
+      "name": "Assistive Devices Program: diabetes equipment and supplies",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps pay for insulin pumps, glucose monitors and related supplies.",
+      "url": "https://www.ontario.ca/page/get-support-for-diabetes-equipment-and-supplies"
+    },
+    {
+      "name": "Assistive Devices Program: home oxygen therapy",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps pay for oxygen equipment and supplies at home.",
+      "url": "https://www.ontario.ca/page/home-oxygen-therapy"
+    },
+    {
+      "name": "Assistive Devices Program: respiratory equipment",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps pay for breathing equipment and supplies such as CPAP machines.",
+      "url": "https://www.ontario.ca/page/respiratory-equipment-and-supplies"
+    },
+    {
+      "name": "Assistive Devices Program: ventilator equipment",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Provides ventilators and related supplies for people who need them at home.",
+      "url": "https://www.ontario.ca/page/ventilator-equipment-and-supplies"
+    },
+    {
+      "name": "Assistive Devices Program: enteral feeding and ostomy",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps pay for feeding pumps and ostomy supplies.",
+      "url": "https://www.ontario.ca/page/enteral-feeding-and-ostomy"
+    },
+    {
+      "name": "Assistive Devices Program: breast prostheses and artificial limbs",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps pay for breast prostheses and artificial limbs.",
+      "url": "https://www.ontario.ca/page/breast-prostheses-and-artificial-limbs"
+    },
+    {
+      "name": "Assistive Devices Program: artificial eyes and facial prosthetics",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps pay for artificial eyes and facial prosthetics.",
+      "url": "https://www.ontario.ca/page/artificial-eyes-and-facial-prosthetics"
+    },
+    {
+      "name": "Assistive Devices Program: garments, pumps and braces",
+      "agency": "Ministry of Health",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps pay for compression garments, lymphedema pumps and orthotic braces.",
+      "url": "https://www.ontario.ca/page/garments-pumps-and-braces"
+    },
+    {
+      "name": "Northern Health Travel Grant",
+      "agency": "Ministry of Health",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Helps Northern residents with travel and lodging for specialist care or procedures far from home.",
+      "url": "https://www.ontario.ca/page/northern-health-travel-grant-program"
+    },
+    {
+      "name": "Publicly funded physiotherapy",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free physiotherapy at government-funded clinics for eligible people.",
+      "url": "https://www.ontario.ca/page/get-physiotherapy"
+    },
+    {
+      "name": "Ontario Fertility Program",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Funds set fertility treatments at participating clinics, including one IVF cycle for eligible patients.",
+      "url": "https://www.ontario.ca/page/get-fertility-treatments"
+    },
+    {
+      "name": "Publicly funded cataract surgery",
+      "agency": "Ministry of Health",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "OHIP covers cataract surgery with a standard lens at no cost.",
+      "url": "https://www.ontario.ca/page/cataract-surgery-coverage"
+    },
+    {
+      "name": "Chronic care hospital co-payment reduction",
+      "agency": "Ministry of Health",
+      "type": "reduction",
+      "status": "active",
+      "oneLine": "Lower or no co-payment for low-income long-stay hospital patients and those with dependants.",
+      "url": "https://www.ontario.ca/page/hospital-chronic-care-co-payment"
+    },
+    {
+      "name": "MedsCheck",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free medication review with a pharmacist for eligible people.",
+      "url": "https://www.ontario.ca/page/take-your-medication-safely"
+    },
+    {
+      "name": "Pharmacist care for minor ailments",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Pharmacists can prescribe treatment for some of the most common ailments.",
+      "url": "https://www.ontario.ca/page/pharmacies"
+    },
+    {
+      "name": "Quit-smoking support",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Help lines, counselling and cost-free nicotine replacement.",
+      "url": "https://www.ontario.ca/page/support-quit-smoking"
+    },
+    {
+      "name": "Publicly funded vaccines",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free routine vaccines for children and adults on Ontario's schedule.",
+      "url": "https://www.ontario.ca/page/vaccines"
+    },
+    {
+      "name": "Universal Influenza Immunization Program",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free flu shot each year for people 6 months and older who live, work or go to school in Ontario.",
+      "url": "https://www.ontario.ca/page/universal-influenza-immunization-program"
+    },
+    {
+      "name": "RSV prevention programs",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free RSV immunization for eligible infants, high-risk children, pregnant people and older adults.",
+      "url": "https://www.ontario.ca/page/respiratory-syncytial-virus-rsv-prevention-programs"
+    },
+    {
+      "name": "Free exercise and falls prevention classes",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free classes to help seniors stay active and avoid falls.",
+      "url": "https://www.ontario.ca/page/exercise-and-falls-prevention-programs"
+    },
+    {
+      "name": "Home and community care",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Government-funded nursing, personal support, therapy and other care at home, arranged by Ontario Health atHome.",
+      "url": "https://www.ontario.ca/page/home-community-care"
+    },
+    {
+      "name": "Community support services",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Meals, day programs and other help so people can stay at home; most have a fee.",
+      "url": "https://www.ontario.ca/page/community-support-services"
+    },
+    {
+      "name": "Respite care",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Short-term care so family caregivers can take a break.",
+      "url": "https://www.ontario.ca/page/respite-care"
+    },
+    {
+      "name": "Diabetes Education Program",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free diabetes education and support from nurses and dietitians for adults.",
+      "url": "https://www.ontario.ca/page/diabetes-education-program"
+    },
+    {
+      "name": "Health Care Connect",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free service that connects people with a family doctor, nurse practitioner or primary care team.",
+      "url": "https://www.ontario.ca/page/health-care-connect-find-family-doctor-or-nurse-practitioner"
+    },
+    {
+      "name": "Nurse practitioner-led clinics",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Primary care from a nurse practitioner for people who need a provider.",
+      "url": "https://www.ontario.ca/page/nurse-practitioner-led-clinics"
+    },
+    {
+      "name": "Enhanced 18-month well-baby visit",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Longer OHIP-covered check-up of a child's development at 18 months.",
+      "url": "https://www.ontario.ca/page/enhanced-18-month-well-baby-visit"
+    },
+    {
+      "name": "Mental health and addictions support for adults",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free help lines, therapy and referrals, including BounceBack, ConnexOntario and structured psychotherapy.",
+      "url": "https://www.ontario.ca/page/find-mental-health-support"
+    },
+    {
+      "name": "Mental health services for children and youth",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free counselling and treatment for people under 18.",
+      "url": "https://www.ontario.ca/page/mental-health-services-children-and-youth"
+    },
+    {
+      "name": "Youth Wellness Hubs",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free walk-in health, mental health and social support for youth.",
+      "url": "https://www.ontario.ca/page/youth-ontario"
+    },
+    {
+      "name": "Free naloxone kits",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free kits that can temporarily reverse an opioid overdose.",
+      "url": "https://www.ontario.ca/page/where-get-free-naloxone-kit"
+    },
+    {
+      "name": "Colon cancer screening",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free screening, including an at-home test, now open to eligible people from age 45.",
+      "url": "https://www.ontario.ca/page/colon-cancer-testing-and-prevention"
+    },
+    {
+      "name": "Breast cancer screening",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "OHIP-covered mammograms from age 40 without a referral.",
+      "url": "https://www.ontario.ca/page/breast-cancer-testing-and-prevention"
+    },
+    {
+      "name": "Prenatal and early years support for Indigenous families",
+      "agency": "Ministry of Health",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Culture-based support for Indigenous women, children and families in the early years.",
+      "url": "https://www.ontario.ca/page/prenatal-postnatal-and-early-years-support-indigenous-women-children-and-families"
+    },
+    {
+      "name": "Resident Loan Interest Relief Program",
+      "agency": "Ministry of Health",
+      "type": "loan relief",
+      "status": "active",
+      "oneLine": "No payments on government student loans during medical residency, in return for five years of practice in Ontario.",
+      "url": "https://www.ontario.ca/page/resident-loan-interest-relief-program"
+    },
+    {
+      "name": "Tuition Support Program for Nurses",
+      "agency": "Ministry of Health",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Tuition reimbursement for new nursing graduates from rural and remote communities who work in an underserviced community.",
+      "url": "https://www.ontario.ca/document/northern-health-programs/guidelines-application-tuition-support-program-nurses"
+    },
+    {
+      "name": "Northern and rural recruitment and retention for health professionals",
+      "agency": "Ministry of Health",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Incentives for physicians and other health professionals who work in northern or rural communities.",
+      "url": "https://www.ontario.ca/document/northern-health-programs"
+    },
+    {
+      "name": "Hepatitis C Assistance Plan",
+      "agency": "Ministry of Health",
+      "type": "payment",
+      "status": "ended",
+      "oneLine": "Paid people infected with hepatitis C through blood in set periods; closed July 1, 2026.",
+      "url": "https://www.ontario.ca/page/ontario-hepatitis-c-assistance-plan"
+    },
+    {
+      "name": "Community Commitment Program for Nurses",
+      "agency": "Ontario Health",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "$25,000 for eligible nurses who commit to work two years for an eligible employer.",
+      "url": "https://ontariohealth.ca/system/hhr/community-commitment-nurses",
+      "namedOn": "https://www.ontario.ca/page/careers-long-term-care"
+    },
+    {
+      "name": "Personal support worker recruitment and relocation incentives",
+      "agency": "Ontario Health",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "$10,000 for a one-year work commitment, plus up to $10,000 for rural or northern work and up to $10,000 for relocation.",
+      "url": "https://ontariohealth.ca/system/hhr/funding-psw",
+      "namedOn": "https://www.ontario.ca/page/become-personal-support-worker"
+    },
+    {
+      "name": "Clinical Placement Stipend for personal support worker students",
+      "agency": "Ontario Health",
+      "type": "grant",
+      "status": "ended",
+      "oneLine": "Stipend portion of the PSW incentives; ended for placements starting after March 31, 2026.",
+      "url": "https://ontariohealth.ca/system/hhr/funding-psw",
+      "namedOn": "https://www.ontario.ca/page/become-personal-support-worker"
+    },
+    {
+      "name": "Long-Term Care Rate Reduction Program",
+      "agency": "Ministry of Long-Term Care",
+      "type": "reduction",
+      "status": "active",
+      "oneLine": "Lowers the basic accommodation fee for long-term care residents who cannot afford it.",
+      "url": "https://www.ontario.ca/page/paying-long-term-care"
+    },
+    {
+      "name": "Tuition-free personal support worker training",
+      "agency": "Ministry of Long-Term Care",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Covered student fees at school boards and free training at select Indigenous Institutes.",
+      "url": "https://www.ontario.ca/page/become-personal-support-worker"
+    },
+    {
+      "name": "BEGIN: Bridging Educational Grant in Nursing",
+      "agency": "Ministry of Long-Term Care (administered by WeRPN)",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Tuition grants for personal support workers and practical nurses who study to become nurses.",
+      "url": "https://begin.werpn.com/",
+      "namedOn": "https://www.ontario.ca/page/become-personal-support-worker"
+    },
+    {
+      "name": "Ontario Student Assistance Program (OSAP)",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "loan",
+      "status": "active",
+      "oneLine": "Loans and grants for college and university; from August 1, 2026 Ontario aid is weighted more to loans.",
+      "url": "https://www.ontario.ca/page/learn-about-osap"
+    },
+    {
+      "name": "OSAP at private postsecondary institutions",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "loan",
+      "status": "unclear",
+      "oneLine": "OSAP is paused at certain private institutions for 2025-26 and 2026-27.",
+      "url": "https://www.ontario.ca/page/osap-pause-private-postsecondary-institutions"
+    },
+    {
+      "name": "OSAP micro-credentials funding",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "loan",
+      "status": "active",
+      "oneLine": "OSAP funding for short job-related programs at approved schools.",
+      "url": "https://www.ontario.ca/page/micro-credentials-ontarios-postsecondary-schools"
+    },
+    {
+      "name": "OSAP for under-represented learners",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Added OSAP supports for groups such as Indigenous students, students with disabilities and former youth in care.",
+      "url": "https://www.ontario.ca/page/osap-for-under-represented-learners"
+    },
+    {
+      "name": "Repayment Assistance Plan for OSAP loans",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "loan relief",
+      "status": "active",
+      "oneLine": "Lowers or pauses student loan payments for people who have trouble repaying.",
+      "url": "https://www.ontario.ca/page/pay-back-osap"
+    },
+    {
+      "name": "Ontario Learn and Stay Grant",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Pays tuition, books and other direct costs for students in priority health programs who then work in the region.",
+      "url": "https://www.ontario.ca/page/ontario-learn-and-stay-grant"
+    },
+    {
+      "name": "Postsecondary application fee reimbursement",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "refund",
+      "status": "active",
+      "oneLine": "Pays back college and university application fees for students who were in extended society care.",
+      "url": "https://www.ontario.ca/page/ontario-postsecondary-application-fee-reimbursement-program"
+    },
+    {
+      "name": "Bursary for Students with Disabilities",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Help with disability-related education services and equipment for OSAP students.",
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109289"
+    },
+    {
+      "name": "Indigenous Student Bursary",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Bursary for Indigenous students in financial need at publicly assisted schools.",
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109272"
+    },
+    {
+      "name": "Ontario Graduate Scholarship",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "scholarship",
+      "status": "active",
+      "oneLine": "Merit award of $10,000 or $15,000 for graduate students.",
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_111288"
+    },
+    {
+      "name": "Queen Elizabeth II Graduate Scholarship in Science and Technology",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "scholarship",
+      "status": "active",
+      "oneLine": "Merit award of $10,000 or $15,000 for graduate students in science and technology.",
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_111287"
+    },
+    {
+      "name": "Bursary for Deaf and hard of hearing students studying out of country",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Help for Deaf or hard of hearing students who must study outside Canada.",
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109291"
+    },
+    {
+      "name": "First Nations Resource Development Scholarship",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "scholarship",
+      "status": "active",
+      "oneLine": "Covers direct education costs of First Nations students in programs linked to resource development.",
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_110873"
+    },
+    {
+      "name": "Severe Permanent Disability Benefit",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "loan relief",
+      "status": "active",
+      "oneLine": "Cancels student loans for people with a severe permanent disability.",
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_110911"
+    },
+    {
+      "name": "One-year OSAP grace period for entrepreneurs",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "loan relief",
+      "status": "active",
+      "oneLine": "Six extra months before OSAP payments start for graduates who start a business.",
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109293"
+    },
+    {
+      "name": "One-year OSAP grace period for not-for-profit employees",
+      "agency": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "type": "loan relief",
+      "status": "active",
+      "oneLine": "Six extra months before OSAP payments start for graduates working for a not-for-profit.",
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109295"
+    },
+    {
+      "name": "Child care fee subsidy",
+      "agency": "Ministry of Education",
+      "type": "subsidy",
+      "status": "active",
+      "oneLine": "Helps lower-income families with the cost of licensed child care; run by local service managers.",
+      "url": "https://www.ontario.ca/page/child-care-subsidies"
+    },
+    {
+      "name": "Reduced licensed child care fees (Canada-wide early learning and child care)",
+      "agency": "Ministry of Education",
+      "type": "reduction",
+      "status": "active",
+      "oneLine": "Lower fees at licensed child care that takes part in the Canada-wide system.",
+      "url": "https://www.ontario.ca/page/find-and-pay-child-care"
+    },
+    {
+      "name": "EarlyON Child and Family Centres",
+      "agency": "Ministry of Education",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free programs for children from birth to 6 and their families.",
+      "url": "https://www.ontario.ca/page/find-earlyon-child-and-family-centre"
+    },
+    {
+      "name": "Dual credit programs",
+      "agency": "Ministry of Education",
+      "type": "service",
+      "status": "active",
+      "oneLine": "High school students take college or apprenticeship courses that count toward both.",
+      "url": "https://www.ontario.ca/page/dual-credit-programs"
+    },
+    {
+      "name": "Programs that support a child's success at school",
+      "agency": "Ministry of Education",
+      "type": "service",
+      "status": "active",
+      "oneLine": "High school programs that help students build confidence, earn credits and graduate.",
+      "url": "https://www.ontario.ca/page/programs-that-support-your-childs-success"
+    },
+    {
+      "name": "Free high school credits for adults",
+      "agency": "Ministry of Education",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Lets adults finish a high school diploma through school boards or online.",
+      "url": "https://www.ontario.ca/page/adult-learning-ontario-high-school-diploma"
+    },
+    {
+      "name": "Education supports for students who are Deaf or hard of hearing",
+      "agency": "Ministry of Education",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free supports and specialized schools for Deaf or hard of hearing students.",
+      "url": "https://www.ontario.ca/page/education-supports-students-who-are-deaf-or-hard-hearing"
+    },
+    {
+      "name": "Education supports for students who are blind, have low vision or are deafblind",
+      "agency": "Ministry of Education",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free supports and specialized schooling for these students.",
+      "url": "https://www.ontario.ca/page/education-supports-students-who-are-blind-have-low-vision-or-are-deafblind"
+    },
+    {
+      "name": "Schools and supports for students with severe learning disabilities",
+      "agency": "Ministry of Education",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free specialized schools and supports.",
+      "url": "https://www.ontario.ca/page/schools-and-education-supports-students-who-have-severe-learning-disability"
+    },
+    {
+      "name": "Learning supports for preschoolers who are Deaf or hard of hearing",
+      "agency": "Ministry of Education",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free home visits and supports before school starts.",
+      "url": "https://www.ontario.ca/page/learning-supports-preschoolers-who-are-deaf-or-hard-hearing"
+    },
+    {
+      "name": "Learning supports for preschoolers who are blind or have low vision",
+      "agency": "Ministry of Education",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free supports before school starts.",
+      "url": "https://www.ontario.ca/page/learning-supports-preschoolers-who-are-blind-or-have-low-vision"
+    },
+    {
+      "name": "TVO Mathify",
+      "agency": "TVO",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free online math tutoring for Ontario students.",
+      "url": "https://www.tvomathify.com/",
+      "namedOn": "https://www.ontario.ca/page/ministry-education"
+    },
+    {
+      "name": "TVO Independent Learning Centre",
+      "agency": "TVO",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Online high school courses and Canadian Adult Education Credential testing; course fees may apply.",
+      "url": "https://www.ilc.org/",
+      "namedOn": "https://www.ontario.ca/page/adult-learning-ontario-high-school-diploma"
+    },
+    {
+      "name": "Better Jobs Ontario (formerly Second Career)",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Up to $28,000, or $35,000 for longer programs, for training and living costs for laid-off and low-income workers.",
+      "url": "https://www.ontario.ca/page/better-jobs-ontario"
+    },
+    {
+      "name": "Employment Ontario",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free help to find work, plan a career or get training.",
+      "url": "https://www.ontario.ca/page/employment-ontario"
+    },
+    {
+      "name": "POWER Centres for laid-off workers",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Temporary local centres that help workers after a mass layoff.",
+      "url": "https://www.ontario.ca/page/protect-ontario-workers-employment-response-centres-power-centres"
+    },
+    {
+      "name": "Ontario Job Creation Partnerships",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Work experience with income support for people who get or recently got Employment Insurance.",
+      "url": "https://www.ontario.ca/page/ontario-job-creation-partnerships"
+    },
+    {
+      "name": "Adult literacy and basic skills (Get SET)",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free reading, writing, math and digital skills training for adults.",
+      "url": "https://www.ontario.ca/page/adult-learning-literacy-program"
+    },
+    {
+      "name": "Free adult English and French classes",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free language classes for eligible newcomers and adults.",
+      "url": "https://www.ontario.ca/page/improve-your-english-and-french"
+    },
+    {
+      "name": "Canadian Adult Education Credential",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "service",
+      "status": "active",
+      "oneLine": "High school equivalency credential for adults, earned by passing tests.",
+      "url": "https://www.ontario.ca/page/adult-learning-canadian-adult-education-credential-caec"
+    },
+    {
+      "name": "Academic and Career Entrance (ACE)",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free upgrading courses for adults who want to enter college or an apprenticeship.",
+      "url": "https://www.ontario.ca/page/adult-learning-academic-career-entrance"
+    },
+    {
+      "name": "Ontario Bridge Training Program",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Training that helps skilled newcomers get licensed and work in their field.",
+      "url": "https://www.ontario.ca/page/adult-learning-ontario-bridge-training-program"
+    },
+    {
+      "name": "Ontario Bridging Participant Assistance Program",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Bursary of up to $5,000 for internationally trained people in an approved bridge training program.",
+      "url": "https://www.ontario.ca/page/ontario-bridging-participant-assistance-program"
+    },
+    {
+      "name": "Settlement services for newcomers",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free help with housing, work, school and other needs for newcomers.",
+      "url": "https://www.ontario.ca/page/getting-settled-ontario"
+    },
+    {
+      "name": "Pre-apprenticeship training",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free training that prepares people for an apprenticeship.",
+      "url": "https://www.ontario.ca/page/pre-apprenticeship-training"
+    },
+    {
+      "name": "Ontario Youth Apprenticeship Program",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "service",
+      "status": "active",
+      "oneLine": "High school students explore and start an apprenticeship while earning credits.",
+      "url": "https://www.ontario.ca/page/ontario-youth-apprenticeship-program"
+    },
+    {
+      "name": "Grant for tools for apprentices",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "$400 to $1,000 toward tools and equipment, depending on the trade.",
+      "url": "https://www.ontario.ca/page/financial-supports-apprentices-and-sponsors"
+    },
+    {
+      "name": "Apprentice Development Benefit",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Money for living costs during full-time in-class apprenticeship training.",
+      "url": "https://www.ontario.ca/page/financial-supports-apprentices-and-sponsors"
+    },
+    {
+      "name": "Apprenticeship Completion Bonus",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "$2,000 bonus for finishing an apprenticeship in a trade that is not Red Seal.",
+      "url": "https://www.ontario.ca/page/financial-supports-apprentices-and-sponsors"
+    },
+    {
+      "name": "Supports for apprentices with disabilities",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Help with disability-related costs of apprenticeship training.",
+      "url": "https://www.ontario.ca/page/financial-supports-apprentices-and-sponsors"
+    },
+    {
+      "name": "Youth jobs and paid experience (summer jobs, Ontario Public Service)",
+      "agency": "Ministry of Labour, Immigration, Training and Skills Development",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Paid summer jobs for students with the province and its partners.",
+      "url": "https://www.ontario.ca/page/summer-jobs-students"
+    },
+    {
+      "name": "Free help with workplace insurance claims",
+      "agency": "Office of the Worker Adviser",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free advice and representation for injured workers who are not in a union.",
+      "url": "https://www.owa.gov.on.ca/en/welcome/"
+    },
+    {
+      "name": "WSIB loss of earnings benefit",
+      "agency": "Workplace Safety and Insurance Board",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Pays 85% of lost take-home pay after a work injury or illness.",
+      "url": "https://www.wsib.ca/en/loss-earnings-benefit",
+      "namedOn": "https://www.ontario.ca/page/ministry-labour-immigration-training-skills-development"
+    },
+    {
+      "name": "WSIB non-economic loss benefit",
+      "agency": "Workplace Safety and Insurance Board",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Payment for a permanent impairment from a work injury or illness.",
+      "url": "https://www.wsib.ca/en/businesses/claims/wsib-benefits",
+      "namedOn": "https://www.ontario.ca/page/ministry-labour-immigration-training-skills-development"
+    },
+    {
+      "name": "WSIB health care benefits",
+      "agency": "Workplace Safety and Insurance Board",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Pays for health care needed because of a work injury or illness.",
+      "url": "https://www.wsib.ca/en/businesses/claims/wsib-benefits",
+      "namedOn": "https://www.ontario.ca/page/ministry-labour-immigration-training-skills-development"
+    },
+    {
+      "name": "WSIB loss of retirement income benefit",
+      "agency": "Workplace Safety and Insurance Board",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Sets money aside for retirement for workers on long-term loss of earnings benefits.",
+      "url": "https://www.wsib.ca/en/businesses/claims/wsib-benefits",
+      "namedOn": "https://www.ontario.ca/page/ministry-labour-immigration-training-skills-development"
+    },
+    {
+      "name": "WSIB survivor benefits",
+      "agency": "Workplace Safety and Insurance Board",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Payments and support for the family of a worker who dies because of work.",
+      "url": "https://www.wsib.ca/en/businesses/claims/wsib-benefits",
+      "namedOn": "https://www.ontario.ca/page/ministry-labour-immigration-training-skills-development"
+    },
+    {
+      "name": "WSIB serious injury program",
+      "agency": "Workplace Safety and Insurance Board",
+      "type": "insurance",
+      "status": "active",
+      "oneLine": "Specialized services for severely injured workers.",
+      "url": "https://www.wsib.ca/en/businesses/claims/wsib-benefits",
+      "namedOn": "https://www.ontario.ca/page/ministry-labour-immigration-training-skills-development"
+    },
+    {
+      "name": "WSIB return-to-work services",
+      "agency": "Workplace Safety and Insurance Board",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Help to go back to work or retrain after a work injury.",
+      "url": "https://www.wsib.ca/en/businesses/claims/wsib-benefits",
+      "namedOn": "https://www.ontario.ca/page/ministry-labour-immigration-training-skills-development"
+    },
+    {
+      "name": "Seniors Active Living Centres",
+      "agency": "Ministry for Seniors and Accessibility",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Social, fitness and learning programs for seniors.",
+      "url": "https://www.ontario.ca/page/find-seniors-active-living-centre-program-near-you"
+    },
+    {
+      "name": "Guide to programs and services for seniors",
+      "agency": "Ministry for Seniors and Accessibility",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free provincial guide that lists supports for seniors.",
+      "url": "https://www.ontario.ca/document/guide-programs-and-services-seniors"
+    },
+    {
+      "name": "Rent-geared-to-income housing",
+      "agency": "Ministry of Municipal Affairs and Housing",
+      "type": "subsidy",
+      "status": "active",
+      "oneLine": "Rent set by household income in community housing; apply through a local service manager.",
+      "url": "https://www.ontario.ca/page/housing-in-ontario"
+    },
+    {
+      "name": "Canada-Ontario Housing Benefit",
+      "agency": "Ministry of Municipal Affairs and Housing",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Monthly help with rent paid straight to eligible households; access is through service managers.",
+      "url": "https://www.ontario.ca/page/housing-in-ontario"
+    },
+    {
+      "name": "Special Priority Policy for survivors",
+      "agency": "Ministry of Municipal Affairs and Housing",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Faster access to community housing for survivors of abuse or human trafficking.",
+      "url": "https://www.ontario.ca/page/priority-access-housing-survivors-abuse-and-trafficking"
+    },
+    {
+      "name": "Homelessness Prevention Program",
+      "agency": "Ministry of Municipal Affairs and Housing",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Local help to find or keep housing, delivered by service managers; benefits differ by area.",
+      "url": "https://www.ontario.ca/page/addressing-homelessness"
+    },
+    {
+      "name": "Disaster Recovery Assistance for Ontarians",
+      "agency": "Ministry of Municipal Affairs and Housing",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Help with emergency costs and essential repairs after a natural disaster, only in areas the province activates.",
+      "url": "https://www.ontario.ca/page/apply-disaster-recovery-assistance"
+    },
+    {
+      "name": "Residential rent increase guideline",
+      "agency": "Ministry of Municipal Affairs and Housing",
+      "type": "protection",
+      "status": "active",
+      "oneLine": "Caps most yearly rent increases; the guideline for 2027 is 1.9%.",
+      "url": "https://www.ontario.ca/page/residential-rent-increases"
+    },
+    {
+      "name": "Ontario Electricity Rebate",
+      "agency": "Ministry of Energy and Mines",
+      "type": "rebate",
+      "status": "active",
+      "oneLine": "Automatic rebate on electricity bills, 15.7% from November 1, 2026.",
+      "url": "https://www.ontario.ca/page/manage-energy-costs-your-home"
+    },
+    {
+      "name": "Rural or Remote Rate Protection",
+      "agency": "Ministry of Energy and Mines",
+      "type": "rebate",
+      "status": "active",
+      "oneLine": "Lowers delivery charges for eligible rural and remote electricity customers.",
+      "url": "https://www.ontario.ca/page/manage-energy-costs-your-home"
+    },
+    {
+      "name": "First Nations Delivery Credit",
+      "agency": "Ministry of Energy and Mines",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit for the full electricity delivery charge for on-reserve First Nations customers of licensed distributors.",
+      "url": "https://www.ontario.ca/page/manage-energy-costs-your-home"
+    },
+    {
+      "name": "Electricity price plan choice, including ultra-low overnight rates",
+      "agency": "Ministry of Energy and Mines",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Lets most customers switch between time-of-use, tiered and ultra-low overnight prices.",
+      "url": "https://www.ontario.ca/page/electricity-price-plans"
+    },
+    {
+      "name": "Net metering",
+      "agency": "Ministry of Energy and Mines",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Bill credits for homes that send renewable power back to the grid.",
+      "url": "https://www.ontario.ca/page/save-your-energy-bill-net-metering"
+    },
+    {
+      "name": "Ontario Electricity Support Program",
+      "agency": "Ontario Energy Board",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Monthly on-bill credit for lower-income households, based on income and household size.",
+      "url": "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/ontario-electricity-support-program",
+      "namedOn": "https://www.ontario.ca/page/manage-energy-costs-your-home"
+    },
+    {
+      "name": "Low-income Energy Assistance Program (LEAP)",
+      "agency": "Ontario Energy Board",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Emergency help with overdue bills, up to $650, or $780 for homes heated by electricity.",
+      "url": "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program",
+      "namedOn": "https://www.ontario.ca/page/manage-energy-costs-your-home"
+    },
+    {
+      "name": "Low-income customer service rules for utilities",
+      "agency": "Ontario Energy Board",
+      "type": "protection",
+      "status": "active",
+      "oneLine": "Easier payment terms and waived deposits for eligible low-income customers.",
+      "url": "https://www.oeb.ca/consumer-information-and-protection/bill-assistance-programs/low-income-energy-assistance-program",
+      "namedOn": "https://www.ontario.ca/page/manage-energy-costs-your-home"
+    },
+    {
+      "name": "Energy Affordability Program",
+      "agency": "Independent Electricity System Operator (Save on Energy)",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free energy-saving upgrades for income-eligible homes.",
+      "url": "https://saveonenergy.ca/For-Your-Home/Programs-and-Rebates/Energy-Affordability-Program",
+      "namedOn": "https://www.ontario.ca/page/manage-energy-costs-your-home"
+    },
+    {
+      "name": "Peak Perks",
+      "agency": "Independent Electricity System Operator (Save on Energy)",
+      "type": "payment",
+      "status": "active",
+      "oneLine": "Gift card for letting a smart thermostat be adjusted at times of high demand.",
+      "url": "https://saveonenergy.ca/For-Your-Home/Programs-and-Rebates/Peak-Perks",
+      "namedOn": "https://www.ontario.ca/page/manage-energy-costs-your-home"
+    },
+    {
+      "name": "Home Renovation Savings Program",
+      "agency": "Save on Energy and Enbridge Gas",
+      "type": "rebate",
+      "status": "active",
+      "oneLine": "Rebates for insulation, windows, heat pumps, solar panels and other home energy upgrades.",
+      "url": "https://www.homerenovationsavings.ca/",
+      "namedOn": "https://www.ontario.ca/page/manage-energy-costs-your-home"
+    },
+    {
+      "name": "Home Winterproofing Program",
+      "agency": "Enbridge Gas",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free insulation, draft proofing and similar upgrades for income-eligible gas customers.",
+      "url": "https://www.enbridgegas.com/ontario/rebates-energy-conservation/home-winterproofing-program",
+      "namedOn": "https://www.ontario.ca/page/manage-energy-costs-your-home"
+    },
+    {
+      "name": "myEnergy Rewards",
+      "agency": "Hydro One",
+      "type": "payment",
+      "status": "upcoming",
+      "oneLine": "Rewards for lowering electricity use at peak times; enrolment is closed and reopens January 7, 2027.",
+      "url": "https://www.hydroone.com/saving-money-and-energy/myenergy-rewards/",
+      "namedOn": "https://www.ontario.ca/page/manage-energy-costs-your-home"
+    },
+    {
+      "name": "Accessible Parking Permit",
+      "agency": "Ministry of Transportation",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free permit for people whose health condition affects mobility.",
+      "url": "https://www.ontario.ca/page/get-accessible-parking-permit"
+    },
+    {
+      "name": "Free licence plate renewal",
+      "agency": "Ministry of Transportation",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "No fee to renew plates for passenger vehicles, light trucks, motorcycles and mopeds.",
+      "url": "https://www.ontario.ca/page/licence-plate-renewals"
+    },
+    {
+      "name": "Refund or credit for a licence plate sticker or driver's licence",
+      "agency": "Ministry of Transportation",
+      "type": "refund",
+      "status": "active",
+      "oneLine": "Refund or credit for unused time in set cases.",
+      "url": "https://www.ontario.ca/page/get-refund-or-credit-your-licence-plate-sticker-or-drivers-licence"
+    },
+    {
+      "name": "Claim for vehicle damage on a provincial highway",
+      "agency": "Ministry of Transportation",
+      "type": "payment",
+      "status": "active",
+      "oneLine": "Claim against the ministry when poor road upkeep damaged a vehicle; must be sent within 10 days.",
+      "url": "https://www.ontario.ca/page/submit-claim-damaged-vehicle"
+    },
+    {
+      "name": "One Fare",
+      "agency": "Metrolinx",
+      "type": "discount",
+      "status": "active",
+      "oneLine": "Lowers the cost of transferring between the TTC, GO Transit and other participating transit systems.",
+      "url": "https://www.metrolinx.com/en/projects-and-programs/one-fare",
+      "namedOn": "https://www.ontario.ca/page/ministry-transportation"
+    },
+    {
+      "name": "GO Transit seniors' fare",
+      "agency": "Metrolinx",
+      "type": "discount",
+      "status": "active",
+      "oneLine": "55% off the adult fare for people 65 and older.",
+      "url": "https://www.gotransit.com/en/travelling-on-go/seniors",
+      "namedOn": "https://www.ontario.ca/document/guide-programs-and-services-seniors/driving-and-transportation"
+    },
+    {
+      "name": "Kids GO Free",
+      "agency": "Metrolinx",
+      "type": "discount",
+      "status": "active",
+      "oneLine": "Children 12 and under ride GO Transit for free.",
+      "url": "https://www.gotransit.com/en/travelling-on-go/kids-go-free",
+      "namedOn": "https://www.ontario.ca/document/guide-programs-and-services-seniors/driving-and-transportation"
+    },
+    {
+      "name": "GO Transit service guarantee",
+      "agency": "Metrolinx",
+      "type": "refund",
+      "status": "active",
+      "oneLine": "Refund or reimbursement that may apply when a GO train is 15 minutes or more late.",
+      "url": "https://www.gotransit.com/en/service-guarantee",
+      "namedOn": "https://www.ontario.ca/document/guide-programs-and-services-seniors/driving-and-transportation"
+    },
+    {
+      "name": "GO Transit weekend and holiday passes",
+      "agency": "Metrolinx",
+      "type": "discount",
+      "status": "active",
+      "oneLine": "Low flat-price pass for unlimited GO travel on weekends and holidays.",
+      "url": "https://www.gotransit.com/en/partners-and-promotions/weekend-passes-with-go",
+      "namedOn": "https://www.ontario.ca/document/guide-programs-and-services-seniors/driving-and-transportation"
+    },
+    {
+      "name": "Motor Vehicle Accident Claims Fund",
+      "agency": "Ministry of Public and Business Service Delivery and Procurement",
+      "type": "payment",
+      "status": "active",
+      "oneLine": "Pays people hurt by an uninsured or unknown driver when no insurance applies.",
+      "url": "https://www.ontario.ca/page/motor-vehicle-accident-claims-fund"
+    },
+    {
+      "name": "Land Titles Assurance Fund",
+      "agency": "Ministry of Public and Business Service Delivery and Procurement",
+      "type": "payment",
+      "status": "active",
+      "oneLine": "May pay people who lose money because of real estate fraud or errors in the land titles system.",
+      "url": "https://www.ontario.ca/page/compensation-loss-land-titles-assurance-fund"
+    },
+    {
+      "name": "Free birth registration",
+      "agency": "Ministry of Public and Business Service Delivery and Procurement",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "No fee to register a birth within 12 months.",
+      "url": "https://www.ontario.ca/page/register-birth-new-baby"
+    },
+    {
+      "name": "Fee waiver to reclaim an Indigenous name",
+      "agency": "Ministry of Public and Business Service Delivery and Procurement",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "Waives ServiceOntario fees for Indigenous people who reclaim a traditional name.",
+      "url": "https://www.ontario.ca/page/change-name"
+    },
+    {
+      "name": "Marriage licence fee waiver for First Nations couples",
+      "agency": "Ministry of Public and Business Service Delivery and Procurement",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "Waives the $75 provincial fee when both people are registered, or entitled to be, under the Indian Act and live on reserve or Crown land in Ontario.",
+      "url": "https://www.ontario.ca/page/getting-married"
+    },
+    {
+      "name": "Managed Forest Tax Incentive Program",
+      "agency": "Ministry of Natural Resources",
+      "type": "reduction",
+      "status": "active",
+      "oneLine": "Eligible forest land is taxed at 25% of the municipal residential rate.",
+      "url": "https://www.ontario.ca/page/managed-forest-tax-incentive-program"
+    },
+    {
+      "name": "Conservation Land Tax Incentive Program",
+      "agency": "Ministry of Natural Resources",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "Property tax exemption on the part of a property with eligible natural features.",
+      "url": "https://www.ontario.ca/page/conservation-land-tax-incentive-program"
+    },
+    {
+      "name": "Free fishing for seniors and youth",
+      "agency": "Ministry of Natural Resources",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "People under 18 or 65 and older can fish without buying a licence, using their ID.",
+      "url": "https://www.ontario.ca/page/fishing-licence-ontario-and-canadian-residents"
+    },
+    {
+      "name": "Free fishing for veterans and active Canadian Armed Forces members",
+      "agency": "Ministry of Natural Resources",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "Ontario veterans and serving members can fish with military ID instead of a paid licence.",
+      "url": "https://www.ontario.ca/page/fishing-licence-ontario-and-canadian-residents"
+    },
+    {
+      "name": "Licence-free family fishing days",
+      "agency": "Ministry of Natural Resources",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "Canadian residents can fish without a licence on set days each year.",
+      "url": "https://www.ontario.ca/page/free-family-fishing"
+    },
+    {
+      "name": "Ontario Parks day-use discounts for seniors and people with disabilities",
+      "agency": "Ontario Parks",
+      "type": "discount",
+      "status": "active",
+      "oneLine": "Lower day-use fees for Ontario seniors and people with disabilities.",
+      "url": "https://www.ontarioparks.ca/fees/dayuse/2026",
+      "namedOn": "https://www.ontario.ca/page/recreation-and-tourism"
+    },
+    {
+      "name": "Ontario Parks camping discounts for seniors and people with disabilities",
+      "agency": "Ontario Parks",
+      "type": "discount",
+      "status": "active",
+      "oneLine": "Lower camping fees for Ontario seniors and people with disabilities.",
+      "url": "https://www.ontarioparks.ca/fees/camping/2026",
+      "namedOn": "https://www.ontario.ca/page/recreation-and-tourism"
+    },
+    {
+      "name": "Ontario Parks free day use for veterans and serving members",
+      "agency": "Ontario Parks",
+      "type": "discount",
+      "status": "active",
+      "oneLine": "Free day use for Canadian Armed Forces members and veterans who live in Ontario.",
+      "url": "https://www.ontarioparks.ca/fees/dayuse/2026",
+      "namedOn": "https://www.ontario.ca/page/recreation-and-tourism"
+    },
+    {
+      "name": "Farm Property Class Tax Rate Program",
+      "agency": "Ministry of Agriculture, Food and Agribusiness (delivered by Agricorp)",
+      "type": "reduction",
+      "status": "active",
+      "oneLine": "Lower property tax rate on eligible farmland.",
+      "url": "https://www.ontario.ca/page/farm-property-class-tax-rate-program"
+    },
+    {
+      "name": "Summer work for geoscience students (Ontario Geological Survey)",
+      "agency": "Ministry of Northern Economic Development and Growth",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Paid summer field jobs for university students; 2027 applications close March 15, 2027.",
+      "url": "https://www.ontario.ca/page/summer-work-experience-geoscience-students"
+    },
+    {
+      "name": "Starter Company Plus",
+      "agency": "Ministry of Economic Development, Job Creation and Trade",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Training, mentoring and a chance at a grant of up to $5,000 for small business owners 18 and older.",
+      "url": "https://www.ontario.ca/page/starter-company-plus"
+    },
+    {
+      "name": "Summer Company",
+      "agency": "Ministry of Economic Development, Job Creation and Trade",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Up to $3,000 plus mentoring for students who start a summer business.",
+      "url": "https://www.ontario.ca/page/start-summer-company-students"
+    },
+    {
+      "name": "Indigenous Youth Work Exchange Program",
+      "agency": "Ministry of Natural Resources and partner ministries",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Paid summer jobs for Indigenous youth.",
+      "url": "https://www.ontario.ca/page/indigenous-youth-work-exchange-program"
+    },
+    {
+      "name": "Stewardship Youth Ranger Program",
+      "agency": "Ministry of Natural Resources and partner ministries",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Paid summer outdoor jobs for youth.",
+      "url": "https://www.ontario.ca/page/stewardship-youth-ranger-program"
+    },
+    {
+      "name": "Court fee waiver",
+      "agency": "Ministry of the Attorney General",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "Waives court fees for people with low income or who get listed benefits.",
+      "url": "https://www.ontario.ca/page/have-your-court-fees-waived"
+    },
+    {
+      "name": "Mandatory Mediation Access Plan",
+      "agency": "Ministry of the Attorney General",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "Access to mandatory mediation for people who cannot afford the fees.",
+      "url": "https://www.ontario.ca/page/mandatory-mediation-access-plan"
+    },
+    {
+      "name": "Family mediation",
+      "agency": "Ministry of the Attorney General",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free on-site help at family courts, and fees based on income elsewhere.",
+      "url": "https://www.ontario.ca/page/family-mediation"
+    },
+    {
+      "name": "Family Law Information Centres",
+      "agency": "Ministry of the Attorney General",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free family law information and referrals at courthouses.",
+      "url": "https://www.ontario.ca/page/family-law-information-centres"
+    },
+    {
+      "name": "Supervised Access Program",
+      "agency": "Ministry of the Attorney General",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Safe place for visits and exchanges between a child and a parent.",
+      "url": "https://www.ontario.ca/page/parenting-time-decision-making-responsibility-and-contact"
+    },
+    {
+      "name": "Office of the Children's Lawyer",
+      "agency": "Ministry of the Attorney General",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Legal representation for children in court cases.",
+      "url": "https://www.ontario.ca/page/office-childrens-lawyer"
+    },
+    {
+      "name": "Victim Services Ontario and Victim Support Line",
+      "agency": "Ministry of the Attorney General",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free crisis help and referrals for victims of crime.",
+      "url": "https://www.ontario.ca/page/victim-services-ontario"
+    },
+    {
+      "name": "Victim/Witness Assistance Program",
+      "agency": "Ministry of the Attorney General",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free information and support for victims and witnesses during a criminal case.",
+      "url": "https://www.ontario.ca/page/victimwitness-assistance-program"
+    },
+    {
+      "name": "Child Victim Witness Program",
+      "agency": "Ministry of the Attorney General",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free court support for victims and witnesses under 18.",
+      "url": "https://www.ontario.ca/page/child-victim-witness-program"
+    },
+    {
+      "name": "Internet Child Exploitation Counselling Program",
+      "agency": "Ministry of the Attorney General",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Referral to short-term counselling for child victims of online sexual exploitation and close family.",
+      "url": "https://www.ontario.ca/page/internet-child-exploitation-ice-counselling-program"
+    },
+    {
+      "name": "Independent Legal Advice Program",
+      "agency": "Ministry of the Attorney General",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Up to 8 free hours of legal advice for survivors of sexual assault, partner violence or trafficking.",
+      "url": "https://www.ontario.ca/page/independent-legal-advice-program"
+    },
+    {
+      "name": "Family Court Support Workers",
+      "agency": "Ministry of the Attorney General",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Court support for victims of family violence.",
+      "url": "https://www.ontario.ca/page/family-court-support-workers"
+    },
+    {
+      "name": "Free legal support for survivors of human trafficking",
+      "agency": "Ministry of the Attorney General",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free legal help, including restraining orders.",
+      "url": "https://www.ontario.ca/page/free-legal-support-survivors-human-trafficking"
+    },
+    {
+      "name": "Family Information Liaison Units",
+      "agency": "Ministry of the Attorney General",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Help for families of missing and murdered Indigenous women and girls to get information.",
+      "url": "https://www.ontario.ca/page/family-information-liaison-units"
+    },
+    {
+      "name": "Claims for property or money forfeited in civil court",
+      "agency": "Ministry of the Attorney General",
+      "type": "payment",
+      "status": "active",
+      "oneLine": "Victims can claim part of money the court took as proceeds of crime, only for cases listed on the page.",
+      "url": "https://www.ontario.ca/page/claims-property-or-money-taken-civil-courts"
+    },
+    {
+      "name": "Minors' Funds Program",
+      "agency": "Ministry of the Attorney General",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Holds and invests money for people under 18 until they come of age.",
+      "url": "https://www.ontario.ca/page/minors-funds-program"
+    },
+    {
+      "name": "Public Guardian and Trustee fee relief",
+      "agency": "Ministry of the Attorney General",
+      "type": "exemption",
+      "status": "active",
+      "oneLine": "Fees can be reduced or waived in hardship.",
+      "url": "https://www.ontario.ca/page/ontario-public-guardian-and-trustee-fees"
+    },
+    {
+      "name": "Victim Notification Service",
+      "agency": "Ministry of the Solicitor General",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free notices to victims when an offender's status changes.",
+      "url": "https://www.ontario.ca/page/victim-notification-services"
+    },
+    {
+      "name": "Legal aid certificates",
+      "agency": "Legal Aid Ontario",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Pays for a lawyer in family, criminal, refugee and mental health cases for people with low income.",
+      "url": "https://www.legalaid.on.ca/services/how-do-i-apply-for-legal-aid/",
+      "namedOn": "https://www.ontario.ca/page/find-lawyer-or-paralegal"
+    },
+    {
+      "name": "Summary legal advice",
+      "agency": "Legal Aid Ontario",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free short legal advice for people who qualify financially.",
+      "url": "https://www.legalaid.on.ca/services/summary-legal-advice/",
+      "namedOn": "https://www.ontario.ca/page/find-lawyer-or-paralegal"
+    },
+    {
+      "name": "Free human rights legal help",
+      "agency": "Human Rights Legal Support Centre",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free legal help for people who face discrimination in Ontario.",
+      "url": "https://hrlsc.on.ca/homepage/",
+      "namedOn": "https://www.ontario.ca/page/find-lawyer-or-paralegal"
+    },
+    {
+      "name": "Free legal advice hotline",
+      "agency": "Pro Bono Ontario",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Free short advice on civil legal issues for people who cannot afford a lawyer.",
+      "url": "https://www.ontario.ca/page/find-lawyer-or-paralegal"
+    },
+    {
+      "name": "Navigate Tribunals Ontario",
+      "agency": "Tribunals Ontario",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Online guide to rights and next steps in a dispute.",
+      "url": "https://tribunalsontario.ca/en/navigate-tribunals-ontario/",
+      "namedOn": "https://www.ontario.ca/page/ministry-attorney-general"
+    },
+    {
+      "name": "Quest for Gold",
+      "agency": "Ministry of Sport",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Direct money for carded Ontario high-performance athletes.",
+      "url": "https://www.ontario.ca/page/quest-gold"
+    },
+    {
+      "name": "Ontario's After School Program",
+      "agency": "Ministry of Sport",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Supervised sport, activity and healthy snacks for students after school.",
+      "url": "https://www.ontario.ca/page/ontarios-after-school-program"
+    },
+    {
+      "name": "Ontario Science Centre community access",
+      "agency": "Ministry of Tourism, Culture and Gaming (agencies)",
+      "type": "discount",
+      "status": "active",
+      "oneLine": "Free admission for Indigenous peoples, and library passes for families.",
+      "url": "https://www.ontariosciencecentre.ca/plan-your-visit/community-access/",
+      "namedOn": "https://www.ontario.ca/page/ministry-tourism-culture-and-gaming"
+    },
+    {
+      "name": "Royal Ontario Museum free and reduced admission",
+      "agency": "Ministry of Tourism, Culture and Gaming (agencies)",
+      "type": "discount",
+      "status": "active",
+      "oneLine": "Free third Tuesday nights, free Tuesdays for students, and offers for attendants, newcomers, veterans and others.",
+      "url": "https://www.rom.on.ca/visit/visitor-information",
+      "namedOn": "https://www.ontario.ca/page/ministry-tourism-culture-and-gaming"
+    },
+    {
+      "name": "Ontario Arts Council grants for artists",
+      "agency": "Ministry of Tourism, Culture and Gaming (agencies)",
+      "type": "grant",
+      "status": "active",
+      "oneLine": "Project money for professional artists; new programs replace the current ones in 2027.",
+      "url": "https://www.arts.on.ca/grants/grant-programs/",
+      "namedOn": "https://www.ontario.ca/page/arts-culture-and-tourism-grant-supports"
+    },
+    {
+      "name": "Heritage Property Tax Relief",
+      "agency": "Ministry of Citizenship and Multiculturalism",
+      "type": "reduction",
+      "status": "active",
+      "oneLine": "10% to 40% tax relief on eligible heritage properties, only where the municipality offers it.",
+      "url": "https://www.ontario.ca/page/heritage-property-tax-relief"
+    },
+    {
+      "name": "Benefits and programs finder",
+      "agency": "Government of Ontario",
+      "type": "service",
+      "status": "active",
+      "oneLine": "Online tool that lists programs a person may want to apply for.",
+      "url": "https://www.ontario.ca/page/find-benefits-and-programs"
+    }
+  ],
+  "notForCatalogue": [
+    {
+      "name": "Ontario Job Grant",
+      "reason": "Paid to employers",
+      "url": "https://www.ontario.ca/page/ontario-job-grant"
+    },
+    {
+      "name": "Skills Development Fund Training Stream",
+      "reason": "Paid to organizations; intake closed",
+      "url": "https://www.ontario.ca/page/skills-development-fund-training-stream"
+    },
+    {
+      "name": "Achievement Incentive for apprentice sponsors",
+      "reason": "Paid to employers",
+      "url": "https://www.ontario.ca/page/financial-supports-apprentices-and-sponsors"
+    },
+    {
+      "name": "Classroom supplies funding for elementary teachers",
+      "reason": "$750 a year for classroom supplies, not income or help for a household",
+      "url": "https://www.ontario.ca/page/funding-elementary-classroom-supplies"
+    },
+    {
+      "name": "Ontario Health Premium",
+      "reason": "A tax, not a benefit",
+      "url": "https://www.ontario.ca/page/health-premium"
+    },
+    {
+      "name": "Women's Economic Leadership and Legacy Well Fund",
+      "reason": "Project funding for organizations",
+      "url": "https://www.ontario.ca/page/womens-economic-leadership-and-legacy-well-fund"
+    },
+    {
+      "name": "Partner Assault Response Program",
+      "reason": "Court-directed program for offenders",
+      "url": "https://www.ontario.ca/page/partner-assault-response-program"
+    },
+    {
+      "name": "Ice storm recovery assistance",
+      "reason": "Ended; for businesses and similar groups",
+      "url": "https://www.ontario.ca/page/apply-ice-storm-recovery-assistance"
+    },
+    {
+      "name": "EV ChargeON",
+      "reason": "For organizations and communities",
+      "url": "https://www.ontario.ca/page/ev-chargeon-program"
+    },
+    {
+      "name": "Northern Energy Advantage Program",
+      "reason": "For large industrial firms",
+      "url": "https://www.ontario.ca/page/northern-energy-advantage-program"
+    },
+    {
+      "name": "Veterinary Assistance Program",
+      "reason": "For livestock farm businesses",
+      "url": "https://www.ontario.ca/page/veterinary-assistance-program"
+    },
+    {
+      "name": "Ontario Wildlife Damage Compensation Program",
+      "reason": "For farm businesses",
+      "url": "https://www.ontario.ca/page/ontario-wildlife-damage-compensation-program-information-livestock-and-poultry-owners"
+    },
+    {
+      "name": "Loan guarantee programs for farmers",
+      "reason": "For farm businesses",
+      "url": "https://www.ontario.ca/page/loan-guarantee-programs-farmers"
+    },
+    {
+      "name": "Northern Ontario Heritage Fund Corporation",
+      "reason": "Mostly business and community projects",
+      "url": "https://nohfc.ca/"
+    },
+    {
+      "name": "Grassroots Growth Program",
+      "reason": "Funding for sector organizations",
+      "url": "https://www.ontario.ca/page/grassroots-growth-program"
+    },
+    {
+      "name": "Labour Attraction and Retention targeted intake",
+      "reason": "For communities and organizations; closed",
+      "url": "https://www.ontario.ca/page/labour-attraction-and-retention-targeted-intake-program"
+    },
+    {
+      "name": "Ontario transfer payment opportunities",
+      "reason": "Funding for organizations",
+      "url": "https://www.ontario.ca/page/available-funding-opportunities-ontario-government"
+    },
+    {
+      "name": "Co-operative Education Tax Credit and other business tax credits",
+      "reason": "For employers and corporations",
+      "url": "https://www.ontario.ca/page/co-operative-education-tax-credit"
+    },
+    {
+      "name": "Research and development internships and fellowships for youth",
+      "reason": "Archived page",
+      "url": "https://www.ontario.ca/page/research-and-development-internships-and-fellowships-youth"
+    },
+    {
+      "name": "Temporary Retention Incentive for Nurses",
+      "reason": "Ended",
+      "url": "https://www.ontario.ca/page/temporary-retention-incentive-nurses-program"
+    },
+    {
+      "name": "PSW Education Fund for Long-Term Care",
+      "reason": "Enrolment and money go through the long-term care home",
+      "url": "https://clri-ltc.ca/psw-fund/"
+    },
+    {
+      "name": "Interpreters for victims of violence",
+      "reason": "Booked by community agencies, not by the person",
+      "url": "https://www.ontario.ca/page/interpreters-domestic-violence-sexual-violence-and-human-trafficking-victims"
+    },
+    {
+      "name": "Out-of-country OHIP covered services page for physicians",
+      "reason": "For health professionals",
+      "url": "https://www.ontario.ca/page/out-country-ohip-covered-services-physicians"
+    },
+    {
+      "name": "Workplace insurance for unpaid student placements",
+      "reason": "Guidelines for schools and placement employers",
+      "url": "https://www.ontario.ca/page/workplace-insurance-postsecondary-students-unpaid-work-placements"
+    },
+    {
+      "name": "Law student jobs",
+      "reason": "Regular recruitment, not a benefit",
+      "url": "https://www.ontario.ca/page/law-student-programs"
+    },
+    {
+      "name": "Last Post Fund",
+      "reason": "Delivers a federal Veterans Affairs program",
+      "url": "https://www.lastpostfund.ca/"
+    },
+    {
+      "name": "Ferry services",
+      "reason": "Transport service page with no benefit or discount found",
+      "url": "https://www.ontario.ca/page/ferry-services"
+    }
+  ],
+  "blocked": [
+    {
+      "url": "https://www.olg.ca/",
+      "error": "403, Cloudflare"
+    },
+    {
+      "url": "https://tico.ca/",
+      "error": "403"
+    },
+    {
+      "url": "https://www.fsrao.ca/",
+      "error": "403, JavaScript challenge"
+    },
+    {
+      "url": "https://ago.ca/",
+      "error": "403, JavaScript challenge"
+    },
+    {
+      "url": "https://www.cancercareontario.ca/",
+      "error": "403, firewall"
+    },
+    {
+      "url": "https://www.archives.gov.on.ca/",
+      "error": "Captcha"
+    },
+    {
+      "url": "https://health811.ontario.ca/",
+      "error": "403"
+    },
+    {
+      "url": "https://www.giftoflife.on.ca/en/living.htm",
+      "error": "403; living organ donor expense help could not be read"
+    },
+    {
+      "url": "https://www.giftoflife.on.ca/en/transplant.htm",
+      "error": "403; transplant patient support could not be read"
+    },
+    {
+      "url": "https://www.edu.gov.on.ca/eng/",
+      "error": "403"
+    },
+    {
+      "url": "https://rnao.ca/education-funding/nei",
+      "error": "403, JavaScript challenge; Nursing Education Initiative could not be read"
+    },
+    {
+      "url": "https://www.attorneygeneral.jus.gov.on.ca/",
+      "error": "TLS certificate error, not bypassed"
+    },
+    {
+      "url": "https://www.saac.gov.on.ca/",
+      "error": "Host does not resolve"
+    },
+    {
+      "url": "https://www.health.gov.on.ca/",
+      "error": "Host does not resolve"
+    },
+    {
+      "url": "https://news.ontario.ca/",
+      "error": "JavaScript only, no readable text"
+    },
+    {
+      "url": "https://www.tvo.org/",
+      "error": "JavaScript only, no readable text"
+    },
+    {
+      "url": "https://ontarioelectricitysupport.ca/",
+      "error": "JavaScript only, no readable text"
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "error": "Timed out"
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/",
+      "error": "Disallowed by robots.txt, not fetched; holds the ON428, ON479 and ON-BEN forms"
+    },
+    {
+      "url": "https://budget.ontario.ca/2026/annex.html",
+      "error": "Timed out"
+    },
+    {
+      "url": "https://www.ontario.ca/",
+      "error": "Temporary 429 after early fetches went too fast; recovered once slowed down, and the affected pages were read later"
+    }
+  ],
+  "agenciesChecked": [
+    "Agricorp",
+    "Enbridge Gas",
+    "GO Transit",
+    "Human Rights Legal Support Centre",
+    "Hydro One",
+    "Independent Electricity System Operator (Save on Energy)",
+    "Legal Aid Ontario",
+    "Metrolinx",
+    "Ministry for Seniors and Accessibility",
+    "Ministry of Agriculture, Food and Agribusiness",
+    "Ministry of Children, Community and Social Services",
+    "Ministry of Citizenship and Multiculturalism",
+    "Ministry of Colleges, Universities, Research Excellence and Security",
+    "Ministry of Economic Development, Job Creation and Trade",
+    "Ministry of Education",
+    "Ministry of Emergency Preparedness and Response",
+    "Ministry of Energy and Mines",
+    "Ministry of Finance",
+    "Ministry of Francophone Affairs",
+    "Ministry of Health",
+    "Ministry of Indigenous Affairs and First Nations Economic Reconciliation",
+    "Ministry of Infrastructure",
+    "Ministry of Labour, Immigration, Training and Skills Development",
+    "Ministry of Long-Term Care",
+    "Ministry of Municipal Affairs and Housing",
+    "Ministry of Natural Resources",
+    "Ministry of Northern Economic Development and Growth",
+    "Ministry of Public and Business Service Delivery and Procurement",
+    "Ministry of Rural Affairs",
+    "Ministry of Sport",
+    "Ministry of Tourism, Culture and Gaming",
+    "Ministry of Transportation",
+    "Ministry of the Attorney General",
+    "Ministry of the Environment, Conservation and Parks",
+    "Ministry of the Solicitor General",
+    "Municipal Property Assessment Corporation",
+    "Northern Ontario Heritage Fund Corporation",
+    "Office of the Worker Adviser",
+    "Ontario Arts Council",
+    "Ontario Creates",
+    "Ontario Energy Board",
+    "Ontario Health",
+    "Ontario Northland",
+    "Ontario Parks",
+    "Ontario Science Centre",
+    "Ontario Trillium Foundation",
+    "Pro Bono Ontario",
+    "Royal Ontario Museum",
+    "TVO",
+    "Tribunals Ontario",
+    "Workplace Safety and Insurance Board"
+  ]
+}

@@ -145,8 +145,8 @@
         "fr": "Demandez d’abord vos frais médicaux dans votre déclaration."
       },
       {
-        "en": "Then fill out lines 4 to 14 of Form ON479.",
-        "fr": "Remplissez ensuite les lignes 4 à 14 du formulaire ON479."
+        "en": "Then fill out the seniors care at home part of Form ON479 (line 63095). You cannot claim it for a year when you were bankrupt.",
+        "fr": "Remplissez ensuite la partie sur les soins à domicile des aînés du formulaire ON479 (ligne 63095). Vous ne pouvez pas le demander pour une année où vous étiez en faillite."
       },
       {
         "en": "Keep your receipts and documents. CRA may ask for them later.",
@@ -214,8 +214,8 @@
     "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
   },
   "lookback": {
-    "en": "You can ask CRA to change a return from the last 10 calendar years.",
-    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+    "en": "You can usually ask CRA to change returns for the 10 previous calendar years.",
+    "fr": "Vous pouvez habituellement demander à l’ARC de modifier les déclarations des 10 années civiles précédentes."
   },
   "excludes": [],
   "reduces": [],
@@ -266,6 +266,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

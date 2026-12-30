@@ -32,9 +32,32 @@
         "value": true
       },
       {
-        "input": "person.impairmentRestrictsDailyLifeOver1Year",
-        "is": "eq",
-        "value": true
+        "any": [
+          {
+            "input": "person.impairmentRestrictsDailyLifeOver1Year",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesCppDisabilityBenefit",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "input": "person.age",
+                "is": "gte",
+                "value": 65
+              },
+              {
+                "input": "person.receivesOldAgeSecurity",
+                "is": "eq",
+                "value": false
+              }
+            ]
+          }
+        ]
       },
       {
         "any": [
@@ -86,7 +109,9 @@
     "person.age",
     "person.cannotPayForFoodOrHousing",
     "person.impairmentRestrictsDailyLifeOver1Year",
-    "person.province"
+    "person.province",
+    "person.receivesCppDisabilityBenefit",
+    "person.receivesOldAgeSecurity"
   ],
   "assessedOn": "person",
   "claimant": {
@@ -110,8 +135,8 @@
         "fr": "Faites la demande en ligne à partir de cette page, ou appelez au 1-888-999-1142. Vous pouvez demander Ontario au travail en même temps, en attendant."
       },
       {
-        "en": "Have a health professional fill out the Disability Determination Package. Return it within 90 days.",
-        "fr": "Faites remplir la Trousse de détermination de l’invalidité par un professionnel de la santé. Retournez-la dans les 90 jours."
+        "en": "Have a health professional fill out the Disability Determination Package. Return it within 90 days. You may not need it if you get a CPP disability benefit, or are 65 or older and cannot get Old Age Security.",
+        "fr": "Faites remplir la Trousse de détermination de l’invalidité par un professionnel de la santé. Retournez-la dans les 90 jours. Elle peut être inutile si vous recevez une prestation d’invalidité du RPC, ou si vous avez 65 ans ou plus et n’avez pas droit à la Sécurité de la vieillesse."
       }
     ],
     "applyUrl": "https://www.ontario.ca/page/ontario-disability-support-program",
@@ -159,8 +184,8 @@
       "fr": "Jusqu’à 90 jours ouvrables pour la décision sur le handicap"
     },
     "ifRefused": {
-      "en": "Ask for an internal review within 30 days. After that, you may be able to appeal to the Social Benefits Tribunal.",
-      "fr": "Demandez une révision interne dans les 30 jours. Ensuite, vous pourriez faire appel au Tribunal de l’aide sociale."
+      "en": "Ask for an internal review within 30 days of the decision. If you still disagree, appeal to the Social Benefits Tribunal within 30 days of the review decision.",
+      "fr": "Demandez une révision interne dans les 30 jours suivant la décision. Si vous êtes toujours en désaccord, faites appel au Tribunal de l’aide sociale dans les 30 jours suivant la décision de révision."
     },
     "barriers": [
       {
@@ -213,6 +238,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

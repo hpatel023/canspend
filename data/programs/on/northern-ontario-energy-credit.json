@@ -285,7 +285,10 @@
     ]
   },
   "deadline": null,
-  "lookback": null,
+  "lookback": {
+    "en": "You can usually ask CRA to change returns for the 10 previous calendar years.",
+    "fr": "Vous pouvez habituellement demander à l’ARC de modifier les déclarations des 10 années civiles précédentes."
+  },
   "excludes": [],
   "reduces": [],
   "unlocks": [],
@@ -307,8 +310,17 @@
       "fields": [
         "amount"
       ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-trillium-benefit-questions-answers.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Payment dates, one yearly payment, and changes to earlier returns",
+      "fields": [
+        "lookback",
+        "amount"
+      ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

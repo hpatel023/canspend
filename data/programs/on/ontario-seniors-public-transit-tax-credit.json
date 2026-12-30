@@ -74,8 +74,8 @@
   "claim": {
     "steps": [
       {
-        "en": "Enter your fares on Form ON479. GO Transit and city buses, trains and subways count. VIA Rail and ride-hailing do not.",
-        "fr": "Inscrivez vos frais de transport au formulaire ON479. GO Transit et les autobus, trains et métros municipaux comptent. VIA Rail et le covoiturage commercial ne comptent pas."
+        "en": "Enter your fares on line 63100 of Form ON479. Use the senior fare unless none is offered, and leave out any amount paid back to you. GO Transit and city buses, trains and subways count. VIA Rail and ride-hailing do not.",
+        "fr": "Inscrivez vos frais de transport à la ligne 63100 du formulaire ON479. Utilisez le tarif pour aînés, sauf s’il n’y en a pas, et excluez tout montant qui vous a été remboursé. GO Transit et les autobus, trains et métros municipaux comptent. VIA Rail et le covoiturage commercial ne comptent pas."
       },
       {
         "en": "Keep your receipts and documents. CRA may ask for them later.",
@@ -143,8 +143,8 @@
     "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
   },
   "lookback": {
-    "en": "You can ask CRA to change a return from the last 10 calendar years.",
-    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+    "en": "You can usually ask CRA to change returns for the 10 previous calendar years.",
+    "fr": "Vous pouvez habituellement demander à l’ARC de modifier les déclarations des 10 années civiles précédentes."
   },
   "excludes": [],
   "reduces": [],
@@ -195,6 +195,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

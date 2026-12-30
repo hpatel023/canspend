@@ -77,8 +77,8 @@
   "claim": {
     "steps": [
       {
-        "en": "Fill out Schedule ON428-A and enter the credit on line 62140 of Form ON428.",
-        "fr": "Remplissez l’annexe ON428-A et inscrivez le crédit à la ligne 62140 du formulaire ON428."
+        "en": "Fill out Schedule ON428-A and enter the credit on line 62140 of Form ON428. You cannot claim it if you were bankrupt or in prison for more than six months in the year, or if you owe minimum tax.",
+        "fr": "Remplissez l’annexe ON428-A et inscrivez le crédit à la ligne 62140 du formulaire ON428. Vous ne pouvez pas le demander si, dans l’année, vous avez été en faillite ou en prison plus de six mois, ou si vous devez l’impôt minimum."
       },
       {
         "en": "Keep your receipts and documents. CRA may ask for them later.",
@@ -135,8 +135,8 @@
     "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
   },
   "lookback": {
-    "en": "You can ask CRA to change a return from the last 10 calendar years.",
-    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+    "en": "You can usually ask CRA to change returns for the 10 previous calendar years.",
+    "fr": "Vous pouvez habituellement demander à l’ARC de modifier les déclarations des 10 années civiles précédentes."
   },
   "excludes": [],
   "reduces": [],
@@ -187,6 +187,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

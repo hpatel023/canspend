@@ -92,8 +92,8 @@
     "phone": null,
     "processingTime": null,
     "ifRefused": {
-      "en": "Ask the regional office about an internal review and an appeal to the Social Benefits Tribunal.",
-      "fr": "Demandez au bureau régional comment obtenir une révision interne et faire appel au Tribunal de l’aide sociale."
+      "en": "Ask for an internal review within 30 days of the decision. If you still disagree, you may appeal to the Social Benefits Tribunal.",
+      "fr": "Demandez une révision interne dans les 30 jours suivant la décision. Si vous êtes toujours en désaccord, vous pouvez faire appel au Tribunal de l’aide sociale."
     },
     "barriers": [
       {
@@ -123,6 +123,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

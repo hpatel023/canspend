@@ -76,8 +76,8 @@
         "fr": "Demandez d’abord les frais de garde à la ligne 21400."
       },
       {
-        "en": "Then fill out Schedule ON479-A with your return.",
-        "fr": "Remplissez ensuite l’annexe ON479-A avec votre déclaration."
+        "en": "Then fill out Schedule ON479-A with your return. You cannot claim it for a year when you were bankrupt.",
+        "fr": "Remplissez ensuite l’annexe ON479-A avec votre déclaration. Vous ne pouvez pas le demander pour une année où vous étiez en faillite."
       },
       {
         "en": "Keep your receipts and documents. CRA may ask for them later.",
@@ -145,8 +145,8 @@
     "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
   },
   "lookback": {
-    "en": "You can ask CRA to change a return from the last 10 calendar years.",
-    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+    "en": "You can usually ask CRA to change returns for the 10 previous calendar years.",
+    "fr": "Vous pouvez habituellement demander à l’ARC de modifier les déclarations des 10 années civiles précédentes."
   },
   "excludes": [],
   "reduces": [],
@@ -197,6 +197,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }
