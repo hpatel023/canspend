@@ -1,0 +1,263 @@
+{
+  "id": "cpp-retirement-pension",
+  "name": {
+    "en": "Canada Pension Plan retirement pension",
+    "fr": "Pension de retraite du Régime de pensions du Canada"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 60
+      },
+      {
+        "input": "person.hasValidCppContribution",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "not": {
+          "all": [
+            {
+              "input": "person.province",
+              "is": "eq",
+              "value": "qc"
+            },
+            {
+              "input": "person.hasWorkedInQuebec",
+              "is": "eq",
+              "value": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.cppMonthlyEstimateAt65",
+    "person.cppStartMonthsAfter65",
+    "person.cppStartMonthsBefore65",
+    "person.hasValidCppContribution",
+    "person.hasWorkedInQuebec",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The contributor",
+    "fr": "Le cotisant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "month",
+    "formula": {
+      "subtract": [
+        {
+          "add": [
+            {
+              "input": "person.cppMonthlyEstimateAt65"
+            },
+            {
+              "times": {
+                "times": {
+                  "input": "person.cppMonthlyEstimateAt65"
+                },
+                "rate": "0.007"
+              },
+              "count": "person.cppStartMonthsAfter65"
+            }
+          ]
+        },
+        {
+          "times": {
+            "times": {
+              "input": "person.cppMonthlyEstimateAt65"
+            },
+            "rate": "0.006"
+          },
+          "count": "person.cppStartMonthsBefore65"
+        }
+      ]
+    },
+    "duration": {
+      "en": "For life",
+      "fr": "À vie"
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Look up your estimate in My Service Canada Account.",
+        "fr": "Consultez votre estimation dans Mon dossier Service Canada."
+      },
+      {
+        "en": "Choose a start month between 60 and 70. Starting before 65 lowers the pension by 0.6% a month; starting after 65 raises it by 0.7% a month.",
+        "fr": "Choisissez un mois de début entre 60 et 70 ans. Commencer avant 65 ans réduit la pension de 0,6 % par mois; commencer après 65 ans l’augmente de 0,7 % par mois."
+      },
+      {
+        "en": "Sign in to My Service Canada Account and choose this benefit under Canada Pension Plan, or mail the paper form.",
+        "fr": "Ouvrez une session dans Mon dossier Service Canada et choisissez cette prestation sous Régime de pensions du Canada, ou postez le formulaire papier."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/apply.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "ISP-1000",
+        "title": {
+          "en": "Application for a Canada Pension Plan Retirement Pension",
+          "fr": "Demande de pension de retraite du Régime de pensions du Canada"
+        },
+        "pageUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/apply.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada, online in My Service Canada Account, by mail or in person",
+      "fr": "Service Canada, en ligne dans Mon dossier Service Canada, par la poste ou en personne"
+    },
+    "phone": "1-800-277-9914",
+    "processingTime": {
+      "en": "A decision within 28 days for online applications and 120 days for paper",
+      "fr": "Une décision dans les 28 jours pour une demande en ligne et 120 jours pour une demande papier"
+    },
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 90 days of receiving the decision letter.",
+      "fr": "Demandez une révision à Service Canada dans les 90 jours suivant la réception de la lettre de décision."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Use the paper form, or call Service Canada.",
+          "fr": "Utilisez le formulaire papier ou appelez Service Canada."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Apply up to 12 months before the month you want it to start.",
+    "fr": "Faites la demande jusqu’à 12 mois avant le mois de début souhaité."
+  },
+  "lookback": {
+    "en": "After 65, up to 12 months of back pay, but not for months before the month after you turned 65. Before 65 there is no back pay.",
+    "fr": "Après 65 ans, jusqu’à 12 mois de versements rétroactifs, mais pas avant le mois suivant vos 65 ans. Avant 65 ans, il n’y a pas de rétroactivité."
+  },
+  "excludes": [
+    "cpp-disability-benefit"
+  ],
+  "reduces": [
+    "guaranteed-income-supplement",
+    "allowance",
+    "allowance-for-the-survivor"
+  ],
+  "unlocks": [
+    "cpp-post-retirement-benefit",
+    "cpp-post-retirement-disability-benefit"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Age, contributions and Quebec rule",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/when-start.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Start ages, monthly changes and back pay",
+      "fields": [
+        "amount",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/amount.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How the amount is set",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/payment-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2027 maximum at 65: $1,578.42 a month",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-post-retirement-disability-benefit.html",
+      "checkedOn": "2026-12-30",
+      "supports": "CPP income can lower the Guaranteed Income Supplement and the Allowances",
+      "fields": [
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/request-reconsideration.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reconsideration within 90 days",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/corporate/contact/cpp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

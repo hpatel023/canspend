@@ -13,12 +13,17 @@ const Source = z.strictObject({
   fields: z.array(z.enum(SUPPORTED_FIELDS)).min(1),
 });
 
+const Period = z.enum(['once', 'week', 'month', 'quarter', 'year']);
+/** How long payments last, when the program limits it. */
+const Duration = Bilingual.optional();
+
 const Amount = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('formula'), period: z.enum(['once', 'month', 'quarter', 'year']), formula: Formula }),
+  z.strictObject({ kind: z.literal('formula'), period: Period, duration: Duration, formula: Formula }),
   z
     .strictObject({
       kind: z.literal('range'),
-      period: z.enum(['once', 'month', 'quarter', 'year']),
+      period: Period,
+      duration: Duration,
       minCents: NonNegativeCents,
       maxCents: NonNegativeCents,
     })

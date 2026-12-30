@@ -1,0 +1,255 @@
+{
+  "id": "cpp-childrens-benefit",
+  "name": {
+    "en": "Canada Pension Plan children’s benefit",
+    "fr": "Prestation d’enfant du Régime de pensions du Canada"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "child.cppContributorParents",
+        "is": "gte",
+        "value": 1
+      },
+      {
+        "any": [
+          {
+            "input": "child.age",
+            "is": "lt",
+            "value": 18
+          },
+          {
+            "all": [
+              {
+                "input": "child.age",
+                "is": "lte",
+                "value": 25
+              },
+              {
+                "input": "child.studentStatus",
+                "is": "in",
+                "value": [
+                  "full-time",
+                  "part-time"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.age",
+    "child.cppContributorParents",
+    "child.studentStatus"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "The person who cares for a child under 18. Students 18 to 25 apply for themselves.",
+    "fr": "La personne qui prend soin d’un enfant de moins de 18 ans. Les étudiants de 18 à 25 ans font eux-mêmes la demande."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "month",
+    "formula": {
+      "times": {
+        "if": {
+          "all": [
+            {
+              "input": "child.age",
+              "is": "gte",
+              "value": 18
+            },
+            {
+              "input": "child.studentStatus",
+              "is": "eq",
+              "value": "part-time"
+            }
+          ]
+        },
+        "then": {
+          "cents": 15806
+        },
+        "else": {
+          "cents": 31612
+        }
+      },
+      "count": "child.cppContributorParents"
+    },
+    "duration": {
+      "en": "Until 18, or up to 25 while a student",
+      "fr": "Jusqu’à 18 ans, ou jusqu’à 25 ans pendant les études"
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Sign in to My Service Canada Account and choose this benefit under Canada Pension Plan, or mail the paper form.",
+        "fr": "Ouvrez une session dans Mon dossier Service Canada et choisissez cette prestation sous Régime de pensions du Canada, ou postez le formulaire papier."
+      },
+      {
+        "en": "Students must confirm each period of attendance.",
+        "fr": "Les étudiants doivent confirmer chaque période de fréquentation."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-childrens-benefit.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "ISP-1300",
+        "title": {
+          "en": "Application for a Canada Pension Plan Survivor’s Pension and Child(ren)’s Benefits",
+          "fr": "Demande de pension de survivant et prestations d’enfant du RPC"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1300",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "ISP-1152",
+        "title": {
+          "en": "Application for Benefits for Under Age 18 Children of a Canada Pension Plan Disabled Contributor",
+          "fr": "Demande de prestations pour les enfants âgés de moins de 18 ans d’un cotisant invalide"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1152",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "ISP-1402",
+        "title": {
+          "en": "Application for a child’s benefit and declaration of attendance at school or university, for students over 18",
+          "fr": "Demande de prestation d’enfant et déclaration de fréquentation scolaire ou universitaire pour étudiant de plus de 18 ans"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1402",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "The student’s part",
+              "fr": "La partie de l’étudiant"
+            }
+          },
+          {
+            "who": "school",
+            "part": {
+              "en": "Confirmation of attendance",
+              "fr": "La confirmation de fréquentation"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada, online in My Service Canada Account, by mail or in person",
+      "fr": "Service Canada, en ligne dans Mon dossier Service Canada, par la poste ou en personne"
+    },
+    "phone": "1-800-277-9914",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 90 days of receiving the decision letter.",
+      "fr": "Demandez une révision à Service Canada dans les 90 jours suivant la réception de la lettre de décision."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Use the paper form, or call Service Canada.",
+          "fr": "Utilisez le formulaire papier ou appelez Service Canada."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "No fixed deadline. Apply as soon as possible: a late application can lose payments.",
+    "fr": "Aucune date limite fixe. Faites la demande dès que possible : un retard peut faire perdre des versements."
+  },
+  "lookback": {
+    "en": "Up to 12 months of back pay: 11 months plus the month you apply.",
+    "fr": "Jusqu’à 12 mois de versements rétroactifs : 11 mois plus le mois de la demande."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-childrens-benefit.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Age, school, parent’s status, two-benefit limit, back pay and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/payment-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2027 amounts: $316.12, or $158.06 for part-time students",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/request-reconsideration.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reconsideration within 90 days",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/corporate/contact/cpp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

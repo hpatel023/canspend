@@ -1,0 +1,150 @@
+{
+  "id": "cpp-post-retirement-benefit",
+  "name": {
+    "en": "Canada Pension Plan post-retirement benefit",
+    "fr": "Prestation après-retraite du Régime de pensions du Canada"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.receivesCppRetirementPension",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.contributesToCppWhileReceivingPension",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.age",
+        "is": "lt",
+        "value": 70
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.contributesToCppWhileReceivingPension",
+    "person.receivesCppRetirementPension"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The working pensioner",
+    "fr": "Le pensionné qui travaille"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It depends on your age and last year’s earnings. For 2027, each year of contributions adds at most $56.58 a month at age 65.",
+      "fr": "Le montant dépend de votre âge et de vos gains de l’année précédente. En 2027, chaque année de cotisations ajoute au plus 56,58 $ par mois à 65 ans."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Keep contributing to the CPP while you work. From 65 to 70 you can choose to stop with form CPT30.",
+        "fr": "Continuez de cotiser au RPC pendant que vous travaillez. De 65 à 70 ans, vous pouvez arrêter avec le formulaire CPT30."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-post-retirement/apply.html",
+    "automaticTrigger": {
+      "en": "Service Canada pays it the year after you contribute.",
+      "fr": "Service Canada la verse l’année suivant vos cotisations."
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Service Canada. No application.",
+      "fr": "Service Canada. Aucune demande."
+    },
+    "phone": "1-800-277-9914",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 90 days of receiving the decision letter.",
+      "fr": "Demandez une révision à Service Canada dans les 90 jours suivant la réception de la lettre de décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-post-retirement/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and how to stop contributing",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-post-retirement/benefit-amount.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How the amount is set",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/payment-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2027 maximum at 65",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-post-retirement.html",
+      "checkedOn": "2026-12-30",
+      "supports": "No application; under 70",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Paid the following year, for life",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/request-reconsideration.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reconsideration within 90 days",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/corporate/contact/cpp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

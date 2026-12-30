@@ -1,0 +1,214 @@
+{
+  "id": "disability-tax-credit",
+  "name": {
+    "en": "Disability tax credit",
+    "fr": "Crédit d’impôt pour personnes handicapées"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.impairmentLasts12MonthsOrMore",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.hasMarkedRestriction",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.hasCumulativeSignificantLimitations",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesLifeSustainingTherapy",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasCumulativeSignificantLimitations",
+    "person.hasMarkedRestriction",
+    "person.impairmentLasts12MonthsOrMore",
+    "person.receivesLifeSustainingTherapy"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person with the impairment. Any part they do not need can go to a spouse, partner or supporting family member.",
+    "fr": "La personne ayant la déficience. La partie dont elle n’a pas besoin peut aller à l’époux, au conjoint de fait ou à un proche qui subvient à ses besoins."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 232754
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out Part A online in your CRA account, by phone, or on paper form T2201.",
+        "fr": "Remplissez la partie A en ligne dans votre compte de l’ARC, par téléphone ou sur le formulaire papier T2201."
+      },
+      {
+        "en": "Give the reference number, or the paper form, to a medical practitioner for Part B. Use the same method for both parts.",
+        "fr": "Donnez le numéro de référence, ou le formulaire papier, à un professionnel de la santé pour la partie B. Utilisez la même méthode pour les deux parties."
+      },
+      {
+        "en": "Once approved, claim line 31600 on your tax return. A supporting relative uses line 31800; a spouse or partner uses line 32600.",
+        "fr": "Une fois la demande approuvée, remplissez la ligne 31600 de votre déclaration. Un proche utilise la ligne 31800; l’époux ou conjoint de fait, la ligne 32600."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/how-apply-dtc.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "T2201",
+        "title": {
+          "en": "Disability Tax Credit Certificate",
+          "fr": "Certificat pour le crédit d’impôt pour personnes handicapées"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2201.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "Part A",
+              "fr": "Partie A"
+            }
+          },
+          {
+            "who": "doctor",
+            "part": {
+              "en": "Part B, by a medical practitioner",
+              "fr": "Partie B, par un professionnel de la santé"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, online, by phone or by mail",
+      "fr": "L’ARC, en ligne, par téléphone ou par la poste"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask CRA to review it with new medical information, or file an objection within 90 days of the notice of determination.",
+      "fr": "Demandez à l’ARC un nouvel examen avec de nouveaux renseignements médicaux, ou présentez une opposition dans les 90 jours suivant l’avis de détermination."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Apply by phone at 1-800-959-8281, or mail the paper form.",
+          "fr": "Faites la demande par téléphone au 1-800-959-8281 ou postez le formulaire papier."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "Up to 10 years, if you were eligible then. Ask CRA to adjust the earlier returns.",
+    "fr": "Jusqu’à 10 ans, si vous étiez admissible à l’époque. Demandez à l’ARC de modifier les déclarations antérieures."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "child-disability-benefit",
+    "canada-disability-benefit"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/eligible-dtc.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/claiming-dtc.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2025 amounts: $10,138 plus $5,914 under 18; transfers; 10 years back",
+      "fields": [
+        "amount",
+        "claim",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2025 credit rate of 14.5%",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/how-apply-dtc.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/cra-decision-dtc.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and objections",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/contact-dtc.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-disability-benefit.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Needed for the child disability benefit",
+      "fields": [
+        "interactions"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

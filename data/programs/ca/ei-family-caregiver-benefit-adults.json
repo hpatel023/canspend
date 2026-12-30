@@ -1,0 +1,411 @@
+{
+  "id": "ei-family-caregiver-benefit-adults",
+  "name": {
+    "en": "Employment Insurance family caregiver benefit for adults",
+    "fr": "Prestation pour proches aidants d’adultes de l’assurance-emploi"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.isFamilyOrLikeFamilyOfPersonCaredFor",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.caringForCriticallyIllPerson",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.ageOfPersonCaredFor",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "person.insurableHoursSinceLastClaim",
+                "is": "gte",
+                "value": 600
+              },
+              {
+                "input": "person.weeklyEarningsDownOver40Percent",
+                "is": "eq",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.selfEmployedEiAgreementOver12Months",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "person.immigrationStatus",
+                "is": "in",
+                "value": [
+                  "citizen",
+                  "permanent-resident"
+                ]
+              },
+              {
+                "input": "person.selfEmployedWorkTimeDownOver40Percent",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "input": "person.eiClaimStartYear",
+                        "is": "lte",
+                        "value": 2026
+                      },
+                      {
+                        "input": "person.netSelfEmployedEarningsLastYear",
+                        "is": "gte",
+                        "value": {
+                          "cents": 925400
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "input": "person.eiClaimStartYear",
+                        "is": "gte",
+                        "value": 2027
+                      },
+                      {
+                        "input": "person.netSelfEmployedEarningsLastYear",
+                        "is": "gte",
+                        "value": {
+                          "cents": 951500
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "input": "person.fishingEarningsInQualifyingPeriod",
+            "is": "gte",
+            "value": {
+              "cents": 376000
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.ageOfPersonCaredFor",
+    "person.averageInsurableWeeklyEarnings",
+    "person.caringForCriticallyIllPerson",
+    "person.eiClaimStartYear",
+    "person.fishingEarningsInQualifyingPeriod",
+    "person.immigrationStatus",
+    "person.insurableHoursSinceLastClaim",
+    "person.isFamilyOrLikeFamilyOfPersonCaredFor",
+    "person.netSelfEmployedEarningsLastYear",
+    "person.selfEmployedEiAgreementOver12Months",
+    "person.selfEmployedWorkTimeDownOver40Percent",
+    "person.weeklyEarningsDownOver40Percent"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each caregiver applies. The weeks can be shared. You must be family, or like family.",
+    "fr": "Chaque proche aidant fait une demande. Les semaines peuvent être partagées. Vous devez être de la famille ou considéré comme tel."
+  },
+  "definitions": [
+    {
+      "term": "family",
+      "meaning": {
+        "en": "Relatives, and anyone the person needing care considers to be like family.",
+        "fr": "Les parents, et toute personne que la personne ayant besoin de soins considère comme un membre de sa famille."
+      }
+    }
+  ],
+  "amount": {
+    "kind": "formula",
+    "period": "week",
+    "formula": {
+      "min": [
+        {
+          "times": {
+            "input": "person.averageInsurableWeeklyEarnings"
+          },
+          "rate": "0.55"
+        },
+        {
+          "if": {
+            "input": "person.eiClaimStartYear",
+            "is": "lte",
+            "value": 2026
+          },
+          "then": {
+            "cents": 72900
+          },
+          "else": {
+            "cents": 74900
+          }
+        }
+      ]
+    },
+    "duration": {
+      "en": "Up to 15 weeks in total, within 52 weeks of the medical certificate date",
+      "fr": "Jusqu’à 15 semaines au total, dans les 52 semaines suivant la date du certificat médical"
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online right away. Do not wait for documents.",
+        "fr": "Faites la demande en ligne tout de suite. N’attendez pas les documents."
+      },
+      {
+        "en": "Send the medical certificate and the release form together.",
+        "fr": "Envoyez ensemble le certificat médical et l’autorisation."
+      },
+      {
+        "en": "Complete a report every 2 weeks, online or by phone.",
+        "fr": "Remplissez une déclaration toutes les 2 semaines, en ligne ou par téléphone."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/ei/caregiving/apply.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "INS5242B",
+        "title": {
+          "en": "Medical Certificate for Employment Insurance Family Caregiver Benefits",
+          "fr": "Certificat médical pour des prestations pour proches aidants de l’assurance-emploi"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=INS5242B",
+        "completedBy": [
+          {
+            "who": "doctor",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "INS5257",
+        "title": {
+          "en": "Authorization to Release Medical Information for Employment Insurance Compassionate Care and Family Caregiver Benefits",
+          "fr": "Autorisation de divulguer des renseignements médicaux pour des prestations de compassion et pour proches aidants de l’assurance-emploi"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=INS5257",
+        "completedBy": [
+          {
+            "who": "other",
+            "part": {
+              "en": "The person needing care or their legal representative",
+              "fr": "La personne qui a besoin de soins ou son représentant légal"
+            }
+          }
+        ]
+      },
+      {
+        "number": "INS5223",
+        "title": {
+          "en": "Family Member Attestation",
+          "fr": "Attestation pour membre de la famille"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=INS5223",
+        "completedBy": [
+          {
+            "who": "other",
+            "part": {
+              "en": "The person needing care, only if you are not related",
+              "fr": "La personne qui a besoin de soins, seulement si vous n’êtes pas parents"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      },
+      {
+        "item": {
+          "en": "Bank details for direct deposit",
+          "fr": "Coordonnées bancaires pour le dépôt direct"
+        },
+        "whereToGet": {
+          "en": "Your bank. Give them only to the government, never to this site.",
+          "fr": "Votre banque. Donnez-les seulement au gouvernement, jamais à ce site."
+        }
+      },
+      {
+        "item": {
+          "en": "Record of employment from every employer in the last 52 weeks, if it was issued on paper",
+          "fr": "Relevé d’emploi de chaque employeur des 52 dernières semaines, s’il est sur papier"
+        },
+        "whereToGet": {
+          "en": "Your employer. Electronic records go straight to Service Canada.",
+          "fr": "Votre employeur. Les relevés électroniques vont directement à Service Canada."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada, online",
+      "fr": "Service Canada, en ligne"
+    },
+    "phone": "1-800-206-7218",
+    "processingTime": {
+      "en": "First payment about 28 days after you apply",
+      "fr": "Premier versement environ 28 jours après la demande"
+    },
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 30 days of the decision, with form INS5210. If you still disagree, appeal to the Employment Insurance Board of Appeal within 30 days.",
+      "fr": "Demandez une révision à Service Canada dans les 30 jours suivant la décision, avec le formulaire INS5210. Si vous êtes toujours en désaccord, faites appel au Conseil d’appel de l’assurance-emploi dans les 30 jours."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call Service Canada at 1-800-206-7218 for help.",
+          "fr": "Appelez Service Canada au 1-800-206-7218 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Apply as soon as you stop working or your earnings drop. Later applications can lose benefits.",
+    "fr": "Faites la demande dès que vous arrêtez de travailler ou que vos gains baissent. Un retard peut faire perdre des prestations."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/caregiving/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/caregiving/benefits-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "55%, up to $729 a week in 2026",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/caregiving/after-applying.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Weeks, sharing and first payment",
+      "fields": [
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/caregiving/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply and forms",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/caregiving.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Ages and meaning of family",
+      "fields": [
+        "eligibility",
+        "definitions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-self-employed-workers/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Rules for self-employed people",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-fishing/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Rules for fishers",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/premium/rates2027.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2027: maximum $749 a week; self-employed minimum $9,515",
+      "fields": [
+        "amount",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-reconsideration.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reconsideration and appeal",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/corporate/contact/ei-individual.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/temporary-measures-for-major-economic-conditions.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Temporary measures, including no waiting period until 9 October 2027",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

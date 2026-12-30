@@ -1,0 +1,311 @@
+{
+  "id": "cpp-post-retirement-disability-benefit",
+  "name": {
+    "en": "Canada Pension Plan post-retirement disability benefit",
+    "fr": "Prestation d’invalidité après-retraite du Régime de pensions du Canada"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.age",
+        "is": "lt",
+        "value": 65
+      },
+      {
+        "input": "person.receivesCppRetirementPension",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "all": [
+          {
+            "input": "person.disabilityPreventsAnyRegularWork",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.disabilityLongTermOrLikelyFatal",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "input": "person.cppContributionYearsInLast6",
+                "is": "gte",
+                "value": 4
+              },
+              {
+                "all": [
+                  {
+                    "input": "person.cppContributionYearsInLast6",
+                    "is": "gte",
+                    "value": 3
+                  },
+                  {
+                    "input": "person.cppContributionYearsTotal",
+                    "is": "gte",
+                    "value": 25
+                  }
+                ]
+              },
+              {
+                "discretionary": "Credits from another country, child-rearing, a credit split or a late application can replace missing contribution years"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.cppContributionYearsInLast6",
+    "person.cppContributionYearsTotal",
+    "person.disabilityLongTermOrLikelyFatal",
+    "person.disabilityPreventsAnyRegularWork",
+    "person.receivesCppRetirementPension"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The pensioner with the disability",
+    "fr": "Le pensionné handicapé"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "month",
+    "formula": {
+      "cents": 62694
+    },
+    "duration": {
+      "en": "Until 65",
+      "fr": "Jusqu’à 65 ans"
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply in My Service Canada Account or mail form ISP-1151. Use ISP-2530A for a terminal illness.",
+        "fr": "Faites la demande dans Mon dossier Service Canada ou postez le formulaire ISP-1151. Utilisez le ISP-2530A en cas de maladie en phase terminale."
+      },
+      {
+        "en": "Sign and send the consent form ISP-2502.",
+        "fr": "Signez et envoyez le formulaire de consentement ISP-2502."
+      },
+      {
+        "en": "Ask your doctor or nurse practitioner to complete the medical report.",
+        "fr": "Demandez à votre médecin ou infirmier praticien de remplir le rapport médical."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/apply.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "ISP-1151",
+        "title": {
+          "en": "Application for Canada Pension Plan Disability Benefits",
+          "fr": "Demande de prestations d’invalidité du Régime de pensions du Canada"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1151",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "ISP-2502",
+        "title": {
+          "en": "Consent for Service Canada to Collect Personal Information",
+          "fr": "Consentement permettant à Service Canada de recueillir des renseignements personnels"
+        },
+        "pageUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/apply.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "Print, sign and send it",
+              "fr": "Imprimez, signez et envoyez"
+            }
+          }
+        ]
+      },
+      {
+        "number": "ISP-2519",
+        "title": {
+          "en": "Medical Report for CPP disability benefit",
+          "fr": "Rapport médical"
+        },
+        "pageUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/apply.html",
+        "completedBy": [
+          {
+            "who": "doctor",
+            "part": {
+              "en": "All of it, after you apply",
+              "fr": "Au complet, après votre demande"
+            }
+          }
+        ]
+      },
+      {
+        "number": "ISP-2530A",
+        "title": {
+          "en": "Terminal Illness Application for Disability Benefits under the Canada Pension Plan",
+          "fr": "Demande de prestations d’invalidité en cas de maladie en phase terminale en vertu du Régime de pensions du Canada"
+        },
+        "pageUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/apply.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "Instead of ISP-1151, for a terminal illness",
+              "fr": "Au lieu du ISP-1151, en cas de maladie en phase terminale"
+            }
+          }
+        ]
+      },
+      {
+        "number": "ISP-2530B",
+        "title": {
+          "en": "Terminal Illness Medical Attestation",
+          "fr": "Attestation médicale de maladie en phase terminale"
+        },
+        "pageUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/apply.html",
+        "completedBy": [
+          {
+            "who": "doctor",
+            "part": {
+              "en": "For a terminal illness only",
+              "fr": "En cas de maladie en phase terminale seulement"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada, online in My Service Canada Account, by mail or in person",
+      "fr": "Service Canada, en ligne dans Mon dossier Service Canada, par la poste ou en personne"
+    },
+    "phone": "1-800-277-9914",
+    "processingTime": {
+      "en": "A decision within 120 days; 30 days for a grave condition; 5 business days for a terminal illness",
+      "fr": "Une décision dans les 120 jours; 30 jours pour un état grave; 5 jours ouvrables pour une maladie en phase terminale"
+    },
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 90 days of receiving the decision letter. Form ISP-1145 can be used.",
+      "fr": "Demandez une révision à Service Canada dans les 90 jours suivant la réception de la lettre de décision. Le formulaire ISP-1145 peut servir."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Use the paper form, or call Service Canada.",
+          "fr": "Utilisez le formulaire papier ou appelez Service Canada."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "No fixed deadline. Apply as soon as possible: a late application can lose payments.",
+    "fr": "Aucune date limite fixe. Faites la demande dès que possible : un retard peut faire perdre des versements."
+  },
+  "lookback": null,
+  "excludes": [
+    "cpp-disability-benefit"
+  ],
+  "reduces": [
+    "allowance",
+    "allowance-for-the-survivor"
+  ],
+  "unlocks": [
+    "cpp-childrens-benefit"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-post-retirement-disability-benefit.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, the $626.94 amount for 2027, and one application for both benefits",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Age, disability, contributions, Quebec rule and retirement pension rule",
+      "fields": [
+        "status",
+        "eligibility",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply and forms",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/after-apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Decision times",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/request-reconsideration.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reconsideration within 90 days",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/corporate/contact/cpp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

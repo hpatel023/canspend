@@ -1,0 +1,350 @@
+{
+  "id": "ei-adoption-benefits",
+  "name": {
+    "en": "Employment Insurance adoption benefits",
+    "fr": "Prestations d’adoption de l’assurance-emploi"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "neq",
+        "value": "qc"
+      },
+      {
+        "input": "person.childArrivingByAdoptionOrSurrogacy",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "person.insurableHoursSinceLastClaim",
+                "is": "gte",
+                "value": 600
+              },
+              {
+                "input": "person.weeklyEarningsDownOver40Percent",
+                "is": "eq",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.selfEmployedEiAgreementOver12Months",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "person.immigrationStatus",
+                "is": "in",
+                "value": [
+                  "citizen",
+                  "permanent-resident"
+                ]
+              },
+              {
+                "input": "person.selfEmployedWorkTimeDownOver40Percent",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "input": "person.eiClaimStartYear",
+                        "is": "lte",
+                        "value": 2026
+                      },
+                      {
+                        "input": "person.netSelfEmployedEarningsLastYear",
+                        "is": "gte",
+                        "value": {
+                          "cents": 925400
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "input": "person.eiClaimStartYear",
+                        "is": "gte",
+                        "value": 2027
+                      },
+                      {
+                        "input": "person.netSelfEmployedEarningsLastYear",
+                        "is": "gte",
+                        "value": {
+                          "cents": 951500
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "input": "person.fishingEarningsInQualifyingPeriod",
+            "is": "gte",
+            "value": {
+              "cents": 376000
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.averageInsurableWeeklyEarnings",
+    "person.childArrivingByAdoptionOrSurrogacy",
+    "person.eiClaimStartYear",
+    "person.fishingEarningsInQualifyingPeriod",
+    "person.immigrationStatus",
+    "person.insurableHoursSinceLastClaim",
+    "person.netSelfEmployedEarningsLastYear",
+    "person.province",
+    "person.selfEmployedEiAgreementOver12Months",
+    "person.selfEmployedWorkTimeDownOver40Percent",
+    "person.weeklyEarningsDownOver40Percent"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each parent applies. The 15 weeks can be shared.",
+    "fr": "Chaque parent fait une demande. Les 15 semaines peuvent être partagées."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "week",
+    "formula": {
+      "min": [
+        {
+          "times": {
+            "input": "person.averageInsurableWeeklyEarnings"
+          },
+          "rate": "0.55"
+        },
+        {
+          "if": {
+            "input": "person.eiClaimStartYear",
+            "is": "lte",
+            "value": 2026
+          },
+          "then": {
+            "cents": 72900
+          },
+          "else": {
+            "cents": 74900
+          }
+        }
+      ]
+    },
+    "duration": {
+      "en": "Up to 15 weeks in total, from as early as 5 weeks before the child arrives",
+      "fr": "Jusqu’à 15 semaines au total, dès 5 semaines avant l’arrivée de l’enfant"
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online right away. Do not wait for documents.",
+        "fr": "Faites la demande en ligne tout de suite. N’attendez pas les documents."
+      },
+      {
+        "en": "Complete a report every 2 weeks, online or by phone.",
+        "fr": "Remplissez une déclaration toutes les 2 semaines, en ligne ou par téléphone."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/ei/ei-maternity-adoption-parental/apply.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      },
+      {
+        "item": {
+          "en": "Bank details for direct deposit",
+          "fr": "Coordonnées bancaires pour le dépôt direct"
+        },
+        "whereToGet": {
+          "en": "Your bank. Give them only to the government, never to this site.",
+          "fr": "Votre banque. Donnez-les seulement au gouvernement, jamais à ce site."
+        }
+      },
+      {
+        "item": {
+          "en": "Record of employment from every employer in the last 52 weeks, if it was issued on paper",
+          "fr": "Relevé d’emploi de chaque employeur des 52 dernières semaines, s’il est sur papier"
+        },
+        "whereToGet": {
+          "en": "Your employer. Electronic records go straight to Service Canada.",
+          "fr": "Votre employeur. Les relevés électroniques vont directement à Service Canada."
+        }
+      },
+      {
+        "item": {
+          "en": "Date of placement, and the adoption agency’s name and address",
+          "fr": "Date du placement, et nom et adresse de l’agence d’adoption"
+        },
+        "whereToGet": {
+          "en": "Your adoption agency",
+          "fr": "Votre agence d’adoption"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada, online",
+      "fr": "Service Canada, en ligne"
+    },
+    "phone": "1-800-206-7218",
+    "processingTime": {
+      "en": "First payment about 28 days after you apply",
+      "fr": "Premier versement environ 28 jours après la demande"
+    },
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 30 days of the decision, with form INS5210. If you still disagree, appeal to the Employment Insurance Board of Appeal within 30 days.",
+      "fr": "Demandez une révision à Service Canada dans les 30 jours suivant la décision, avec le formulaire INS5210. Si vous êtes toujours en désaccord, faites appel au Conseil d’appel de l’assurance-emploi dans les 30 jours."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call Service Canada at 1-800-206-7218 for help.",
+          "fr": "Appelez Service Canada au 1-800-206-7218 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Apply as soon as you stop working or your earnings drop. Later applications can lose benefits.",
+    "fr": "Faites la demande dès que vous arrêtez de travailler ou que vos gains baissent. Un retard peut faire perdre des prestations."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-maternity-adoption-parental/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-maternity-adoption-parental/benefit-amount.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Rates, 2026 maximums, weeks, and Quebec’s separate plan",
+      "fields": [
+        "amount",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-maternity-adoption-parental/what-benefits-offer.html",
+      "checkedOn": "2026-12-30",
+      "supports": "When each benefit can be paid and shared",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-maternity-adoption-parental/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-maternity-adoption-parental/after-applying.html",
+      "checkedOn": "2026-12-30",
+      "supports": "First payment",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-self-employed-workers/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Rules for self-employed people",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-fishing/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Rules for fishers",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/premium/rates2027.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2027: maximum $749 a week; self-employed minimum $9,515",
+      "fields": [
+        "amount",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-reconsideration.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reconsideration and appeal",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/corporate/contact/ei-individual.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/temporary-measures-for-major-economic-conditions.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Temporary measures, including no waiting period until 9 October 2027",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

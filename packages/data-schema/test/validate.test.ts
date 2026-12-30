@@ -112,6 +112,12 @@ describe('money and rates', () => {
   it.each([0.1, '15%', '1.5', '-0.1', '.1'])('rejects the rate %s', (rate) => {
     expect(checkTax({ brackets: [{ fromCents: 0, rate, source: 'made-up' }] })).not.toEqual([]);
   });
+  it('accepts weekly amounts that say how long they last, and rejects other periods', () => {
+    const amount = { kind: 'range', period: 'week', minCents: 0, maxCents: 100, duration: { en: 'Up to 15 weeks', fr: 'Jusqu’à 15 semaines' } };
+    expect(checkProgram({ amount })).toEqual([]);
+    expect(checkProgram({ amount: { ...amount, period: 'fortnight' } })).not.toEqual([]);
+    expect(checkProgram({ amount: { ...amount, duration: { en: 'Up to 15 weeks' } } })).not.toEqual([]);
+  });
   it('rejects part cents', () => {
     expect(checkProgram({ amount: { kind: 'formula', period: 'month', formula: { cents: 10.5 } } })).not.toEqual([]);
   });

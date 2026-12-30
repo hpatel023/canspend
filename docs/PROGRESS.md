@@ -54,11 +54,15 @@ Not asked for yet, so not included: political contributions, other Ontario refun
 
 ## Phase 3, federal: where to resume
 
-- Discovery, first pass: three searches write to `docs/research/federal-by-person.json`, `federal-by-agency.json` and `federal-by-form.json`. Combine them, then choose the next batch.
+- Discovery, first pass: three searches write to `docs/research/federal-by-person.json`, `federal-by-agency.json` and `federal-by-form.json`. The form search is done (109 programs). Combine all three when the others finish, then choose batch 3.
 - Batch 1 drafts: child benefit, child disability benefit, groceries and essentials benefit, workers benefit, disability benefit, OAS pension, GIS, Allowance, Allowance for the Survivor, learning bond, education savings grant.
 - Checked so far: the child benefit formula matches CRA's eight worked examples within one cent, and the groceries benefit formula matches all 27 rows of CRA's chart.
-- Still to do for batch 1: independent verification, then the five form pages on catalogue.servicecanada.gc.ca (CDB0004, ISP3008, ISP3025, ISP3026, ISP3550). The site stopped answering on 2026-12-30. Do not publish these programs until the pages open.
+- Still to do for batch 1: independent verification, then the five form pages on catalogue.servicecanada.gc.ca (CDB0004, ISP3008, ISP3025, ISP3026, ISP3550). The site answers only some of the time: these five timed out again later on 2026-12-30, while 10 other form pages opened. Do not publish these programs until the pages open.
 - The income thresholds of the Canada Disability Benefit for July 2026 to June 2027 are not on its amount page, so only the maximum is recorded.
+- Batch 2 drafts (17): the seven CPP benefits, nine EI benefits and the disability tax credit. All 66 links opened on 2026-12-30 and 13 worked amounts match the official figures. Still to do: independent verification.
+- Batch 2 decisions: amounts can now be weekly and can say how long payments last, because EI needs both. Self-employed people and fishers are routes into the EI special benefits, not separate programs.
+- Batch 2 limits: the 2027 extended parental maximum ($449 a week) is worked out from the 2027 insurable earnings, not stated. The $25,921 family supplement and the reduction when CPP pensions are combined are not in the amounts. The disability tax credit shows a range; the tax engine gives the exact value.
+- Dates to recheck: EI temporary measures end on 2027-06-12 (extra weeks) and 2027-10-09 (no waiting period). The fishing minimums and the $3,760 route were read on 2026 pages.
 - For the eligibility engine: in shared custody, each parent gets half of what full custody would pay on their own family income. The recorded child benefit formula is for full custody.
 
 ## Owner tasks

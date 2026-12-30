@@ -1,0 +1,186 @@
+{
+  "id": "cpp-death-benefit",
+  "name": {
+    "en": "Canada Pension Plan death benefit",
+    "fr": "Prestation de décès du Régime de pensions du Canada"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.isExecutorFuneralPayerOrNextOfKin",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.deceasedMetCppContributionRule",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.deceasedLastLivedInQuebec",
+        "is": "eq",
+        "value": false
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.deceasedDiedIn2025OrLater",
+    "person.deceasedHasEligibleSurvivor",
+    "person.deceasedLastLivedInQuebec",
+    "person.deceasedMetCppContributionRule",
+    "person.deceasedReceivedCppOrQppPension",
+    "person.isExecutorFuneralPayerOrNextOfKin"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The executor of the estate. If there is none, or the executor has not applied: whoever paid for the funeral, then the spouse or partner, then the next of kin.",
+    "fr": "L’exécuteur testamentaire. S’il n’y en a pas ou s’il n’a pas fait la demande : la personne qui a payé les funérailles, puis l’époux ou conjoint de fait, puis le plus proche parent."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "once",
+    "formula": {
+      "add": [
+        {
+          "cents": 250000
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "input": "person.deceasedDiedIn2025OrLater",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "person.deceasedReceivedCppOrQppPension",
+                "is": "eq",
+                "value": false
+              },
+              {
+                "input": "person.deceasedHasEligibleSurvivor",
+                "is": "eq",
+                "value": false
+              }
+            ]
+          },
+          "then": {
+            "cents": 250000
+          },
+          "else": {
+            "cents": 0
+          }
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Sign in to My Service Canada Account and choose this benefit under Canada Pension Plan, or mail the paper form.",
+        "fr": "Ouvrez une session dans Mon dossier Service Canada et choisissez cette prestation sous Régime de pensions du Canada, ou postez le formulaire papier."
+      },
+      {
+        "en": "Write the deceased person’s Social Insurance Number on every document.",
+        "fr": "Inscrivez le numéro d’assurance sociale de la personne décédée sur chaque document."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-death-benefit.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "ISP-1200",
+        "title": {
+          "en": "Application for a Canada Pension Plan Death Benefit",
+          "fr": "Demande de prestations de décès du Régime de pensions du Canada"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1200",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Service Canada, online in My Service Canada Account, by mail or in person",
+      "fr": "Service Canada, en ligne dans Mon dossier Service Canada, par la poste ou en personne"
+    },
+    "phone": "1-800-277-9914",
+    "processingTime": {
+      "en": "About 6 to 12 weeks",
+      "fr": "Environ 6 à 12 semaines"
+    },
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 90 days of receiving the decision letter.",
+      "fr": "Demandez une révision à Service Canada dans les 90 jours suivant la réception de la lettre de décision."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Use the paper form, or call Service Canada.",
+          "fr": "Utilisez le formulaire papier ou appelez Service Canada."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "The executor should apply within 60 days of the death. After that, others may be paid.",
+    "fr": "L’exécuteur devrait faire la demande dans les 60 jours suivant le décès. Ensuite, d’autres personnes peuvent être payées."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-death-benefit.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Contribution rule, amounts, top-up, order of applicants and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/request-reconsideration.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reconsideration within 90 days",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/corporate/contact/cpp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,268 @@
+{
+  "id": "ei-regular-benefits",
+  "name": {
+    "en": "Employment Insurance regular benefits",
+    "fr": "Prestations régulières de l’assurance-emploi"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.lostInsurableJobThroughNoFault",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.withoutWorkAndPay7Days",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.availableAndLookingForWork",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.insurableHoursSinceLastClaim",
+        "is": "gte",
+        "value": 420
+      },
+      {
+        "any": [
+          {
+            "input": "person.insurableHoursSinceLastClaim",
+            "is": "gte",
+            "value": 700
+          },
+          {
+            "input": "person.insurableHoursMeetRegionalMinimum",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "input": "person.inJail",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.inLabourDispute",
+        "is": "eq",
+        "value": false
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.availableAndLookingForWork",
+    "person.averageInsurableWeeklyEarnings",
+    "person.eiClaimStartYear",
+    "person.inJail",
+    "person.inLabourDispute",
+    "person.insurableHoursMeetRegionalMinimum",
+    "person.insurableHoursSinceLastClaim",
+    "person.lostInsurableJobThroughNoFault",
+    "person.withoutWorkAndPay7Days"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The worker",
+    "fr": "Le travailleur"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "week",
+    "formula": {
+      "min": [
+        {
+          "times": {
+            "input": "person.averageInsurableWeeklyEarnings"
+          },
+          "rate": "0.55"
+        },
+        {
+          "if": {
+            "input": "person.eiClaimStartYear",
+            "is": "lte",
+            "value": 2026
+          },
+          "then": {
+            "cents": 72900
+          },
+          "else": {
+            "cents": 74900
+          }
+        }
+      ]
+    },
+    "duration": {
+      "en": "14 to 45 weeks, by region and hours worked. Until June 12, 2027, new claims by long-tenured workers can get 20 more, up to 65.",
+      "fr": "De 14 à 45 semaines, selon la région et les heures travaillées. Jusqu’au 12 juin 2027, les nouvelles demandes de travailleurs de longue date peuvent obtenir 20 semaines de plus, jusqu’à 65."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online right away. Do not wait for documents.",
+        "fr": "Faites la demande en ligne tout de suite. N’attendez pas les documents."
+      },
+      {
+        "en": "Keep a written record of the employers you contact.",
+        "fr": "Tenez un registre écrit des employeurs que vous contactez."
+      },
+      {
+        "en": "Complete a report every 2 weeks, online or by phone.",
+        "fr": "Remplissez une déclaration toutes les 2 semaines, en ligne ou par téléphone."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      },
+      {
+        "item": {
+          "en": "Bank details for direct deposit",
+          "fr": "Coordonnées bancaires pour le dépôt direct"
+        },
+        "whereToGet": {
+          "en": "Your bank. Give them only to the government, never to this site.",
+          "fr": "Votre banque. Donnez-les seulement au gouvernement, jamais à ce site."
+        }
+      },
+      {
+        "item": {
+          "en": "Record of employment from every employer in the last 52 weeks, if it was issued on paper",
+          "fr": "Relevé d’emploi de chaque employeur des 52 dernières semaines, s’il est sur papier"
+        },
+        "whereToGet": {
+          "en": "Your employer. Electronic records go straight to Service Canada.",
+          "fr": "Votre employeur. Les relevés électroniques vont directement à Service Canada."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada, online",
+      "fr": "Service Canada, en ligne"
+    },
+    "phone": "1-800-206-7218",
+    "processingTime": {
+      "en": "First payment about 28 days after you apply",
+      "fr": "Premier versement environ 28 jours après la demande"
+    },
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 30 days of the decision, with form INS5210. If you still disagree, appeal to the Employment Insurance Board of Appeal within 30 days.",
+      "fr": "Demandez une révision à Service Canada dans les 30 jours suivant la décision, avec le formulaire INS5210. Si vous êtes toujours en désaccord, faites appel au Conseil d’appel de l’assurance-emploi dans les 30 jours."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call Service Canada at 1-800-206-7218 for help.",
+          "fr": "Appelez Service Canada au 1-800-206-7218 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Apply within 4 weeks of your last day of work. Later applications can lose benefits.",
+    "fr": "Faites la demande dans les 4 semaines suivant votre dernier jour de travail. Un retard peut faire perdre des prestations."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and hours by region",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/benefit-amount.html",
+      "checkedOn": "2026-12-30",
+      "supports": "55% of average insurable weekly earnings, up to $729 in 2026; 14 to 45 weeks",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/after-applying.html",
+      "checkedOn": "2026-12-30",
+      "supports": "First payment",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/premium/rates2027.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2027: maximum $749 a week; self-employed minimum $9,515",
+      "fields": [
+        "amount",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-reconsideration.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reconsideration and appeal",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/corporate/contact/ei-individual.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/temporary-measures-for-major-economic-conditions.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Temporary measures, including no waiting period until 9 October 2027",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

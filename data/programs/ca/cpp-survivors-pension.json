@@ -1,0 +1,220 @@
+{
+  "id": "cpp-survivors-pension",
+  "name": {
+    "en": "Canada Pension Plan survivor’s pension",
+    "fr": "Pension de survivant du Régime de pensions du Canada"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.partnerDied",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.deceasedPartnerMetCppContributionRule",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.relationshipToDeceasedAtDeath",
+            "is": "in",
+            "value": [
+              "married",
+              "common-law-1-year"
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.relationshipToDeceasedAtDeath",
+                "is": "eq",
+                "value": "separated-spouse"
+              },
+              {
+                "input": "person.deceasedHadCommonLawPartner",
+                "is": "eq",
+                "value": false
+              },
+              {
+                "input": "person.creditSplitApprovedSince2025",
+                "is": "eq",
+                "value": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.creditSplitApprovedSince2025",
+    "person.deceasedHadCommonLawPartner",
+    "person.deceasedPartnerMetCppContributionRule",
+    "person.partnerDied",
+    "person.relationshipToDeceasedAtDeath"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The surviving spouse or common-law partner",
+    "fr": "L’époux ou le conjoint de fait survivant"
+  },
+  "definitions": [
+    {
+      "term": "partner",
+      "meaning": {
+        "en": "A common-law partner lived with the deceased in a conjugal relationship for at least one year.",
+        "fr": "Un conjoint de fait a vécu avec la personne décédée dans une relation conjugale pendant au moins un an."
+      }
+    }
+  ],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 0,
+    "maxCents": 94705
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Sign in to My Service Canada Account and choose this benefit under Canada Pension Plan, or mail the paper form.",
+        "fr": "Ouvrez une session dans Mon dossier Service Canada et choisissez cette prestation sous Régime de pensions du Canada, ou postez le formulaire papier."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-survivor-pension.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "ISP-1300",
+        "title": {
+          "en": "Application for a Canada Pension Plan Survivor’s Pension and Child(ren)’s Benefits",
+          "fr": "Demande de pension de survivant et prestations d’enfant du RPC"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1300",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada, online in My Service Canada Account, by mail or in person",
+      "fr": "Service Canada, en ligne dans Mon dossier Service Canada, par la poste ou en personne"
+    },
+    "phone": "1-800-277-9914",
+    "processingTime": {
+      "en": "About 6 to 12 weeks",
+      "fr": "Environ 6 à 12 semaines"
+    },
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 90 days of receiving the decision letter.",
+      "fr": "Demandez une révision à Service Canada dans les 90 jours suivant la réception de la lettre de décision."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Use the paper form, or call Service Canada.",
+          "fr": "Utilisez le formulaire papier ou appelez Service Canada."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "No fixed deadline. Apply as soon as possible: a late application can lose payments.",
+    "fr": "Aucune date limite fixe. Faites la demande dès que possible : un retard peut faire perdre des versements."
+  },
+  "lookback": {
+    "en": "Up to 12 months of back pay: 11 months plus the month you apply.",
+    "fr": "Jusqu’à 12 mois de versements rétroactifs : 11 mois plus le mois de la demande."
+  },
+  "excludes": [],
+  "reduces": [
+    "guaranteed-income-supplement",
+    "allowance",
+    "allowance-for-the-survivor"
+  ],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-survivor-pension.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, how the amount is set, back pay and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline",
+        "lookback",
+        "definitions",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/payment-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2027 maximum: $836.51 under 65, $947.05 at 65 or older",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-post-retirement-disability-benefit.html",
+      "checkedOn": "2026-12-30",
+      "supports": "CPP income can lower the Guaranteed Income Supplement and the Allowances",
+      "fields": [
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/request-reconsideration.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reconsideration within 90 days",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/corporate/contact/cpp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}
