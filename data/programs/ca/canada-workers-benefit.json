@@ -254,10 +254,617 @@
           "is": "eq",
           "value": true
         }
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "not": {
+                  "input": "person.province",
+                  "is": "in",
+                  "value": [
+                    "ab",
+                    "qc",
+                    "nu"
+                  ]
+                }
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "not": {
+                          "input": "household.hasPartner",
+                          "is": "eq",
+                          "value": true
+                        }
+                      },
+                      {
+                        "not": {
+                          "input": "person.hasDependantUnder19",
+                          "is": "eq",
+                          "value": true
+                        }
+                      },
+                      {
+                        "any": [
+                          {
+                            "input": "family.adjustedNetIncome",
+                            "is": "lt",
+                            "value": {
+                              "cents": 3774200
+                            }
+                          },
+                          {
+                            "all": [
+                              {
+                                "input": "person.hasDisabilityTaxCredit",
+                                "is": "eq",
+                                "value": true
+                              },
+                              {
+                                "input": "family.adjustedNetIncome",
+                                "is": "lt",
+                                "value": {
+                                  "cents": 4336000
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "not": {
+                          "input": "household.hasPartner",
+                          "is": "eq",
+                          "value": true
+                        }
+                      },
+                      {
+                        "input": "person.hasDependantUnder19",
+                        "is": "eq",
+                        "value": true
+                      },
+                      {
+                        "any": [
+                          {
+                            "input": "family.adjustedNetIncome",
+                            "is": "lt",
+                            "value": {
+                              "cents": 4939300
+                            }
+                          },
+                          {
+                            "all": [
+                              {
+                                "input": "person.hasDisabilityTaxCredit",
+                                "is": "eq",
+                                "value": true
+                              },
+                              {
+                                "input": "family.adjustedNetIncome",
+                                "is": "lt",
+                                "value": {
+                                  "cents": 5500900
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "input": "household.hasPartner",
+                        "is": "eq",
+                        "value": true
+                      },
+                      {
+                        "any": [
+                          {
+                            "input": "family.adjustedNetIncome",
+                            "is": "lt",
+                            "value": {
+                              "cents": 7139500
+                            }
+                          },
+                          {
+                            "all": [
+                              {
+                                "input": "person.hasDisabilityTaxCredit",
+                                "is": "eq",
+                                "value": true
+                              },
+                              {
+                                "input": "family.adjustedNetIncome",
+                                "is": "lt",
+                                "value": {
+                                  "cents": 7701500
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.province",
+                "is": "eq",
+                "value": "ab"
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "not": {
+                          "input": "household.hasPartner",
+                          "is": "eq",
+                          "value": true
+                        }
+                      },
+                      {
+                        "not": {
+                          "input": "person.hasDependantUnder19",
+                          "is": "eq",
+                          "value": true
+                        }
+                      },
+                      {
+                        "any": [
+                          {
+                            "input": "family.adjustedNetIncome",
+                            "is": "lt",
+                            "value": {
+                              "cents": 3782600
+                            }
+                          },
+                          {
+                            "all": [
+                              {
+                                "input": "person.hasDisabilityTaxCredit",
+                                "is": "eq",
+                                "value": true
+                              },
+                              {
+                                "input": "family.adjustedNetIncome",
+                                "is": "lt",
+                                "value": {
+                                  "cents": 4344600
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "not": {
+                          "input": "household.hasPartner",
+                          "is": "eq",
+                          "value": true
+                        }
+                      },
+                      {
+                        "input": "person.hasDependantUnder19",
+                        "is": "eq",
+                        "value": true
+                      },
+                      {
+                        "any": [
+                          {
+                            "input": "family.adjustedNetIncome",
+                            "is": "lt",
+                            "value": {
+                              "cents": 5023200
+                            }
+                          },
+                          {
+                            "all": [
+                              {
+                                "input": "person.hasDisabilityTaxCredit",
+                                "is": "eq",
+                                "value": true
+                              },
+                              {
+                                "input": "family.adjustedNetIncome",
+                                "is": "lt",
+                                "value": {
+                                  "cents": 5585200
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "input": "household.hasPartner",
+                        "is": "eq",
+                        "value": true
+                      },
+                      {
+                        "any": [
+                          {
+                            "input": "family.adjustedNetIncome",
+                            "is": "lt",
+                            "value": {
+                              "cents": 7223800
+                            }
+                          },
+                          {
+                            "all": [
+                              {
+                                "input": "person.hasDisabilityTaxCredit",
+                                "is": "eq",
+                                "value": true
+                              },
+                              {
+                                "input": "family.adjustedNetIncome",
+                                "is": "lt",
+                                "value": {
+                                  "cents": 7785800
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.province",
+                "is": "eq",
+                "value": "qc"
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "not": {
+                          "input": "household.hasPartner",
+                          "is": "eq",
+                          "value": true
+                        }
+                      },
+                      {
+                        "not": {
+                          "input": "person.hasDependantUnder19",
+                          "is": "eq",
+                          "value": true
+                        }
+                      },
+                      {
+                        "any": [
+                          {
+                            "input": "family.adjustedNetIncome",
+                            "is": "lt",
+                            "value": {
+                              "cents": 3323035
+                            }
+                          },
+                          {
+                            "all": [
+                              {
+                                "input": "person.hasDisabilityTaxCredit",
+                                "is": "eq",
+                                "value": true
+                              },
+                              {
+                                "input": "family.adjustedNetIncome",
+                                "is": "lt",
+                                "value": {
+                                  "cents": 3748690
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "not": {
+                          "input": "household.hasPartner",
+                          "is": "eq",
+                          "value": true
+                        }
+                      },
+                      {
+                        "input": "person.hasDependantUnder19",
+                        "is": "eq",
+                        "value": true
+                      },
+                      {
+                        "any": [
+                          {
+                            "input": "family.adjustedNetIncome",
+                            "is": "lt",
+                            "value": {
+                              "cents": 2456156
+                            }
+                          },
+                          {
+                            "all": [
+                              {
+                                "input": "person.hasDisabilityTaxCredit",
+                                "is": "eq",
+                                "value": true
+                              },
+                              {
+                                "input": "family.adjustedNetIncome",
+                                "is": "lt",
+                                "value": {
+                                  "cents": 2881811
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "input": "household.hasPartner",
+                        "is": "eq",
+                        "value": true
+                      },
+                      {
+                        "not": {
+                          "input": "person.hasDependantUnder19",
+                          "is": "eq",
+                          "value": true
+                        }
+                      },
+                      {
+                        "any": [
+                          {
+                            "input": "family.adjustedNetIncome",
+                            "is": "lt",
+                            "value": {
+                              "cents": 7214664
+                            }
+                          },
+                          {
+                            "all": [
+                              {
+                                "input": "person.hasDisabilityTaxCredit",
+                                "is": "eq",
+                                "value": true
+                              },
+                              {
+                                "input": "family.adjustedNetIncome",
+                                "is": "lt",
+                                "value": {
+                                  "cents": 7640319
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "input": "household.hasPartner",
+                        "is": "eq",
+                        "value": true
+                      },
+                      {
+                        "input": "person.hasDependantUnder19",
+                        "is": "eq",
+                        "value": true
+                      },
+                      {
+                        "any": [
+                          {
+                            "input": "family.adjustedNetIncome",
+                            "is": "lt",
+                            "value": {
+                              "cents": 6169145
+                            }
+                          },
+                          {
+                            "all": [
+                              {
+                                "input": "person.hasDisabilityTaxCredit",
+                                "is": "eq",
+                                "value": true
+                              },
+                              {
+                                "input": "family.adjustedNetIncome",
+                                "is": "lt",
+                                "value": {
+                                  "cents": 6594800
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.province",
+                "is": "eq",
+                "value": "nu"
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "not": {
+                          "input": "household.hasPartner",
+                          "is": "eq",
+                          "value": true
+                        }
+                      },
+                      {
+                        "not": {
+                          "input": "person.hasDependantUnder19",
+                          "is": "eq",
+                          "value": true
+                        }
+                      },
+                      {
+                        "any": [
+                          {
+                            "input": "family.adjustedNetIncome",
+                            "is": "lt",
+                            "value": {
+                              "cents": 6735700
+                            }
+                          },
+                          {
+                            "all": [
+                              {
+                                "input": "person.hasDisabilityTaxCredit",
+                                "is": "eq",
+                                "value": true
+                              },
+                              {
+                                "input": "family.adjustedNetIncome",
+                                "is": "lt",
+                                "value": {
+                                  "cents": 7515700
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "not": {
+                          "input": "household.hasPartner",
+                          "is": "eq",
+                          "value": true
+                        }
+                      },
+                      {
+                        "input": "person.hasDependantUnder19",
+                        "is": "eq",
+                        "value": true
+                      },
+                      {
+                        "any": [
+                          {
+                            "input": "family.adjustedNetIncome",
+                            "is": "lt",
+                            "value": {
+                              "cents": 6736500
+                            }
+                          },
+                          {
+                            "all": [
+                              {
+                                "input": "person.hasDisabilityTaxCredit",
+                                "is": "eq",
+                                "value": true
+                              },
+                              {
+                                "input": "family.adjustedNetIncome",
+                                "is": "lt",
+                                "value": {
+                                  "cents": 7516500
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "input": "household.hasPartner",
+                        "is": "eq",
+                        "value": true
+                      },
+                      {
+                        "any": [
+                          {
+                            "input": "family.adjustedNetIncome",
+                            "is": "lt",
+                            "value": {
+                              "cents": 9155100
+                            }
+                          },
+                          {
+                            "all": [
+                              {
+                                "input": "person.hasDisabilityTaxCredit",
+                                "is": "eq",
+                                "value": true
+                              },
+                              {
+                                "input": "family.adjustedNetIncome",
+                                "is": "lt",
+                                "value": {
+                                  "cents": 9935100
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   },
   "inputsNeeded": [
+    "family.adjustedNetIncome",
     "family.workingIncome",
     "household.hasPartner",
     "person.age",
@@ -379,7 +986,7 @@
     {
       "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5005-s6.html",
       "checkedOn": "2026-12-30",
-      "supports": "Quebec: minimum working income, and the highest amounts in Canada ($5,943.38 for a couple without children plus $851.31 each)",
+      "supports": "Quebec: minimum working income, and the highest amounts in Canada ($5,943.38 for a couple without children plus $851.31 each); income limits",
       "fields": [
         "eligibility",
         "amount"
@@ -388,7 +995,7 @@
     {
       "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5009-s6.html",
       "checkedOn": "2026-12-30",
-      "supports": "Alberta: minimum working income and amounts",
+      "supports": "Alberta: minimum working income and amounts; income limits",
       "fields": [
         "eligibility",
         "amount"
@@ -397,10 +1004,18 @@
     {
       "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5014-s6.html",
       "checkedOn": "2026-12-30",
-      "supports": "Nunavut: minimum working income and amounts",
+      "supports": "Nunavut: minimum working income and amounts; income limits",
       "fields": [
         "eligibility",
         "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s6.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2025 income limits outside Alberta, Nunavut and Quebec, and the second-earner exemption of up to $16,386",
+      "fields": [
+        "eligibility"
       ]
     }
   ],

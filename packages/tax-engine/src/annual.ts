@@ -272,7 +272,8 @@ export class HouseholdCalculator {
       const income = incomes[i];
       const credit = credits[i];
       if (!income || !credit) throw new Error('Missing adult');
-      const extra = refundable[i] ?? 0;
+      const extraLines = [...(refundable[i] ?? [])].map(([line, cents]) => ({ line, cents }));
+      const extra = sum(extraLines.map((l) => l.cents));
       const gives = i === (choice.split < 0 ? 1 : 0);
       const taxPaid = facts.taxPaid + (gives ? -moved : moved);
       const taken = incomes.length === 2 ? (credits[1 - i]?.tuitionTaken ?? 0) : 0;
@@ -302,6 +303,7 @@ export class HouseholdCalculator {
           { line: '23600', cents: income.net },
           { line: '26000', cents: income.taxable },
           ...credit.lines,
+          ...extraLines.filter((l) => l.cents !== 0),
           { line: '44800', cents: facts.cpp.overpaid },
           { line: '45000', cents: facts.eiOverpaid },
         ],
@@ -549,11 +551,11 @@ export class HouseholdCalculator {
   }
 
   /** Canada workers benefit (Schedule 6) and the refundable medical expense supplement (line 45200). */
-  #refundable(incomes: readonly Income[], choice: Choice): number[] {
+  #refundable(incomes: readonly Income[], choice: Choice): Map<string, number>[] {
     const f = this.#federal;
-    const totals = incomes.map(() => 0);
-    const add = (i: number, cents: number): void => {
-      totals[i] = (totals[i] ?? 0) + cents;
+    const totals = incomes.map(() => new Map<string, number>());
+    const add = (i: number, cents: number, line = '45300'): void => {
+      totals[i]?.set(line, (totals[i].get(line) ?? 0) + cents);
     };
     const familyNet = sum(incomes.map((x) => x.net));
 
@@ -595,7 +597,7 @@ export class HouseholdCalculator {
       const earned = orZero(facts.employment - costs) + orZero(facts.adult.selfEmployment ?? 0);
       if (earned >= f.cents('medical-supplement-earnings')) {
         const most = Math.min(part(claim, f.rate('medical-supplement-rate')), f.cents('medical-supplement'));
-        add(i, orZero(most - part(orZero(familyNet - f.cents('medical-supplement-threshold')), f.rate('medical-supplement-reduction-rate'))));
+        add(i, orZero(most - part(orZero(familyNet - f.cents('medical-supplement-threshold')), f.rate('medical-supplement-reduction-rate'))), '45200');
       }
     }
     return totals;

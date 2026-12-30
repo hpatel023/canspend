@@ -74,6 +74,9 @@ export function rank(assessments: readonly Assessment[]): Assessment[] {
 /** Tax measures are already inside the refund estimate; plans and loans are not money gained. */
 const COUNTED: ReadonlySet<Program['type']> = new Set(['benefit', 'grant', 'rebate']);
 
+/** Two people in one home can each get the same program, so a household result carries its own key. */
+const keyOf = (a: Assessment & { key?: string }): string => a.key ?? a.program.id;
+
 export interface Unclaimed {
   minCents: number;
   maxCents: number;
@@ -91,15 +94,16 @@ export function unclaimedTotal(assessments: readonly Assessment[], alreadyReceiv
   const taken: Program[] = [];
   const overlaps = (a: Program, b: Program): boolean =>
     [a.excludes, a.reduces].some((l) => l.includes(b.id)) || [b.excludes, b.reduces].some((l) => l.includes(a.id));
-  for (const { program, outcome, yearly } of rank(assessments)) {
-    if (outcome !== 'likely' || alreadyReceived.has(program.id)) continue;
+  for (const a of rank(assessments)) {
+    const { program, outcome, yearly } = a;
+    if (outcome !== 'likely' || alreadyReceived.has(keyOf(a))) continue;
     const leave = (because: Unclaimed['leftOut'][number]['because']): void => {
       total.leftOut.push({ id: program.id, because });
     };
     if (program.type === 'loan' || program.type === 'registered-plan') leave('not-a-gain');
     else if (!COUNTED.has(program.type)) leave('in-tax-estimate');
     else if (!yearly) leave('no-amount');
-    else if (taken.some((t) => overlaps(t, program)) || assessments.some((a) => alreadyReceived.has(a.program.id) && overlaps(a.program, program))) leave('overlaps');
+    else if (taken.some((t) => overlaps(t, program)) || assessments.some((x) => alreadyReceived.has(keyOf(x)) && overlaps(x.program, program))) leave('overlaps');
     else {
       taken.push(program);
       total.counted.push(program.id);

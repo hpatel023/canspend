@@ -17,52 +17,99 @@
   "eligibility": {
     "all": [
       {
-        "input": "person.age",
-        "is": "gte",
-        "value": 18
-      },
-      {
-        "input": "person.age",
-        "is": "lte",
-        "value": 64
-      },
-      {
-        "input": "person.hasDisabilityTaxCredit",
-        "is": "eq",
-        "value": true
-      },
-      {
-        "input": "person.isResidentForTax",
-        "is": "eq",
-        "value": true
-      },
-      {
-        "input": "person.immigrationStatus",
-        "is": "in",
-        "value": [
-          "citizen",
-          "permanent-resident",
-          "protected-person",
-          "registered-indian",
-          "temporary-resident-18-months"
+        "all": [
+          {
+            "input": "person.age",
+            "is": "gte",
+            "value": 18
+          },
+          {
+            "input": "person.age",
+            "is": "lte",
+            "value": 64
+          },
+          {
+            "input": "person.hasDisabilityTaxCredit",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.isResidentForTax",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.immigrationStatus",
+            "is": "in",
+            "value": [
+              "citizen",
+              "permanent-resident",
+              "protected-person",
+              "registered-indian",
+              "temporary-resident-18-months"
+            ]
+          },
+          {
+            "input": "household.adultsFiledLatestReturn",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "not": {
+              "input": "person.servingFederalSentence2YearsOrMore",
+              "is": "eq",
+              "value": true
+            }
+          }
         ]
       },
       {
-        "input": "household.adultsFiledLatestReturn",
-        "is": "eq",
-        "value": true
-      },
-      {
-        "not": {
-          "input": "person.servingFederalSentence2YearsOrMore",
-          "is": "eq",
-          "value": true
-        }
+        "any": [
+          {
+            "all": [
+              {
+                "not": {
+                  "input": "household.hasPartner",
+                  "is": "eq",
+                  "value": true
+                }
+              },
+              {
+                "input": "family.adjustedNetIncome",
+                "is": "lt",
+                "value": {
+                  "cents": 4546200
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "family.adjustedNetIncome",
+                "is": "lt",
+                "value": {
+                  "cents": 7129800
+                }
+              }
+            ]
+          },
+          {
+            "discretionary": "The income limit for July 2026 to June 2027 is not published. Income this high may reduce the benefit to zero."
+          }
+        ]
       }
     ]
   },
   "inputsNeeded": [
+    "family.adjustedNetIncome",
     "household.adultsFiledLatestReturn",
+    "household.hasPartner",
     "person.age",
     "person.hasDisabilityTaxCredit",
     "person.immigrationStatus",

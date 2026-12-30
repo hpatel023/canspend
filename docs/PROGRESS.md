@@ -89,6 +89,18 @@ Not asked for yet, so not included: political contributions, other Ontario refun
 - For the tax engine: Bill C-15 gives the formula of the top-up tax credit for 2025 to 2030 (rate 3.45% for 2025, then 7.14%). Use it to close the open item on that credit.
 - For the eligibility engine: in shared custody, each parent gets half of what full custody would pay on their own family income. The recorded child benefit formula is for full custody.
 
+### Phase 4: eligibility engine (built 2026-12-30, federal programs)
+
+- `packages/eligibility` answers likely, needs information or not eligible, with reasons, amounts, the questions that would settle it, and changes over the next 12 months. Tests cover every condition of all 119 federal programs, plus 48 sample households whose expected results were written before the code ran.
+- The first run corrected the sample data, not the rules: seven households had unanswered questions, one had an arithmetic slip, and one expected a partner credit that is worth nothing to someone who owes no tax.
+- The question texts are in `packages/eligibility/src/questions.ts`, beside the rules, so a test can prove that no program needs an answer the site never asks for. All other text stays in `apps/web/lib/i18n.ts`.
+- Found and fixed: the workers benefit had no upper income limit, so high earners looked eligible. The limits now come from the 2025 Schedule 6 forms; the 2026 forms will replace them. Outside Alberta, Quebec and Nunavut the tax engine gives the exact amount.
+- The disability benefit's income limit for July 2026 to June 2027 is not published. Below the 2025-2026 limit the result is "likely"; above it the site says the limit is unknown.
+- Shared custody: half of the child benefit when every child is shared. With both kinds of custody, a range.
+- If last year's net income was not entered, this year's estimate is used, the result says so and confidence drops.
+
+**Order of work.** The product (phases 5 to 11) is built next on the verified federal data. The rest of Phase 3 (remaining federal programs, Ontario, Quebec) follows.
+
 ## Owner tasks
 
 1. Create a free GitHub account and a private repository, so CI can run.

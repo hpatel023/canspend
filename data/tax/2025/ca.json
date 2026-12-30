@@ -75,6 +75,12 @@
       "url": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/repayment.html",
       "checkedOn": "2026-12-30",
       "supports": "2026 EI repayment threshold and rate"
+    },
+    {
+      "id": "gis-earnings",
+      "url": "https://www.canada.ca/en/services/life-events/retirement/sources-income.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Work income that does not reduce the Guaranteed Income Supplement"
     }
   ],
   "brackets": [
@@ -790,6 +796,28 @@
         "rate": "0.3"
       },
       "source": "ei-repayment"
+    },
+    {
+      "id": "gis-exempt-earnings",
+      "label": {
+        "en": "Work income that does not reduce the GIS",
+        "fr": "Revenu de travail qui ne réduit pas le SRG"
+      },
+      "value": {
+        "cents": 500000
+      },
+      "source": "gis-earnings"
+    },
+    {
+      "id": "gis-half-exempt-limit",
+      "label": {
+        "en": "Work income up to which only half reduces the GIS",
+        "fr": "Revenu de travail jusqu’auquel seule la moitié réduit le SRG"
+      },
+      "value": {
+        "cents": 1500000
+      },
+      "source": "gis-earnings"
     }
   ]
 }

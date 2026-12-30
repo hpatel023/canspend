@@ -12,6 +12,10 @@ export type TopicId = keyof typeof TOPICS;
 export interface Question {
   input: string;
   topic: TopicId;
+  /** Other topics that need the same answer. */
+  also?: TopicId[];
+  /** The answer when the topic is turned down, if it is not simply no, zero or none. */
+  whenOff?: Answer;
   kind: 'yesno' | 'money' | 'number' | 'choice';
   text: Words;
   choices?: { value: string; label: Words }[];
@@ -60,8 +64,9 @@ add('person.residency', 'choice', 'Do you live in Canada and pay tax here?', 'Ha
   ['all-year', 'Yes, all year', 'Oui, toute l’année'], ['part-year', 'I arrived or left this year', 'Je suis arrivé ou parti cette année'], ['outside', 'No', 'Non']]);
 add('person.immigrationStatus', 'choice', 'What is your status in Canada?', 'Quel est votre statut au Canada?', [
   ['citizen', 'Canadian citizen', 'Citoyen canadien'], ['permanent-resident', 'Permanent resident', 'Résident permanent'], ['protected-person', 'Protected person or refugee', 'Personne protégée ou réfugié'],
-  ['registered-indian', 'Registered under the Indian Act, not a citizen', 'Inscrit en vertu de la Loi sur les Indiens, sans citoyenneté'], ['temporary-resident-18-months', 'Temporary resident for 18 months or more, with a valid permit', 'Résident temporaire depuis 18 mois ou plus, avec un permis valide'], ['other', 'Something else', 'Autre']]);
+  ['registered-indian', 'Registered under the Indian Act, not a citizen', 'Inscrit en vertu de la Loi sur les Indiens, sans citoyenneté'], ['temporary-resident-under-18-months', 'Temporary resident for less than 18 months', 'Résident temporaire depuis moins de 18 mois'], ['temporary-resident-18-months', 'Temporary resident for 18 months or more, with a valid permit', 'Résident temporaire depuis 18 mois ou plus, avec un permis valide'], ['other', 'Something else', 'Autre']]);
 yes('person.filedLatestReturn', 'Did you file your latest tax return?', 'Avez-vous produit votre dernière déclaration de revenus?');
+yes('child.hasDisabilityTaxCredit', 'Has CRA approved this child for the Disability Tax Credit?', 'L’ARC a-t-elle approuvé le crédit d’impôt pour personnes handicapées pour cet enfant?');
 yes('person.livedInOwnedHomeLast4Years', 'In this year or the last four, did you live in a home that you or your partner owned?', 'Cette année ou au cours des quatre dernières, avez-vous habité un logement dont vous ou votre conjoint étiez propriétaire?');
 
 topic = 'jobloss';
@@ -75,6 +80,7 @@ yes('person.formerEmployerInsolvent', 'Is that employer bankrupt or in receivers
 money('person.unpaidWagesFromInsolventEmployer', 'How much in pay, vacation or severance does a bankrupt employer owe you?', 'Combien un employeur en faillite vous doit-il en salaire, vacances ou indemnités?');
 count('person.employerInsolvencyYear', 'In what year did that employer go bankrupt?', 'En quelle année cet employeur a-t-il fait faillite?');
 yes('person.controlledOrManagedInsolventEmployer', 'Did you own, control or manage that employer?', 'Étiez-vous propriétaire, dirigeant ou gestionnaire de cet employeur?');
+money('person.usualWeeklyPay', 'What was your usual weekly pay before tax?', 'Quelle était votre paie hebdomadaire habituelle avant impôt?');
 
 topic = 'leave';
 yes('person.unableToWorkForMedicalReasons', 'Are you unable to work because of illness, injury or quarantine?', 'Êtes-vous incapable de travailler en raison d’une maladie, d’une blessure ou d’une quarantaine?');
@@ -104,13 +110,15 @@ money('child.respContributionsThisYear', 'How much will go into this child’s R
 yes('child.respRuleForAge16And17Met', 'By the end of the year this child turned 15, did the RESP have $2,000, or $100 in each of four years?', 'À la fin de l’année de ses 15 ans, le REEE de cet enfant avait-il reçu 2 000 $, ou 100 $ pendant quatre années?');
 yes('child.receivesChildBenefitOrSpecialAllowanceEver', 'Has anyone received the Canada Child Benefit or a special allowance for this child?', 'Quelqu’un a-t-il déjà reçu l’Allocation canadienne pour enfants ou une allocation spéciale pour cet enfant?');
 yes('child.receivesSpecialAllowance', 'Is this child in care, with a children’s special allowance paid for them?', 'Cet enfant est-il pris en charge, avec une allocation spéciale pour enfants versée pour lui?');
-yes('child.childrensSpecialAllowancePaid', 'Is a children’s special allowance being paid for this child?', 'Une allocation spéciale pour enfants est-elle versée pour cet enfant?');
 
 topic = 'studies';
 const TIME: [string, string, string][] = [['full-time', 'Full-time', 'À temps plein'], ['part-time', 'Part-time', 'À temps partiel'], ['none', 'Not studying', 'Je n’étudie pas']];
 add('person.studentStatus', 'choice', 'Are you studying full-time or part-time?', 'Étudiez-vous à temps plein ou à temps partiel?', TIME);
 yes('person.isHighSchoolStudent', 'Are you still in high school?', 'Êtes-vous encore à l’école secondaire?');
 yes('person.isUndergraduate', 'Is it an undergraduate, college or trades program?', 'S’agit-il d’un programme de premier cycle, collégial ou de métier?');
+yes('person.studentAidCountsParents', 'Does your student aid application count your parents’ income?', 'Votre demande d’aide aux études tient-elle compte du revenu de vos parents?');
+money('person.parentsGrossIncome', 'What did your parents earn together last year, before tax? Enter 0 if it is not counted.', 'Combien vos parents ont-ils gagné ensemble l’an dernier, avant impôt? Inscrivez 0 si ce revenu ne compte pas.');
+count('person.parentsFamilySize', 'How many people are in your parents’ family, counting you? Enter 0 if it is not counted.', 'Combien de personnes compte la famille de vos parents, vous compris? Inscrivez 0 si elle ne compte pas.');
 yes('person.inDesignatedProgram', 'Is your program approved for student aid? Your school can tell you.', 'Votre programme est-il admissible à l’aide aux étudiants? Votre école peut vous le dire.');
 yes('person.schoolEligibleForFederalAid', 'Does your school accept federal student aid?', 'Votre école est-elle admissible à l’aide fédérale aux étudiants?');
 yes('person.schoolEligibleForFullTimeGrant', 'Is your school a public one, or otherwise approved for the full-time grant?', 'Votre école est-elle publique, ou autrement admissible à la bourse pour études à temps plein?');
@@ -220,6 +228,7 @@ add('person.relationshipToPersonSupported', 'choice', 'Who is that person to you
   ['sibling', 'My brother or sister', 'Mon frère ou ma sœur'], ['aunt-uncle', 'My aunt or uncle', 'Ma tante ou mon oncle'], ['niece-nephew', 'My niece or nephew', 'Ma nièce ou mon neveu'], ['none', 'Someone else', 'Une autre personne']]);
 count('person.ageOfPersonSupported', 'How old is that person?', 'Quel âge a cette personne?');
 money('person.netIncomeOfPersonSupported', 'What is that person’s net income for the year?', 'Quel est le revenu net de cette personne pour l’année?');
+yes('person.personSupportedLivesWithYou', 'Does that person live with you in your home?', 'Cette personne vit-elle avec vous, dans votre logement?');
 yes('person.personSupportedLivedInCanadaThisYear', 'Did that person live in Canada this year?', 'Cette personne a-t-elle habité au Canada cette année?');
 yes('person.paysChildSupportForPersonSupported', 'Do you pay child support for that person?', 'Versez-vous une pension alimentaire pour cette personne?');
 yes('partner.dependsOnPersonDueToInfirmity', 'Does your partner depend on you because of an impairment?', 'Votre conjoint dépend-il de vous en raison d’une déficience?');
@@ -391,9 +400,32 @@ yes('person.inPrison90DaysOrMore', 'Were you in prison for 90 days or more this 
 yes('person.servingFederalSentence2YearsOrMore', 'Are you serving a federal sentence of 2 years or more?', 'Purgez-vous une peine fédérale de 2 ans ou plus?');
 yes('person.taxExemptForeignOfficial', 'Are you, or is your partner, a foreign diplomat or official who pays no tax in Canada?', 'Vous ou votre conjoint êtes-vous un diplomate ou un représentant étranger exempté d’impôt au Canada?');
 
-export const QUESTIONS: readonly Question[] = list;
+const OFF_WORK: TopicId[] = ['jobloss', 'leave', 'baby'];
+const SHARED: Record<string, TopicId[] | undefined> = {
+  'person.insurableHoursSinceLastClaim': OFF_WORK,
+  'person.usualWeeklyPay': OFF_WORK,
+  'person.weeklyEarningsDownOver40Percent': ['leave', 'baby'],
+  'person.selfEmployedEiAgreementOver12Months': ['leave', 'baby'],
+  'person.selfEmployedWorkTimeDownOver40Percent': ['leave', 'baby'],
+  'person.fishingEarningsInQualifyingPeriod': ['fishing'],
+};
+/** Turning down "or have no dental insurance" means having some. */
+const WHEN_OFF: Record<string, Answer | undefined> = { 'person.hasAccessToPrivateDentalInsurance': true };
+
+export const QUESTIONS: readonly Question[] = list.map((q) => {
+  const also = SHARED[q.input]?.filter((t) => t !== q.topic) ?? [];
+  const whenOff = WHEN_OFF[q.input];
+  return { ...q, ...(also.length > 0 ? { also } : {}), ...(whenOff === undefined ? {} : { whenOff }) };
+});
+
+/** Whether a question's topics are all turned down (false), one is chosen (true), or it is still open. */
+export function topicState(question: Question, topics: Partial<Record<TopicId, boolean>> | undefined): boolean | undefined {
+  const each = [question.topic, ...(question.also ?? [])].map((t) => topics?.[t]);
+  return each.includes(true) ? true : each.every((t) => t === false) ? false : undefined;
+}
 
 /** The answer that "this topic does not apply to me" gives to one of its questions. */
 export function answerWhenNotApplicable(question: Question): Answer {
+  if (question.whenOff !== undefined) return question.whenOff;
   return question.kind === 'yesno' ? false : question.kind === 'choice' ? 'none' : 0;
 }
