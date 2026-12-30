@@ -21,7 +21,7 @@ describe('three-way logic', () => {
   it('keeps unknown under "not", and never decides a discretionary rule', () => {
     expect(evaluate({ not: over18 }, {}).truth).toBe('unknown');
     expect(evaluate({ not: over18 }, { 'person.age': 17 }).truth).toBe('true');
-    expect(evaluate({ all: [over18, { discretionary: 'An officer decides' }] }, { 'person.age': 40 })).toMatchObject({ truth: 'unknown', discretionary: ['An officer decides'] });
+    expect(evaluate({ all: [over18, { discretionary: { en: 'An officer decides', fr: 'Un agent décide' } }] }, { 'person.age': 40 })).toMatchObject({ truth: 'unknown', discretionary: ['An officer decides'] });
   });
   it('explains a refusal with the condition that failed', () => {
     expect(evaluate({ all: [over18, resident] }, { 'person.age': 17, 'person.livesInCanada': true }).because).toEqual([{ condition: over18, met: false }]);

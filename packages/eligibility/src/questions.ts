@@ -239,6 +239,8 @@ count('person.yearsInCanadaSince18', 'How many years have you lived in Canada si
 yes('person.sponsorshipAgreementActive', 'Are you a sponsored immigrant whose sponsorship is still in effect?', 'Êtes-vous un immigrant parrainé dont le parrainage est encore en vigueur?');
 yes('person.receivesOldAgeSecurity', 'Do you receive the Old Age Security pension?', 'Recevez-vous la pension de la Sécurité de la vieillesse?');
 yes('person.receivesGuaranteedIncomeSupplement', 'Do you receive the Guaranteed Income Supplement?', 'Recevez-vous le Supplément de revenu garanti?');
+money('person.oasOnNotice', 'How much OAS, GIS or Allowance is in the net income on your notice of assessment? Add lines 11300 and 14600.', 'Combien de SV, de SRG ou d’Allocation y a-t-il dans le revenu net de votre avis de cotisation? Additionnez les lignes 11300 et 14600.');
+money('person.workIncomeOnNotice', 'How much work income is in it? Add your pay and self-employment income, before tax.', 'Combien de revenu de travail contient-il? Additionnez votre salaire et votre revenu de travail indépendant, avant impôt.');
 yes('person.receivesAllowance', 'Do you receive the Allowance (ages 60 to 64)?', 'Recevez-vous l’Allocation (de 60 à 64 ans)?');
 count('person.oasMonthsDeferredAfter65', 'How many months after 65 did you start Old Age Security, or will you wait?', 'Combien de mois après 65 ans avez-vous commencé la Sécurité de la vieillesse, ou attendrez-vous?');
 yes('person.hasValidCppContribution', 'Have you ever paid into the Canada Pension Plan?', 'Avez-vous déjà cotisé au Régime de pensions du Canada?');
@@ -404,6 +406,7 @@ const OFF_WORK: TopicId[] = ['jobloss', 'leave', 'baby'];
 const SHARED: Record<string, TopicId[] | undefined> = {
   'person.insurableHoursSinceLastClaim': OFF_WORK,
   'person.usualWeeklyPay': OFF_WORK,
+  'person.availableAndLookingForWork': ['jobloss', 'fishing'],
   'person.weeklyEarningsDownOver40Percent': ['leave', 'baby'],
   'person.selfEmployedEiAgreementOver12Months': ['leave', 'baby'],
   'person.selfEmployedWorkTimeDownOver40Percent': ['leave', 'baby'],

@@ -6,7 +6,7 @@ export const Excluded = z.array(
 );
 
 /** Cancellation pages belong to the company, so they are not limited to government sites. */
-export const Merchants = z.array(z.strictObject({ id: Slug, name: Text, cancelUrl: HttpsUrl, checkedOn: IsoDate }));
+export const Merchants = z.array(z.strictObject({ id: Slug, name: Text, /** Lower-case words found in the name of a charge. */ match: z.array(Text.lowercase()).min(1), cancelUrl: HttpsUrl, checkedOn: IsoDate }));
 
 /** Filing deadlines and payment dates. Every date comes from the linked page, or is marked as not confirmed. */
 export const KeyDates = z.array(
@@ -31,3 +31,4 @@ export const KeyDates = z.array(
     .refine((d) => (d.who === 'program') === d.programs.length > 0, 'list programs only when "who" is "program"'),
 );
 export type KeyDate = z.infer<typeof KeyDates>[number];
+export type Merchant = z.infer<typeof Merchants>[number];

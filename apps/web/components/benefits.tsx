@@ -1,20 +1,21 @@
 'use client';
-import { type Claim, type HouseholdAssessment, type Period, QUESTIONS, householdTotal, incomeYear, rank } from '@charles/eligibility';
+import { type Claim, type HouseholdAssessment, type Period, QUESTIONS, householdTotal, rank } from '@charles/eligibility';
 import Link from 'next/link';
 import { type ReactNode, useState } from 'react';
 import { describe, wordsFor } from '../lib/describe.ts';
 import { money } from '../lib/format.ts';
+import { LINKS } from '../lib/links.ts';
 import { adultNames, kidName, patch, without } from '../lib/people.ts';
-import { type Group, groupOf } from '../lib/results.ts';
+import { type Group, claimFrom, groupOf } from '../lib/results.ts';
 import type { ClaimStatus, Tracked } from '../lib/saved.ts';
 import { ClaimRecord } from './claim.tsx';
 import { NextQuestion } from './questions.tsx';
 import { useResults, useStore } from './store.tsx';
-import { Cents, DateField, Gate, MoneyField, Select } from './ui.tsx';
+import { Cents, DateField, Gate, MoneyField, Out, Select } from './ui.tsx';
 
-const ORDER: Group[] = ['gateway', 'claim', 'tax', 'plan', 'info', 'receiving', 'no', 'hidden'];
+const ORDER: Group[] = ['gateway', 'claim', 'claimed', 'tax', 'plan', 'info', 'receiving', 'no', 'hidden'];
 /** Shown open: these are the things to act on. */
-const OPEN = new Set<Group>(['gateway', 'claim', 'tax']);
+const OPEN = new Set<Group>(['gateway', 'claim', 'claimed', 'tax']);
 const STATUSES = ['not-started', 'gathering', 'submitted', 'waiting', 'approved', 'refused', 'received'] as const;
 const FRESH: Tracked = { status: 'not-started', done: [] };
 
@@ -32,6 +33,8 @@ export function Benefits() {
 function Plan() {
   const { t, locale, saved } = useStore();
   const results = useResults();
+  // A claim being tracked stays where it is until the page is opened again, so it does not jump away while someone is typing.
+  const [held, setHeld] = useState<Record<string, Group>>({});
   if (!results) return null;
   const b = t.benefits;
   const total = householdTotal(results.all);
@@ -44,7 +47,8 @@ function Plan() {
         <h2>{b.total}</h2>
         {total.counted.length > 0 ? (
           <>
-            <p className="big">{total.minCents === total.maxCents ? null : <><Cents value={total.minCents} whole /> – </>}<Cents value={total.maxCents} whole /> <small>{t.common.year}</small></p>
+            {total.maxCents > 0 ? <p className="big">{total.minCents === total.maxCents ? null : <><Cents value={total.minCents} whole /> – </>}<Cents value={total.maxCents} whole /> <small>{t.common.year}</small></p> : null}
+            {total.onceMaxCents > 0 ? <p>{t.overview.once(money(total.onceMaxCents, locale, true))}</p> : null}
             <p className="hint">{b.totalNote}</p>
           </>
         ) : <p>{b.noTotal}</p>}
@@ -56,9 +60,9 @@ function Plan() {
         <NextQuestion />
       </section>
       {ORDER.map((group) => {
-        const list = sorted.filter((a) => groupOf(a) === group);
+        const list = sorted.filter((a) => (held[a.key] ?? groupOf(a)) === group);
         if (list.length === 0) return null;
-        const cards = <ul className="cards">{list.map((a) => <li key={a.key}><Card a={a} group={group} /></li>)}</ul>;
+        const cards = <ul className="cards">{list.map((a) => <li key={a.key}><Card a={a} group={group} onTrack={() => { setHeld((h) => ({ ...h, [a.key]: group })); }} /></li>)}</ul>;
         const heading = `${b.groups[group]} (${String(list.length)})`;
         return OPEN.has(group) ? (
           <section key={group} data-group={group}>
@@ -68,6 +72,11 @@ function Plan() {
           </section>
         ) : <details key={group} data-group={group}><summary><h2>{heading}</h2></summary>{cards}</details>;
       })}
+      <section>
+        <h2>{t.owed.title}</h2>
+        <p>{t.owed.note}</p>
+        <ul className="rows">{t.owed.items.map(([key, name, text]) => <li key={key}><Out href={LINKS[key][locale]}>{name}</Out><br /><span className="hint">{text}</span></li>)}</ul>
+      </section>
       <p className="note">{b.scam}</p>
       <p className="hint"><Link href={`/${locale}/programs`}>{t.footer.programs}</Link></p>
     </>
@@ -82,8 +91,8 @@ function valueText(a: HouseholdAssessment, locale: 'en' | 'fr', t: ReturnType<ty
   return v.missing.length > 0 ? t.benefits.value.unknownAsk : t.benefits.value.none;
 }
 
-function Card({ a, group }: { a: HouseholdAssessment; group: Group }) {
-  const { t, locale, saved, update, today, facts } = useStore();
+function Card({ a, group, onTrack }: { a: HouseholdAssessment; group: Group; onTrack: () => void }) {
+  const { t, locale, saved, update, facts } = useStore();
   const b = t.benefits;
   const p = a.program;
   const names = adultNames(saved, t);
@@ -96,13 +105,15 @@ function Card({ a, group }: { a: HouseholdAssessment; group: Group }) {
     }, t.common.changed);
   };
   const track = (change: Partial<Tracked>): void => {
-    update((s) => ({ ...s, tracked: { ...s.tracked, [a.key]: { ...FRESH, ...s.tracked[a.key], ...change } } }));
+    onTrack();
+    const claim = change.status === undefined ? undefined : claimFrom(change.status);
+    update((s) => ({ ...s, claims: claim === undefined ? s.claims : { ...s.claims, [a.key]: claim }, tracked: { ...s.tracked, [a.key]: { ...FRESH, ...s.tracked[a.key], ...change } } }));
   };
   const needs = [...new Set(a.ask.map((m) => (m.need === 'income' ? t.benefits.incomeAsk : (QUESTIONS.find((q) => q.input === m.input)?.text[locale] ?? wordsFor(m.input, locale)))))];
   const why: ReactNode[] = a.verdict.because.map(({ condition, met }, i) => (
     <li key={i} className={met ? 'met' : 'unmet'}><span className="mark">{met ? b.met : b.notMet}</span> {describe(condition, locale, t)}</li>
   ));
-  const active = group === 'gateway' || group === 'claim' || group === 'tax' || group === 'plan';
+  const active = group === 'gateway' || group === 'claim' || group === 'claimed' || group === 'tax' || group === 'plan';
   return (
     <article className="card" data-program={p.id} aria-label={who ? `${p.name[locale]}, ${who}` : p.name[locale]}>
       <h3>{p.name[locale]}</h3>
@@ -110,7 +121,7 @@ function Card({ a, group }: { a: HouseholdAssessment; group: Group }) {
       {a.outcome === 'not-eligible' || a.outcome === 'not-available' ? null : (
         <p><strong>{p.amount.kind === 'unknown' ? p.amount.reason[locale] : valueText(a, locale, t)}</strong>{a.outcome === 'likely' ? <span className="hint"> {t.confidence[a.confidence]}</span> : null}</p>
       )}
-      {a.incomeEstimated && a.outcome !== 'not-eligible' && a.program.incomeYearUsed !== null ? <p className="hint">{b.incomeEstimated}</p> : null}
+      {a.incomeEstimated && a.outcome !== 'not-eligible' && a.program.incomeYearUsed !== null ? <p className="hint">{b.incomeEstimated(a.incomeYear ?? 0)}</p> : null}
       {p.unlocks.length > 0 && active ? <p className="hint">{b.unlocks}: {p.unlocks.map((id) => facts?.programs.find((x) => x.id === id)?.name[locale] ?? id).join(', ')}</p> : null}
       {group === 'receiving' && a.claim === null ? <p className="hint">{b.auto}</p> : null}
       {needs.length > 0 && a.outcome === 'needs-info' ? <><h4>{b.needs}</h4><ul>{needs.map((n) => <li key={n}>{n}</li>)}</ul></> : null}
@@ -121,7 +132,7 @@ function Card({ a, group }: { a: HouseholdAssessment; group: Group }) {
         {a.value.kind === 'unknown' || group === 'no' ? null : (
           <>
             <h4>{b.amountHow}</h4>
-            <p>{p.incomeYearUsed === null ? null : `${b.incomeYear(incomeYear(p.incomeYearUsed, today))} `}{a.value.kind === 'range' ? b.range : null}{p.amount.kind === 'range' && a.value.kind === 'exact' ? b.fromTax : null}</p>
+            <p>{a.incomeYear === null ? null : `${b.incomeYear(a.incomeYear)} `}{a.value.kind === 'range' ? b.range : null}{p.amount.kind === 'range' && a.value.kind === 'exact' ? b.fromTax : null}</p>
           </>
         )}
         {group === 'no' ? null : <ClaimRecord program={p} locale={locale} done={tracked.done} onTick={(i) => { track({ done: tracked.done.includes(i) ? tracked.done.filter((x) => x !== i) : [...tracked.done, i] }); }} />}
@@ -135,7 +146,7 @@ function Card({ a, group }: { a: HouseholdAssessment; group: Group }) {
         ) : null}
         <p className="hint"><Link href={`/${locale}/programs/${p.id}`}>{b.person}</Link> · {b.verified} {p.verifiedOn}</p>
       </details>
-      <Select label={b.mark} value={a.claim ?? ''} options={[['', t.common.choose], ['receiving', b.receiving], ['not-receiving', b.notReceiving], ['not-for-me', b.notForMe]]} onChange={(v) => { setClaim(v); }} />
+      <Select label={b.mark} value={a.claim ?? ''} options={[['', t.common.choose], ['receiving', b.receiving], ['claimed', b.claimed], ['not-receiving', b.notReceiving], ['not-for-me', b.notForMe]]} onChange={(v) => { setClaim(v); }} />
     </article>
   );
 }

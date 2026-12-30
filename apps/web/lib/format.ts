@@ -14,11 +14,20 @@ export const shortDate = (date: string, locale: Locale): string => new Intl.Date
 export const typedCents = (text: string): number | null => (text.trim() === '' ? 0 : parseCents(text));
 export const centsText = (cents: number): string => (cents === 0 ? '' : cents % 100 === 0 ? String(cents / 100) : (cents / 100).toFixed(2));
 
-/** "5.25" percent as the decimal string "0.0525", without floating point. Null when it is not between 0 and 100. */
+/** "5.25" percent as the decimal string "0.0525", without floating point. Null when it is not between 0 and 1000. Payday loans go over 100. */
 export function rateFromPercent(text: string): string | null {
-  const match = /^(\d{1,2})(?:[.,](\d{1,4}))?$/.exec(text.trim());
+  const match = /^(\d{1,3})(?:[.,](\d{1,4}))?$/.exec(text.trim());
   if (!match) return null;
-  return `0.${(match[1] ?? '').padStart(2, '0')}${match[2] ?? ''}`;
+  const digits = (match[1] ?? '').padStart(3, '0');
+  return `${digits.slice(0, 1)}.${digits.slice(1)}${match[2] ?? ''}`;
+}
+/** The reverse, for showing a saved rate. Empty for zero. */
+export function percentText(rate: string): string {
+  const [whole = '0', part = ''] = rate.split('.');
+  const digits = part.padEnd(2, '0');
+  const rest = digits.slice(2).replace(/0+$/, '');
+  const percent = Number(whole + digits.slice(0, 2));
+  return percent === 0 && rest === '' ? '' : `${String(percent)}${rest === '' ? '' : `.${rest}`}`;
 }
 
 /** Gives the visitor a file made in the browser. Nothing is sent. */

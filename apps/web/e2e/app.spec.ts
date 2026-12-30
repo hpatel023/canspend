@@ -138,6 +138,49 @@ test('a bank file is read in the browser and regular charges are found', async (
   expect(sent).toEqual([]);
 });
 
+test('a submitted claim moves to its own list on the next visit', async ({ page }) => {
+  await begin(page, FAMILY);
+  await page.goto('/en/benefits');
+  const card = page.locator('section[data-group] article').first();
+  const id = await card.getAttribute('data-program') ?? '';
+  await card.getByText('Details and how to claim').click();
+  await card.getByLabel('Track this claim').selectOption('submitted');
+  // It stays in place while the date is typed.
+  await card.getByLabel(MESSAGES.en.benefits.submittedOn).fill('2026-12-29');
+  await page.reload();
+  await expect(page.locator(`section[data-group=claimed] article[data-program=${id}]`)).toBeVisible();
+});
+
+test('choosing single by mistake does not delete the partner', async ({ page }) => {
+  await begin(page, COUPLE);
+  await page.goto('/en/start');
+  await page.getByRole('radio', { name: 'Single', exact: true }).check();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.getByLabel(/^First name or nickname/).fill('Sam');
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await page.getByRole('radio', { name: MESSAGES.en.relationships.couple }).check();
+  // Consent is asked again whenever a partner is added.
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.locator('form [role=alert]')).toHaveText(MESSAGES.en.onboarding.consentNeeded);
+  await page.getByRole('checkbox', { name: MESSAGES.en.onboarding.consent }).check();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.getByLabel('Birth date').nth(1)).toHaveValue('1991-03-01');
+});
+
+test('numbers that cannot work give advice instead of an error page', async ({ page }) => {
+  await begin(page, SINGLE);
+  await page.goto('/en/plans');
+  await page.getByRole('button', { name: MESSAGES.en.plans.tabs.home, exact: true }).click();
+  const rate = page.getByLabel(MESSAGES.en.plans.home.rate, { exact: true }).first();
+  await rate.fill('abc');
+  await expect(page.getByText(MESSAGES.en.common.badRate)).toBeVisible();
+  await rate.fill('999');
+  await expect(page.getByRole('heading', { name: MESSAGES.en.plans.title })).toBeVisible();
+  await page.getByRole('button', { name: MESSAGES.en.plans.tabs.future, exact: true }).click();
+  await page.getByLabel(MESSAGES.en.plans.future.years, { exact: true }).fill('0');
+  await expect(page.getByText(MESSAGES.en.plans.future.bad)).toBeVisible();
+});
+
 test('everything can be deleted', async ({ page }) => {
   await begin(page, SINGLE);
   await page.getByRole('link', { name: 'Household', exact: true }).click();

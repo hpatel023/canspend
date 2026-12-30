@@ -1,13 +1,14 @@
 'use client';
 import {
-  FREQUENCIES, type Flow, type Frequency, type ImportResult, type Recurring, type Subscription, addDays, cashForecast, categorize, findRecurring, flagSubscriptions, lastDays, mergeTransactions, merchantKey, parseBankFile, yearly,
+  FREQUENCIES, type Flow, type Frequency, type ImportResult, type Recurring, type Subscription, addDays, cashForecast, categorize, findRecurring, flagSubscriptions, lastDays, matchCharges, mergeTransactions, merchantKey, parseBankFile, swapSigns, yearly,
 } from '@charles/budget';
+import Link from 'next/link';
 import { useId, useMemo, useState } from 'react';
 import { longDate, money, shortDate } from '../lib/format.ts';
 import { newId, patch } from '../lib/people.ts';
 import { isCouple } from '../lib/saved.ts';
 import { useStore } from './store.tsx';
-import { Cents, Check, DateField, Gate, MoneyField, Select, TextField } from './ui.tsx';
+import { Cents, Check, DateField, Gate, MoneyField, Out, Select, TextField } from './ui.tsx';
 
 export function Bills() {
   const { t } = useStore();
@@ -25,15 +26,19 @@ function List() {
   const b = t.bills;
   const found = useMemo(() => findRecurring(saved.transactions, today, saved.corrections), [saved.transactions, saved.corrections, today]);
   const flags = flagSubscriptions(saved.subscriptions, found, today);
-  const known = new Set(saved.subscriptions.map((s) => merchantKey(s.name)));
-  const fresh = found.filter((f) => !known.has(merchantKey(f.name)));
+  const charges = matchCharges(saved.subscriptions, found);
+  const known = new Set([...charges.values()].map((c) => c.key));
+  const fresh = found.filter((f) => !known.has(f.key));
   const live = saved.subscriptions.filter((s) => s.state !== 'cancelled' && s.state !== 'paused');
   const total = live.reduce((n, s) => n + yearly(s.cents, s.every), 0);
   const rarely = live.filter((s) => s.rarelyUsed).reduce((n, s) => n + yearly(s.cents, s.every), 0);
 
   const flows: Flow[] = [
     ...live.map((s): Flow => ({ name: s.name, cents: -s.cents, every: s.every, start: s.nextDate ?? addDays(today, 1) })),
+    // Money in counts only when its date is known.
+    ...saved.items.flatMap((i): Flow[] => (i.kind === 'income' && !i.paused && i.nextDate ? [{ name: i.name, cents: i.cents, every: i.every, start: i.nextDate }] : [])),
   ];
+  const noPayday = !saved.items.some((i) => i.kind === 'income' && !i.paused && i.nextDate);
   const { days, lowest } = cashForecast(saved.bankCents, flows, today, addDays(today, 30));
 
   const confirm = (r: Recurring): void => {
@@ -63,7 +68,7 @@ function List() {
         {saved.subscriptions.length === 0 ? <p className="hint">{b.none}</p> : <p className="big"><Cents value={total} whole /> <small>{b.perYear}</small></p>}
         {rarely > 0 ? <p className="note">{b.saveIdea} <strong><Cents value={rarely} whole /></strong> {b.perYear}.</p> : null}
         <ul className="cards">
-          {saved.subscriptions.map((s) => <li key={s.id}><One s={s} flags={flags.get(s.id) ?? []} raised={found.find((f) => merchantKey(f.name) === merchantKey(s.name))?.raisedFrom ?? null} /></li>)}
+          {saved.subscriptions.map((s) => <li key={s.id}><One s={s} flags={flags.get(s.id) ?? []} raised={charges.get(s.id)?.raisedFrom ?? null} /></li>)}
         </ul>
         <AddBill />
       </section>
@@ -73,7 +78,8 @@ function List() {
           <h2>{b.calendar}</h2>
           <MoneyField label={b.balance} value={saved.bankCents} onChange={(bankCents) => { update((s) => ({ ...s, bankCents })); }} />
           {saved.bankCents > 0 && lowest ? <p className={lowest.balanceCents < 0 ? 'note warn' : 'note'}>{lowest.balanceCents < 0 ? b.low(money(lowest.balanceCents, locale), longDate(lowest.date, locale)) : b.fine}</p> : null}
-          <ul className="rows">{days.map((d) => <li key={d.date} className="line"><span>{longDate(d.date, locale)}<br /><span className="hint">{d.events.map((e) => e.name).join(', ')}</span></span><Cents value={-d.events.reduce((n, e) => n + e.cents, 0)} /></li>)}</ul>
+          {noPayday ? <p className="hint">{b.addPayday} <Link href={`/${locale}/budget`}>{t.overview.seeBudget}</Link></p> : null}
+          <ul className="rows">{days.map((d) => <li key={d.date} className="line"><span>{longDate(d.date, locale)}<br /><span className="hint">{d.events.map((e) => e.name).join(', ')}</span></span><Cents value={d.events.reduce((n, e) => n + e.cents, 0)} /></li>)}</ul>
         </section>
       ) : null}
       <Transactions />
@@ -86,6 +92,8 @@ function Import() {
   const b = t.bills;
   const id = useId();
   const [read, setRead] = useState<ImportResult | null>(null);
+  const [swapped, setSwapped] = useState(false);
+  const lines = read?.ok ? (swapped ? swapSigns(read.transactions) : read.transactions) : [];
   return (
     <section className="card">
       <label htmlFor={id}><strong>{b.file}</strong></label>
@@ -93,6 +101,7 @@ function Import() {
       <input id={id} type="file" accept=".csv,.ofx,.qfx,.txt" aria-describedby={`${id}h`} onChange={(e) => {
         const file = e.target.files?.[0];
         if (!file) return;
+        setSwapped(false);
         if (file.size > 10_000_000) {
           setRead({ ok: false, problem: 'too-large' });
           return;
@@ -104,9 +113,11 @@ function Import() {
         {read === null ? null : read.ok ? (
           <>
             <p>{b.found(read.transactions.length)} {read.skipped > 0 ? b.skipped(read.skipped) : ''}</p>
-            <ul className="rows small">{read.transactions.slice(0, 5).map((x) => <li key={x.id} className="line"><span>{shortDate(x.date, locale)} {x.name}</span><Cents value={x.cents} /></li>)}</ul>
+            <ul className="rows small">{lines.slice(0, 5).map((x) => <li key={x.id} className="line"><span>{shortDate(x.date, locale)} {x.name}</span><Cents value={x.cents} /></li>)}</ul>
+            <p className="hint">{b.signs}</p>
+            <Check label={b.swap} checked={swapped} onChange={setSwapped} />
             <div className="actions">
-              <button type="button" onClick={() => { update((s) => ({ ...s, transactions: mergeTransactions(s.transactions, read.transactions) }), t.common.changed); setRead(null); }}>{b.keep}</button>
+              <button type="button" onClick={() => { update((s) => ({ ...s, transactions: mergeTransactions(s.transactions, lines) }), t.common.changed); setRead(null); }}>{b.keep}</button>
               <button type="button" className="quiet" onClick={() => { setRead(null); }}>{b.discard}</button>
             </div>
           </>
@@ -117,8 +128,10 @@ function Import() {
 }
 
 function One({ s, flags, raised }: { s: Subscription; flags: string[]; raised: number | null }) {
-  const { t, locale, update } = useStore();
+  const { t, locale, update, facts, today } = useStore();
   const b = t.bills;
+  const plain = s.name.toLowerCase();
+  const company = facts?.merchants.find((m) => m.match.some((word) => plain.includes(word)));
   const set = (change: Partial<Subscription>, label?: string): void => { update((x) => ({ ...x, subscriptions: patch(x.subscriptions, s.id, change) }), label); };
   return (
     <article className={s.state === 'cancelled' || s.state === 'paused' ? 'card paused' : 'card'} aria-label={s.name}>
@@ -131,7 +144,7 @@ function One({ s, flags, raised }: { s: Subscription; flags: string[]; raised: n
         {flags.map((f) => <span className="tag needs-info" key={f}>{b.flags[f as keyof typeof b.flags]}</span>)}
         {raised === null ? null : <span className="tag needs-info">{b.raised(money(raised, locale))}</span>}
       </p>
-      {s.state === 'cancelling' ? <><p className="note">{b.cancelHelp}</p><button type="button" onClick={() => { set({ state: 'cancelled' }, t.common.changed); }}>{b.confirmStopped}</button></> : null}
+      {s.state === 'cancelling' ? <><p className="note">{b.cancelHelp}</p>{company ? <p><Out href={company.cancelUrl}>{b.cancelPage(company.name)}</Out></p> : null}<button type="button" onClick={() => { set({ state: 'cancelled', cancelledOn: today }, t.common.changed); }}>{b.confirmStopped}</button></> : null}
       <Check label={b.rarely} checked={s.rarelyUsed ?? false} onChange={(rarelyUsed) => { set({ rarelyUsed }); }} />
       <details>
         <summary>{t.common.edit}</summary>
@@ -159,6 +172,7 @@ function AddBill() {
   const [name, setName] = useState('');
   const [cents, setCents] = useState(0);
   const [every, setEvery] = useState<Frequency>('monthly');
+  const [nextDate, setNextDate] = useState('');
   const [budget, setBudget] = useState(false);
   const [n, setN] = useState(0);
   return (
@@ -168,10 +182,11 @@ function AddBill() {
       const category = categorize(name, saved.corrections);
       update((s) => ({
         ...s,
-        subscriptions: [...s.subscriptions, { id: newId(), name: name.trim(), category, cents, every }],
-        items: budget ? [...s.items, { id: newId(), kind: 'expense', name: name.trim(), category, cents, every, owner: isCouple(s) ? 'shared' : 0 }] : s.items,
+        subscriptions: [...s.subscriptions, { id: newId(), name: name.trim(), category, cents, every, ...(nextDate === '' ? {} : { nextDate }) }],
+        items: budget ? [...s.items, { id: newId(), kind: 'expense', name: name.trim(), category, cents, every, owner: isCouple(s) ? 'shared' : 0, ...(nextDate === '' ? {} : { nextDate }) }] : s.items,
       }), t.common.changed);
       setName('');
+      setNextDate('');
       setCents(0);
       setN(n + 1);
     }}>
@@ -179,6 +194,7 @@ function AddBill() {
       <TextField label={t.common.name} value={name} onChange={setName} />
       <MoneyField key={n} label={t.common.amount} value={cents} onChange={setCents} />
       <Select label={t.common.howOften} value={every} options={(Object.keys(FREQUENCIES) as Frequency[]).map((f) => [f, t.frequency[f]] as const)} onChange={setEvery} />
+      <DateField label={`${t.budget.nextDate} (${t.common.optional})`} value={nextDate} onChange={setNextDate} />
       <Check label={t.bills.toBudget} checked={budget} onChange={setBudget} />
       <button type="submit" className="second">{t.common.add}</button>
     </form>
@@ -208,7 +224,7 @@ function Transactions() {
             <li key={x.id} className="line">
               <span>{x.name}<br /><span className="hint">{shortDate(x.date, locale)}</span></span>
               <Cents value={x.cents} />
-              <select aria-label={`${b.category}: ${x.name}`} value={categorize(x.name, saved.corrections)} onChange={(e) => { const to = e.target.value; update((s) => ({ ...s, corrections: { ...s.corrections, [merchantKey(x.name)]: to } }), t.common.changed); }}>
+              <select disabled={merchantKey(x.name) === ''} aria-label={`${b.category}: ${x.name}`} value={categorize(x.name, saved.corrections)} onChange={(e) => { const to = e.target.value; update((s) => ({ ...s, corrections: { ...s.corrections, [merchantKey(x.name)]: to } }), t.common.changed); }}>
                 {Object.entries(names).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
               </select>
               <button type="button" className="quiet" aria-label={`${t.common.remove}: ${x.name}`} onClick={() => { update((s) => ({ ...s, transactions: s.transactions.filter((y) => y.id !== x.id) }), t.common.removed(x.name)); }}>{t.common.remove}</button>

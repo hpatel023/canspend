@@ -1,5 +1,5 @@
 import type { Program } from '@charles/data-schema';
-import { type Adult, type Dependant, Exact, type Household, type HouseholdResult, type Province, type Table, calculateYear } from '@charles/tax-engine';
+import { type Adult, type Dependant, Exact, type Household, type HouseholdResult, type IncomeKind, type Province, type Table, calculateYear } from '@charles/tax-engine';
 import { type Assessment, type Change, type Unclaimed, assess, unclaimedTotal } from './programs.ts';
 import { QUESTIONS, type Question, type TopicId, answerWhenNotApplicable, topicState } from './questions.ts';
 import type { Answer, Answers } from './rules.ts';
@@ -21,6 +21,8 @@ export interface AdultProfile {
   answers?: Answers;
 }
 export interface ChildProfile {
+  /** Keeps claims with the right child when another is removed. Left out: the position is used. */
+  id?: string;
   birthDate: string;
   custody: Custody;
   answers?: Answers;
@@ -51,9 +53,20 @@ export function ageOn(birthDate: string, date: string): number {
 /** Someone born later than the date is not part of the household yet. */
 const bornBy = (date: string) => (c: ChildProfile): boolean => c.birthDate <= date;
 
+/** The adult's topics, except that one turned down is open again when what we already know says it matters. */
+export function topicsOn(profile: Profile, adult: AdultProfile, date: string): NonNullable<AdultProfile['topics']> {
+  const matters: Partial<Record<TopicId, boolean>> = {
+    retirement: ageOn(adult.birthDate, date) >= 59,
+    loss: profile.relationship === 'widowed',
+    children: profile.children.some((c) => ageOn(c.birthDate, date) < 18),
+  };
+  return Object.fromEntries(Object.entries(adult.topics ?? {}).filter(([id, on]) => on || !matters[id as TopicId]));
+}
+const reopened = (profile: Profile, date: string): Profile => ({ ...profile, adults: profile.adults.map((a) => ({ ...a, topics: topicsOn(profile, a, date) })) as Profile['adults'] });
+
 /** What the user said, or what turning down its topic says. Undefined when nobody has asked. */
 function raw(question: Question, answers: Answers | undefined, topics: AdultProfile['topics']): Answer | undefined {
-  return answers?.[question.input] ?? (topicState(question, topics) === false ? answerWhenNotApplicable(question) : undefined);
+  return topicState(question, topics) === false ? answerWhenNotApplicable(question) : answers?.[question.input];
 }
 const said = (input: string, adult: AdultProfile): Answer | undefined => {
   const question = BY_INPUT.get(input);
@@ -155,7 +168,8 @@ export interface Situation {
   /** Set once the first pass has found who is likely to get the Guaranteed Income Supplement. */
   gis?: boolean[];
 }
-export function situationOn(profile: Profile, date: string, tables: Tables): Situation {
+export function situationOn(entered: Profile, date: string, tables: Tables): Situation {
+  const profile = reopened(entered, date);
   const { federal, ontario } = tablesFor(tables, date);
   const household = taxHousehold(profile, date);
   return { profile, date, federal, household, tax: household && calculateYear(household, federal, ontario) };
@@ -196,14 +210,24 @@ function taxAnswers(s: Situation, i: number, program: Program): Answers {
   };
 }
 
-/** Income for OAS benefits: net income without OAS and GIS, less the exempt part of work income. */
-function oasIncome(s: Situation, i: number, net: number): number {
+/**
+ * Income for OAS benefits: net income without OAS and GIS, less the exempt part of work income. Each part must come from
+ * the same year as the net income, so a figure from a notice of assessment needs that year's OAS and work income too.
+ */
+function oasIncome(s: Situation, i: number, net: number, year: number): number | undefined {
   const { federal: f } = s;
   const adult = s.household?.adults[i];
-  const pay = sum((adult?.jobs ?? []).map((j) => j.pay)) + (adult?.income?.tips ?? 0) + Math.max(0, adult?.selfEmployment ?? 0);
+  const person = s.profile.adults[i];
+  let pension = (adult?.income?.oas ?? 0) + (adult?.income?.gis ?? 0);
+  let pay = sum((adult?.jobs ?? []).map((j) => j.pay)) + (adult?.income?.tips ?? 0) + Math.max(0, adult?.selfEmployment ?? 0);
+  if (person?.assessed?.[String(year)]) {
+    const [work, received] = [person.answers?.['person.workIncomeOnNotice'], year - yearOf(person.birthDate) < 60 ? 0 : person.answers?.['person.oasOnNotice']];
+    if (typeof work !== 'number' || typeof received !== 'number') return undefined;
+    [pay, pension] = [work, received];
+  }
   const full = Math.min(pay, f.cents('gis-exempt-earnings'));
   const half = Exact.of(Math.max(0, Math.min(pay, f.cents('gis-half-exempt-limit')) - full)).times(Exact.rate('0.5')).round();
-  return Math.max(0, net - (adult?.income?.oas ?? 0) - (adult?.income?.gis ?? 0) - full - half);
+  return Math.max(0, net - pension - full - half);
 }
 
 type Mutable = Record<string, Answer | undefined>;
@@ -286,8 +310,9 @@ function personAnswers(s: Situation, i: number, used: Program['incomeYearUsed'])
       'person.netSelfEmployedEarningsLastYear': Math.max(0, self),
     } satisfies Mutable);
   }
-  const net = netFor(s, i, incomeYear(used, date));
-  if (net !== undefined) Object.assign(out, { 'person.netIncome': net, 'person.netWorldIncome': net, 'person.incomeForOasBenefits': oasIncome(s, i, net) } satisfies Mutable);
+  const target = incomeYear(used, date);
+  const net = netFor(s, i, target);
+  if (net !== undefined) Object.assign(out, { 'person.netIncome': net, 'person.netWorldIncome': net, 'person.incomeForOasBenefits': oasIncome(s, i, net, target) } satisfies Mutable);
   return out;
 }
 
@@ -296,12 +321,20 @@ function netFor(s: Situation, i: number, year: number): number | undefined {
   return s.profile.adults[i]?.assessed?.[String(year)]?.net ?? s.tax?.adults[i]?.netIncome;
 }
 function totalFor(s: Situation, i: number, year: number): number | undefined {
-  return s.profile.adults[i]?.assessed?.[String(year)]?.total ?? s.tax?.adults[i]?.totalIncome;
+  const entered = s.profile.adults[i]?.assessed?.[String(year)];
+  if (entered?.total !== undefined) return entered.total;
+  const now = s.tax?.adults[i]?.totalIncome;
+  // Total income is never below net income, so a net figure still sets a floor.
+  return entered ? Math.max(entered.net, now ?? 0) : now;
 }
 /** True when a program's income year has no entered figure, so its result rests on this year's estimate. */
 export function usesEstimatedIncome(s: Situation, program: Program): boolean {
   const year = incomeYear(program.incomeYearUsed, s.date);
-  return program.incomeYearUsed !== null && year !== yearOf(s.date) && s.profile.adults.some((a) => a.assessed?.[String(year)] === undefined);
+  const gross = program.inputsNeeded.includes('family.grossIncome');
+  return program.incomeYearUsed !== null && year !== yearOf(s.date) && s.profile.adults.some((a) => {
+    const entered = a.assessed?.[String(year)];
+    return entered === undefined || (gross && entered.total === undefined);
+  });
 }
 
 const addAll = (values: (number | undefined)[]): number | undefined => (values.every((v) => v !== undefined) ? sum(values) : undefined);
@@ -405,6 +438,15 @@ const EVERY_ADULT = new Set(['household.adultsFiledLatestReturn', 'household.adu
 
 /** Turns an unanswered input into the thing the user would enter. */
 export function whatToAsk(input: string, profile: Profile, { adult, child }: Subject): Missing[] {
+  if (input.endsWith('.incomeForOasBenefits')) {
+    const adults = input.startsWith('family.') ? profile.adults.map((_, k) => k) : [adult];
+    const ask = adults.flatMap((k): Missing[] => {
+      const a = profile.adults[k];
+      if (!a?.assessed || Object.keys(a.assessed).length === 0) return a?.income ? [] : [{ need: 'income', adult: k }];
+      return ['person.workIncomeOnNotice', 'person.oasOnNotice'].filter((q) => a.answers?.[q] === undefined).map((q) => ({ need: 'question', input: q, adult: k }));
+    });
+    if (ask.length > 0) return ask;
+  }
   if (EVERY_ADULT.has(input)) return profile.adults.map((_, k) => ({ need: 'question', input: ASK[input] ?? input, adult: k }));
   const asked = ASK[input] ?? input;
   if (asked === 'child.hasDisabilityTaxCredit') return profile.children.map((_, k) => ({ need: 'question', input: asked, child: k }));
@@ -424,9 +466,35 @@ export interface HouseholdAssessment extends Assessment {
   /** Receiving it now: said so, or it comes by itself after filing and this adult filed. */
   receiving: boolean;
   claim: Claim | null;
+  /** Its payments are in the income the user entered, so they must not be added again. */
+  inIncome: boolean;
+  /** The tax year its income test looks at. Null when it has none. */
+  incomeYear: number | null;
   ask: Missing[];
   /** Rests on this year's estimate because last year's figure was not entered. */
   incomeEstimated: boolean;
+}
+
+/** Payments the user has already told us about, as an answer or as income. */
+const TOLD: Record<string, { answer?: string; income?: IncomeKind[]; ages?: [number, number] } | undefined> = {
+  'old-age-security-pension': { answer: 'person.receivesOldAgeSecurity', income: ['oas'] },
+  'guaranteed-income-supplement': { answer: 'person.receivesGuaranteedIncomeSupplement', income: ['gis'], ages: [65, 200] },
+  allowance: { answer: 'person.receivesAllowance', income: ['gis'], ages: [60, 64] },
+  'allowance-for-the-survivor': { income: ['gis'], ages: [60, 64] },
+  'cpp-retirement-pension': { answer: 'person.receivesCppRetirementPension', income: ['cppBenefits'], ages: [60, 200] },
+  'cpp-disability-benefit': { income: ['cppDisability'] },
+  'ei-regular-benefits': { income: ['eiRegular'] },
+  ...Object.fromEntries(['ei-adoption-benefits', 'ei-compassionate-care-benefits', 'ei-family-caregiver-benefit-adults', 'ei-family-caregiver-benefit-children', 'ei-maternity-benefits', 'ei-parental-benefits', 'ei-sickness-benefits'].map((id) => [id, { income: ['eiSpecial'] as IncomeKind[] }])),
+  'exceptional-incapacity-allowance': { answer: 'person.receivesExceptionalIncapacityAllowance' },
+  'war-veterans-allowance': { answer: 'person.receivesWarVeteransAllowance' },
+  'veterans-independence-program': { answer: 'person.receivesVeteransIndependenceProgram' },
+};
+function told(s: Situation, program: Program, adult: AdultProfile | undefined): { receiving: boolean; inIncome: boolean } {
+  const from = TOLD[program.id];
+  const age = adult ? ageOn(adult.birthDate, s.date) : 0;
+  if (!from || !adult || (from.ages && (age < from.ages[0] || age > from.ages[1]))) return { receiving: false, inIncome: false };
+  const inIncome = (from.income ?? []).some((kind) => (adult.income?.income?.[kind] ?? 0) > 0);
+  return { inIncome, receiving: inIncome || (from.answer !== undefined && said(from.answer, adult) === true) };
 }
 
 const RANK = { likely: 3, 'needs-info': 2, 'not-eligible': 1, 'not-available': 0 } as const;
@@ -484,18 +552,21 @@ export function assessHousehold(programs: readonly Program[], situation: Situati
       const worth = (a: Assessment): number => RANK[a.outcome] * 1e12 + (a.yearly?.maxCents ?? 0);
       const best = tried.reduce((a, b) => (worth(b.result) > worth(a.result) ? b : a));
       const { subject, result } = best;
-      const key = [program.id, program.assessedOn === 'person' ? `a${String(subject.adult)}` : '', subject.child === undefined ? '' : `c${String(subject.child)}`].filter(Boolean).join(':');
+      const key = [program.id, program.assessedOn === 'person' ? `a${String(subject.adult)}` : '', subject.child === undefined ? '' : `c${s.profile.children[subject.child]?.id ?? String(subject.child)}`].filter(Boolean).join(':');
       const claim = s.profile.claims?.[key] ?? null;
       const adult = s.profile.adults[subject.adult];
       const filed = adult !== undefined && said('person.filedLatestReturn', adult) === true;
       const open = result.outcome === 'needs-info' ? result.verdict.missing : result.value.kind === 'unknown' ? result.value.missing : [];
       const ask = open.flatMap((input) => whatToAsk(input, s.profile, subject));
       const incomeEstimated = usesEstimatedIncome(s, program);
+      const { receiving, inIncome } = told(s, program, adult);
+      const automatic = filed && result.outcome === 'likely' && program.type === 'benefit' && program.delivery === 'automatic-after-filing';
       return {
         ...result,
         confidence: incomeEstimated && result.confidence === 'high' ? 'medium' : result.confidence,
-        key, subject, claim, incomeEstimated,
-        receiving: claim === 'receiving' || (claim === null && filed && program.type === 'benefit' && program.delivery === 'automatic-after-filing'),
+        key, subject, claim, incomeEstimated, inIncome,
+        incomeYear: program.incomeYearUsed === null ? null : incomeYear(program.incomeYearUsed, s.date),
+        receiving: claim === 'receiving' || (claim === null && (receiving || automatic)),
         ask: [...new Map(ask.map((m) => [JSON.stringify(m), m])).values()],
       };
     }),
@@ -505,7 +576,7 @@ export function assessHousehold(programs: readonly Program[], situation: Situati
 /** What this household may be missing in a year. */
 export function householdTotal(assessments: readonly HouseholdAssessment[]): Unclaimed {
   const wanted = assessments.filter((a) => a.claim !== 'not-for-me');
-  const received = new Set(wanted.filter((a) => a.receiving).map((a) => a.key));
+  const received = new Set(wanted.filter((a) => a.receiving || a.claim === 'claimed').map((a) => a.key));
   return unclaimedTotal(wanted, received);
 }
 

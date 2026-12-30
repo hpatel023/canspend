@@ -143,6 +143,9 @@ export function parseOfx(text: string): ImportResult {
   return found.length === 0 ? { ok: false, problem: 'not-recognized' } : { ok: true, transactions: withIds(found), skipped };
 }
 
+/** The same lines with money in and out swapped, for card files that show purchases as positive amounts. */
+export const swapSigns = (transactions: readonly Transaction[]): Transaction[] => withIds(transactions.map(({ date, name, cents }) => ({ date, name, cents: -cents })));
+
 /** Reads a bank file's text. Other sources, such as open banking, can produce the same transactions later. */
 export function parseBankFile(text: string): ImportResult {
   if (text.length > MAX_IMPORT_CHARACTERS) return { ok: false, problem: 'too-large' };
@@ -158,20 +161,27 @@ export function mergeTransactions(saved: readonly Transaction[], added: readonly
 
 /** The company's name without store numbers, cities or payment-system prefixes, so visits can be compared. */
 export function merchantKey(name: string): string {
-  return name
+  const plain = name
     .toLowerCase()
     .normalize('NFD')
     .replaceAll(/\p{M}/gu, '')
     .replaceAll(/\b(pos|visa debit|interac|purchase|achat|paiement|payment|preauthorized|pre-authorized|debit|recurring|bill|online|pap|misc)\b/g, ' ')
     .replaceAll(/^\s*(sq|tst|paypal|pp|sp)\s*\*/g, ' ')
+    // These put the product after the star, such as "GOOGLE *YouTube". Elsewhere it is a reference number.
+    .replace(/\b(google|uber|microsoft)\s*\*/, '$1 ')
     .replaceAll(/[*#].*$/g, ' ')
-    .replaceAll(/\.(com|ca|net)\b/g, ' ')
+    .replaceAll(/\.(com|ca|net)\b/g, ' ');
+  const key = plain
     .replaceAll(/\b\w*\d\w*\b/g, ' ')
     .replaceAll(/[^a-z ]/g, ' ')
     .split(/\s+/)
     .filter((w) => w.length > 1)
     .slice(0, 3)
     .join(' ');
+  if (key !== '') return key;
+  // Names such as "1Password" and "A&W" lose every word above, so keep them as written.
+  const whole = plain.replaceAll(/[^a-z0-9]+/g, ' ').trim();
+  return /[a-z]/.test(whole) ? whole : '';
 }
 
 /** First match wins. Words are common Canadian merchants and statement terms; corrections by the user come first. */
@@ -191,9 +201,9 @@ const RULES: [string, RegExp][] = [
 ];
 export function categorize(name: string, corrections: Readonly<Record<string, string>> = {}): string {
   const key = merchantKey(name);
-  const known = corrections[key];
+  const known = key === '' ? undefined : corrections[key];
   if (known !== undefined) return known;
-  const plain = name.toLowerCase().normalize('NFD').replaceAll(/\p{M}/gu, '').replaceAll(/[^a-z ]/g, ' ');
+  const plain = name.toLowerCase().normalize('NFD').replaceAll(/\p{M}/gu, '').replaceAll(/[^a-z]+/g, ' ');
   return RULES.find(([, re]) => re.test(plain) || re.test(key))?.[0] ?? 'other';
 }
 

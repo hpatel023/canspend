@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Cents, Rate, Text } from './common.ts';
+import { Bilingual, Cents, Rate, Text } from './common.ts';
 
 /** An answer the app can ask for, such as "person.age" or "family.netIncome". */
 export const InputName = z.string().regex(/^(person|partner|couple|family|child|household)\.[a-z][A-Za-z0-9]*$/);
@@ -12,7 +12,7 @@ export type Rule =
   | { not: Rule }
   | { input: string; is: 'eq' | 'neq' | 'lt' | 'lte' | 'gt' | 'gte'; value: z.infer<typeof RuleValue> }
   | { input: string; is: 'in'; value: z.infer<typeof RuleValue>[] }
-  | { discretionary: string };
+  | { discretionary: { en: string; fr: string } };
 
 export const Rule: z.ZodType<Rule> = z.lazy(() =>
   z.union([
@@ -22,7 +22,7 @@ export const Rule: z.ZodType<Rule> = z.lazy(() =>
     z.strictObject({ input: InputName, is: z.enum(['eq', 'neq', 'lt', 'lte', 'gt', 'gte']), value: RuleValue }),
     z.strictObject({ input: InputName, is: z.literal('in'), value: z.array(RuleValue).min(1) }),
     // A decision an official makes case by case. It always evaluates to "unknown".
-    z.strictObject({ discretionary: Text }),
+    z.strictObject({ discretionary: Bilingual }),
   ]),
 );
 

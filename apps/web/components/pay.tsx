@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { adultNames } from '../lib/people.ts';
-import { kept, paycheque } from '../lib/results.ts';
+import { kept, paycheque, taxAlreadyTaken } from '../lib/results.ts';
 import { useResults, useStore } from './store.tsx';
 import { Cents, Gate, Radios } from './ui.tsx';
 
@@ -86,6 +86,7 @@ function Figures() {
       {selected.map(({ i, result, year, known }) => {
         // Without withholding figures for every job, a refund would be a guess.
         if (!result || result.totalPayable === null || !known) return null;
+        if (taxAlreadyTaken(saved.people[i])) return <section className="card" key={i}><h2>{p.refund}{names.length > 1 ? `: ${names[i] ?? ''}` : ''}</h2><p>{p.refundUnknown}</p></section>;
         const refund = year + result.refundableCredits - result.totalPayable + (result.lines.find((l) => l.line === '44800')?.cents ?? 0) + (result.lines.find((l) => l.line === '45000')?.cents ?? 0);
         return (
           <section className="card" key={i}>

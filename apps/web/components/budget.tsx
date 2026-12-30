@@ -1,13 +1,15 @@
 'use client';
 import { FREQUENCIES, type Frequency, type Goal, type Item, type Owner, monthly, startingSplit, summarize } from '@charles/budget';
-import { type HouseholdAssessment, type Profile, assessHousehold, householdTotal, situationOn } from '@charles/eligibility';
+import { householdTotal } from '@charles/eligibility';
 import { useState } from 'react';
 import { longDate, money } from '../lib/format.ts';
 import { adultNames, newId, patch } from '../lib/people.ts';
-import { kept, paycheque, receivedBenefits } from '../lib/results.ts';
+import { budgetMoney, kept, receivedBenefits } from '../lib/results.ts';
 import { type Saved, isCouple } from '../lib/saved.ts';
+import { CheckIn } from './checkin.tsx';
 import { useResults, useStore } from './store.tsx';
-import { Cents, Check, DateField, Gate, MoneyField, NumberField, Radios, Scroll, Select, TextField } from './ui.tsx';
+import { Cents, DateField, Gate, MoneyField, NumberField, Radios, Scroll, Select, TextField } from './ui.tsx';
+import { WhatIf } from './whatif.tsx';
 
 const SPENDING = ['housing', 'utilities', 'groceries', 'transport', 'phone-internet', 'insurance', 'health', 'children', 'debt', 'subscriptions', 'fitness', 'eating-out', 'fun', 'clothing', 'gifts', 'travel', 'pets', 'bank-fees', 'school', 'tax', 'other'];
 const EARNING = ['pay', 'benefits', 'other-income', 'other'];
@@ -74,8 +76,10 @@ function Month() {
           <h2>{b.pending}</h2>
           <p>{b.pendingNote}</p>
           <p><strong>{unclaimed.minCents === unclaimed.maxCents ? '' : `${t.overview.upTo} `}{money(unclaimed.maxCents, locale, true)}</strong> {t.overview.inYear}</p>
+          {unclaimed.onceMaxCents > 0 ? <p>{t.overview.once(money(unclaimed.onceMaxCents, locale, true))}</p> : null}
         </section>
       ) : null}
+      {saved.items.length > 0 ? <CheckIn /> : null}
       <WhatIf />
     </>
   );
@@ -95,20 +99,17 @@ function Suggest() {
     names.forEach((name, i) => {
       const owner = i as 0 | 1;
       const person = saved.people[i];
-      let fromPay = 0;
-      for (const job of person?.pays ?? []) {
-        const pay = paycheque(job, person?.pays[0]?.id === job.id ? person.retirementPlanCents : 0, facts.tables, today);
-        if (pay?.takeHome == null) continue;
-        fromPay += pay.takeHome * FREQUENCIES[job.every];
-        items.push(row('income', 'pay', names.length > 1 ? `${b.categories.pay ?? ''}: ${name}` : (b.categories.pay ?? ''), pay.takeHome, owner, job.every));
-      }
-      // Everything else after the year's tax: self-employment, pensions, and jobs with no paycheque figure.
-      const rest = kept(tax, i).keep - fromPay;
-      if (rest > 0) items.push(row('income', 'other-income', names.length > 1 ? `${b.categories['other-income'] ?? ''}: ${name}` : (b.categories['other-income'] ?? ''), Math.floor(rest / 12), owner));
+      const result = tax.adults[i];
+      if (!person || !result) return;
+      const label = (category: string): string => (names.length > 1 ? `${b.categories[category] ?? ''}: ${name}` : (b.categories[category] ?? ''));
+      const money = budgetMoney(person, result, facts.tables, today);
+      for (const job of money.jobs) items.push(row('income', 'pay', label('pay'), job.cents, owner, job.every));
+      items.push(row('income', 'other-income', label('other-income'), Math.floor(money.otherYearly / 12), owner));
+      items.push(row('expense', 'tax', label('tax'), Math.ceil(money.taxYearly / 12), owner));
     });
     for (const r of receivedBenefits(results.all)) items.push(row('income', 'benefits', facts.programs.find((p) => p.id === r.id)?.name[locale] ?? r.id, Math.floor(r.yearly / 12), names.length > 1 ? 'shared' : 0));
     const owner: Owner = names.length > 1 ? 'shared' : 0;
-    const income = items.reduce((n, i) => n + monthly(i.cents, i.every), 0);
+    const income = Math.max(0, items.reduce((n, i) => n + (i.kind === 'income' ? 1 : -1) * monthly(i.cents, i.every), 0));
     if (rent > 0) items.push(row('expense', 'housing', b.categories.housing ?? '', rent, owner));
     const { everyday, fun } = startingSplit(income, rent);
     const parts: [string, number][] = saved.kids.length > 0
@@ -124,6 +125,7 @@ function Suggest() {
       <h2>{b.suggest.title}</h2>
       <p>{b.startNote}</p>
       <p className="hint">{b.suggest.note}</p>
+      {kept(tax, null).complete ? null : <p className="note">{t.overview.noProvince}</p>}
       <MoneyField label={b.startFixed} value={rent} onChange={setRent} />
       <button type="button" onClick={() => { update((s) => ({ ...s, items: build() }), t.common.changed); }}>{b.start}</button>
     </section>
@@ -160,6 +162,7 @@ function Items({ kind, title }: { kind: Item['kind']; title: string }) {
                 <Select label={t.common.howOften} value={i.every} options={(Object.keys(FREQUENCIES) as Frequency[]).map((f) => [f, t.frequency[f]] as const)} onChange={(every) => { change(i.id, { every }); }} />
                 <Select label={b.category} value={i.category} options={(kind === 'income' ? EARNING : SPENDING).map((c) => [c, b.categories[c] ?? c] as const)} onChange={(category) => { change(i.id, { category }); }} />
                 {names.length > 1 ? <Select label={b.whose} value={String(i.owner)} options={owners(names, t.common.shared)} onChange={(v) => { change(i.id, { owner: toOwner(v) }); }} /> : null}
+                <DateField label={`${b.nextDate} (${t.common.optional})`} hint={b.nextDateNote} value={i.nextDate ?? ''} onChange={(nextDate) => { update((s) => ({ ...s, items: s.items.map((x) => { if (x.id !== i.id) return x; if (nextDate !== '') return { ...x, nextDate }; const rest = { ...x }; delete rest.nextDate; return rest; }) })); }} />
                 {i.category === 'other' ? <p className="note">{b.unlisted}</p> : null}
                 <div className="actions">
                   <button type="button" onClick={() => { setEditing(null); }}>{t.common.done}</button>
@@ -241,69 +244,5 @@ function Goals() {
       ) : null}
       <button type="button" className="second" onClick={() => { add(b.addGoal.replace(/^(Add a|Ajouter un) /, '').replace(/^./, (c) => c.toUpperCase()), 0); }}>{b.addGoal}</button>
     </section>
-  );
-}
-
-const benefitsOf = (all: readonly HouseholdAssessment[]): number =>
-  all.filter((a) => a.outcome === 'likely' && a.program.type === 'benefit' && a.value.kind === 'exact').reduce((n, a) => n + (a.yearly?.minCents ?? 0), 0);
-
-/** Tax and benefits run again together, so a raise shows what is left after higher tax and lower benefits. */
-function WhatIf() {
-  const { t, saved, facts, today } = useStore();
-  const results = useResults();
-  const b = t.budget;
-  const [raise, setRaise] = useState(0);
-  const [rrsp, setRrsp] = useState(0);
-  const [baby, setBaby] = useState(false);
-  const [who, setWho] = useState('0');
-  const [down, setDown] = useState(false);
-  const names = adultNames(saved, t);
-  if (!facts || !results?.situation.tax) return null;
-  const i = Number(who);
-  // Next year's benefits follow this year's income, so past figures are left out on both sides.
-  const strip = (p: Profile): Profile => ({ ...p, adults: p.adults.map((a) => ({ ...a, assessed: {} })) as Profile['adults'] });
-  const base = strip(results.profile);
-  const changed: Profile = {
-    ...base,
-    adults: base.adults.map((a, k) => {
-      if (k !== i || !a.income) return a;
-      const jobs = a.income.jobs ?? [];
-      const [first, ...rest] = jobs;
-      const step = down ? -raise : raise;
-      const income = first
-        ? { ...a.income, jobs: [{ ...first, pay: Math.max(0, first.pay + step) }, ...rest] }
-        : { ...a.income, selfEmployment: Math.max(0, (a.income.selfEmployment ?? 0) + step) };
-      return { ...a, income: { ...income, deductions: { ...income.deductions, rrsp: (income.deductions?.rrsp ?? 0) + rrsp } } };
-    }) as Profile['adults'],
-    children: baby ? [...base.children, { birthDate: today, custody: 'full', answers: { 'child.hasDisabilityTaxCredit': false, 'child.receivesSpecialAllowance': false } }] : base.children,
-  };
-  const run = (p: Profile): { keep: number; benefits: number } => {
-    const s = situationOn(p, today, facts.tables);
-    return { keep: s.tax ? kept(s.tax, null).keep : 0, benefits: benefitsOf(assessHousehold(facts.programs, s)) };
-  };
-  const show = raise > 0 || rrsp > 0 || baby;
-  const [now, then] = show ? [run(base), run(changed)] : [null, null];
-  return (
-    <details>
-      <summary><h2>{b.whatIf}</h2></summary>
-      <p>{b.whatIfNote}</p>
-      {names.length > 1 ? <Radios legend={b.whatIfWho} value={who} options={[['0', names[0] ?? ''], ['1', names[1] ?? '']]} onChange={setWho} /> : null}
-      <Radios legend={b.raise} value={down ? 'less' : 'more'} options={[['more', '+'], ['less', '−']]} onChange={(v) => { setDown(v === 'less'); }} />
-      <MoneyField label={b.raise} value={raise} onChange={setRaise} />
-      <MoneyField label={b.rrsp} value={rrsp} onChange={setRrsp} />
-      <Check label={b.baby} checked={baby} onChange={setBaby} />
-      {now ? (
-        <Scroll label={b.whatIf}>
-          <table>
-            <thead><tr><td /><th scope="col">{b.before}</th><th scope="col">{b.after}</th><th scope="col">{b.difference}</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">{b.keepRow}</th><td><Cents value={now.keep} whole /></td><td><Cents value={then.keep} whole /></td><td><Cents value={then.keep - now.keep} whole /></td></tr>
-              <tr><th scope="row">{b.benefitRow}</th><td><Cents value={now.benefits} whole /></td><td><Cents value={then.benefits} whole /></td><td><Cents value={then.benefits - now.benefits} whole /></td></tr>
-              <tr><th scope="row">{t.common.total}</th><td><Cents value={now.keep + now.benefits} whole /></td><td><Cents value={then.keep + then.benefits} whole /></td><td><strong><Cents value={then.keep + then.benefits - now.keep - now.benefits} whole /></strong></td></tr>
-            </tbody>
-          </table>
-        </Scroll>
-      ) : null}
-    </details>
   );
 }

@@ -78,8 +78,12 @@ const COUNTED: ReadonlySet<Program['type']> = new Set(['benefit', 'grant', 'reba
 const keyOf = (a: Assessment & { key?: string }): string => a.key ?? a.program.id;
 
 export interface Unclaimed {
+  /** Repeating payments, over a year. */
   minCents: number;
   maxCents: number;
+  /** Single payments, kept apart because they do not come back next year. */
+  onceMinCents: number;
+  onceMaxCents: number;
   counted: string[];
   /** Likely eligible but left out of the total, and why. */
   leftOut: { id: string; because: 'no-amount' | 'in-tax-estimate' | 'not-a-gain' | 'overlaps' }[];
@@ -87,13 +91,19 @@ export interface Unclaimed {
 
 /**
  * What the household may be missing in a year. Programs that exclude or reduce each other are never added together:
- * only the most valuable of them counts.
+ * only the most valuable of them counts. A payment already received only blocks programs that exclude it: where it lowers
+ * another one, the entered income already shows that.
  */
-export function unclaimedTotal(assessments: readonly Assessment[], alreadyReceived: ReadonlySet<string>): Unclaimed {
-  const total: Unclaimed = { minCents: 0, maxCents: 0, counted: [], leftOut: [] };
-  const taken: Program[] = [];
-  const overlaps = (a: Program, b: Program): boolean =>
-    [a.excludes, a.reduces].some((l) => l.includes(b.id)) || [b.excludes, b.reduces].some((l) => l.includes(a.id));
+export function unclaimedTotal(assessments: readonly (Assessment & { subject?: { adult: number; child?: number } })[], alreadyReceived: ReadonlySet<string>): Unclaimed {
+  const total: Unclaimed = { minCents: 0, maxCents: 0, onceMinCents: 0, onceMaxCents: 0, counted: [], leftOut: [] };
+  type One = (typeof assessments)[number];
+  const taken: One[] = [];
+  /** Two programs for two different people do not affect each other. */
+  const apart = (a: One, b: One): boolean =>
+    a.subject !== undefined && b.subject !== undefined &&
+    ((a.program.assessedOn === 'person' && b.program.assessedOn === 'person' && a.subject.adult !== b.subject.adult) || (a.program.assessedOn === 'child' && b.program.assessedOn === 'child' && a.subject.child !== b.subject.child));
+  const excludes = (a: One, b: One): boolean => !apart(a, b) && (a.program.excludes.includes(b.program.id) || b.program.excludes.includes(a.program.id));
+  const reduces = (a: One, b: One): boolean => !apart(a, b) && (a.program.reduces.includes(b.program.id) || b.program.reduces.includes(a.program.id));
   for (const a of rank(assessments)) {
     const { program, outcome, yearly } = a;
     if (outcome !== 'likely' || alreadyReceived.has(keyOf(a))) continue;
@@ -103,12 +113,13 @@ export function unclaimedTotal(assessments: readonly Assessment[], alreadyReceiv
     if (program.type === 'loan' || program.type === 'registered-plan') leave('not-a-gain');
     else if (!COUNTED.has(program.type)) leave('in-tax-estimate');
     else if (!yearly) leave('no-amount');
-    else if (taken.some((t) => overlaps(t, program)) || assessments.some((x) => alreadyReceived.has(keyOf(x)) && overlaps(x.program, program))) leave('overlaps');
+    else if (taken.some((t) => excludes(t, a) || reduces(t, a)) || assessments.some((x) => alreadyReceived.has(keyOf(x)) && excludes(x, a))) leave('overlaps');
     else {
-      taken.push(program);
+      taken.push(a);
       total.counted.push(program.id);
-      total.minCents += yearly.minCents;
-      total.maxCents += yearly.maxCents;
+      const once = 'period' in a.value && a.value.period === 'once';
+      total[once ? 'onceMinCents' : 'minCents'] += yearly.minCents;
+      total[once ? 'onceMaxCents' : 'maxCents'] += yearly.maxCents;
     }
   }
   return total;

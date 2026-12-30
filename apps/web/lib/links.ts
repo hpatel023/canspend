@@ -18,6 +18,14 @@ export const LINKS = {
     en: 'https://www.canada.ca/en/employment-social-development/corporate/seniors-forum-federal-provincial-territorial/power-attorney-financial.html',
     fr: 'https://www.canada.ca/fr/emploi-developpement-social/ministere/forum-federal-provincial-territorial-aines/procurations-comptes-conjoints.html',
   },
+  cheques: {
+    en: 'https://www.canada.ca/en/revenue-agency/services/uncashed-cheque.html',
+    fr: 'https://www.canada.ca/fr/agence-revenu/services/cheque-nonencaisse.html',
+  },
+  balances: {
+    en: 'https://www.canada.ca/en/financial-consumer-agency/services/banking/unclaimed-balances.html',
+    fr: 'https://www.canada.ca/fr/agence-consommation-matiere-financiere/services/activites-bancaires/soldes-non-reclames.html',
+  },
   tax: {
     en: 'https://www.canada.ca/en/services/taxes/income-tax/personal-income-tax.html',
     fr: 'https://www.canada.ca/fr/services/impots/impot-sur-le-revenu/impot-sur-le-revenu-des-particuliers.html',

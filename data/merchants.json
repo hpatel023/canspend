@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "id": "adobe",
+    "name": "Adobe",
+    "match": [
+      "adobe"
+    ],
+    "cancelUrl": "https://helpx.adobe.com/account/individual/subscriptions-and-plans/renewals-and-cancellations/cancel-adobe-subscription.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "match": [
+      "apple.com",
+      "apple com",
+      "itunes",
+      "apple music",
+      "apple tv",
+      "icloud"
+    ],
+    "cancelUrl": "https://support.apple.com/en-ca/118428",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "match": [
+      "chatgpt",
+      "openai"
+    ],
+    "cancelUrl": "https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "dropbox",
+    "name": "Dropbox",
+    "match": [
+      "dropbox"
+    ],
+    "cancelUrl": "https://help.dropbox.com/plans/downgrade-dropbox-individual-plans",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "google-play",
+    "name": "Google Play",
+    "match": [
+      "google play",
+      "google one",
+      "google storage"
+    ],
+    "cancelUrl": "https://support.google.com/googleplay/answer/7018481?hl=en-CA",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "netflix",
+    "name": "Netflix",
+    "match": [
+      "netflix"
+    ],
+    "cancelUrl": "https://help.netflix.com/en/node/407",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "new-york-times",
+    "name": "The New York Times",
+    "match": [
+      "nytimes",
+      "new york times"
+    ],
+    "cancelUrl": "https://help.nytimes.com/115003007668-Manage-Account/360003499613-Cancel-Your-Subscription",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "playstation-plus",
+    "name": "PlayStation Plus",
+    "match": [
+      "playstation"
+    ],
+    "cancelUrl": "https://www.playstation.com/en-ca/support/subscriptions/cancel-playstation-plus/",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube Premium",
+    "match": [
+      "youtube"
+    ],
+    "cancelUrl": "https://support.google.com/youtube/answer/6308278?hl=en-CA",
+    "checkedOn": "2026-12-30"
+  }
+]

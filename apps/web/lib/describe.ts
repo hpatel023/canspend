@@ -28,7 +28,7 @@ export function describe(c: Condition, locale: Locale, t: Messages): string {
 export type Line = { text: string } | { group: 'all' | 'any' | 'not'; lines: Line[] };
 /** A rule as nested lists for reading. Single-item groups are unwrapped. */
 export function outline(rule: Rule, locale: Locale, t: Messages): Line {
-  if ('discretionary' in rule) return { text: `${t.benefits.decides}: ${rule.discretionary}` };
+  if ('discretionary' in rule) return { text: `${t.benefits.decides}: ${rule.discretionary[locale]}` };
   if ('input' in rule) return { text: describe(rule, locale, t) };
   if ('not' in rule) {
     const inner = outline(rule.not, locale, t);

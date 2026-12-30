@@ -1,7 +1,7 @@
 import { type Frequency, FREQUENCIES } from '@charles/budget';
-import type { HouseholdAssessment, Tables } from '@charles/eligibility';
+import type { Claim, HouseholdAssessment, Tables } from '@charles/eligibility';
 import { type HouseholdResult, type PayResult, calculatePay } from '@charles/tax-engine';
-import type { Person } from './saved.ts';
+import type { ClaimStatus, Person } from './saved.ts';
 
 /** A paycheque for work in Ontario, or the federal part for Quebec. Null where the engine has no rules yet. */
 export function paycheque(job: Person['pays'][number], yearlyPension: number, tables: Tables, date: string): PayResult | null {
@@ -20,13 +20,35 @@ export function kept(result: HouseholdResult, adult: number | null): { gross: nu
   return { gross, keep, complete: list.every((a) => a.provincialTax !== null) };
 }
 
-export type Group = 'gateway' | 'claim' | 'tax' | 'plan' | 'info' | 'receiving' | 'no' | 'hidden';
+/** What one adult's money looks like in a budget. Tax that no employer takes is a cost of its own, so nothing is counted twice. */
+export function budgetMoney(person: Person, result: HouseholdResult['adults'][number], tables: Tables, date: string): { jobs: { cents: number; every: Frequency }[]; otherYearly: number; taxYearly: number } {
+  let taken = 0;
+  const jobs = person.pays.filter((j) => j.cents > 0).map((job) => {
+    const pension = job.id === person.pays[0]?.id ? person.retirementPlanCents : 0;
+    const each = Math.round(pension / FREQUENCIES[job.every]);
+    const pay = paycheque(job, pension, tables, date);
+    // Without a full paycheque figure, the job counts before tax and its tax is part of what must be set aside.
+    if (pay?.takeHome == null) return { cents: Math.max(0, job.cents - each), every: job.every };
+    taken += (job.cents - each - pay.takeHome) * FREQUENCIES[job.every];
+    return { cents: pay.takeHome, every: job.every };
+  });
+  const owed = result.federalTax + (result.provincialTax ?? 0) + result.cppAndEi + result.benefitRepayment;
+  return { jobs, otherYearly: Math.max(0, person.selfEmploymentCents) + person.others.reduce((n, o) => n + o.cents, 0), taxYearly: Math.max(0, owed - taken) };
+}
+
+/** Income whose payer usually takes tax off first. We do not know how much, so a refund cannot be worked out. */
+const TAXED_BY_PAYER = new Set(['oas', 'cppBenefits', 'cppDisability', 'pension', 'rrif', 'rrsp', 'eiRegular', 'eiSpecial', 'taxableScholarships']);
+export const taxAlreadyTaken = (person: Person | undefined): boolean => person?.others.some((o) => o.cents > 0 && TAXED_BY_PAYER.has(o.kind)) ?? false;
+
+export type Group = 'gateway' | 'claim' | 'tax' | 'claimed' | 'plan' | 'info' | 'receiving' | 'no' | 'hidden';
 const PLANS = new Set(['registered-plan', 'loan']);
 const TAX = new Set(['deduction', 'non-refundable-credit', 'refundable-credit']);
 
 /** The claim plan's order: gateways, then claims by deadline and value, then the tax return, then the rest. */
 export function groupOf(a: HouseholdAssessment): Group {
   if (a.claim === 'not-for-me') return 'hidden';
+  if (a.claim === 'claimed') return 'claimed';
+  if (a.claim === 'receiving') return 'receiving';
   if (a.outcome === 'not-eligible' || a.outcome === 'not-available') return 'no';
   if (a.outcome === 'needs-info') return 'info';
   if (a.receiving) return 'receiving';
@@ -35,9 +57,29 @@ export function groupOf(a: HouseholdAssessment): Group {
   return TAX.has(a.program.type) ? 'tax' : 'claim';
 }
 
+/** What a step in the tracker says about the claim itself. Undefined: it says nothing, so any earlier answer stays. */
+export const claimFrom = (status: ClaimStatus): Claim | undefined =>
+  status === 'received' ? 'receiving' : status === 'submitted' || status === 'waiting' || status === 'approved' ? 'claimed' : status === 'refused' ? 'not-receiving' : undefined;
+
+/** The one adult who should claim each of these, from the combination with the least tax. */
+const CLAIMED_BY: Record<string, 'childcareBy' | 'creditsBy' | 'medicalBy' | 'donationsBy' | undefined> = {
+  'child-care-expense-deduction': 'childcareBy', 'canada-caregiver-credit': 'creditsBy', 'medical-expense-tax-credit': 'medicalBy', 'refundable-medical-expense-supplement': 'medicalBy', 'charitable-donation-credit': 'donationsBy',
+};
+/** Tax claims split between returns. A cost the couple shares goes on one return only. */
+export function claimsFor(adult: number, claims: readonly HouseholdAssessment[], choices: HouseholdResult['choices'], adults: number): HouseholdAssessment[] {
+  const seen = new Set<string>();
+  return claims.filter((a) => {
+    const by = adults === 2 ? CLAIMED_BY[a.program.id] : undefined;
+    if (by === undefined) return a.subject.adult === adult;
+    if (choices[by] !== adult || seen.has(a.program.id)) return false;
+    seen.add(a.program.id);
+    return true;
+  });
+}
+
 export const periodsAYear = (every: Frequency): number => FREQUENCIES[every];
 
 /** Yearly money from programs the household receives now, for the budget. Only exact, repeating amounts. */
 export function receivedBenefits(all: readonly HouseholdAssessment[]): { id: string; key: string; yearly: number }[] {
-  return all.flatMap((a) => (a.receiving && a.program.type === 'benefit' && a.value.kind === 'exact' && a.value.period !== 'once' && a.yearly ? [{ id: a.program.id, key: a.key, yearly: a.yearly.minCents }] : []));
+  return all.flatMap((a) => (a.receiving && !a.inIncome && a.program.type === 'benefit' && a.value.kind === 'exact' && a.value.period !== 'once' && a.yearly ? [{ id: a.program.id, key: a.key, yearly: a.yearly.minCents }] : []));
 }

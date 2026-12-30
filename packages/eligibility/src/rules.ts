@@ -37,7 +37,7 @@ const flip = (truth: Truth): Truth => (truth === 'unknown' ? 'unknown' : truth =
 const unique = (items: string[]): string[] => [...new Set(items)];
 
 export function evaluate(rule: Rule, answers: Answers): Verdict {
-  if ('discretionary' in rule) return { truth: 'unknown', because: [], missing: [], discretionary: [rule.discretionary] };
+  if ('discretionary' in rule) return { truth: 'unknown', because: [], missing: [], discretionary: [rule.discretionary.en] };
   if ('input' in rule) {
     const answer = answers[rule.input];
     if (answer === undefined) return { truth: 'unknown', because: [], missing: [rule.input], discretionary: [] };

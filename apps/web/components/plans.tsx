@@ -1,7 +1,7 @@
 'use client';
-import { type DebtOrder, type Flow, type MortgageInput, type PaymentPlan, addDays, addMonths, cashForecast, divideWindfall, mortgage, payDebts, planGoal, project, rentOrBuy } from '@charles/budget';
+import { type DebtOrder, type Flow, type MortgageInput, type PaymentPlan, addDays, addMonths, cashForecast, divideWindfall, goalFlows, mortgage, payDebts, project, rentOrBuy } from '@charles/budget';
 import { useState } from 'react';
-import { longDate, money, rateFromPercent } from '../lib/format.ts';
+import { longDate, money, percentText, rateFromPercent } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { newId, patch } from '../lib/people.ts';
 import { useResults, useStore } from './store.tsx';
@@ -27,14 +27,20 @@ export function Plans() {
 }
 
 const zero = (text: string): string | null => (text.trim() === '' ? '0' : rateFromPercent(text));
-const percentText = (rate: string): string => {
-  const [, whole = '', rest = ''] = /^0?\.(\d{2})(\d*)$/.exec(rate.padEnd(4, '0')) ?? [];
-  return whole === '' ? '' : `${String(Number(whole))}${rest === '' ? '' : `.${rest}`}`;
-};
+/** The engines refuse numbers that cannot work, such as a payment below the interest. The page then asks for other numbers. */
+function attempt<T>(work: () => T): T | null {
+  try {
+    return work();
+  } catch (error) {
+    if (error instanceof RangeError) return null;
+    throw error;
+  }
+}
 
 function RateField({ label, value, onChange }: { label: string; value: string; onChange: (rate: string) => void }) {
+  const { t } = useStore();
   const [text, setText] = useState(percentText(value));
-  return <TextField label={label} value={text} max={7} numeric onChange={(next) => { setText(next); const rate = zero(next); if (rate !== null) onChange(rate); }} />;
+  return <TextField label={label} value={text} max={8} numeric error={zero(text) === null ? t.common.badRate : null} onChange={(next) => { setText(next); const rate = zero(next); if (rate !== null) onChange(rate); }} />;
 }
 
 function Debts() {
@@ -100,14 +106,14 @@ function Home() {
   const [r, setR] = useState<{ rent: number; stay: number | undefined; growth: string; savings: string; inflation: string }>({ rent: 200_000, stay: 7, growth: '0.02', savings: '0.03', inflation: '0.02' });
   const set = (change: Partial<typeof f>): void => { setF({ ...f, ...change }); };
   const input: MortgageInput | null = f.price > f.down && f.years !== undefined && f.years >= 1 && f.years <= 40 && f.term !== undefined && f.term >= 1 && f.term <= f.years ? { principalCents: f.price - f.down, yearlyRate: f.rate, years: f.years, plan: f.plan, compounding: f.variable ? 12 : 2, extraPerYearCents: f.extra, termYears: f.term, renewalRate: f.renewal } : null;
-  const m = input ? mortgage(input) : null;
+  const m = input ? attempt(() => mortgage(input)) : null;
   const PER_YEAR: Record<PaymentPlan, number> = { monthly: 12, 'semi-monthly': 24, biweekly: 26, weekly: 52, 'accelerated-biweekly': 26, 'accelerated-weekly': 52 };
   const yearCost = m ? m.paymentCents * PER_YEAR[f.plan] : 0;
   const stay = r.stay !== undefined && r.stay >= 1 && r.stay <= 40 ? r.stay : null;
-  const compare = m && stay !== null ? rentOrBuy({
-    years: stay, rentMonthlyCents: r.rent, rentRaise: r.inflation, priceCents: f.price, downCents: f.down, closingCents: f.closing, mortgageYearCents: yearCost,
+  const compare = m && stay !== null ? attempt(() => rentOrBuy({
+    years: stay, rentMonthlyCents: r.rent, rentRaise: r.inflation, priceCents: f.price, downCents: f.down, closingCents: f.closing, mortgageYearsCents: m.years.map((y) => y.interestCents + y.principalCents),
     balanceCents: m.years[stay - 1]?.balanceCents ?? 0, ownYearCents: f.costs * 12, costRaise: r.inflation, homeGrowth: r.growth, savingsGrowth: r.savings, sellingRate: '0.05',
-  }) : null;
+  })) : null;
   const programs = results?.all.filter((a) => HOME_PROGRAMS.has(a.program.id) && a.outcome === 'likely') ?? [];
   return (
     <section>
@@ -220,12 +226,12 @@ function Future() {
   const [p, setP] = useState<{ now: number; monthly: number; years: number | undefined; low: string; high: string; inflation: string }>({ now: 1_000_000, monthly: 20_000, years: 20, low: '0.02', high: '0.06', inflation: '0.02' });
   const start = addDays(today, 1);
   const flows: Flow[] = [
-    ...saved.items.filter((i) => !i.paused).map((i): Flow => ({ name: i.name, cents: i.kind === 'income' ? i.cents : -i.cents, every: i.every, start })),
-    ...saved.goals.filter((g) => !g.paused).map((g): Flow => ({ name: g.name, cents: -planGoal(g, today).monthlyCents, every: 'monthly', start, ...(g.date ? { end: g.date } : {}) })),
+    ...saved.items.filter((i) => !i.paused).map((i): Flow => ({ name: i.name, cents: i.kind === 'income' ? i.cents : -i.cents, every: i.every, start: i.nextDate ?? start })),
+    ...saved.goals.flatMap((g) => goalFlows(g, today, start)),
   ];
   const { days, lowest } = cashForecast(saved.bankCents, flows, start, addMonths(today, 12));
   const years = p.years !== undefined && p.years >= 1 && p.years <= 80 ? p.years : null;
-  const last = years === null ? undefined : project({ nowCents: p.now, monthlyCents: p.monthly, years, growthLow: p.low, growthHigh: p.high, inflation: p.inflation }).at(-1);
+  const last = years === null ? undefined : attempt(() => project({ nowCents: p.now, monthlyCents: p.monthly, years, growthLow: p.low, growthHigh: p.high, inflation: p.inflation }))?.at(-1);
   return (
     <section>
       <h2>{f.title}</h2>
@@ -247,7 +253,7 @@ function Future() {
         <RateField label={f.high} value={p.high} onChange={(high) => { setP({ ...p, high }); }} />
         <RateField label={f.inflation} value={p.inflation} onChange={(inflation) => { setP({ ...p, inflation }); }} />
       </div>
-      {last && years !== null ? <p role="status" className="card">{f.result(years)}: {f.between} <strong>{money(Math.min(last.lowCents, last.highCents), locale, true)}</strong> {f.and} <strong>{money(Math.max(last.lowCents, last.highCents), locale, true)}</strong></p> : null}
+      {last && years !== null ? <p role="status" className="card">{f.result(years)}: {f.between} <strong>{money(Math.min(last.lowCents, last.highCents), locale, true)}</strong> {f.and} <strong>{money(Math.max(last.lowCents, last.highCents), locale, true)}</strong></p> : <p className="note warn">{f.bad}</p>}
       <p className="hint">{f.note}</p>
     </section>
   );

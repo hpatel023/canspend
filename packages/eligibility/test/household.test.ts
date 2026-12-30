@@ -4,7 +4,14 @@ import { type Profile, QUESTIONS, TOPICS, WORKED_OUT, ageOn, answersFor, assessH
 import { PROGRAMS, TABLES, TODAY } from './data.ts';
 import { PERSONAS } from './personas.ts';
 
-const results = (profile: Profile, date = TODAY): ReturnType<typeof assessHousehold> => assessHousehold(PROGRAMS, situationOn(profile, date, TABLES));
+/** Results never change for the same profile and date, so tests that look at every sample household share them. */
+const seen = new Map<string, ReturnType<typeof assessHousehold>>();
+const results = (profile: Profile, date = TODAY): ReturnType<typeof assessHousehold> => {
+  const key = date + JSON.stringify(profile);
+  const found = seen.get(key) ?? assessHousehold(PROGRAMS, situationOn(profile, date, TABLES));
+  seen.set(key, found);
+  return found;
+};
 const persona = (who: string): Profile => {
   const found = PERSONAS.find((p) => p.who === who);
   if (!found) throw new Error(who);

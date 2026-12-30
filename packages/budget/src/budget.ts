@@ -16,6 +16,8 @@ export interface Item {
   /** Hidden items still count. Paused ones do not. */
   hidden?: boolean;
   paused?: boolean;
+  /** The next payday or due date, for cash forecasts. */
+  nextDate?: string;
 }
 export interface Goal {
   id: string;

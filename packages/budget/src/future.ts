@@ -1,6 +1,7 @@
 import { Exact } from '@charles/tax-engine';
 import { addDays, addMonths, daysBetween } from './dates.ts';
 import { growth, grow } from './loans.ts';
+import { type Goal, planGoal } from './budget.ts';
 import { type Frequency, occurrences, sum } from './money.ts';
 
 export interface Flow {
@@ -30,6 +31,19 @@ export function cashForecast(balanceCents: number, flows: readonly Flow[], from:
     return { date, balanceCents: balance, events };
   });
   return { days, lowest: days.reduce<CashDay | null>((low, d) => (low === null || d.balanceCents < low.balanceCents ? d : low), null) };
+}
+
+/** Money moved to a goal each month from `start`, until the target is reached. The last payment is only what is missing. */
+export function goalFlows(goal: Goal, today: string, start: string): Flow[] {
+  const { monthlyCents } = planGoal(goal, today);
+  if (goal.paused || monthlyCents <= 0) return [];
+  const missing = goal.targetCents - goal.savedCents;
+  const full = Math.floor(missing / monthlyCents);
+  const rest = missing - full * monthlyCents;
+  return [
+    ...(full > 0 ? [{ name: goal.name, cents: -monthlyCents, every: 'monthly' as const, start, end: addMonths(start, full - 1) }] : []),
+    ...(rest > 0 ? [{ name: goal.name, cents: -rest, every: 'once' as const, start: addMonths(start, full) }] : []),
+  ];
 }
 
 export interface ProjectionInput {
@@ -84,8 +98,9 @@ export interface RentOrBuyInput {
   priceCents: number;
   downCents: number;
   closingCents: number;
-  /** Mortgage payments over one year, and the balance left at the end. */
-  mortgageYearCents: number;
+  /** Mortgage payments in each year, with extra payments. Years after the last one cost nothing. */
+  mortgageYearsCents: readonly number[];
+  /** Mortgage left at the end. */
   balanceCents: number;
   /** Property tax, insurance, repairs and condo fees for one year. */
   ownYearCents: number;
@@ -101,7 +116,7 @@ export function rentOrBuy(i: RentOrBuyInput): { rentCents: number; buyCents: num
   let [renter, owner, rent, own] = [i.downCents + i.closingCents, 0, i.rentMonthlyCents * 12, i.ownYearCents];
   let [rentPaid, ownPaid] = [0, i.downCents + i.closingCents];
   for (let y = 0; y < i.years; y += 1) {
-    const ownCost = i.mortgageYearCents + own;
+    const ownCost = (i.mortgageYearsCents[y] ?? 0) + own;
     [renter, owner] = [grow(renter, save) + Math.max(0, ownCost - rent), grow(owner, save) + Math.max(0, rent - ownCost)];
     rentPaid += rent;
     ownPaid += ownCost;

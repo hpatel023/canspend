@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  type Goal, type Item, type Split, addDays, addMonths, allocate, cashForecast, divideWindfall, monthly, monthsBetween, occurrences, perPeriod, planGoal, project, rentOrBuy, startingSplit, studentWeeks, sum, summarize,
+  type Goal, type Item, type Split, addDays, addMonths, allocate, cashForecast, divideWindfall, goalFlows, monthly, monthsBetween, occurrences, perPeriod, planGoal, project, rentOrBuy, startingSplit, studentWeeks, sum, summarize,
 } from '../src/index.ts';
 
 const $ = (d: number): number => Math.round(d * 100);
@@ -94,9 +94,22 @@ describe('looking ahead', () => {
   });
   it('compares renting with buying on the same money', () => {
     const none = { rentRaise: '0', costRaise: '0', homeGrowth: '0', savingsGrowth: '0', sellingRate: '0' };
-    const r = rentOrBuy({ ...none, years: 5, rentMonthlyCents: $(1000), priceCents: $(300000), downCents: $(60000), closingCents: 0, mortgageYearCents: $(12000), balanceCents: $(200000), ownYearCents: $(3000) });
+    const r = rentOrBuy({ ...none, years: 5, rentMonthlyCents: $(1000), priceCents: $(300000), downCents: $(60000), closingCents: 0, mortgageYearsCents: Array<number>(5).fill($(12000)), balanceCents: $(200000), ownYearCents: $(3000) });
     // Renting keeps 60,000 and saves 3,000 a year. Buying keeps 300,000 - 200,000.
     expect(r).toMatchObject({ rentCents: $(75000), buyCents: $(100000), rentPaidCents: $(60000), ownPaidCents: $(135000) });
+  });
+  it('stops counting a mortgage once it is repaid', () => {
+    const none = { rentRaise: '0', costRaise: '0', homeGrowth: '0', savingsGrowth: '0', sellingRate: '0' };
+    const r = rentOrBuy({ ...none, years: 5, rentMonthlyCents: 0, priceCents: $(300000), downCents: 0, closingCents: 0, mortgageYearsCents: [$(12000), $(6000)], balanceCents: 0, ownYearCents: 0 });
+    expect(r).toMatchObject({ rentCents: $(18000), ownPaidCents: $(18000) });
+  });
+  it('stops paying into a goal once it is reached', () => {
+    const goal: Goal = { id: 'g', name: 'Trip', targetCents: $(250), savedCents: 0, monthlyCents: $(100), owner: 0 };
+    const flows = goalFlows(goal, '2027-01-01', '2027-01-02');
+    const { days } = cashForecast($(1000), flows, '2027-01-02', '2028-01-01');
+    expect(days.map((d) => d.balanceCents)).toEqual([$(900), $(800), $(750)]);
+    expect(goalFlows({ ...goal, paused: true }, '2027-01-01', '2027-01-02')).toEqual([]);
+    expect(goalFlows({ ...goal, savedCents: $(250) }, '2027-01-01', '2027-01-02')).toEqual([]);
   });
   it('finds a weekly amount that lasts until the end of term', () => {
     const flows = [

@@ -7,9 +7,9 @@
 | 1. Foundation | Built locally; waiting on owner accounts for CI and the preview deployment |
 | 2. Tax engine | Federal and Ontario built. Quebec waiting on owner checks (`docs/manual-checks.md`) |
 | 3. Benefits research | Federal: 119 programs recorded in six batches, 117 verified. Nothing is published. Provinces not started |
-| 4. Eligibility engine | Built for federal programs; spec review pending |
+| 4. Eligibility engine | Built for federal programs; spec review done and its bugs fixed |
 | 5. Design and onboarding | Built in the browser. Accounts wait for the owner's hosting decision |
-| 6 to 9, 11. Budget, bills, plans, tax time, results | First version built in the browser; spec review pending |
+| 6 to 9, 11. Budget, bills, plans, tax time, results | First version built in the browser; spec review done, its bugs fixed, missing features listed below |
 | 10. Kids and students | Teen page built; the rest of the phase is still to do |
 | 12 to 14 | Not started, except the page watcher of Phase 13 |
 
@@ -111,6 +111,23 @@ Not asked for yet, so not included: political contributions, other Ontario refun
 
 - `data/dates.json` holds them. All ten 2027 payment calendars on canada.ca were read in English and compared by script with the French page: every date matches. `npm run watch` now reads these pages too.
 - CRA has not posted the 2027 filing, self-employed and instalment dates. The site shows the usual days, says they are not confirmed, and a test checks that none falls on a weekend. Recheck in January 2027, then set `confirmed`.
+
+### Spec review of phases 4 to 9 and 11 (2026-12-30)
+
+A separate review found 23 bugs and two groups of missing features. Each bug fix has a test, in `packages/eligibility/test/review.test.ts`, `packages/budget/test`, `apps/web/test/results.test.ts` or the browser tests. What changed for a visitor:
+
+- The suggested budget counted refunds and pension savings as income. It now lists take-home pay, other income, and tax to set aside.
+- A pension or EI payment entered as income is no longer added again as a benefit, in the budget or in "What if?".
+- A figure from a notice of assessment needs that year's work income and Old Age Security for OAS benefits. Two new questions ask for them.
+- Retirement, loss and children topics open again when age, widowhood or a child makes them matter.
+- Tracking a claim and "Your answer" now agree. Claims already sent have their own list and leave the "may be missing" total. Single payments are shown apart from yearly ones.
+- Rent or buy uses each year's real mortgage payments. Forecasts stop paying into a goal once it is reached, and use the next payday when it is known.
+- Two bills from one company are told apart, and "still charging" needs a charge after the cancel date.
+- Choosing "single" no longer deletes the partner. Consent is asked each time a partner is added.
+
+Also added: "What if?", a monthly check-in, official searches for money already owed, and nine checked cancellation pages (`data/merchants.json`).
+
+**Still missing from the spec:** steps and inputs behind each benefit amount; a reminder after the normal processing time; one-person view on the overview; date of a relationship change and years filed; separate consent for sensitive answers; why each question is asked; clearing a yes/no answer; bill owner and sharing; sending a saving to a goal; hiding and reordering goals, debts and assets; net worth history; rental property view; saved contribution room.
 
 **Order of work.** The product (phases 5 to 11) is built next on the verified federal data. The rest of Phase 3 (remaining federal programs, Ontario, Quebec) follows.
 

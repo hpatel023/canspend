@@ -37,7 +37,10 @@
         "value": true
       },
       {
-        "discretionary": "Medical adjudicators decide from the application and medical report"
+        "discretionary": {
+          "en": "Medical adjudicators decide from the application and medical report",
+          "fr": "Des évaluateurs médicaux décident à partir de la demande et du rapport médical"
+        }
       }
     ]
   },

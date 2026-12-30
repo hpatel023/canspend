@@ -4,6 +4,7 @@ import type { Question } from '@charles/eligibility';
 import Link from 'next/link';
 import { type ReactNode, useId, useState } from 'react';
 import { centsText, money, typedCents } from '../lib/format.ts';
+import { toProfile } from '../lib/saved.ts';
 import { useStore } from './store.tsx';
 
 export function Cents({ value, whole = false }: { value: number; whole?: boolean }) {
@@ -62,13 +63,14 @@ export function MoneyField({ label, hint, value, onChange }: FieldProps & { valu
     </div>
   );
 }
-export function TextField({ label, hint, value, onChange, max = 60, numeric = false }: FieldProps & { value: string; onChange: (text: string) => void; max?: number; numeric?: boolean }) {
+export function TextField({ label, hint, value, onChange, max = 60, numeric = false, error }: FieldProps & { value: string; onChange: (text: string) => void; max?: number; numeric?: boolean; error?: string | null }) {
   const id = useId();
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
       {hint ? <span className="hint" id={`${id}h`}>{hint}</span> : null}
-      <input id={id} value={value} maxLength={max} autoComplete="off" inputMode={numeric ? 'decimal' : 'text'} aria-describedby={hint ? `${id}h` : undefined} onChange={(e) => { onChange(e.target.value); }} />
+      <input id={id} value={value} maxLength={max} autoComplete="off" inputMode={numeric ? 'decimal' : 'text'} aria-invalid={Boolean(error)} aria-describedby={error ? `${id}e` : hint ? `${id}h` : undefined} onChange={(e) => { onChange(e.target.value); }} />
+      {error ? <span className="error" id={`${id}e`}>{error}</span> : null}
     </div>
   );
 }
@@ -158,7 +160,8 @@ export function NumberField({ label, hint, value, onChange }: FieldProps & { val
 export function Gate({ children, needsData = true }: { children: ReactNode; needsData?: boolean }) {
   const { t, locale, loaded, saved, facts, failed } = useStore();
   if (!loaded || (needsData && !facts && !failed && saved.ready)) return <p role="status" className="wait">{t.common.loading}</p>;
-  if (!saved.ready) {
+  // Results need every adult's birth date, which can be missing after a partner is added.
+  if (!saved.ready || (needsData && toProfile(saved) === null)) {
     return (
       <div className="card">
         <p>{t.common.needStart}</p>

@@ -61,6 +61,10 @@ function byAmount(list: readonly Transaction[]): Transaction[][] {
   return groups;
 }
 
+/** Two bills billed side by side can look like one that comes twice as often. A price rise does not overlap in time. */
+const sideBySide = (parts: readonly Transaction[][]): boolean =>
+  parts.length > 1 && parts.every((p, i) => rhythm(p) && parts.every((o, k) => k === i || ((p[0]?.date ?? '') < (o.at(-1)?.date ?? '') && (o[0]?.date ?? '') < (p.at(-1)?.date ?? ''))));
+
 /** Charges that look regular. Nothing is added to a budget until the user confirms it. */
 export function findRecurring(transactions: readonly Transaction[], today: string, corrections: Readonly<Record<string, string>> = {}): Recurring[] {
   const groups = new Map<string, Transaction[]>();
@@ -71,8 +75,8 @@ export function findRecurring(transactions: readonly Transaction[], today: strin
   const found: Recurring[] = [];
   for (const [key, all] of groups) {
     const category = categorize(all[0]?.name ?? '', corrections);
-    const together = rhythm(all);
     const parts = byAmount(all);
+    const together = !sideBySide(parts) && rhythm(all);
     const candidates = together ? [all] : parts;
     for (const list of candidates) {
       const beat = rhythm(list);
@@ -110,20 +114,45 @@ export interface Subscription {
   trialEnds?: string;
   rarelyUsed?: boolean;
   state?: 'keep' | 'paused' | 'cancelling' | 'cancelled';
+  /** The day the user confirmed that it stopped. */
+  cancelledOn?: string;
 }
 export type Flag = 'duplicate' | 'trial-ending' | 'rarely-used' | 'still-charging';
+
+const sameCompany = (a: string, b: string): boolean => {
+  const [x, y] = [merchantKey(a), merchantKey(b)];
+  return x === '' || y === '' ? a.trim().toLowerCase() === b.trim().toLowerCase() : x === y;
+};
+/** How far apart two prices are, as a share of the larger one, in thousandths. */
+const apart = (a: number, b: number): number => Math.round((Math.abs(a - b) * 1000) / Math.max(1, Math.abs(a), Math.abs(b)));
+
+/** Pairs each saved bill with the charge in the bank file closest to its price. One company can have several of each. */
+export function matchCharges(list: readonly Subscription[], seen: readonly Recurring[]): Map<string, Recurring> {
+  const pairs = list.flatMap((s) => seen.filter((r) => sameCompany(s.name, r.name)).map((r) => ({ s, r, far: apart(s.cents, r.cents) })));
+  const out = new Map<string, Recurring>();
+  const used = new Set<Recurring>();
+  // A price can rise, but half as much again is a different bill, unless the company has only one of each.
+  const alone = ({ s, r }: (typeof pairs)[number]): boolean => pairs.filter((p) => p.s === s).length === 1 && pairs.filter((p) => p.r === r).length === 1;
+  for (const p of pairs.sort((a, b) => a.far - b.far)) {
+    if (out.has(p.s.id) || used.has(p.r) || (p.far > 330 && !(p.r.varies || alone(p)))) continue;
+    out.set(p.s.id, p.r);
+    used.add(p.r);
+  }
+  return out;
+}
 
 /** Reasons to look at a subscription. `seen` is what the bank file shows. */
 export function flagSubscriptions(list: readonly Subscription[], seen: readonly Recurring[], today: string): Map<string, Flag[]> {
   const live = list.filter((s) => s.state !== 'cancelled' && s.state !== 'paused');
   const flags = new Map<string, Flag[]>();
+  const charges = matchCharges(list, seen);
   for (const s of list) {
-    const key = merchantKey(s.name);
     const out: Flag[] = [];
-    if (live.includes(s) && live.some((o) => o !== s && merchantKey(o.name) === key)) out.push('duplicate');
+    const charge = charges.get(s.id);
+    if (live.includes(s) && live.some((o) => o !== s && o.every === s.every && sameCompany(o.name, s.name) && apart(o.cents, s.cents) <= 150)) out.push('duplicate');
     if (live.includes(s) && s.trialEnds !== undefined && s.trialEnds >= today && daysBetween(today, s.trialEnds) <= 7) out.push('trial-ending');
     if (live.includes(s) && s.rarelyUsed) out.push('rarely-used');
-    if (s.state === 'cancelled' && seen.some((r) => merchantKey(r.name) === key)) out.push('still-charging');
+    if (s.state === 'cancelled' && charge && (s.cancelledOn === undefined || charge.lastDate > s.cancelledOn)) out.push('still-charging');
     if (out.length > 0) flags.set(s.id, out);
   }
   return flags;

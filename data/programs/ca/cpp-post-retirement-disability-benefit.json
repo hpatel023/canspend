@@ -60,7 +60,10 @@
                 ]
               },
               {
-                "discretionary": "Credits from another country, child-rearing, a credit split or a late application can replace missing contribution years"
+                "discretionary": {
+                  "en": "Credits from another country, child-rearing, a credit split or a late application can replace missing contribution years",
+                  "fr": "Des crédits d’un autre pays, des années consacrées à un enfant, un partage des crédits ou une demande tardive peuvent remplacer des années de cotisation manquantes"
+                }
               }
             ]
           }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type Frequency, type Transaction, addDays, categorize, findRecurring, flagSubscriptions, mergeTransactions, merchantKey, occurrences, parseBankFile, parseCents } from '../src/index.ts';
+import { type Frequency, type Transaction, addDays, categorize, findRecurring, flagSubscriptions, matchCharges, mergeTransactions, merchantKey, occurrences, parseBankFile, parseCents, swapSigns } from '../src/index.ts';
 
 const TODAY = '2026-12-30';
 
@@ -104,5 +104,46 @@ describe('finding recurring charges', () => {
       { ...base, id: 'a', name: 'Netflix' }, { ...base, id: 'b', name: 'NETFLIX.COM', rarelyUsed: true }, { ...base, id: 'c', name: 'Crave', state: 'cancelled' }, { ...base, id: 'd', name: 'Disney', trialEnds: '2027-01-02' },
     ], seen, TODAY);
     expect([...flags]).toEqual([['a', ['duplicate']], ['b', ['duplicate', 'rarely-used']], ['c', ['still-charging']], ['d', ['trial-ending']]]);
+  });
+});
+
+it('keeps two subscriptions from the same company apart', () => {
+  const charges = ['08', '09', '10', '11', '12'].flatMap((m) => [
+    { id: `y${m}`, date: `2026-${m}-03`, name: 'GOOGLE *YouTubePremium', cents: -1299 },
+    { id: `g${m}`, date: `2026-${m}-19`, name: 'GOOGLE *Google One', cents: -279 },
+  ]);
+  expect(findRecurring(charges, '2026-12-30', {}).map((r) => [r.cents, r.every]).sort()).toEqual([[1299, 'monthly'], [279, 'monthly']]);
+  expect(categorize('UBER *EATS', {})).toBe('eating-out');
+  expect(categorize('UBER *TRIP', {})).toBe('transport');
+});
+
+describe('bills that share a company or have an unusual name', () => {
+  const monthly = (name: string, cents: number, day: string) => ['08', '09', '10', '11', '12'].map((m): Transaction => ({ id: `${name}${m}`, date: `2026-${m}-${day}`, name, cents: -cents }));
+  const bill = { category: 'phone-internet', every: 'monthly' as const };
+  it('offers the second bill when only the first is saved', () => {
+    const seen = findRecurring([...monthly('ROGERS WIRELESS', 8000, '03'), ...monthly('ROGERS WIRELESS', 4500, '19')], TODAY);
+    expect(seen).toHaveLength(2);
+    const matched = matchCharges([{ ...bill, id: 'a', name: 'Rogers Wireless', cents: 8000 }], seen);
+    expect([...matched.values()].map((r) => r.cents)).toEqual([8000]);
+    // Two bills from one company at different prices are not a mistake.
+    expect(flagSubscriptions([{ ...bill, id: 'a', name: 'Rogers Wireless', cents: 8000 }, { ...bill, id: 'b', name: 'Rogers Wireless', cents: 4500 }], seen, TODAY).size).toBe(0);
+  });
+  it('keeps names made of digits and single letters apart', () => {
+    expect(merchantKey('1Password')).toBe('1password');
+    expect(merchantKey('A&W #1234')).toBe('a w');
+    expect(merchantKey('POS PURCHASE')).toBe('');
+    expect(flagSubscriptions([{ ...bill, id: 'a', name: '1Password', cents: 500 }, { ...bill, id: 'b', name: 'A&W', cents: 500 }], [], TODAY).size).toBe(0);
+  });
+  it('says a cancelled bill is still charging only after a later charge', () => {
+    const seen = findRecurring(monthly('CRAVE', 1000, '05'), TODAY);
+    const cancelled = (cancelledOn: string) => flagSubscriptions([{ ...bill, id: 'a', name: 'Crave', cents: 1000, state: 'cancelled', cancelledOn }], seen, TODAY).get('a');
+    expect(cancelled('2026-12-20')).toBeUndefined();
+    expect(cancelled('2026-11-20')).toEqual(['still-charging']);
+  });
+  it('can swap money in and out for card files', () => {
+    const file = parseBankFile('Date,Description,Amount\n2026-12-01,SHOP,10.00\n2026-12-02,PAYMENT,-50.00');
+    if (!file.ok) throw new Error(file.problem);
+    expect(swapSigns(file.transactions).map((t) => t.cents)).toEqual([-1000, 5000]);
+    expect(swapSigns(swapSigns(file.transactions))).toEqual(file.transactions);
   });
 });

@@ -29,7 +29,9 @@ const adult = (birthDate: string, pay: number, { net, total, on = [], answers = 
   income: { ...(pay > 0 ? { jobs: [{ province: 'on', pay: $(pay) }] } : {}), ...income },
   ...(net === undefined ? {} : { assessed: { '2025': { net: $(net), total: $(total ?? net) } } }),
   topics: { ...Object.fromEntries(Object.keys(TOPICS).filter((t) => t !== 'core').map((t) => [t, false])), ...Object.fromEntries(on.map((t) => [t, true])) },
-  answers: { 'person.residency': 'all-year', 'person.immigrationStatus': 'citizen', 'person.filedLatestReturn': true, 'person.livedInOwnedHomeLast4Years': false, ...answers },
+  answers: { 'person.residency': 'all-year', 'person.immigrationStatus': 'citizen', 'person.filedLatestReturn': true, 'person.livedInOwnedHomeLast4Years': false,
+    // These households had the same work income and OAS in the year of their notice.
+    ...(net === undefined ? {} : { 'person.workIncomeOnNotice': $(pay) + (income.selfEmployment ?? 0), 'person.oasOnNotice': (income.income?.oas ?? 0) + (income.income?.gis ?? 0) }), ...answers },
 });
 const child = (birthDate: string, custody: ChildProfile['custody'] = 'full', answers: Answers = {}): ChildProfile => ({ birthDate, custody, answers: { 'child.hasDisabilityTaxCredit': false, ...answers } });
 const home = (adults: Profile['adults'], more: Partial<Profile> = {}): Profile => ({ province: 'on', relationship: adults.length === 2 ? 'couple' : 'single', adults, children: [], ...more });

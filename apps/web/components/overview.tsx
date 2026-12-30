@@ -85,10 +85,11 @@ function Answers() {
           <h2>{o.missing}</h2>
           {total.counted.length > 0 ? (
             <>
-              <p className="big">{total.minCents === total.maxCents ? null : <small>{o.upTo} </small>}<Cents value={total.maxCents} whole /></p>
-              <p className="hint">{o.inYear}</p>
+              {total.maxCents > 0 ? <><p className="big">{total.minCents === total.maxCents ? null : <small>{o.upTo} </small>}<Cents value={total.maxCents} whole /></p>
+              <p className="hint">{o.inYear}</p></> : null}
             </>
           ) : <p>{o.missingNone}</p>}
+          {total.onceMaxCents > 0 ? <p>{o.once(money(total.onceMaxCents, locale, true))}</p> : null}
           {noAmount > 0 ? <p className="hint">{o.leftOut(noAmount)}</p> : null}
           <Link className="button" href={`/${locale}/benefits`}>{o.seeBenefits}</Link>
         </section>

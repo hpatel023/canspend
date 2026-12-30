@@ -19,7 +19,6 @@ export function Start() {
   const { t, locale, saved, update, loaded, today } = useStore();
   const router = useRouter();
   const [step, setStep] = useState(0);
-  const [consent, setConsent] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const o = t.onboarding;
@@ -40,13 +39,15 @@ export function Start() {
   if (!loaded) return <p role="status" className="wait">{t.common.loading}</p>;
 
   const set = (change: Partial<Saved>): void => { update((s) => ({ ...s, ...change })); };
-  const setPerson = (i: number, change: Partial<Person>): void => { set({ people: replace(people, i, change) }); };
+  // Keeps both people's answers, so choosing "single" by mistake deletes nothing.
+  const everyone = (s: Saved): Person[] => Array.from({ length: Math.max(count, s.people.length) }, (_, i) => s.people[i] ?? newPerson());
+  const setPerson = (i: number, change: Partial<Person>): void => { update((s) => ({ ...s, people: replace(everyone(s), i, change) })); };
   const setKid = (i: number, change: Partial<Kid>): void => { set({ kids: replace(saved.kids, i, change) }); };
 
   const badBirth = (date: string): boolean => date === '' || date > today || date < '1900-01-01';
   const next = (): void => {
     let found: string | null = null;
-    if (step === 0 && couple && !consent && !saved.ready) found = o.consentNeeded;
+    if (step === 0 && couple && !saved.partnerAgreed) found = o.consentNeeded;
     if (step === 1) {
       if (people.some((p) => badBirth(p.birthDate)) || saved.kids.some((k) => badBirth(k.birthDate))) found = t.common.badDate;
       else if (people.some((p) => ageOn(p.birthDate, today) < 18)) found = t.common.needAdult;
@@ -65,7 +66,7 @@ export function Start() {
     }
     update((s) => ({
       ...s, ready: true,
-      people: people.map((p, i) => (i === adult ? { ...p, topics: Object.fromEntries(TOPIC_IDS.map((id) => [id, p.topics[id] === true])) } : p)),
+      people: everyone(s).map((p, i) => (i === adult ? { ...p, topics: Object.fromEntries(TOPIC_IDS.map((id) => [id, p.topics[id] === true])) } : p)),
     }));
     router.push(`/${locale}/overview`);
   };
@@ -83,8 +84,8 @@ export function Start() {
         <>
           <Select label={t.pay.provinceTitle} value={saved.province} options={Object.entries(t.provinces) as [Province, string][]} onChange={(province) => { set({ province }); }} />
           <Radios legend={o.relationship} hint={o.commonLaw} value={saved.relationship} options={RELATIONSHIPS.map((r) => [r, t.relationships[r]] as const)}
-            onChange={(relationship) => { set({ relationship, people: relationship === 'couple' && saved.people.length < 2 ? [...saved.people, newPerson()] : saved.people }); }} />
-          {couple && !saved.ready ? <Check label={o.consent} checked={consent} onChange={setConsent} /> : null}
+            onChange={(relationship) => { set({ relationship, partnerAgreed: relationship === 'couple' && saved.partnerAgreed, people: relationship === 'couple' && saved.people.length < 2 ? [...saved.people, newPerson()] : saved.people }); }} />
+          {couple ? <Check label={o.consent} checked={saved.partnerAgreed} onChange={(partnerAgreed) => { set({ partnerAgreed }); }} /> : null}
         </>
       ) : null}
 
@@ -100,16 +101,16 @@ export function Start() {
           ))}
           <h2>{o.children}</h2>
           {saved.kids.map((k, i) => (
-            <fieldset key={i} className="group">
+            <fieldset key={k.id} className="group">
               <legend>{kidName(saved, i, t)}</legend>
               <TextField label={`${o.nickname} (${t.common.optional})`} value={k.name} max={30} onChange={(name) => { setKid(i, { name }); }} />
               <DateField label={o.birthDate} value={k.birthDate} onChange={(birthDate) => { setKid(i, { birthDate }); }} />
               <Select label={o.custody} value={k.custody} options={CUSTODY.map((c) => [c, t.custody[c]] as const)} onChange={(custody) => { setKid(i, { custody }); }} />
               {CORE_CHILD.map((q) => <Ask key={q.input} question={q} value={k.answers[q.input]} onAnswer={(v) => { setKid(i, { answers: { ...k.answers, [q.input]: v } }); }} />)}
-              <button type="button" className="quiet" onClick={() => { update((s) => ({ ...s, kids: s.kids.filter((_, j) => j !== i) }), t.common.removed(kidName(saved, i, t))); }}>{t.common.remove}</button>
+              <button type="button" className="quiet" onClick={() => { update((s) => ({ ...s, kids: s.kids.filter((x) => x.id !== k.id) }), t.common.removed(kidName(saved, i, t))); }}>{t.common.remove}</button>
             </fieldset>
           ))}
-          <button type="button" className="second" onClick={() => { set({ kids: [...saved.kids, { name: '', birthDate: '', custody: 'full', answers: {} }] }); }}>{o.addChild}</button>
+          <button type="button" className="second" onClick={() => { set({ kids: [...saved.kids, { id: newId(), name: '', birthDate: '', custody: 'full', answers: {} }] }); }}>{o.addChild}</button>
         </>
       ) : null}
 

@@ -1,10 +1,10 @@
 'use client';
-import { QUESTIONS, TOPICS, type TopicId, topicState } from '@charles/eligibility';
+import { QUESTIONS, TOPICS, type TopicId, topicState, topicsOn } from '@charles/eligibility';
 import Link from 'next/link';
 import { useId, useState } from 'react';
 import { save } from '../lib/format.ts';
 import { adultNames, kidName } from '../lib/people.ts';
-import { readSaved } from '../lib/saved.ts';
+import { readSaved, toProfile } from '../lib/saved.ts';
 import { type Asked, readAnswer, writeAnswer } from './questions.tsx';
 import { useStore } from './store.tsx';
 import { Ask } from './ui.tsx';
@@ -19,15 +19,18 @@ export function Settings() {
   const [message, setMessage] = useState<string | null>(null);
   if (!loaded) return <p role="status" className="wait">{t.common.loading}</p>;
   const names = adultNames(saved, t);
+  const profile = toProfile(saved);
+  // A topic turned down earlier is asked again when a birthday or a child makes it matter.
+  const topics = (i: number) => ({ ...(profile?.adults[i] ? topicsOn(profile, profile.adults[i], today) : saved.people[i]?.topics), core: true });
 
   /** The questions of one topic, for each person they are about. */
   const rows = (topic: TopicId): { ask: Asked; whose: string | undefined }[] =>
     QUESTIONS.filter((q) => q.topic === topic).flatMap((q): { ask: Asked; whose: string | undefined }[] => {
       const base = { need: 'question' as const, input: q.input };
       if (q.input.startsWith('child.')) return saved.kids.map((_, child) => ({ ask: { ...base, child }, whose: kidName(saved, child, t) }));
-      if (/^(household|family|couple)\./.test(q.input)) return names.some((_, i) => topicState(q, { ...saved.people[i]?.topics, core: true }) === true) ? [{ ask: base, whose: undefined }] : [];
+      if (/^(household|family|couple)\./.test(q.input)) return names.some((_, i) => topicState(q, topics(i)) !== false) ? [{ ask: base, whose: undefined }] : [];
       if (q.input.startsWith('partner.') && names.length === 1) return [];
-      return names.flatMap((name, adult) => (topicState(q, { ...saved.people[adult]?.topics, core: true }) === true ? [{ ask: { ...base, adult }, whose: names.length > 1 ? name : undefined }] : []));
+      return names.flatMap((name, adult) => (topicState(q, topics(adult)) !== false ? [{ ask: { ...base, adult }, whose: names.length > 1 ? name : undefined }] : []));
     });
 
   return (

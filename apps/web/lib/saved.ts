@@ -21,6 +21,8 @@ export interface Person {
   answers: Answers;
 }
 export interface Kid {
+  /** Keeps claims with this child when another is removed. */
+  id: string;
   name: string;
   birthDate: string;
   custody: Custody;
@@ -53,6 +55,8 @@ export interface Saved {
   version: 1;
   province: Province;
   relationship: Relationship;
+  /** The partner agreed that their details are entered here. */
+  partnerAgreed: boolean;
   people: Person[];
   kids: Kid[];
   answers: Answers;
@@ -70,14 +74,16 @@ export interface Saved {
   things: Thing[];
   log: LogEntry[];
   bankCents: number;
+  /** The day of the last monthly check-in. Empty: none yet. */
+  checkedIn: string;
 }
 
 export const newPerson = (): Person => ({
   name: '', birthDate: '', pays: [], selfEmploymentCents: 0, others: [], retirementPlanCents: 0, rrspCents: 0, fhsaCents: 0, incomeDone: false, net: {}, topics: {}, answers: {},
 });
 export const EMPTY: Saved = {
-  version: 1, province: 'on', relationship: 'single', people: [newPerson()], kids: [], answers: {}, ready: false, claims: {}, tracked: {}, items: [], goals: [], split: { by: 'equal' },
-  transactions: [], corrections: {}, subscriptions: [], debts: [], things: [], log: [], bankCents: 0,
+  version: 1, province: 'on', relationship: 'single', partnerAgreed: false, people: [newPerson()], kids: [], answers: {}, ready: false, claims: {}, tracked: {}, items: [], goals: [], split: { by: 'equal' },
+  transactions: [], corrections: {}, subscriptions: [], debts: [], things: [], log: [], bankCents: 0, checkedIn: '',
 };
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -99,7 +105,8 @@ export function readSaved(text: string): Saved | null {
   }
   const saved = out as unknown as Saved;
   const people = saved.people.filter(isObject).map((p) => ({ ...newPerson(), ...p }));
-  return { ...saved, people: people.length === 0 ? [newPerson()] : people.slice(0, 2) };
+  const kids = saved.kids.filter(isObject).map((k, i) => ({ ...k, id: typeof k.id === 'string' ? k.id : String(i) }));
+  return { ...saved, kids, people: people.length === 0 ? [newPerson()] : people.slice(0, 2) };
 }
 
 /** Yearly income as the tax engine reads it. */
@@ -130,7 +137,7 @@ export function toProfile(s: Saved): Profile | null {
     province: s.province,
     relationship: s.relationship,
     adults: second ? [first, second] : [first],
-    children: s.kids.filter((k) => k.birthDate !== '').map(({ birthDate, custody, answers }) => ({ birthDate, custody, answers })),
+    children: s.kids.filter((k) => k.birthDate !== '').map(({ id, birthDate, custody, answers }) => ({ id, birthDate, custody, answers })),
     answers: s.answers,
     claims: s.claims,
   };

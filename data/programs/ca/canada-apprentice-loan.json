@@ -60,7 +60,10 @@
         "value": 5
       },
       {
-        "discretionary": "First-time applicants must pass a credit check"
+        "discretionary": {
+          "en": "First-time applicants must pass a credit check",
+          "fr": "Les personnes qui font une première demande doivent passer une vérification de crédit"
+        }
       }
     ]
   },

@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { longDate, money } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { adultNames, newId } from '../lib/people.ts';
+import { claimsFor } from '../lib/results.ts';
 import type { LogKind } from '../lib/saved.ts';
 import { useResults, useStore } from './store.tsx';
 import { Cents, DateField, Gate, MoneyField, Out, Scroll, Select, TextField } from './ui.tsx';
@@ -27,8 +28,8 @@ export function Taxes() {
 }
 
 const TAX_TYPES = new Set(['deduction', 'non-refundable-credit', 'refundable-credit']);
-const FROM_INCOME: [IncomeKind[], 'slipEi' | 'slipOas' | 'slipCpp' | 'slipPension' | 'slipInvest' | 'slipSocial'][] = [
-  [['eiRegular', 'eiSpecial'], 'slipEi'], [['oas', 'gis'], 'slipOas'], [['cppBenefits', 'cppDisability'], 'slipCpp'], [['pension'], 'slipPension'], [['interest', 'eligibleDividends', 'otherDividends'], 'slipInvest'], [['socialAssistance', 'workersCompensation'], 'slipSocial'],
+const FROM_INCOME: [IncomeKind[], 'slipEi' | 'slipOas' | 'slipCpp' | 'slipPension' | 'slipRrsp' | 'slipRrif' | 'slipInvest' | 'slipSocial'][] = [
+  [['eiRegular', 'eiSpecial'], 'slipEi'], [['oas', 'gis'], 'slipOas'], [['cppBenefits', 'cppDisability'], 'slipCpp'], [['pension'], 'slipPension'], [['rrsp'], 'slipRrsp'], [['rrif'], 'slipRrif'], [['interest', 'eligibleDividends', 'otherDividends'], 'slipInvest'], [['socialAssistance', 'workersCompensation'], 'slipSocial'],
 ];
 
 function Summary() {
@@ -44,7 +45,7 @@ function Summary() {
   const who: string[] = [];
   if (names.length === 2) {
     if ((household?.children ?? []).some((c) => (c.childcare ?? 0) > 0)) who.push(`${x.whoChild}: ${names[choices.childcareBy] ?? ''}`);
-    who.push(`${x.whoCredits}: ${names[choices.creditsBy] ?? ''}`);
+    if ((household?.children?.length ?? 0) + (household?.dependants?.length ?? 0) > 0) who.push(`${x.whoCredits}: ${names[choices.creditsBy] ?? ''}`);
     if ((household?.medicalExpenses ?? 0) > 0) who.push(`${x.whoMedical}: ${names[choices.medicalBy] ?? ''}`);
     if ((household?.donations ?? 0) > 0) who.push(`${x.whoDonations}: ${names[choices.donationsBy] ?? ''}`);
     if (choices.pensionSplit) who.push(x.whoPension(money(choices.pensionSplit.cents, locale, true), names[choices.pensionSplit.from] ?? ''));
@@ -61,7 +62,7 @@ function Summary() {
           ...FROM_INCOME.filter(([list]) => list.some((k) => kinds.has(k))).map(([, key]) => x[key]),
           ...(typeof person?.answers['person.eligibleTuitionFees'] === 'number' && person.answers['person.eligibleTuitionFees'] > 0 ? [x.slipSchool] : []),
         ];
-        const mine = claims.filter((a) => a.subject.adult === i);
+        const mine = claimsFor(i, claims, choices, names.length);
         const lines = tax.adults[i]?.lines.filter((l) => /^\d{5}$/.test(l.line) && l.cents !== 0) ?? [];
         return (
           <div className="card" key={i}>
