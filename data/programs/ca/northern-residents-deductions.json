@@ -41,8 +41,8 @@
   "amount": {
     "kind": "unknown",
     "reason": {
-      "en": "It lowers your taxable income, so what you save depends on your tax rate and province. In a northern zone you can deduct $11 a day, or $22 if only you claim for your home. It is half that in an intermediate zone. Travel costs may count too.",
-      "fr": "Elle réduit votre revenu imposable; l’économie dépend donc de votre taux d’imposition et de votre province. Dans une zone nordique, vous pouvez déduire 11 $ par jour, ou 22 $ si vous êtes seul à demander pour votre logement. C’est la moitié dans une zone intermédiaire. Des frais de voyage peuvent aussi compter."
+      "en": "It lowers your taxable income, so what you save depends on your tax rate and province. For 2025, in a northern zone you can deduct $11 a day, or $22 if only you claim for your home. It is half that in an intermediate zone. Travel costs may count too.",
+      "fr": "Elle réduit votre revenu imposable; l’économie dépend donc de votre taux d’imposition et de votre province. Pour 2025, dans une zone nordique, vous pouvez déduire 11 $ par jour, ou 22 $ si vous êtes seul à demander pour votre logement. C’est la moitié dans une zone intermédiaire. Des frais de voyage peuvent aussi compter."
     }
   },
   "incomeYearUsed": "current",
@@ -155,6 +155,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

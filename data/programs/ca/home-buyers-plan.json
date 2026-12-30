@@ -84,6 +84,10 @@
       {
         "en": "For a first withdrawal from 2026 to 2028, repayment starts in the fifth year after.",
         "fr": "Pour un premier retrait de 2026 à 2028, le remboursement commence la cinquième année suivante."
+      },
+      {
+        "en": "If you separated recently, you may be able to use the plan even if you owned a home. Check the conditions on the official page.",
+        "fr": "Si vous vous êtes séparé récemment, vous pourriez utiliser le régime même si vous étiez propriétaire. Vérifiez les conditions sur la page officielle."
       }
     ],
     "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan/participate-home-buyers-plan.html",
@@ -156,6 +160,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

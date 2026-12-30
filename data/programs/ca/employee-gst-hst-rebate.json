@@ -22,21 +22,35 @@
         "value": true
       },
       {
-        "input": "person.employerIsGstRegistrant",
-        "is": "eq",
-        "value": true
-      },
-      {
-        "input": "person.employerIsFinancialInstitution",
-        "is": "eq",
-        "value": false
+        "any": [
+          {
+            "all": [
+              {
+                "input": "person.employerIsGstRegistrant",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "person.employerIsFinancialInstitution",
+                "is": "eq",
+                "value": false
+              }
+            ]
+          },
+          {
+            "input": "person.isPartnerInGstRegisteredPartnership",
+            "is": "eq",
+            "value": true
+          }
+        ]
       }
     ]
   },
   "inputsNeeded": [
     "person.deductsEmploymentExpensesOrDues",
     "person.employerIsFinancialInstitution",
-    "person.employerIsGstRegistrant"
+    "person.employerIsGstRegistrant",
+    "person.isPartnerInGstRegisteredPartnership"
   ],
   "assessedOn": "person",
   "claimant": {
@@ -110,8 +124,8 @@
     ]
   },
   "deadline": {
-    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
-    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+    "en": "Within four years after the end of the year the costs relate to",
+    "fr": "Dans les quatre ans suivant la fin de l’année visée par les dépenses"
   },
   "lookback": {
     "en": "You can ask CRA to change a return from the last 10 calendar years.",
@@ -155,8 +169,16 @@
       "fields": [
         "claim"
       ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/employees-partners/file.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Four-year deadline and one application a year",
+      "fields": [
+        "deadline"
+      ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }
