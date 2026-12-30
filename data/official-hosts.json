@@ -1,0 +1,11 @@
+{
+  "government": [
+    "canada.ca", "gc.ca",
+    "ontario.ca", "gov.on.ca",
+    "quebec.ca", "gouv.qc.ca",
+    "gov.bc.ca", "alberta.ca", "saskatchewan.ca", "gov.mb.ca", "manitoba.ca",
+    "gnb.ca", "novascotia.ca", "princeedwardisland.ca", "gov.nl.ca",
+    "yukon.ca", "gov.nt.ca", "gov.nu.ca"
+  ],
+  "named": []
+}

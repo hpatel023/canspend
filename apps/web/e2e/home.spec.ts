@@ -1,0 +1,50 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+for (const { path, lang, switchTo } of [
+  { path: '/en', lang: 'en-CA', switchTo: 'Français' },
+  { path: '/fr', lang: 'fr-CA', switchTo: 'English' },
+]) {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`${path} is accessible and fits a small phone (${colorScheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations).toEqual([]);
+    });
+  }
+
+  test(`${path} switches language, sets no cookies and contacts no other site`, async ({ page, context }) => {
+    const hosts = new Set<string>();
+    page.on('request', (request) => hosts.add(new URL(request.url()).host));
+    await page.goto(path);
+    await page.getByRole('link', { name: switchTo }).click();
+    await expect(page.locator('html')).not.toHaveAttribute('lang', lang);
+    expect(await context.cookies()).toEqual([]);
+    expect([...hosts]).toEqual(['127.0.0.1:3100']);
+  });
+}
+
+test('the first page follows the browser language', async ({ request }) => {
+  const visit = async (language: string) =>
+    (await request.get('/', { headers: { 'accept-language': language }, maxRedirects: 0 })).headers().location;
+  expect(await visit('fr-CA,fr;q=0.9,en;q=0.8')).toBe('/fr');
+  expect(await visit('en-CA,en;q=0.9,fr;q=0.8')).toBe('/en');
+});
+
+test('security headers are set', async ({ request }) => {
+  const headers = (await request.get('/en')).headers();
+  expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect(headers['strict-transport-security']).toBeDefined();
+  expect(headers['x-content-type-options']).toBe('nosniff');
+  expect(headers['x-robots-tag']).toContain('noindex');
+  expect(headers['x-powered-by']).toBeUndefined();
+});
+
+test('an unknown page returns 404', async ({ request }) => {
+  expect((await request.get('/de')).status()).toBe(404);
+});
