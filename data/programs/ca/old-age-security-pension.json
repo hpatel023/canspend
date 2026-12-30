@@ -1,0 +1,235 @@
+{
+  "id": "old-age-security-pension",
+  "name": {
+    "en": "Old Age Security pension",
+    "fr": "Pension de la Sécurité de la vieillesse"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 65
+      },
+      {
+        "input": "person.isCitizenOrLegalResident",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "person.livesInCanada",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "person.yearsInCanadaSince18",
+                "is": "gte",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.livesInCanada",
+                "is": "eq",
+                "value": false
+              },
+              {
+                "input": "person.yearsInCanadaSince18",
+                "is": "gte",
+                "value": 20
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.isCitizenOrLegalResident",
+    "person.livesInCanada",
+    "person.yearsInCanadaSince18"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each person",
+    "fr": "Chaque personne"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 0,
+    "maxCents": 84211
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Wait for a letter about a month after you turn 64. Most people are enrolled automatically.",
+        "fr": "Attendez une lettre environ un mois après vos 64 ans. La plupart des gens sont inscrits automatiquement."
+      },
+      {
+        "en": "If no letter comes, or the letter asks you to apply, apply in My Service Canada Account or with form ISP-3550.",
+        "fr": "Si vous ne recevez rien, ou si la lettre vous demande de présenter une demande, utilisez Mon dossier Service Canada ou le formulaire ISP-3550."
+      },
+      {
+        "en": "Decide whether to start at 65 or later. Each month you wait adds 0.6%, up to age 70. Waiting does not help people who can get the GIS.",
+        "fr": "Décidez si vous commencez à 65 ans ou plus tard. Chaque mois d’attente ajoute 0,6 %, jusqu’à 70 ans. Attendre n’aide pas les personnes admissibles au SRG."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "ISP-3550",
+        "title": {
+          "en": "Application for the Old Age Security Pension and the Guaranteed Income Supplement",
+          "fr": "Demande de pension de la Sécurité de la vieillesse et de Supplément de revenu garanti"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP3550",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      },
+      {
+        "item": {
+          "en": "Places you have lived since age 18",
+          "fr": "Endroits où vous avez vécu depuis l’âge de 18 ans"
+        },
+        "whereToGet": {
+          "en": "Your own records",
+          "fr": "Vos dossiers"
+        }
+      },
+      {
+        "item": {
+          "en": "Banking information, for direct deposit",
+          "fr": "Renseignements bancaires, pour le dépôt direct"
+        },
+        "whereToGet": {
+          "en": "Your bank",
+          "fr": "Votre institution financière"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada (Employment and Social Development Canada)",
+      "fr": "Service Canada (Emploi et Développement social Canada)"
+    },
+    "phone": "1-800-277-9914",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 90 days of receiving the decision letter.",
+      "fr": "Demandez une révision à Service Canada dans les 90 jours suivant la réception de la lettre de décision."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Use the paper form, or call Service Canada.",
+          "fr": "Utilisez le formulaire papier ou appelez Service Canada."
+        }
+      },
+      {
+        "barrier": "no-bank-account",
+        "alternative": {
+          "en": "Payment by cheque is available.",
+          "fr": "Le paiement par chèque est possible."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "Up to 11 months before the application, unless you chose to delay.",
+    "fr": "Jusqu’à 11 mois avant la demande, sauf si vous avez choisi de reporter."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "guaranteed-income-supplement"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Age, status and residence rules",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Maximum payments, January to March 2027",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Automatic enrolment and how to apply",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/when-start.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Waiting past 65, and up to 11 months of back payment",
+      "fields": [
+        "claim",
+        "lookback",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/after-apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number and 90 days to ask for a reconsideration",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

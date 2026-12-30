@@ -1,0 +1,216 @@
+{
+  "id": "canada-education-savings-grant",
+  "name": {
+    "en": "Canada Education Savings Grant",
+    "fr": "Subvention canadienne pour l’épargne-études"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Employment and Social Development Canada",
+    "fr": "Emploi et Développement social Canada"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "child.isResidentOfCanada",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "child.ageAtYearEnd",
+        "is": "lte",
+        "value": 17
+      },
+      {
+        "any": [
+          {
+            "input": "child.ageAtYearEnd",
+            "is": "lte",
+            "value": 15
+          },
+          {
+            "input": "child.respRuleForAge16And17Met",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.ageAtYearEnd",
+    "child.isResidentOfCanada",
+    "child.respContributionsThisYear",
+    "child.respRuleForAge16And17Met",
+    "family.adjustedNetIncome"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "Paid into the child’s RESP when someone contributes",
+    "fr": "Versée dans le REEE de l’enfant quand quelqu’un cotise"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "add": [
+        {
+          "times": {
+            "min": [
+              {
+                "input": "child.respContributionsThisYear"
+              },
+              {
+                "cents": 250000
+              }
+            ]
+          },
+          "rate": "0.2"
+        },
+        {
+          "if": {
+            "input": "family.adjustedNetIncome",
+            "is": "lt",
+            "value": {
+              "cents": 5852300
+            }
+          },
+          "then": {
+            "times": {
+              "min": [
+                {
+                  "input": "child.respContributionsThisYear"
+                },
+                {
+                  "cents": 50000
+                }
+              ]
+            },
+            "rate": "0.2"
+          },
+          "else": {
+            "if": {
+              "input": "family.adjustedNetIncome",
+              "is": "lte",
+              "value": {
+                "cents": 11704500
+              }
+            },
+            "then": {
+              "times": {
+                "min": [
+                  {
+                    "input": "child.respContributionsThisYear"
+                  },
+                  {
+                    "cents": 50000
+                  }
+                ]
+              },
+              "rate": "0.1"
+            },
+            "else": {
+              "cents": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get a Social Insurance Number for the child, and for yourself if you have none.",
+        "fr": "Obtenez un numéro d’assurance sociale pour l’enfant, et pour vous si vous n’en avez pas."
+      },
+      {
+        "en": "Open an RESP with a provider that offers this benefit, and name the child. You do not need a bank account.",
+        "fr": "Ouvrez un REEE auprès d’un fournisseur qui offre cette prestation et nommez l’enfant. Aucun compte bancaire n’est requis."
+      },
+      {
+        "en": "Put money in, and ask the provider to apply for the grant.",
+        "fr": "Cotisez et demandez au fournisseur de faire la demande de subvention."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/education/education-savings/opening-plan.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "A bank, credit union or other RESP provider",
+      "fr": "Une banque, une coopérative de crédit ou un autre fournisseur de REEE"
+    },
+    "phone": "1-800-622-6232",
+    "processingTime": {
+      "en": "6 to 8 weeks after a contribution",
+      "fr": "De 6 à 8 semaines après une cotisation"
+    },
+    "ifRefused": {
+      "en": "Ask the RESP provider why, then call 1-800-622-6232.",
+      "fr": "Demandez la raison au fournisseur du REEE, puis appelez le 1-800-622-6232."
+    },
+    "barriers": [
+      {
+        "barrier": "no-bank-account",
+        "alternative": {
+          "en": "A bank account is not needed to open an RESP.",
+          "fr": "Aucun compte bancaire n’est requis pour ouvrir un REEE."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "31 December of the year the child turns 17",
+    "fr": "Le 31 décembre de l’année des 17 ans de l’enfant"
+  },
+  "lookback": {
+    "en": "Unused grant room carries forward. Up to $5,000 of contributions a year can earn the 20% grant. The amount shown here does not include this catch-up.",
+    "fr": "Les droits inutilisés sont reportés. Jusqu’à 5 000 $ de cotisations par an peuvent donner droit à la subvention de 20 %. Le montant indiqué ici n’inclut pas ce rattrapage."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/education-savings/estimating-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Eligibility, 2026 rates and income levels, unused room and the age 16 and 17 rule",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/education-savings/opening-plan.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to open an RESP and apply",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

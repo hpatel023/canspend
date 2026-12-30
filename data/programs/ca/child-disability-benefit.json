@@ -1,0 +1,261 @@
+{
+  "id": "child-disability-benefit",
+  "name": {
+    "en": "Child disability benefit",
+    "fr": "Prestation pour enfants handicapés"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "all": [
+          {
+            "input": "family.childrenUnder18",
+            "is": "gte",
+            "value": 1
+          },
+          {
+            "input": "person.livesWithChildAtLeast40Percent",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.isPrimaryCaregiver",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.isResidentForTax",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "input": "person.immigrationStatus",
+                "is": "in",
+                "value": [
+                  "citizen",
+                  "permanent-resident",
+                  "protected-person",
+                  "registered-indian",
+                  "temporary-resident-18-months"
+                ]
+              },
+              {
+                "input": "partner.immigrationStatus",
+                "is": "in",
+                "value": [
+                  "citizen",
+                  "permanent-resident",
+                  "protected-person",
+                  "registered-indian",
+                  "temporary-resident-18-months"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input": "family.childrenWithDisabilityCredit",
+        "is": "gte",
+        "value": 1
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "family.childrenUnder18",
+    "family.childrenWithDisabilityCredit",
+    "partner.immigrationStatus",
+    "person.immigrationStatus",
+    "person.isPrimaryCaregiver",
+    "person.isResidentForTax",
+    "person.livesWithChildAtLeast40Percent"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The person who gets the Canada child benefit",
+    "fr": "La personne qui reçoit l’allocation canadienne pour enfants"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "max": [
+        {
+          "cents": 0
+        },
+        {
+          "subtract": [
+            {
+              "times": {
+                "cents": 348000
+              },
+              "count": "family.childrenWithDisabilityCredit"
+            },
+            {
+              "if": {
+                "input": "family.childrenWithDisabilityCredit",
+                "is": "lte",
+                "value": 1
+              },
+              "then": {
+                "times": {
+                  "max": [
+                    {
+                      "cents": 0
+                    },
+                    {
+                      "subtract": [
+                        {
+                          "input": "family.adjustedNetIncome"
+                        },
+                        {
+                          "cents": 8284700
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "rate": "0.032"
+              },
+              "else": {
+                "times": {
+                  "max": [
+                    {
+                      "cents": 0
+                    },
+                    {
+                      "subtract": [
+                        {
+                          "input": "family.adjustedNetIncome"
+                        },
+                        {
+                          "cents": 8284700
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "rate": "0.057"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": "benefit-year",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get the child approved for the disability tax credit with form T2201.",
+        "fr": "Faites approuver l’enfant pour le crédit d’impôt pour personnes handicapées avec le formulaire T2201."
+      },
+      {
+        "en": "Apply for the Canada child benefit if you have not.",
+        "fr": "Demandez l’allocation canadienne pour enfants si ce n’est pas fait."
+      },
+      {
+        "en": "File your tax return every year, even with no income. Your spouse or partner must file too.",
+        "fr": "Produisez votre déclaration de revenus chaque année, même sans revenu. Votre époux ou conjoint de fait doit aussi produire la sienne."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-disability-benefit.html",
+    "automaticTrigger": {
+      "en": "CRA adds it to the Canada child benefit once the child’s disability tax credit is approved.",
+      "fr": "L’ARC l’ajoute à l’allocation canadienne pour enfants dès que le crédit d’impôt pour personnes handicapées de l’enfant est approuvé."
+    },
+    "forms": [
+      {
+        "number": "T2201",
+        "title": {
+          "en": "Disability Tax Credit Certificate",
+          "fr": "Certificat pour le crédit d’impôt pour personnes handicapées"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2201.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "Part A",
+              "fr": "Partie A"
+            }
+          },
+          {
+            "who": "doctor",
+            "part": {
+              "en": "Part B, by a medical practitioner",
+              "fr": "Partie B, par un professionnel de la santé"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA. No separate application.",
+      "fr": "L’ARC. Aucune demande distincte."
+    },
+    "phone": "1-800-387-1193",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "The first payment covers the current and two previous benefit years automatically. For earlier years, write to your tax centre.",
+    "fr": "Le premier paiement couvre automatiquement l’année de prestations en cours et les deux précédentes. Pour les années antérieures, écrivez à votre centre fiscal."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-disability-benefit.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Eligibility, amounts for July 2026 to June 2027, automatic payment and earlier years",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2201.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Form T2201",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Objections",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

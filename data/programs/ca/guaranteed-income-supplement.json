@@ -1,0 +1,313 @@
+{
+  "id": "guaranteed-income-supplement",
+  "name": {
+    "en": "Guaranteed Income Supplement",
+    "fr": "Supplément de revenu garanti"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.receivesOldAgeSecurity",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.livesInCanada",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "not": {
+          "input": "person.sponsorshipAgreementActive",
+          "is": "eq",
+          "value": true
+        }
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": false
+              },
+              {
+                "input": "family.incomeForOasBenefits",
+                "is": "lt",
+                "value": {
+                  "cents": 2320800
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "partner.receivesOldAgeSecurity",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "family.incomeForOasBenefits",
+                "is": "lt",
+                "value": {
+                  "cents": 3067200
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "partner.receivesAllowance",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "family.incomeForOasBenefits",
+                "is": "lt",
+                "value": {
+                  "cents": 4296000
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "partner.receivesOldAgeSecurity",
+                "is": "eq",
+                "value": false
+              },
+              {
+                "input": "partner.receivesAllowance",
+                "is": "eq",
+                "value": false
+              },
+              {
+                "input": "family.incomeForOasBenefits",
+                "is": "lt",
+                "value": {
+                  "cents": 5563200
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.incomeForOasBenefits",
+    "household.hasPartner",
+    "partner.receivesAllowance",
+    "partner.receivesOldAgeSecurity",
+    "person.livesInCanada",
+    "person.receivesOldAgeSecurity",
+    "person.sponsorshipAgreementActive"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each person who gets the Old Age Security pension",
+    "fr": "Chaque personne qui reçoit la pension de la Sécurité de la vieillesse"
+  },
+  "definitions": [
+    {
+      "term": "income",
+      "meaning": {
+        "en": "Net income from line 23600 of the tax return, without OAS, GIS or Allowance payments and with an exemption for part of work income",
+        "fr": "Revenu net de la ligne 23600 de la déclaration, sans les paiements de la SV, du SRG ou de l’Allocation, et avec une exemption pour une partie du revenu de travail"
+      }
+    }
+  ],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 0,
+    "maxCents": 114346
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Check your Old Age Security letter. Service Canada enrols many people automatically.",
+        "fr": "Vérifiez votre lettre de la Sécurité de la vieillesse. Service Canada inscrit bien des gens automatiquement."
+      },
+      {
+        "en": "If you get OAS but never applied for the GIS, apply online or with form ISP-3025. If you get neither, use form ISP-3550 for both.",
+        "fr": "Si vous recevez la SV sans avoir demandé le SRG, faites la demande en ligne ou avec le formulaire ISP-3025. Si vous ne recevez ni l’un ni l’autre, utilisez le formulaire ISP-3550 pour les deux."
+      },
+      {
+        "en": "File your taxes by 30 April each year to keep it. If your income has dropped, ask Service Canada to use this year’s estimate.",
+        "fr": "Produisez votre déclaration avant le 30 avril chaque année pour le conserver. Si votre revenu a baissé, demandez à Service Canada d’utiliser une estimation pour l’année en cours."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/apply.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "ISP-3025",
+        "title": {
+          "en": "Application for the Guaranteed Income Supplement",
+          "fr": "Demande de Supplément de revenu garanti"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP3025",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "ISP-3550",
+        "title": {
+          "en": "Application for the Old Age Security Pension and the Guaranteed Income Supplement",
+          "fr": "Demande de pension de la Sécurité de la vieillesse et de Supplément de revenu garanti"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP3550",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      },
+      {
+        "item": {
+          "en": "Places you have lived since age 18",
+          "fr": "Endroits où vous avez vécu depuis l’âge de 18 ans"
+        },
+        "whereToGet": {
+          "en": "Your own records",
+          "fr": "Vos dossiers"
+        }
+      },
+      {
+        "item": {
+          "en": "Banking information, for direct deposit",
+          "fr": "Renseignements bancaires, pour le dépôt direct"
+        },
+        "whereToGet": {
+          "en": "Your bank",
+          "fr": "Votre institution financière"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada (Employment and Social Development Canada)",
+      "fr": "Service Canada (Emploi et Développement social Canada)"
+    },
+    "phone": "1-800-277-9914",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 90 days of receiving the decision letter.",
+      "fr": "Demandez une révision à Service Canada dans les 90 jours suivant la réception de la lettre de décision."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Use the paper form, or call Service Canada.",
+          "fr": "Utilisez le formulaire papier ou appelez Service Canada."
+        }
+      },
+      {
+        "barrier": "no-bank-account",
+        "alternative": {
+          "en": "Payment by cheque is available.",
+          "fr": "Le paiement par chèque est possible."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "allowance"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Eligibility, income limits and sponsorship",
+      "fields": [
+        "status",
+        "eligibility",
+        "definitions",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Maximum payments, January to March 2027",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Automatic enrolment and how to apply",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/after-apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number and reconsideration",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/while-receiving.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Yearly renewal, a drop in income, and payment by cheque",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,217 @@
+{
+  "id": "canada-learning-bond",
+  "name": {
+    "en": "Canada Learning Bond",
+    "fr": "Bon d’études canadien"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Employment and Social Development Canada",
+    "fr": "Emploi et Développement social Canada"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "child.birthDate",
+        "is": "gte",
+        "value": "2004-01-01"
+      },
+      {
+        "input": "child.isResidentOfCanada",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "child.age",
+        "is": "lt",
+        "value": 21
+      },
+      {
+        "input": "child.receivesChildBenefitOrSpecialAllowanceEver",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "household.childrenCountedForLearningBond",
+                "is": "lte",
+                "value": 3
+              },
+              {
+                "input": "family.adjustedNetIncome",
+                "is": "lte",
+                "value": {
+                  "cents": 5852300
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "household.childrenCountedForLearningBond",
+                "is": "eq",
+                "value": 4
+              },
+              {
+                "input": "family.adjustedNetIncome",
+                "is": "lt",
+                "value": {
+                  "cents": 6603600
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "household.childrenCountedForLearningBond",
+                "is": "eq",
+                "value": 5
+              },
+              {
+                "input": "family.adjustedNetIncome",
+                "is": "lt",
+                "value": {
+                  "cents": 7357700
+                }
+              }
+            ]
+          },
+          {
+            "input": "child.receivesSpecialAllowance",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.age",
+    "child.birthDate",
+    "child.isResidentOfCanada",
+    "child.receivesChildBenefitOrSpecialAllowanceEver",
+    "child.receivesSpecialAllowance",
+    "family.adjustedNetIncome",
+    "household.childrenCountedForLearningBond"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "The child’s main caregiver until the child turns 18. From 18 until the day before 21, the young person claims it.",
+    "fr": "Le principal responsable de l’enfant jusqu’à ses 18 ans. De 18 ans à la veille de ses 21 ans, le jeune en fait la demande."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 50000,
+    "maxCents": 200000
+  },
+  "incomeYearUsed": "benefit-year",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get a Social Insurance Number for the child, and for yourself if you have none.",
+        "fr": "Obtenez un numéro d’assurance sociale pour l’enfant, et pour vous si vous n’en avez pas."
+      },
+      {
+        "en": "Open an RESP with a provider that offers this benefit, and name the child. You do not need a bank account.",
+        "fr": "Ouvrez un REEE auprès d’un fournisseur qui offre cette prestation et nommez l’enfant. Aucun compte bancaire n’est requis."
+      },
+      {
+        "en": "Ask the provider to apply for the bond. You do not have to put in any money.",
+        "fr": "Demandez au fournisseur de faire la demande du Bon. Vous n’avez pas à cotiser."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/education/education-savings/opening-plan.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "A bank, credit union or other RESP provider",
+      "fr": "Une banque, une coopérative de crédit ou un autre fournisseur de REEE"
+    },
+    "phone": "1-800-622-6232",
+    "processingTime": {
+      "en": "Several weeks",
+      "fr": "Plusieurs semaines"
+    },
+    "ifRefused": {
+      "en": "Ask the RESP provider why, then call 1-800-622-6232.",
+      "fr": "Demandez la raison au fournisseur du REEE, puis appelez le 1-800-622-6232."
+    },
+    "barriers": [
+      {
+        "barrier": "no-bank-account",
+        "alternative": {
+          "en": "A bank account is not needed to open an RESP.",
+          "fr": "Aucun compte bancaire n’est requis pour ouvrir un REEE."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "The day before the young person turns 21",
+    "fr": "La veille des 21 ans du jeune"
+  },
+  "lookback": {
+    "en": "Every eligible year since birth, up to the year the child turned 15, can be claimed at once.",
+    "fr": "Toutes les années admissibles depuis la naissance, jusqu’à l’année des 15 ans, peuvent être demandées d’un coup."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/education-savings/estimating-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Eligibility, income limits for July 2026 to June 2027, amounts and age limits",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/education-savings/opening-plan.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to open an RESP and apply",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/education-savings/canada-learning-bond.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Automatic enrolment from April 2028",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

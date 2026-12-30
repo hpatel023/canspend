@@ -1,0 +1,534 @@
+{
+  "id": "canada-child-benefit",
+  "name": {
+    "en": "Canada child benefit",
+    "fr": "Allocation canadienne pour enfants"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "all": [
+          {
+            "input": "family.childrenUnder18",
+            "is": "gte",
+            "value": 1
+          },
+          {
+            "input": "person.livesWithChildAtLeast40Percent",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.isPrimaryCaregiver",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.isResidentForTax",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "input": "person.immigrationStatus",
+                "is": "in",
+                "value": [
+                  "citizen",
+                  "permanent-resident",
+                  "protected-person",
+                  "registered-indian",
+                  "temporary-resident-18-months"
+                ]
+              },
+              {
+                "input": "partner.immigrationStatus",
+                "is": "in",
+                "value": [
+                  "citizen",
+                  "permanent-resident",
+                  "protected-person",
+                  "registered-indian",
+                  "temporary-resident-18-months"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "not": {
+          "input": "child.childrensSpecialAllowancePaid",
+          "is": "eq",
+          "value": true
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.childrensSpecialAllowancePaid",
+    "family.adjustedNetIncome",
+    "family.children6To17",
+    "family.childrenUnder18",
+    "family.childrenUnder6",
+    "partner.immigrationStatus",
+    "person.immigrationStatus",
+    "person.isPrimaryCaregiver",
+    "person.isResidentForTax",
+    "person.livesWithChildAtLeast40Percent"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The person mainly responsible for the child. When a mother and father live together, the rules presume it is the mother; the amount is the same either way. In shared custody, both parents apply.",
+    "fr": "La personne principalement responsable de l’enfant. Quand la mère et le père vivent ensemble, la loi présume que c’est la mère; le montant est le même. En garde partagée, les deux parents font une demande."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "max": [
+        {
+          "cents": 0
+        },
+        {
+          "subtract": [
+            {
+              "add": [
+                {
+                  "times": {
+                    "cents": 815700
+                  },
+                  "count": "family.childrenUnder6"
+                },
+                {
+                  "times": {
+                    "cents": 688300
+                  },
+                  "count": "family.children6To17"
+                }
+              ]
+            },
+            {
+              "if": {
+                "input": "family.childrenUnder18",
+                "is": "lte",
+                "value": 1
+              },
+              "then": {
+                "if": {
+                  "input": "family.adjustedNetIncome",
+                  "is": "lte",
+                  "value": {
+                    "cents": 8284700
+                  }
+                },
+                "then": {
+                  "times": {
+                    "max": [
+                      {
+                        "cents": 0
+                      },
+                      {
+                        "subtract": [
+                          {
+                            "input": "family.adjustedNetIncome"
+                          },
+                          {
+                            "cents": 3823700
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rate": "0.07"
+                },
+                "else": {
+                  "add": [
+                    {
+                      "cents": 312300
+                    },
+                    {
+                      "times": {
+                        "max": [
+                          {
+                            "cents": 0
+                          },
+                          {
+                            "subtract": [
+                              {
+                                "input": "family.adjustedNetIncome"
+                              },
+                              {
+                                "cents": 8284700
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "rate": "0.032"
+                    }
+                  ]
+                }
+              },
+              "else": {
+                "if": {
+                  "input": "family.childrenUnder18",
+                  "is": "eq",
+                  "value": 2
+                },
+                "then": {
+                  "if": {
+                    "input": "family.adjustedNetIncome",
+                    "is": "lte",
+                    "value": {
+                      "cents": 8284700
+                    }
+                  },
+                  "then": {
+                    "times": {
+                      "max": [
+                        {
+                          "cents": 0
+                        },
+                        {
+                          "subtract": [
+                            {
+                              "input": "family.adjustedNetIncome"
+                            },
+                            {
+                              "cents": 3823700
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "rate": "0.135"
+                  },
+                  "else": {
+                    "add": [
+                      {
+                        "cents": 602200
+                      },
+                      {
+                        "times": {
+                          "max": [
+                            {
+                              "cents": 0
+                            },
+                            {
+                              "subtract": [
+                                {
+                                  "input": "family.adjustedNetIncome"
+                                },
+                                {
+                                  "cents": 8284700
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        "rate": "0.057"
+                      }
+                    ]
+                  }
+                },
+                "else": {
+                  "if": {
+                    "input": "family.childrenUnder18",
+                    "is": "eq",
+                    "value": 3
+                  },
+                  "then": {
+                    "if": {
+                      "input": "family.adjustedNetIncome",
+                      "is": "lte",
+                      "value": {
+                        "cents": 8284700
+                      }
+                    },
+                    "then": {
+                      "times": {
+                        "max": [
+                          {
+                            "cents": 0
+                          },
+                          {
+                            "subtract": [
+                              {
+                                "input": "family.adjustedNetIncome"
+                              },
+                              {
+                                "cents": 3823700
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "rate": "0.19"
+                    },
+                    "else": {
+                      "add": [
+                        {
+                          "cents": 847600
+                        },
+                        {
+                          "times": {
+                            "max": [
+                              {
+                                "cents": 0
+                              },
+                              {
+                                "subtract": [
+                                  {
+                                    "input": "family.adjustedNetIncome"
+                                  },
+                                  {
+                                    "cents": 8284700
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "rate": "0.08"
+                        }
+                      ]
+                    }
+                  },
+                  "else": {
+                    "if": {
+                      "input": "family.adjustedNetIncome",
+                      "is": "lte",
+                      "value": {
+                        "cents": 8284700
+                      }
+                    },
+                    "then": {
+                      "times": {
+                        "max": [
+                          {
+                            "cents": 0
+                          },
+                          {
+                            "subtract": [
+                              {
+                                "input": "family.adjustedNetIncome"
+                              },
+                              {
+                                "cents": 3823700
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "rate": "0.23"
+                    },
+                    "else": {
+                      "add": [
+                        {
+                          "cents": 1026000
+                        },
+                        {
+                          "times": {
+                            "max": [
+                              {
+                                "cents": 0
+                              },
+                              {
+                                "subtract": [
+                                  {
+                                    "input": "family.adjustedNetIncome"
+                                  },
+                                  {
+                                    "cents": 8284700
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "rate": "0.095"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": "benefit-year",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply when you register the birth, or in your CRA account under Benefits and credits, or by mail with form RC66.",
+        "fr": "Faites la demande en enregistrant la naissance, dans votre compte de l’ARC sous Prestations et crédits, ou par la poste avec le formulaire RC66."
+      },
+      {
+        "en": "Send proof of birth if CRA asks for it.",
+        "fr": "Envoyez la preuve de naissance si l’ARC la demande."
+      },
+      {
+        "en": "File your tax return every year, even with no income. Your spouse or partner must file too.",
+        "fr": "Produisez votre déclaration de revenus chaque année, même sans revenu. Votre époux ou conjoint de fait doit aussi produire la sienne."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/how-apply.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "RC66",
+        "title": {
+          "en": "Canada Child Benefit Application",
+          "fr": "Demande d’allocation canadienne pour enfants"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc66.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "RC66SCH",
+        "title": {
+          "en": "Status in Canada and Income Information",
+          "fr": "Statut au Canada et renseignements sur le revenu"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/how-apply.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "Newcomers and returning residents only",
+              "fr": "Nouveaux arrivants et résidents de retour seulement"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Proof of birth of the child, if CRA has never paid benefits for them",
+          "fr": "Preuve de naissance de l’enfant, si l’ARC n’a jamais versé de prestations pour lui"
+        },
+        "whereToGet": {
+          "en": "The province or territory that registered the birth",
+          "fr": "La province ou le territoire où la naissance a été enregistrée"
+        }
+      },
+      {
+        "item": {
+          "en": "Extra proof when the child began living with you more than 11 months ago: status in Canada, residence, and care of the child",
+          "fr": "Preuves supplémentaires si l’enfant vit avec vous depuis plus de 11 mois : statut au Canada, résidence et soins de l’enfant"
+        },
+        "whereToGet": {
+          "en": "Listed on CRA’s How to apply page",
+          "fr": "Liste sur la page de l’ARC Comment faire une demande"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA online, or your tax centre by mail",
+      "fr": "L’ARC en ligne, ou votre centre fiscal par la poste"
+    },
+    "phone": "1-800-387-1193",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Apply at birth registration or by mail with form RC66.",
+          "fr": "Faites la demande à l’enregistrement de la naissance ou par la poste avec le formulaire RC66."
+        }
+      },
+      {
+        "barrier": "no-bank-account",
+        "alternative": {
+          "en": "CRA mails a cheque if it cannot make a deposit.",
+          "fr": "L’ARC envoie un chèque si elle ne peut pas faire de dépôt."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "For a child who began living with you more than 11 months ago, apply by mail with extra documents.",
+    "fr": "Pour un enfant qui vit avec vous depuis plus de 11 mois, faites la demande par la poste avec des documents supplémentaires."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "child-disability-benefit",
+    "canada-learning-bond"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/who-apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can apply, shared custody and children’s special allowances",
+      "fields": [
+        "status",
+        "eligibility",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/how-much.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Amounts for July 2026 to June 2027, reductions, income used and shared custody",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/how-apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Ways to apply, documents and older periods",
+      "fields": [
+        "claim",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/contact.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Objections",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

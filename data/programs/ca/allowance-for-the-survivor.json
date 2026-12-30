@@ -1,0 +1,259 @@
+{
+  "id": "allowance-for-the-survivor",
+  "name": {
+    "en": "Allowance for the Survivor",
+    "fr": "Allocation au survivant"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 60
+      },
+      {
+        "input": "person.age",
+        "is": "lte",
+        "value": 64
+      },
+      {
+        "input": "person.isCitizenOrLegalResident",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.yearsInCanadaSince18",
+        "is": "gte",
+        "value": 10
+      },
+      {
+        "not": {
+          "input": "person.sponsorshipAgreementActive",
+          "is": "eq",
+          "value": true
+        }
+      },
+      {
+        "input": "person.partnerDied",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.hasPartner",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.incomeForOasBenefits",
+        "is": "lt",
+        "value": {
+          "cents": 3127200
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.hasPartner",
+    "person.age",
+    "person.incomeForOasBenefits",
+    "person.isCitizenOrLegalResident",
+    "person.partnerDied",
+    "person.sponsorshipAgreementActive",
+    "person.yearsInCanadaSince18"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The surviving partner",
+    "fr": "Le conjoint survivant"
+  },
+  "definitions": [
+    {
+      "term": "income",
+      "meaning": {
+        "en": "Net income from line 23600 of the tax return, without OAS, GIS or Allowance payments and with an exemption for part of work income",
+        "fr": "Revenu net de la ligne 23600 de la déclaration, sans les paiements de la SV, du SRG ou de l’Allocation, et avec une exemption pour une partie du revenu de travail"
+      }
+    }
+  ],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 0,
+    "maxCents": 173309
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply up to 11 months before you turn 60, or as soon as possible after your partner’s death.",
+        "fr": "Faites la demande jusqu’à 11 mois avant vos 60 ans, ou dès que possible après le décès de votre conjoint."
+      },
+      {
+        "en": "Use My Service Canada Account, or forms ISP-3008 and ISP-3026. People already on the Allowance are switched automatically.",
+        "fr": "Utilisez Mon dossier Service Canada, ou les formulaires ISP-3008 et ISP-3026. Les personnes qui reçoivent déjà l’Allocation sont transférées automatiquement."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor/apply.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "ISP-3008",
+        "title": {
+          "en": "Application for the Allowance or Allowance for the Survivor",
+          "fr": "Demande d’Allocation ou d’Allocation au survivant"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP3008",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "ISP-3026",
+        "title": {
+          "en": "Statement of Income",
+          "fr": "État des revenus"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP3026",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      },
+      {
+        "item": {
+          "en": "Places you have lived since age 18",
+          "fr": "Endroits où vous avez vécu depuis l’âge de 18 ans"
+        },
+        "whereToGet": {
+          "en": "Your own records",
+          "fr": "Vos dossiers"
+        }
+      },
+      {
+        "item": {
+          "en": "Banking information, for direct deposit",
+          "fr": "Renseignements bancaires, pour le dépôt direct"
+        },
+        "whereToGet": {
+          "en": "Your bank",
+          "fr": "Votre institution financière"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada (Employment and Social Development Canada)",
+      "fr": "Service Canada (Emploi et Développement social Canada)"
+    },
+    "phone": "1-800-277-9914",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 90 days of receiving the decision letter.",
+      "fr": "Demandez une révision à Service Canada dans les 90 jours suivant la réception de la lettre de décision."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Use the paper form, or call Service Canada.",
+          "fr": "Utilisez le formulaire papier ou appelez Service Canada."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [
+    "allowance"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Eligibility and income limit",
+      "fields": [
+        "status",
+        "eligibility",
+        "definitions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Ages and earliest application",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Maximum payment, January to March 2027",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Automatic switch from the Allowance",
+      "fields": [
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor/after-apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number and reconsideration",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

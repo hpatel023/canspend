@@ -1,0 +1,201 @@
+{
+  "id": "canada-workers-benefit",
+  "name": {
+    "en": "Canada workers benefit",
+    "fr": "Allocation canadienne pour les travailleurs"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.workingIncome",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      },
+      {
+        "input": "person.isResidentAllYear",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.age",
+            "is": "gte",
+            "value": 19
+          },
+          {
+            "input": "household.hasPartner",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.livesWithOwnChild",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "any": [
+          {
+            "not": {
+              "input": "person.fullTimeStudentOver13Weeks",
+              "is": "eq",
+              "value": true
+            }
+          },
+          {
+            "input": "person.hasDependantUnder19",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "not": {
+          "input": "person.inPrison90DaysOrMore",
+          "is": "eq",
+          "value": true
+        }
+      },
+      {
+        "not": {
+          "input": "person.taxExemptForeignOfficial",
+          "is": "eq",
+          "value": true
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.hasPartner",
+    "person.age",
+    "person.fullTimeStudentOver13Weeks",
+    "person.hasDependantUnder19",
+    "person.inPrison90DaysOrMore",
+    "person.isResidentAllYear",
+    "person.livesWithOwnChild",
+    "person.taxExemptForeignOfficial",
+    "person.workingIncome"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "One partner claims the basic amount for the couple. A partner approved for the disability tax credit claims their own supplement.",
+    "fr": "Un seul conjoint demande le montant de base pour le couple. Le conjoint admissible au crédit d’impôt pour personnes handicapées demande son propre supplément."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 449900
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Complete Schedule 6 and enter the result on line 45300. Tax software does this for you.",
+        "fr": "Remplissez l’annexe 6 et inscrivez le résultat à la ligne 45300. Les logiciels d’impôt le font pour vous."
+      },
+      {
+        "en": "File before 1 November to get the advance payments.",
+        "fr": "Produisez avant le 1er novembre pour recevoir les paiements anticipés."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/how-to-claim.html",
+    "automaticTrigger": {
+      "en": "Filing a return with Schedule 6. Up to half is then paid in advance, without applying.",
+      "fr": "La production d’une déclaration avec l’annexe 6. Jusqu’à la moitié est ensuite payée d’avance, sans demande."
+    },
+    "forms": [
+      {
+        "number": "5000-S6",
+        "title": {
+          "en": "Schedule 6, Canada Workers Benefit",
+          "fr": "Annexe 6, Allocation canadienne pour les travailleurs"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s6.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it. Alberta, Nunavut and Quebec have their own versions.",
+              "fr": "Au complet. L’Alberta, le Nunavut et le Québec ont leurs propres versions."
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "For advance payments, CRA must receive your return before 1 November.",
+    "fr": "Pour les paiements anticipés, l’ARC doit recevoir votre déclaration avant le 1er novembre."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/who-is-eligible.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/how-much-you-can-get.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2025 maximums, outside Alberta, Nunavut and Quebec",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/how-to-claim.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to claim, and the 1 November date for advance payments",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Objections",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,228 @@
+{
+  "id": "canada-disability-benefit",
+  "name": {
+    "en": "Canada Disability Benefit",
+    "fr": "Prestation canadienne pour les personnes handicapées"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.age",
+        "is": "lte",
+        "value": 64
+      },
+      {
+        "input": "person.hasDisabilityTaxCredit",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person",
+          "registered-indian",
+          "temporary-resident-18-months"
+        ]
+      },
+      {
+        "input": "household.adultsFiledLatestReturn",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "not": {
+          "input": "person.servingFederalSentence2YearsOrMore",
+          "is": "eq",
+          "value": true
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.adultsFiledLatestReturn",
+    "person.age",
+    "person.hasDisabilityTaxCredit",
+    "person.immigrationStatus",
+    "person.isResidentForTax",
+    "person.servingFederalSentence2YearsOrMore"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person with the disability, or their legal representative",
+    "fr": "La personne handicapée ou son représentant légal"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 0,
+    "maxCents": 20420
+  },
+  "incomeYearUsed": "benefit-year",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get approved for the disability tax credit first.",
+        "fr": "Faites d’abord approuver votre crédit d’impôt pour personnes handicapées."
+      },
+      {
+        "en": "File your tax return. Your spouse or partner must file too.",
+        "fr": "Produisez votre déclaration. Votre époux ou conjoint de fait doit aussi produire la sienne."
+      },
+      {
+        "en": "Apply online, by phone, at a Service Canada office or by mail. If you got a letter with a 6-digit code, use it.",
+        "fr": "Faites la demande en ligne, par téléphone, dans un bureau de Service Canada ou par la poste. Si vous avez reçu une lettre avec un code à 6 chiffres, utilisez-le."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/apply.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "CDB0004",
+        "title": {
+          "en": "Canada Disability Benefit application",
+          "fr": "Demande de Prestation canadienne pour les personnes handicapées"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=CDB0004",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "Only if applying on paper",
+              "fr": "Seulement pour une demande papier"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      },
+      {
+        "item": {
+          "en": "Your legal status in Canada",
+          "fr": "Votre statut légal au Canada"
+        },
+        "whereToGet": {
+          "en": "Your citizenship, immigration or Indian status documents",
+          "fr": "Vos documents de citoyenneté, d’immigration ou de statut d’Indien"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada (Employment and Social Development Canada)",
+      "fr": "Service Canada (Emploi et Développement social Canada)"
+    },
+    "phone": "1-833-486-3007",
+    "processingTime": {
+      "en": "A decision within 28 days, or 49 days for a legal representative",
+      "fr": "Une décision dans les 28 jours, ou 49 jours pour un représentant légal"
+    },
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 180 days of the date on the decision letter. After that, you can appeal to the Social Security Tribunal.",
+      "fr": "Demandez une révision à Service Canada dans les 180 jours suivant la date de la lettre de décision. Vous pouvez ensuite faire appel au Tribunal de la sécurité sociale."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Apply by phone, in person or by mail.",
+          "fr": "Faites la demande par téléphone, en personne ou par la poste."
+        }
+      },
+      {
+        "barrier": "no-bank-account",
+        "alternative": {
+          "en": "Payment by cheque is available.",
+          "fr": "Le paiement par chèque est possible."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "Up to 24 months of back payments, but not for months before June 2025. People over 64 may still claim months before they turned 65.",
+    "fr": "Jusqu’à 24 mois de paiements rétroactifs, mais pas avant juin 2025. Les personnes de plus de 64 ans peuvent encore demander les mois précédant leurs 65 ans."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Eligibility and back payments",
+      "fields": [
+        "status",
+        "eligibility",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/amount.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Maximum for July 2026 to June 2027. The page gives the income thresholds only for the year before, so no exact formula is recorded",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/after-apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Processing time and reconsideration",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/contact.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

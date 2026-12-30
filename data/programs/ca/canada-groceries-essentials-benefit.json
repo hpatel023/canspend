@@ -1,0 +1,293 @@
+{
+  "id": "canada-groceries-essentials-benefit",
+  "name": {
+    "en": "Canada Groceries and Essentials Benefit",
+    "fr": "Allocation canadienne pour l’épicerie et les besoins essentiels"
+  },
+  "formerNames": [
+    {
+      "en": "GST/HST credit",
+      "fr": "Crédit pour la TPS/TVH"
+    }
+  ],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.age",
+            "is": "gte",
+            "value": 19
+          },
+          {
+            "input": "person.hasOrHadPartner",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.isOrWasParentLivingWithChild",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "family.childrenUnder19",
+    "family.childrenUnder19AfterFirst",
+    "household.hasPartner",
+    "person.age",
+    "person.hasOrHadPartner",
+    "person.isOrWasParentLivingWithChild",
+    "person.isResidentForTax"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "One person per couple; CRA counts both incomes",
+    "fr": "Une personne par couple; l’ARC compte les deux revenus"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "max": [
+        {
+          "cents": 0
+        },
+        {
+          "subtract": [
+            {
+              "if": {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": true
+              },
+              "then": {
+                "add": [
+                  {
+                    "cents": 89000
+                  },
+                  {
+                    "times": {
+                      "cents": 23400
+                    },
+                    "count": "family.childrenUnder19"
+                  }
+                ]
+              },
+              "else": {
+                "if": {
+                  "input": "family.childrenUnder19",
+                  "is": "gte",
+                  "value": 1
+                },
+                "then": {
+                  "add": [
+                    {
+                      "cents": 44500
+                    },
+                    {
+                      "cents": 23400
+                    },
+                    {
+                      "cents": 44500
+                    },
+                    {
+                      "times": {
+                        "cents": 23400
+                      },
+                      "count": "family.childrenUnder19AfterFirst"
+                    }
+                  ]
+                },
+                "else": {
+                  "add": [
+                    {
+                      "cents": 44500
+                    },
+                    {
+                      "min": [
+                        {
+                          "cents": 23400
+                        },
+                        {
+                          "times": {
+                            "max": [
+                              {
+                                "cents": 0
+                              },
+                              {
+                                "subtract": [
+                                  {
+                                    "input": "family.adjustedNetIncome"
+                                  },
+                                  {
+                                    "cents": 1156400
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "rate": "0.02"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "times": {
+                "max": [
+                  {
+                    "cents": 0
+                  },
+                  {
+                    "subtract": [
+                      {
+                        "input": "family.adjustedNetIncome"
+                      },
+                      {
+                        "cents": 4643200
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rate": "0.05"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": "benefit-year",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "File your tax return every year, even with no income. Your spouse or partner must file too.",
+        "fr": "Produisez votre déclaration de revenus chaque année, même sans revenu. Votre époux ou conjoint de fait doit aussi produire la sienne."
+      },
+      {
+        "en": "New residents can apply before their first tax return: use form RC151, or form RC66 if you have children.",
+        "fr": "Les nouveaux résidents peuvent faire une demande avant leur première déclaration : formulaire RC151, ou RC66 s’ils ont des enfants."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/get-benefit.html",
+    "automaticTrigger": {
+      "en": "Filing your tax return. CRA checks everyone who files.",
+      "fr": "La production de votre déclaration. L’ARC vérifie toutes les personnes qui en produisent une."
+    },
+    "forms": [
+      {
+        "number": "RC151",
+        "title": {
+          "en": "Canada Groceries and Essentials Benefit Application for Individuals Who Become Residents of Canada",
+          "fr": "Demande d’allocation canadienne pour l’épicerie et les besoins essentiels pour les particuliers qui deviennent résidents du Canada"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc151.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "New residents without children",
+              "fr": "Nouveaux résidents sans enfants"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA. Most people only file a tax return.",
+      "fr": "L’ARC. La plupart des gens n’ont qu’à produire leur déclaration."
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-bank-account",
+        "alternative": {
+          "en": "CRA mails a cheque if it cannot make a deposit.",
+          "fr": "L’ARC envoie un chèque si elle ne peut pas faire de dépôt."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "If you file late, missed payments you were entitled to are paid with the next payment.",
+    "fr": "Si vous produisez en retard, les versements manqués auxquels vous aviez droit sont payés avec le prochain versement."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/who-eligible.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Eligibility and shared custody",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/how-much/payment-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Amounts and income thresholds for July 2026 to June 2027",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/how-much/payments-chart.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Payments chart. The 2% and 5% rates were worked out from it and match all 27 rows",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/get-benefit.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Automatic after filing; new residents apply; late filing is paid back",
+      "fields": [
+        "claim",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Objections",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

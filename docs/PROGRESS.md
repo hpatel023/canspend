@@ -6,7 +6,7 @@
 |---|---|
 | 1. Foundation | Built locally; waiting on owner accounts for CI and the preview deployment |
 | 2. Tax engine | Federal and Ontario built. Quebec waiting on owner checks (`docs/manual-checks.md`) |
-| 3. Benefits research | Next: federal, first batch |
+| 3. Benefits research | Federal in progress. Batch 1 (11 programs) is recorded as drafts. Nothing is published |
 | 4 to 14 | Not started |
 
 ## Decisions
@@ -52,6 +52,15 @@ Reported in `omissions` when they apply:
 
 Not asked for yet, so not included: political contributions, other Ontario refundable credits, labour-sponsored funds, and tax on split income. In shared custody, the engine counts the child for the Ontario tax reduction in both homes; the form does not say whether that is allowed.
 
+## Phase 3, federal: where to resume
+
+- Discovery, first pass: three searches write to `docs/research/federal-by-person.json`, `federal-by-agency.json` and `federal-by-form.json`. Combine them, then choose the next batch.
+- Batch 1 drafts: child benefit, child disability benefit, groceries and essentials benefit, workers benefit, disability benefit, OAS pension, GIS, Allowance, Allowance for the Survivor, learning bond, education savings grant.
+- Checked so far: the child benefit formula matches CRA's eight worked examples within one cent, and the groceries benefit formula matches all 27 rows of CRA's chart.
+- Still to do for batch 1: independent verification, then the five form pages on catalogue.servicecanada.gc.ca (CDB0004, ISP3008, ISP3025, ISP3026, ISP3550). The site stopped answering on 2026-12-30. Do not publish these programs until the pages open.
+- The income thresholds of the Canada Disability Benefit for July 2026 to June 2027 are not on its amount page, so only the maximum is recorded.
+- For the eligibility engine: in shared custody, each parent gets half of what full custody would pay on their own family income. The recorded child benefit formula is for full custody.
+
 ## Owner tasks
 
 1. Create a free GitHub account and a private repository, so CI can run.
@@ -71,6 +80,8 @@ Not asked for yet, so not included: political contributions, other Ontario refun
 ## Pages for the owner to check
 
 - Revenu Québec guide TP-1015.F-V: https://www.revenuquebec.ca/en/online-services/forms-and-publications/current-details/tp-1015.f-v/ (refused automated access with error 403 on 2026-12-30).
+
+- Justice Canada's law site, laws-lois.justice.gc.ca, refused automated access with error 403 on 2026-12-30. Eligibility therefore comes from the agencies' own pages. The Canada Disability Benefit Regulations (SOR/2025-35) may give the missing thresholds.
 
 ## Suggestions outside the spec
 
