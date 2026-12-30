@@ -256,6 +256,7 @@ function personAnswers(s: Situation, i: number, used: Program['incomeYearUsed'])
   Object.assign(out, {
     'person.age': age,
     'person.ageAtYearEnd': year - yearOf(adult.birthDate),
+    'person.ageAtEndOfIncomeYear': incomeYear(used, date) - yearOf(adult.birthDate),
     'person.province': profile.province,
     'person.livesInCanada': known(residency, (r) => r !== 'outside'),
     'person.isResidentForTax': known(residency, (r) => r !== 'outside'),
@@ -405,7 +406,7 @@ export function answersFor(s: Situation, program: Program, { adult: i, child }: 
     out,
     other
       ? {
-          'partner.immigrationStatus': mine('person.immigrationStatus'), 'partner.age': mine('person.age'),
+          'partner.immigrationStatus': mine('person.immigrationStatus'), 'partner.age': mine('person.age'), 'partner.ageAtEndOfIncomeYear': mine('person.ageAtEndOfIncomeYear'),
           'partner.netIncome': mine('person.netIncome'),
           'partner.receivesOldAgeSecurity': mine('person.receivesOldAgeSecurity'),
           'partner.receivesAllowance': mine('person.receivesAllowance'),
@@ -413,7 +414,7 @@ export function answersFor(s: Situation, program: Program, { adult: i, child }: 
           'partner.eligibleForGis': s.gis?.[1 - i] === true ? true : mine('person.receivesGuaranteedIncomeSupplement'),
         }
       : {
-          'partner.immigrationStatus': 'none', 'partner.age': 0, 'partner.hasNotAppliedForOwnCppPension': false, 'partner.netIncome': 0, 'partner.receivesOldAgeSecurity': false, 'partner.receivesAllowance': false,
+          'partner.immigrationStatus': 'none', 'partner.age': 0, 'partner.ageAtEndOfIncomeYear': 0, 'partner.hasNotAppliedForOwnCppPension': false, 'partner.netIncome': 0, 'partner.receivesOldAgeSecurity': false, 'partner.receivesAllowance': false,
           'partner.sponsorshipAgreementActive': false, 'partner.eligibleForGis': false, 'partner.dependsOnPersonDueToInfirmity': false,
         },
   );
@@ -522,7 +523,7 @@ function told(s: Situation, program: Program, adult: AdultProfile | undefined): 
 const RANK = { likely: 3, 'needs-info': 2, 'not-eligible': 1, 'not-available': 0 } as const;
 const COUNTS_CHILDREN = /^family\.children/;
 /** Each parent who shares custody gets half of what full custody would pay on their own income. */
-const HALVED = new Set(['canada-child-benefit', 'child-disability-benefit']);
+const HALVED = new Set(['canada-child-benefit', 'child-disability-benefit', 'ontario-child-benefit']);
 
 /** With shared custody the amount lies between counting only full-time children and counting all of them. */
 function withSharedCustody(s: Situation, a: Assessment, subject: Subject): Assessment {

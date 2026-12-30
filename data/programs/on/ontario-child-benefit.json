@@ -1,0 +1,218 @@
+{
+  "id": "ontario-child-benefit",
+  "name": {
+    "en": "Ontario Child Benefit",
+    "fr": "Prestation ontarienne pour enfants"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services, paid by the Canada Revenue Agency",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario, versé par l’Agence du revenu du Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "family.childrenUnder18",
+        "is": "gte",
+        "value": 1
+      },
+      {
+        "input": "person.livesWithChildAtLeast40Percent",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.isPrimaryCaregiver",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.immigrationStatus",
+            "is": "in",
+            "value": [
+              "citizen",
+              "permanent-resident",
+              "protected-person",
+              "registered-indian",
+              "temporary-resident-18-months"
+            ]
+          },
+          {
+            "input": "partner.immigrationStatus",
+            "is": "in",
+            "value": [
+              "citizen",
+              "permanent-resident",
+              "protected-person",
+              "registered-indian",
+              "temporary-resident-18-months"
+            ]
+          }
+        ]
+      },
+      {
+        "not": {
+          "input": "child.childrensSpecialAllowancePaid",
+          "is": "eq",
+          "value": true
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.childrensSpecialAllowancePaid",
+    "family.adjustedNetIncome",
+    "family.childrenUnder18",
+    "partner.immigrationStatus",
+    "person.immigrationStatus",
+    "person.isPrimaryCaregiver",
+    "person.isResidentForTax",
+    "person.livesWithChildAtLeast40Percent",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The parent who gets the Canada Child Benefit",
+    "fr": "Le parent qui reçoit l’Allocation canadienne pour enfants"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "max": [
+        {
+          "cents": 0
+        },
+        {
+          "subtract": [
+            {
+              "times": {
+                "cents": 176000
+              },
+              "count": "family.childrenUnder18"
+            },
+            {
+              "times": {
+                "max": [
+                  {
+                    "cents": 0
+                  },
+                  {
+                    "subtract": [
+                      {
+                        "input": "family.adjustedNetIncome"
+                      },
+                      {
+                        "cents": 2686500
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rate": "0.08"
+            }
+          ]
+        }
+      ]
+    },
+    "duration": {
+      "en": "Paid each month with the Canada Child Benefit, until the child turns 18.",
+      "fr": "Versée chaque mois avec l’Allocation canadienne pour enfants, jusqu’aux 18 ans de l’enfant."
+    }
+  },
+  "incomeYearUsed": "benefit-year",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply for the Canada Child Benefit. Ontario’s benefit is checked at the same time.",
+        "fr": "Demandez l’Allocation canadienne pour enfants. La prestation de l’Ontario est évaluée en même temps."
+      },
+      {
+        "en": "File your tax return every year, even with no income. Your spouse or partner must file too.",
+        "fr": "Produisez votre déclaration de revenus chaque année, même sans revenu. Votre époux ou conjoint de fait doit aussi produire la sienne."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/ontario-child-benefit",
+    "automaticTrigger": {
+      "en": "Your Canada Child Benefit application",
+      "fr": "Votre demande d’Allocation canadienne pour enfants"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA",
+      "fr": "L’ARC"
+    },
+    "phone": "1-800-387-1193",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call CRA at 1-800-387-1193. If you still disagree, you can object in writing.",
+      "fr": "Appelez l’ARC au 1-800-387-1193. Si vous êtes toujours en désaccord, vous pouvez présenter une opposition écrite."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/ontario-child-benefit",
+      "checkedOn": "2026-12-30",
+      "supports": "Up to $1,760 a child each year; assessed with the Canada Child Benefit",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html",
+      "checkedOn": "2026-12-30",
+      "supports": "$146.66 a month and the $26,865 income limit, July 2026 to June 2027",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.ontario.ca/laws/statute/07t11",
+      "checkedOn": "2026-12-30",
+      "supports": "Section 104: reduced by 8% of income above the limit; half in shared custody",
+      "fields": [
+        "amount",
+        "eligibility"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

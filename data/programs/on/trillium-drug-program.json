@@ -1,0 +1,170 @@
+{
+  "id": "trillium-drug-program",
+  "name": {
+    "en": "Trillium Drug Program",
+    "fr": "Programme de médicaments Trillium"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Health",
+    "fr": "Ministère de la Santé de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hasOntarioHealthCard",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "input": "person.age",
+              "is": "gte",
+              "value": 65
+            },
+            {
+              "input": "person.receivesOntarioWorksOrOdsp",
+              "is": "eq",
+              "value": true
+            }
+          ]
+        }
+      },
+      {
+        "input": "household.drugCostsAbout4PercentOfIncome",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "not": {
+          "input": "household.insurancePaysAllDrugCosts",
+          "is": "eq",
+          "value": true
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.drugCostsAbout4PercentOfIncome",
+    "household.insurancePaysAllDrugCosts",
+    "person.age",
+    "person.hasOntarioHealthCard",
+    "person.province",
+    "person.receivesOntarioWorksOrOdsp"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "Your whole household, on one application",
+    "fr": "Tout votre ménage, dans une seule demande"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It pays for covered drugs after you spend about 4% of your household income after tax. Then you pay up to $2 for each prescription.",
+      "fr": "Il paie les médicaments couverts après que vous avez dépensé environ 4 % du revenu du ménage après impôt. Ensuite, vous payez jusqu’à 2 $ par ordonnance."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online from this page, or call 1-800-575-5386 for a paper form.",
+        "fr": "Faites la demande en ligne à partir de cette page, ou demandez un formulaire papier au 1-800-575-5386."
+      },
+      {
+        "en": "Send receipts by October 31 for the program year that ended July 31.",
+        "fr": "Envoyez les reçus au plus tard le 31 octobre pour l’année de programme terminée le 31 juillet."
+      },
+      {
+        "en": "If your income changes by 10% or more, ask for a new deductible.",
+        "fr": "Si votre revenu change de 10 % ou plus, demandez une nouvelle franchise."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/get-help-high-prescription-drug-costs",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Ontario health card",
+          "fr": "Carte Santé de l’Ontario"
+        },
+        "whereToGet": {
+          "en": "ServiceOntario",
+          "fr": "ServiceOntario"
+        }
+      },
+      {
+        "item": {
+          "en": "Official pharmacy receipts, not cash register receipts",
+          "fr": "Reçus officiels de pharmacie, et non des reçus de caisse"
+        },
+        "whereToGet": {
+          "en": "Your pharmacy",
+          "fr": "Votre pharmacie"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "The Trillium Drug Program",
+      "fr": "Le Programme de médicaments Trillium"
+    },
+    "phone": "1-800-575-5386",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call the program at 1-800-575-5386.",
+      "fr": "Appelez le programme au 1-800-575-5386."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Ask for a paper form by phone.",
+          "fr": "Demandez un formulaire papier par téléphone."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "September 30, to be paid back for the program year that ended July 31",
+    "fr": "30 septembre, pour être remboursé pour l’année de programme terminée le 31 juillet"
+  },
+  "lookback": {
+    "en": "The previous program year (August 1 to July 31), if you apply by September 30",
+    "fr": "L’année de programme précédente (du 1er août au 31 juillet), si la demande est faite au plus tard le 30 septembre"
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/get-help-high-prescription-drug-costs",
+      "checkedOn": "2026-12-30",
+      "supports": "Who should apply, the deductible, how to apply and dates",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline",
+        "lookback"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

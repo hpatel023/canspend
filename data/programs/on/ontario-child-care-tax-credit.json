@@ -1,0 +1,202 @@
+{
+  "id": "ontario-child-care-tax-credit",
+  "name": {
+    "en": "Ontario Child Care Tax Credit (CARE)",
+    "fr": "Crédit d’impôt de l’Ontario pour l’accès aux services de garde d’enfants et l’allègement des dépenses"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "family.unreimbursedChildCareExpenses",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      },
+      {
+        "input": "family.adjustedNetIncome",
+        "is": "lte",
+        "value": {
+          "cents": 15000000
+        }
+      },
+      {
+        "input": "person.isOrWasParentLivingWithChild",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "family.unreimbursedChildCareExpenses",
+    "person.isOrWasParentLivingWithChild",
+    "person.isResidentForTax",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The parent who claims child care costs, usually the one with the lower income",
+    "fr": "Le parent qui déduit les frais de garde, habituellement celui dont le revenu est le plus bas"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You get back part of the child care costs that you deduct: 75% with a family income up to $20,000, and less as income rises, to nothing above $150,000. The most is $6,000 for a child under 7, $3,750 for ages 7 to 16 and $8,250 for a child with a severe disability.",
+      "fr": "Vous récupérez une partie des frais de garde que vous déduisez : 75 % si le revenu familial est de 20 000 $ ou moins, et moins à mesure que le revenu augmente, jusqu’à rien au-dessus de 150 000 $. Le maximum est de 6 000 $ pour un enfant de moins de 7 ans, de 3 750 $ de 7 à 16 ans et de 8 250 $ pour un enfant gravement handicapé."
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "First claim child care costs on line 21400.",
+        "fr": "Demandez d’abord les frais de garde à la ligne 21400."
+      },
+      {
+        "en": "Then fill out Schedule ON479-A with your return.",
+        "fr": "Remplissez ensuite l’annexe ON479-A avec votre déclaration."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/ontario-child-care-tax-credit",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "5006-TCA",
+        "title": {
+          "en": "ON479-A, Ontario Childcare Access and Relief from Expenses (CARE) Tax Credit",
+          "fr": "ON479-A, Crédit d’impôt de l’Ontario pour l’accès aux services de garde d’enfants et l’allègement des dépenses (ASGE)"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-tca.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Child care receipts",
+          "fr": "Reçus de frais de garde"
+        },
+        "whereToGet": {
+          "en": "Your child care provider",
+          "fr": "Votre fournisseur de services de garde"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/ontario-child-care-tax-credit",
+      "checkedOn": "2026-12-30",
+      "supports": "Rates, limits and conditions",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Conditions and lines on the return",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

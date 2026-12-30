@@ -6,6 +6,7 @@ import {
   type Fetched,
   type FigureChange,
   type PageState,
+  type Robots,
   compareText,
   draftUpdate,
   figureChanges,
@@ -14,12 +15,14 @@ import {
   meaningfulText,
   pageKey,
   pagesToWatch,
+  parseRobots,
 } from './lib/watch.ts';
 
 /**
  * Reads every official page the data relies on and reports what changed.
  *   npm run watch                        read all pages, write watch/report.md and drafts
  *   npm run watch -- --reviewed <url>    accept the new text of a page after its records were rechecked
+ * It obeys each site's robots.txt, and reads one page at a time from each site.
  * It never edits the data folder. Pages are untrusted: their text is compared, never run or followed.
  */
 const root = join(import.meta.dirname, '..');
@@ -44,10 +47,30 @@ const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).
 const hosts = OfficialHosts.parse(json(join(root, 'data', 'official-hosts.json')));
 const MAX_BYTES = 8_000_000;
 
+const headers = { 'user-agent': 'Mozilla/5.0 (compatible; page-change-check)' };
+const robots = new Map<string, Promise<Robots | null>>();
+/** A site's rules for automated readers. Null when they cannot be read, so the site is left alone. */
+async function rulesOf(origin: string): Promise<Robots | null> {
+  try {
+    const response = await fetch(`${origin}/robots.txt`, { signal: AbortSignal.timeout(25_000), headers });
+    if (response.ok) return parseRobots(await response.text());
+    return response.status === 404 || response.status === 410 ? parseRobots('') : null;
+  } catch {
+    return null;
+  }
+}
+
 async function read(url: string): Promise<Fetched> {
   if (!isOfficial(url, hosts)) return { kind: 'not-checked', reason: 'not on an official site' };
+  const { origin, pathname, search } = new URL(url);
+  const rules = robots.get(origin) ?? rulesOf(origin);
+  robots.set(origin, rules);
+  const site = await rules;
+  if (!site) return { kind: 'not-checked', reason: "the site's rules for automated readers could not be read" };
+  if (!site.allows(pathname + search)) return { kind: 'not-checked', reason: 'the site asks automated readers not to open this page, so check it by hand' };
+  await new Promise((resolve) => setTimeout(resolve, Math.max(0.2, site.delaySeconds) * 1000));
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(25_000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; page-change-check)' } });
+    const response = await fetch(url, { signal: AbortSignal.timeout(25_000), headers });
     if (!isOfficial(response.url, hosts)) return { kind: 'not-checked', reason: 'redirects to a site that is not official' };
     if (response.status === 404 || response.status === 410) return { kind: 'gone', status: response.status };
     if (!response.ok) return { kind: 'not-checked', reason: `the site answered ${String(response.status)}` };
@@ -80,9 +103,8 @@ if (reviewed !== -1) {
   const gone: string[] = [];
   const failed: string[] = [];
   const figures = new Map<string, FigureChange[]>();
-  const queue = [...pages];
-  const worker = async (): Promise<void> => {
-    for (let page = queue.shift(); page; page = queue.shift()) {
+  const worker = async (queue: typeof pages): Promise<void> => {
+    for (const page of queue) {
       const { url } = page;
       const fetched = await read(url);
       const baseline = existsSync(file('pages', url)) ? readFileSync(file('pages', url), 'utf8') : null;
@@ -107,7 +129,8 @@ if (reviewed !== -1) {
       if (fetched.kind === 'not-checked') failed.push(`- ${url}: ${fetched.reason}. Last read: ${state.readOn ?? 'never'} (${records})`);
     }
   };
-  await Promise.all(Array.from({ length: 6 }, worker));
+  // One queue for each site, so a site never gets two requests at once.
+  await Promise.all([...Map.groupBy(pages, (p) => new URL(p.url).host).values()].map(worker));
   saveStates();
 
   for (const old of readdirSync(join(out, 'drafts'))) rmSync(join(out, 'drafts', old));

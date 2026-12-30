@@ -6,11 +6,11 @@ const DATA = join(process.cwd(), '..', '..', 'data');
 
 /** Reads a file from data/. `npm run check` validates every record, so the shape is not checked again here. */
 export const readData = async (path: string): Promise<unknown> => JSON.parse(await readFile(join(DATA, path), 'utf8')) as unknown;
-export const listData = async (path: string): Promise<string[]> => (await readdir(join(DATA, path))).sort();
+export const listData = async (path: string): Promise<string[]> => (await readdir(join(DATA, path), { recursive: true })).sort();
 
 /** The programs shown on the site. Drafts and unverified records never leave the repository. */
 export async function shownPrograms(): Promise<Program[]> {
-  const names = (await listData('programs/ca')).filter((n) => n.endsWith('.json'));
-  const all = (await Promise.all(names.map((n) => readData(`programs/ca/${n}`)))) as Program[];
+  const names = (await listData('programs')).filter((n) => n.endsWith('.json'));
+  const all = (await Promise.all(names.map((n) => readData(`programs/${n}`)))) as Program[];
   return all.filter((p) => p.reviewStatus === 'verified' || p.reviewStatus === 'published');
 }

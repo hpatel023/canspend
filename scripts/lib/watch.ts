@@ -147,3 +147,40 @@ export const STALE_AFTER_DAYS = 90;
 export function isStale(readOn: string | null, today: string): boolean {
   return readOn === null || (Date.parse(today) - Date.parse(readOn)) / 86_400_000 > STALE_AFTER_DAYS;
 }
+
+export interface Robots {
+  allows: (path: string) => boolean;
+  delaySeconds: number;
+}
+/** What a site's robots.txt asks of every automated reader ("User-agent: *"). The longest matching rule wins, and "allow" wins a tie. */
+export function parseRobots(text: string): Robots {
+  const rules: { allow: boolean; length: number; pattern: RegExp }[] = [];
+  let delaySeconds = 0;
+  let applies = false;
+  let inAgents = false;
+  for (const raw of text.split(/\r?\n/)) {
+    const [, key, value] = /^\s*([a-z-]+)\s*:\s*(.*?)\s*$/i.exec(raw.replace(/#.*/, '')) ?? [];
+    if (key === undefined || value === undefined) continue;
+    const name = key.toLowerCase();
+    if (name === 'user-agent') {
+      applies = (inAgents && applies) || value === '*';
+      inAgents = true;
+      continue;
+    }
+    inAgents = false;
+    if (!applies) continue;
+    if (name === 'crawl-delay') delaySeconds = Math.max(delaySeconds, Number(value) || 0);
+    if ((name === 'allow' || name === 'disallow') && value !== '') {
+      const end = value.endsWith('$');
+      const body = (end ? value.slice(0, -1) : value).split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*');
+      rules.push({ allow: name === 'allow', length: value.length, pattern: new RegExp(`^${body}${end ? '$' : ''}`) });
+    }
+  }
+  return {
+    delaySeconds,
+    allows: (path) => {
+      const hits = rules.filter((r) => r.pattern.test(path)).sort((a, b) => b.length - a.length || Number(b.allow) - Number(a.allow));
+      return hits[0]?.allow ?? true;
+    },
+  };
+}

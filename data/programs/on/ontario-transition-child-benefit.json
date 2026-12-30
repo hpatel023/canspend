@@ -1,0 +1,112 @@
+{
+  "id": "ontario-transition-child-benefit",
+  "name": {
+    "en": "Transition Child Benefit",
+    "fr": "Prestation transitoire pour enfants"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.receivesOntarioWorksOrOdsp",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "family.childrenUnder18",
+        "is": "gte",
+        "value": 1
+      },
+      {
+        "input": "household.missingFullOntarioChildBenefit",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.childrenUnder18",
+    "household.missingFullOntarioChildBenefit",
+    "person.province",
+    "person.receivesOntarioWorksOrOdsp"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "A parent on Ontario Works or ODSP",
+    "fr": "Un parent qui reçoit Ontario au travail ou le POSPH"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It depends on what you get from the Ontario Child Benefit and Canada Child Benefit.",
+      "fr": "Elle dépend de ce que vous recevez de la Prestation ontarienne pour enfants et de l’Allocation canadienne pour enfants."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "You do not apply. Tell your caseworker that you do not get the full Ontario Child Benefit, for example for a newborn.",
+        "fr": "Vous n’avez pas à faire de demande. Dites au responsable de votre dossier que vous ne recevez pas la pleine Prestation ontarienne pour enfants, par exemple pour un nouveau-né."
+      },
+      {
+        "en": "Show that you applied for the Ontario Child Benefit.",
+        "fr": "Montrez que vous avez demandé la Prestation ontarienne pour enfants."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/transition-child-benefit",
+    "automaticTrigger": {
+      "en": "Your caseworker adds it to your payment",
+      "fr": "Le responsable de votre dossier l’ajoute à votre paiement"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your caseworker",
+      "fr": "Le responsable de votre dossier"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask for an internal review within 30 days. After that, you may be able to appeal to the Social Benefits Tribunal.",
+      "fr": "Demandez une révision interne dans les 30 jours. Ensuite, vous pourriez faire appel au Tribunal de l’aide sociale."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/transition-child-benefit",
+      "checkedOn": "2026-12-30",
+      "supports": "Who may get it and how",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

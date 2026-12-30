@@ -1,0 +1,128 @@
+{
+  "id": "assistance-for-children-with-severe-disabilities",
+  "name": {
+    "en": "Assistance for Children with Severe Disabilities",
+    "fr": "Programme d’aide à l’égard d’enfants qui ont un handicap grave"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "child.age",
+        "is": "lt",
+        "value": 18
+      },
+      {
+        "input": "child.hasSevereDisabilityWithExtraCosts",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "family.grossIncome",
+        "is": "lte",
+        "value": {
+          "cents": 7764000
+        }
+      },
+      {
+        "discretionary": {
+          "en": "A special agreements officer looks at your income, family size and extra costs.",
+          "fr": "Un agent des ententes spéciales examine votre revenu, la taille de votre famille et vos frais supplémentaires."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.age",
+    "child.hasSevereDisabilityWithExtraCosts",
+    "family.grossIncome",
+    "person.province"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "The parent or guardian of a child who lives at home",
+    "fr": "Le parent ou tuteur d’un enfant qui vit à la maison"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 2500,
+    "maxCents": 67800,
+    "duration": {
+      "en": "Tell the regional office when things change. The maximum changes each July.",
+      "fr": "Signalez tout changement au bureau régional. Le maximum change chaque mois de juillet."
+    }
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online from this page, one application for each child. You have 90 days to finish it.",
+        "fr": "Faites la demande en ligne à partir de cette page, une par enfant. Vous avez 90 jours pour la terminer."
+      },
+      {
+        "en": "List the costs that come from the disability, such as travel, special clothes and respite.",
+        "fr": "Indiquez les frais liés au handicap, comme les déplacements, les vêtements spéciaux et le répit."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/assistance-children-severe-disabilities-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Online, or the ministry’s regional office",
+      "fr": "En ligne, ou le bureau régional du ministère"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the regional office about an internal review and an appeal to the Social Benefits Tribunal.",
+      "fr": "Demandez au bureau régional comment obtenir une révision interne et faire appel au Tribunal de l’aide sociale."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Send the paper application to the regional office.",
+          "fr": "Envoyez la demande papier au bureau régional."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/assistance-children-severe-disabilities-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, $25 to $678 a month and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

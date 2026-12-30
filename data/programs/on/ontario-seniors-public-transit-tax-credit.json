@@ -1,0 +1,200 @@
+{
+  "id": "ontario-seniors-public-transit-tax-credit",
+  "name": {
+    "en": "Ontario Seniors’ Public Transit Tax Credit",
+    "fr": "Crédit d’impôt de l’Ontario aux personnes âgées pour le transport en commun"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.ageAtEndOfIncomeYear",
+        "is": "gte",
+        "value": 66
+      },
+      {
+        "input": "person.publicTransitFaresPaidInYear",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.ageAtEndOfIncomeYear",
+    "person.isResidentForTax",
+    "person.province",
+    "person.publicTransitFaresPaidInYear"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A person who was 65 or older at the end of the year before",
+    "fr": "Une personne qui avait 65 ans ou plus à la fin de l’année précédente"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "min": [
+        {
+          "cents": 45000
+        },
+        {
+          "times": {
+            "input": "person.publicTransitFaresPaidInYear"
+          },
+          "rate": "0.15"
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Enter your fares on Form ON479. GO Transit and city buses, trains and subways count. VIA Rail and ride-hailing do not.",
+        "fr": "Inscrivez vos frais de transport au formulaire ON479. GO Transit et les autobus, trains et métros municipaux comptent. VIA Rail et le covoiturage commercial ne comptent pas."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/ontario-seniors-public-transit-tax-credit",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "5006-TC",
+        "title": {
+          "en": "ON479, Ontario Credits",
+          "fr": "ON479, Crédits de l’Ontario"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-tc.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Receipts, passes or a PRESTO usage report with your name",
+          "fr": "Reçus, laissez-passer ou relevé PRESTO à votre nom"
+        },
+        "whereToGet": {
+          "en": "Your transit service",
+          "fr": "Votre service de transport"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/ontario-seniors-public-transit-tax-credit",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, $3,000 of fares and $450 maximum, and what counts",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Conditions and lines on the return",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

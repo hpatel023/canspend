@@ -1,0 +1,218 @@
+{
+  "id": "ontario-disability-support-program",
+  "name": {
+    "en": "Ontario Disability Support Program (ODSP)",
+    "fr": "Programme ontarien de soutien aux personnes handicapées (POSPH)"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.cannotPayForFoodOrHousing",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.impairmentRestrictsDailyLifeOver1Year",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": false
+              },
+              {
+                "input": "household.countedAssets",
+                "is": "lte",
+                "value": {
+                  "cents": 4000000
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "household.countedAssets",
+                "is": "lte",
+                "value": {
+                  "cents": 5000000
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "Ontario looks at your income and housing costs, and decides whether your disability meets its definition.",
+          "fr": "L’Ontario examine votre revenu et vos frais de logement, et décide si votre handicap répond à sa définition."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.countedAssets",
+    "household.hasPartner",
+    "person.age",
+    "person.cannotPayForFoodOrHousing",
+    "person.impairmentRestrictsDailyLifeOver1Year",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person with a disability, on one application for the family",
+    "fr": "La personne handicapée, dans une seule demande pour la famille"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to $1,436 a month for one person, and more for a couple or a family. Health benefits are included.",
+      "fr": "Jusqu’à 1 436 $ par mois pour une personne, et plus pour un couple ou une famille. Des prestations de santé sont incluses."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online from this page, or call 1-888-999-1142. You can apply for Ontario Works at the same time while you wait.",
+        "fr": "Faites la demande en ligne à partir de cette page, ou appelez au 1-888-999-1142. Vous pouvez demander Ontario au travail en même temps, en attendant."
+      },
+      {
+        "en": "Have a health professional fill out the Disability Determination Package. Return it within 90 days.",
+        "fr": "Faites remplir la Trousse de détermination de l’invalidité par un professionnel de la santé. Retournez-la dans les 90 jours."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/ontario-disability-support-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Identification for each person in the family",
+          "fr": "Pièces d’identité de chaque membre de la famille"
+        },
+        "whereToGet": {
+          "en": "Your own records",
+          "fr": "Vos dossiers"
+        }
+      },
+      {
+        "item": {
+          "en": "Bank statements for at least one month",
+          "fr": "Relevés bancaires d’au moins un mois"
+        },
+        "whereToGet": {
+          "en": "Your bank",
+          "fr": "Votre banque"
+        }
+      },
+      {
+        "item": {
+          "en": "Proof of income and housing costs",
+          "fr": "Preuves de revenu et de frais de logement"
+        },
+        "whereToGet": {
+          "en": "Your employer and landlord",
+          "fr": "Votre employeur et votre propriétaire"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "ODSP, online, by phone or at a local office",
+      "fr": "Le POSPH, en ligne, par téléphone ou à un bureau local"
+    },
+    "phone": "1-888-999-1142",
+    "processingTime": {
+      "en": "Up to 90 business days for the disability decision",
+      "fr": "Jusqu’à 90 jours ouvrables pour la décision sur le handicap"
+    },
+    "ifRefused": {
+      "en": "Ask for an internal review within 30 days. After that, you may be able to appeal to the Social Benefits Tribunal.",
+      "fr": "Demandez une révision interne dans les 30 jours. Ensuite, vous pourriez faire appel au Tribunal de l’aide sociale."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call 1-888-999-1142, or visit a local office.",
+          "fr": "Appelez au 1-888-999-1142 ou rendez-vous à un bureau local."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/ontario-disability-support-program",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply and how long each step takes",
+      "fields": [
+        "status",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support",
+      "checkedOn": "2026-12-30",
+      "supports": "Age, asset limits, definition of disability and the 90-day limit",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.ontario.ca/page/income-support-odsp",
+      "checkedOn": "2026-12-30",
+      "supports": "Up to $1,436 a month from July 1, 2026",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.ontario.ca/page/internal-reviews-and-appeals-social-assistance",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and appeals",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,176 @@
+{
+  "id": "ontario-seniors-co-payment-program",
+  "name": {
+    "en": "Seniors Co-Payment Program",
+    "fr": "Programme de quote-part pour les personnes âgées"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Health",
+    "fr": "Ministère de la Santé de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hasOntarioHealthCard",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 65
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": false
+              },
+              {
+                "input": "family.adjustedNetIncome",
+                "is": "lte",
+                "value": {
+                  "cents": 2548000
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "family.adjustedNetIncome",
+                "is": "lte",
+                "value": {
+                  "cents": 4229000
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "household.hasPartner",
+    "person.age",
+    "person.hasOntarioHealthCard",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A senior with a low income. Your spouse signs too, if you live together.",
+    "fr": "Une personne âgée à faible revenu. Votre conjoint signe aussi, si vous vivez ensemble."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You do not pay the $100 yearly drug deductible, and you pay up to $2 for each prescription instead of $6.11.",
+      "fr": "Vous ne payez pas la franchise annuelle de 100 $ et vous payez jusqu’à 2 $ par ordonnance au lieu de 6,11 $."
+    }
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online from this page, or call 1-888-405-0405 for a paper form. You can apply up to three months before you turn 65.",
+        "fr": "Faites la demande en ligne à partir de cette page, ou demandez un formulaire papier au 1-888-405-0405. Vous pouvez la faire jusqu’à trois mois avant vos 65 ans."
+      },
+      {
+        "en": "Send your pharmacy receipts to be paid back for the year.",
+        "fr": "Envoyez vos reçus de pharmacie pour être remboursé pour l’année."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/seniors-ontario-drug-benefit-deductible-and-prescription-co-payment",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Ontario health card",
+          "fr": "Carte Santé de l’Ontario"
+        },
+        "whereToGet": {
+          "en": "ServiceOntario",
+          "fr": "ServiceOntario"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "The Seniors Co-Payment Program",
+      "fr": "Le Programme de quote-part pour les personnes âgées"
+    },
+    "phone": "1-888-405-0405",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call the program at 1-888-405-0405.",
+      "fr": "Appelez le programme au 1-888-405-0405."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Ask for a paper form by phone.",
+          "fr": "Demandez un formulaire papier par téléphone."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "September 30, to be paid back for the program year that ended July 31",
+    "fr": "30 septembre, pour être remboursé pour l’année de programme terminée le 31 juillet"
+  },
+  "lookback": {
+    "en": "The previous program year (August 1 to July 31), if you apply by September 30",
+    "fr": "L’année de programme précédente (du 1er août au 31 juillet), si la demande est faite au plus tard le 30 septembre"
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/seniors-ontario-drug-benefit-deductible-and-prescription-co-payment",
+      "checkedOn": "2026-12-30",
+      "supports": "Income limits for August 2026 to July 2027, what you pay, how to apply and the September 30 date",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.ontario.ca/page/get-coverage-prescription-drugs",
+      "checkedOn": "2026-12-30",
+      "supports": "What seniors pay without this program",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

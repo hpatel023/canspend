@@ -103,6 +103,15 @@ Not asked for yet, so not included: political contributions, other Ontario refun
 - The top-up tax credit for 2026 and 2027 uses the formula and the 7.14% rate in Bill C-15, section 125. That section depends on Bill C-4, which received royal assent on 2026-03-12.
 - For the eligibility engine: in shared custody, each parent gets half of what full custody would pay on their own family income. The recorded child benefit formula is for full custody.
 
+### Phase 3, Ontario: where to resume
+
+- Batch 1 (18): sales tax, energy and property tax, and Northern energy credits; child benefit; senior homeowners' grant; GAINS; four drug programs; Ontario Works; ODSP; two child benefits for families on assistance or with a child who has a severe disability; four Ontario tax credits. Records are in `data/programs/on/`. Tests compare the amounts with figures and examples that CRA and Ontario publish.
+- Discovery: `docs/research/ontario-by-form.json` is done. The searches by person and by agency come next.
+- Every Ontario record has the rule "lives in Ontario", and a test proves that nobody in another province sees one.
+- Site rules: ontario.ca asks for one second between requests, and canada.ca closes CRA's form files to automated readers. `npm run watch` now obeys each site's `robots.txt`. Earlier work had read some of those CRA files; `docs/manual-checks.md` lists them for the owner to confirm.
+- Known limits: the GAINS tables did not load as text, so only the $92 maximum is recorded. Ontario Works and ODSP show the single-person maximum, because family amounts are in policy directives not read yet.
+- Dates to recheck: the credits change each July; the Seniors Co-Payment limits change each August 1; new-home HST rebates change after 2027-03-31.
+
 ### Phase 4: eligibility engine (built 2026-12-30, federal programs)
 
 - `packages/eligibility` answers likely, needs information or not eligible, with reasons, amounts, the questions that would settle it, and changes over the next 12 months. Tests cover every condition of all 119 federal programs, plus 48 sample households whose expected results were written before the code ran.

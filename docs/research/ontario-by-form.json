@@ -1,0 +1,772 @@
+{
+  "checkedOn": "2026-12-30",
+  "coverageNote": "The form files themselves are blocked to automated access and were not read. Coverage of ON428, ON479 and ON-BEN was checked against every matching five-digit line in the CRA electronic filers manual RC4018, chapter 1 (2025 returns), and the CRA Ontario guide. Form rows without a five-digit line appear only where the guide or another official page names them, so a person should compare this file with the forms.",
+  "programs": [
+    {
+      "name": "Ontario basic personal amount",
+      "form": "ON428",
+      "line": "58040",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit on a basic amount available to tax filers.",
+      "url": "https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "changes2026or2027": "Indexed: $12,989 for 2026 (https://budget.ontario.ca/2026/fallstatement/provisions.html); $13,261 for 2027 (https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html). No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html"
+      ]
+    },
+    {
+      "name": "Ontario age amount",
+      "form": "ON428",
+      "line": "58080",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Income-tested credit for people 65 and over; unused part can go to a spouse or partner.",
+      "url": "https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "changes2026or2027": "Indexed: maximum $6,342 for 2026, reduced by 15% of net income above $47,210. No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read. 2026 amount: https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario spouse or common-law partner amount",
+      "form": "ON428",
+      "line": "58120",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit for supporting a spouse or partner with low net income.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "changes2026or2027": "Indexed: maximum $11,029 for 2026. No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read. 2026 amount: https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario amount for an eligible dependant",
+      "form": "ON428",
+      "line": "58160",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit for an eligible dependant when the federal line 30400 rules are met.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "changes2026or2027": "Indexed: maximum $11,029 for 2026. No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read. 2026 amount: https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario caregiver amount",
+      "form": "ON428",
+      "line": "58185",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit for an adult relative who depends on you because of a mental or physical impairment.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "changes2026or2027": "Indexed: maximum $6,122 per dependant for 2026. No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read. 2026 amount: https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario credit for CPP or QPP contributions",
+      "form": "ON428",
+      "line": "58240, 58280",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit for base CPP/QPP contributions from employment (58240) and self-employment or other earnings (58280).",
+      "url": "https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "changes2026or2027": "No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read. Related federal change: the base CPP rate falls from 9.90% to 9.50% on January 1, 2027, so the contributions the credit is based on change (https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html).",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html",
+        "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30800-cpp-qpp-contributions-through-employment.html"
+      ]
+    },
+    {
+      "name": "Ontario credit for Employment Insurance premiums",
+      "form": "ON428",
+      "line": "58300, 58305",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit for EI premiums from employment (58300) and from self-employment or other eligible earnings (58305).",
+      "url": "https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "changes2026or2027": "No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html",
+        "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31217-employment-insurance-premiums-on-self-employment-other-eligible-earnings.html"
+      ]
+    },
+    {
+      "name": "Ontario adoption expenses credit",
+      "form": "ON428",
+      "line": "58330",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit for eligible adoption expenses, for Ontario residents only.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "changes2026or2027": "Indexed: maximum $15,846 per child for 2026. No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read. 2026 amount: https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario pension income amount",
+      "form": "ON428",
+      "line": "58360",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit on eligible pension income, for Ontario residents only.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "changes2026or2027": "Indexed: maximum $1,796 for 2026. No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read. 2026 amount: https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario disability amount for self (with supplement under 18)",
+      "form": "ON428; Worksheet ON428",
+      "line": "58440",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit for people who meet the federal disability amount rules, with a supplement for those under 18.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "changes2026or2027": "Indexed: $10,494 for 2026, plus a supplement up to $6,121 for those under 18. No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read. 2026 amount: https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario disability amount transferred from a dependant",
+      "form": "ON428",
+      "line": "58480",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Lets a supporting person claim a dependant's unused disability amount.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "changes2026or2027": "Indexed: based on the disability amount, $10,494 for 2026. No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read. 2026 amount: https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario student loan interest credit",
+      "form": "ON428",
+      "line": "58520",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit for interest paid on eligible government student loans.",
+      "url": "https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "changes2026or2027": "No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html",
+        "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31900-interest-paid-on-your-student-loans.html"
+      ]
+    },
+    {
+      "name": "Ontario unused tuition and education amounts",
+      "form": "ON428; Schedule ON(S11)",
+      "line": "58560",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Carryforward claims only: new tuition and education credits were discontinued in September 2017; those resident in Ontario on December 31, 2017 may use unused amounts.",
+      "url": "https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "changes2026or2027": "No new amounts can be earned. No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario amounts transferred from a spouse or common-law partner",
+      "form": "ON428; Schedule ON(S2)",
+      "line": "58640 (Schedule ON(S2): 59020, 59050, 59070, 59120)",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Transfer of a spouse's or partner's unused age, pension income and disability amounts.",
+      "url": "https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "changes2026or2027": "No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario medical expense credit",
+      "form": "ON428",
+      "line": "58689, 58729, 58769",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit for unreimbursed medical expenses for you, your spouse or partner and minor children (58689) and other dependants (58729); 58769 is the allowable total.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "changes2026or2027": "Indexed: threshold is the lesser of 3% of net income and $2,940 for 2026; maximum $15,846 for each other dependant. No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read. 2026 amount: https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario donations and gifts credit",
+      "form": "ON428",
+      "line": "58969",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit for charitable donations and gifts, with a higher rate above $200.",
+      "url": "https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "changes2026or2027": "No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html",
+        "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-34900-donations-gifts.html"
+      ]
+    },
+    {
+      "name": "Ontario dividend tax credit",
+      "form": "ON428; Worksheet ON428",
+      "line": "61520",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit on dividends from taxable Canadian corporations, with separate eligible and other-than-eligible rates.",
+      "url": "https://www.ontario.ca/page/ontario-dividend-tax-credit",
+      "changes2026or2027": "CHANGE: the rate for other-than-eligible dividends falls from 2.9863% to 1.9863% on January 1, 2027. Eligible dividend rate stays 10.0% through 2026 and in the page's 2027 row. Sources: https://budget.ontario.ca/2026/annex.html and https://www.ontario.ca/page/ontario-dividend-tax-credit",
+      "otherSources": [
+        "https://budget.ontario.ca/2026/annex.html",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario minimum tax carryover",
+      "form": "ON428",
+      "line": "61540",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Provincial credit for minimum tax paid in earlier years.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html",
+      "changes2026or2027": "The 2025 guide says the carryover rate was reduced for 2025. The 2026 fall statement proposes a technical Taxation Act, 2007 amendment to clarify the tax credit for minimum tax (https://budget.ontario.ca/2026/fallstatement/annex.html); its details and effect were not stated.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+        "https://budget.ontario.ca/2026/fallstatement/annex.html"
+      ]
+    },
+    {
+      "name": "Ontario tax reduction",
+      "form": "ON428",
+      "line": "60969, 60970 (guide lines 75 and 76; the basic reduction has no line number in the sources read)",
+      "type": "reduction",
+      "status": "active",
+      "oneLine": "Lowers or removes Ontario tax for lower-income filers, with extra amounts for children and dependants with an impairment.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "changes2026or2027": "Indexed: $300 basic and $554 per child or dependant for 2026 (https://budget.ontario.ca/2026/fallstatement/provisions.html); $306 and $566 for 2027 (https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html). No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.ontario.ca/page/ontario-tax-reduction",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Provincial foreign tax credit",
+      "form": "ON428; Form T2036",
+      "line": "guide line 82 (no five-digit line found)",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Credit for foreign tax on non-business income not covered by the federal foreign tax credit.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "changes2026or2027": "No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read."
+    },
+    {
+      "name": "Low-income individuals and families tax (LIFT) credit",
+      "form": "ON428; Schedule ON428-A",
+      "line": "62140",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "Reduces Ontario tax, except the health premium, for lower-income people with employment income. Ontario also calls it the Low-Income Workers Tax Credit.",
+      "url": "https://www.ontario.ca/page/low-income-workers-tax-credit",
+      "changes2026or2027": "No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read. The 2026 maximum is still $875 (https://budget.ontario.ca/2026/fallstatement/provisions.html).",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Community food program donation tax credit for farmers",
+      "form": "ON428",
+      "line": "62150",
+      "type": "credit",
+      "status": "active",
+      "oneLine": "25% credit for farmers who donate Ontario agricultural products to eligible community food programs.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "changes2026or2027": "No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.ontario.ca/page/community-food-program-donation-tax-credit-farmers",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario fertility treatment tax credit",
+      "form": "ON479",
+      "line": "61268",
+      "type": "refundable-credit",
+      "status": "active",
+      "oneLine": "25% of eligible fertility and surrogacy expenses in Canada, up to $5,000 a year, for expenses paid on or after January 1, 2025.",
+      "url": "https://www.ontario.ca/page/ontario-fertility-treatment-tax-credit",
+      "changes2026or2027": "Started for the 2025 tax year and continues for 2026. No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario childcare access and relief from expenses (CARE) tax credit",
+      "form": "ON479; Schedule ON479-A",
+      "line": "63050 (Schedule ON479-A: 63045, 63047)",
+      "type": "refundable-credit",
+      "status": "active",
+      "oneLine": "Refunds part of child care expenses for families with income up to $150,000. Ontario also calls it the Ontario Child Care Tax Credit.",
+      "url": "https://www.ontario.ca/page/ontario-child-care-tax-credit",
+      "changes2026or2027": "No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario seniors care at home tax credit",
+      "form": "ON479",
+      "line": "63095",
+      "type": "refundable-credit",
+      "status": "active",
+      "oneLine": "Up to $1,500 toward medical expenses for people 70 or older, or with a spouse or partner 70 or older, with family net income under $65,000.",
+      "url": "https://www.ontario.ca/page/ontario-seniors-care-home-tax-credit",
+      "changes2026or2027": "No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario seniors' public transit tax credit",
+      "form": "ON479",
+      "line": "63100",
+      "type": "refundable-credit",
+      "status": "active",
+      "oneLine": "15% of up to $3,000 of eligible transit costs for people who were 65 or older at the end of the previous year.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "changes2026or2027": "No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.ontario.ca/page/ontario-seniors-public-transit-tax-credit",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario political contribution tax credit",
+      "form": "ON479; Worksheet ON479",
+      "line": "63110",
+      "type": "refundable-credit",
+      "status": "active",
+      "oneLine": "Credit for contributions to registered Ontario parties, constituency associations and candidates.",
+      "url": "https://www.ontario.ca/page/political-contribution-tax-credit-individuals",
+      "changes2026or2027": "2026 maximum credit is $1,698.08. No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario focused flow-through share tax credit",
+      "form": "ON479; Form T1221",
+      "line": "63220",
+      "type": "refundable-credit",
+      "status": "active",
+      "oneLine": "5% of eligible Ontario mining exploration expenses renounced to an individual shareholder.",
+      "url": "https://www.ontario.ca/page/ontario-focused-flow-through-share-tax-credit",
+      "changes2026or2027": "No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario co-operative education tax credit (unincorporated businesses)",
+      "form": "ON479; Worksheet ON479",
+      "line": "63300 (supporting: 63260, 63265, 63270)",
+      "type": "refundable-credit",
+      "status": "active",
+      "oneLine": "Up to $3,000 per qualifying work placement for self-employed employers who hire Ontario co-op students.",
+      "url": "https://www.ontario.ca/page/co-operative-education-tax-credit",
+      "changes2026or2027": "No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario trillium benefit",
+      "form": "ON-BEN",
+      "line": "61060 (delayed payment choice; paid from the credits below)",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Combined payment of the energy and property tax credit, Northern Ontario energy credit and sales tax credit.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html",
+      "changes2026or2027": "CHANGE: from the 2026-27 benefit year (July 2026), entitlements of $500 or less are paid in one lump sum; the limit was $360. The CRA program page (July 30, 2026) shows $500; the CRA 2025 guide (January 20, 2026) still shows $360. Budget source: https://budget.ontario.ca/2026/annex.html",
+      "otherSources": [
+        "https://budget.ontario.ca/2026/annex.html",
+        "https://www.ontario.ca/page/ontario-trillium-benefit"
+      ]
+    },
+    {
+      "name": "Ontario energy and property tax credit",
+      "form": "ON-BEN",
+      "line": "61020 (amounts: 61100, 61120, 61140, 61210, 61230)",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps with sales tax on energy and with property tax; paid in the Ontario trillium benefit.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html",
+      "changes2026or2027": "2026 benefit year maximums: $1,307 (18 to 64) and $1,488 (65 or older), from https://www.ontario.ca/page/ontario-trillium-benefit. Lump-sum limit changed with the trillium benefit.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Northern Ontario energy credit",
+      "form": "ON-BEN",
+      "line": "61040",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps Northern Ontario residents with higher energy costs; paid in the Ontario trillium benefit.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html",
+      "changes2026or2027": "2026 benefit year maximums: $189 single and $290 family, from https://www.ontario.ca/page/ontario-trillium-benefit. Lump-sum limit changed with the trillium benefit.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario sales tax credit",
+      "form": "None: automatic from the return",
+      "line": "none",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Helps lower-income residents with sales tax; paid in the Ontario trillium benefit without an application.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html",
+      "changes2026or2027": "Maximum is $378 per adult and child for July 2026 to June 2027. Lump-sum limit changed with the trillium benefit.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"
+      ]
+    },
+    {
+      "name": "Ontario senior homeowners' property tax grant",
+      "form": "ON-BEN",
+      "line": "61070 (amount: 61120)",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Up to $500 a year for lower-income homeowners 64 or older.",
+      "url": "https://www.ontario.ca/page/senior-homeowners-property-tax-grant",
+      "changes2026or2027": "No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+      ]
+    },
+    {
+      "name": "Ontario child benefit",
+      "form": "None separate: Form RC66 (Canada child benefit application)",
+      "line": "none",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Monthly payment for lower-income families, delivered with the Canada child benefit.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html",
+      "changes2026or2027": "Indexed: up to $146.66 a month per child for July 2026 to June 2027. No announced change, end or start found in the 2026 Budget (Mar 26, 2026) or the 2026 Economic Outlook and Fiscal Review (Oct 29, 2026) chapters read.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+        "https://www.ontario.ca/page/ontario-child-benefit"
+      ]
+    },
+    {
+      "name": "Ontario HST new housing rebate and new residential rental property rebate",
+      "form": "Ontario HST application through the CRA (form number not verified)",
+      "line": "not on the income tax return",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Existing rebate of part of the provincial HST on new homes, up to $24,000.",
+      "url": "https://budget.ontario.ca/2026/fallstatement/annex.html",
+      "changes2026or2027": "ENDING: generally unavailable for agreements, or construction started, after March 31, 2027.",
+      "otherSources": [
+        "https://budget.ontario.ca/2026/annex.html"
+      ]
+    },
+    {
+      "name": "Ontario enhanced new housing rebate and enhanced new residential rental property rebate",
+      "form": "Ontario HST application through the CRA (form number not verified)",
+      "line": "not on the income tax return",
+      "type": "benefit",
+      "status": "active",
+      "oneLine": "Temporary provincial HST relief that brings the total up to $80,000 on new homes.",
+      "url": "https://budget.ontario.ca/2026/fallstatement/annex.html",
+      "changes2026or2027": "TEMPORARY: generally for homes bought from a builder from April 1, 2026 to March 31, 2027.",
+      "otherSources": [
+        "https://budget.ontario.ca/2026/annex.html"
+      ]
+    },
+    {
+      "name": "Ontario New Home Affordability Payment",
+      "form": "No separate Ontario application",
+      "line": "none",
+      "type": "benefit",
+      "status": "upcoming",
+      "oneLine": "Top-up of up to $50,000 for people who receive an enhanced Ontario HST new home rebate.",
+      "url": "https://budget.ontario.ca/2026/fallstatement/annex.html",
+      "changes2026or2027": "UPCOMING: first payments expected in early 2027."
+    },
+    {
+      "name": "Ontario first-time home buyers' HST rebate",
+      "form": "Ontario HST application through the CRA (form number not verified)",
+      "line": "not on the income tax return",
+      "type": "benefit",
+      "status": "unclear",
+      "oneLine": "Relief of the provincial HST on new homes valued up to $1 million for eligible first-time buyers.",
+      "url": "https://budget.ontario.ca/2026/fallstatement/transparency.html",
+      "changes2026or2027": "Generally for agreements with a builder on or after March 20, 2025 and before 2031. The 2026 Budget said federal regulations were required to bring it into force; whether that is complete was not confirmed.",
+      "otherSources": [
+        "https://budget.ontario.ca/2026/annex.html"
+      ]
+    },
+    {
+      "name": "Ontario staycation tax credit",
+      "form": "ON479 (2022)",
+      "line": "63051, 63052",
+      "type": "refundable-credit",
+      "status": "ended",
+      "oneLine": "Temporary 2022 credit for leisure accommodation in Ontario.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2023/ontario/5006-pc.html",
+      "changes2026or2027": "Not available for 2023 or later tax years.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2022/ontario/5006-pc/information-residents-ontario.html"
+      ]
+    },
+    {
+      "name": "Ontario seniors' home safety tax credit",
+      "form": "ON479 and Schedule ON(S12) (2021 and 2022)",
+      "line": "63105",
+      "type": "refundable-credit",
+      "status": "ended",
+      "oneLine": "Temporary 25% credit for home safety expenses for seniors.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2023/ontario/5006-pc.html",
+      "changes2026or2027": "Not available for 2023 or later tax years.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2022/ontario/5006-pc/information-residents-ontario.html"
+      ]
+    },
+    {
+      "name": "Ontario jobs training tax credit",
+      "form": "ON479 (2021 and 2022)",
+      "line": "line number not recorded",
+      "type": "refundable-credit",
+      "status": "ended",
+      "oneLine": "Temporary credit for job training costs.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2023/ontario/5006-pc.html",
+      "changes2026or2027": "Not available for 2023 or later tax years.",
+      "otherSources": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2022/ontario/5006-pc/information-residents-ontario.html"
+      ]
+    }
+  ],
+  "linesNotForCatalogue": [
+    {
+      "form": "ON428",
+      "line": "Part A (no five-digit line found)",
+      "name": "Ontario tax on taxable income",
+      "reason": "Tax calculation, not a credit. 2027 thresholds are in the T4032-ON page.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html"
+    },
+    {
+      "form": "ON428",
+      "line": "58800",
+      "name": "Total of the personal credit amounts and allowable medical expenses",
+      "reason": "Calculation line, not a program.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "ON428",
+      "line": "58840",
+      "name": "Non-refundable tax credits before donations and gifts",
+      "reason": "Calculation line, not a program.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "ON428",
+      "line": "61500",
+      "name": "Ontario non-refundable tax credits (total)",
+      "reason": "Calculation line, not a program.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "ON428",
+      "line": "61510 (guide line 54)",
+      "name": "Ontario tax on split income",
+      "reason": "A tax, not a credit. Calculated on Form T1206. The guide sends the amount to line 42800.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "ON428",
+      "line": "no five-digit line found",
+      "name": "Ontario surtax",
+      "reason": "An extra tax, not a credit. 2027: 20% of basic provincial tax over $5,940, plus 36% over $7,603. No announced rate change found. Needed by the tax engine.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html"
+    },
+    {
+      "form": "ON428",
+      "line": "guide line 72",
+      "name": "Ontario additional tax for minimum tax purposes",
+      "reason": "A tax, not a credit. It also blocks the Ontario tax reduction and the LIFT credit.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"
+    },
+    {
+      "form": "ON428",
+      "line": "guide line 89",
+      "name": "Ontario health premium",
+      "reason": "A charge on taxable income over $20,000, not a credit. Needed by the tax engine.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html"
+    },
+    {
+      "form": "ON479",
+      "line": "63260",
+      "name": "Number of work placements (self-employed)",
+      "reason": "Supporting entry for the co-operative education tax credit.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "ON479",
+      "line": "63265",
+      "name": "Credits claimed as a member of a partnership",
+      "reason": "Supporting entry for the co-operative education tax credit.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "ON479",
+      "line": "63270",
+      "name": "Business number",
+      "reason": "Supporting entry for the co-operative education tax credit.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "ON-BEN",
+      "line": "61060",
+      "name": "Choice for delayed single OTB payment",
+      "reason": "Payment timing choice, recorded under the Ontario trillium benefit.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "ON-BEN",
+      "line": "61080",
+      "name": "Involuntary separation",
+      "reason": "Status box that lets spouses apply individually.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "ON-BEN",
+      "line": "61100",
+      "name": "Total rent paid",
+      "reason": "Input for the ON-BEN credits and grant, not a program.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "ON-BEN",
+      "line": "61120",
+      "name": "Total property tax paid",
+      "reason": "Input for the ON-BEN credits and grant, not a program.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "ON-BEN",
+      "line": "61140",
+      "name": "Lived in a designated student residence",
+      "reason": "Input for the ON-BEN credits and grant, not a program.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "ON-BEN",
+      "line": "61210",
+      "name": "Home energy costs on a reserve",
+      "reason": "Input for the ON-BEN credits and grant, not a program.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "ON-BEN",
+      "line": "61230",
+      "name": "Accommodation costs in a public or non-profit long-term care home",
+      "reason": "Input for the ON-BEN credits and grant, not a program.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "Schedule ON479-A",
+      "line": "63045, 63047",
+      "name": "Other supporting person's child care deduction and adjusted income",
+      "reason": "Inputs for the CARE credit.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "Schedule ON(S2)",
+      "line": "59020, 59050, 59070, 59120",
+      "name": "Spouse's or partner's transferred amounts and adjusted taxable income",
+      "reason": "Inputs for line 58640.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "T1 return",
+      "line": "42800, 47900",
+      "name": "Provincial tax; provincial credits",
+      "reason": "Carry the ON428 and ON479 results to the return.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    },
+    {
+      "form": "T1 return",
+      "line": "46500",
+      "name": "Donation to the Ontario opportunities fund",
+      "reason": "A voluntary donation of a refund, not a benefit. The receipt supports the donations credit.",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html"
+    }
+  ],
+  "blocked": [
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.pdf",
+      "error": "Not fetched. canada.ca/robots.txt disallows /content/dam/cra-arc/formspubs/ for all automated clients. Form: ON428. The .txt version is in the same folder."
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tc/5006-tc-25e.pdf",
+      "error": "Not fetched. canada.ca/robots.txt disallows /content/dam/cra-arc/formspubs/ for all automated clients. Form: ON479. The .txt version is in the same folder."
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tg/5006-tg-25e.pdf",
+      "error": "Not fetched. canada.ca/robots.txt disallows /content/dam/cra-arc/formspubs/ for all automated clients. Form: ON-BEN. The .txt version is in the same folder."
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-a/5006-a-25e.pdf",
+      "error": "Not fetched. canada.ca/robots.txt disallows /content/dam/cra-arc/formspubs/ for all automated clients. Form: ON428-A. The .txt version is in the same folder."
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-25e.pdf",
+      "error": "Not fetched. canada.ca/robots.txt disallows /content/dam/cra-arc/formspubs/ for all automated clients. Form: ON479-A. The .txt version is in the same folder."
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-s2/5006-s2-25e.pdf",
+      "error": "Not fetched. canada.ca/robots.txt disallows /content/dam/cra-arc/formspubs/ for all automated clients. Form: ON(S2). The .txt version is in the same folder."
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-s11/5006-s11-25e.pdf",
+      "error": "Not fetched. canada.ca/robots.txt disallows /content/dam/cra-arc/formspubs/ for all automated clients. Form: ON(S11). The .txt version is in the same folder."
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-d/5006-d-25e.pdf",
+      "error": "Not fetched. canada.ca/robots.txt disallows /content/dam/cra-arc/formspubs/ for all automated clients. Form: Worksheet ON428. The .txt version is in the same folder."
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-d1/5006-d1-25e.pdf",
+      "error": "Not fetched. canada.ca/robots.txt disallows /content/dam/cra-arc/formspubs/ for all automated clients. Form: Worksheet ON479. The .txt version is in the same folder."
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1221/t1221-25e.pdf",
+      "error": "Not fetched. canada.ca/robots.txt disallows /content/dam/cra-arc/formspubs/ for all automated clients. Form: T1221. The .txt version is in the same folder."
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1206/t1206-25e.pdf",
+      "error": "Not fetched. canada.ca/robots.txt disallows /content/dam/cra-arc/formspubs/ for all automated clients. Form: T1206. The .txt version is in the same folder."
+    }
+  ]
+}

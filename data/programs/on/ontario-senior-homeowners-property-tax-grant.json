@@ -1,0 +1,276 @@
+{
+  "id": "ontario-senior-homeowners-property-tax-grant",
+  "name": {
+    "en": "Ontario Senior Homeowners’ Property Tax Grant",
+    "fr": "Subvention aux personnes âgées propriétaires pour l’impôt foncier de l’Ontario"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Finance, paid by the Canada Revenue Agency",
+    "fr": "Ministère des Finances de l’Ontario, versé par l’Agence du revenu du Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.ageAtEndOfIncomeYear",
+            "is": "gte",
+            "value": 64
+          },
+          {
+            "input": "partner.ageAtEndOfIncomeYear",
+            "is": "gte",
+            "value": 64
+          }
+        ]
+      },
+      {
+        "input": "household.propertyTaxPaidLastYear",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      },
+      {
+        "not": {
+          "input": "person.inPrison90DaysOrMore",
+          "is": "eq",
+          "value": true
+        }
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "family.adjustedNetIncome",
+                "is": "lt",
+                "value": {
+                  "cents": 6000000
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": false
+              },
+              {
+                "input": "family.adjustedNetIncome",
+                "is": "lt",
+                "value": {
+                  "cents": 5000000
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "household.hasPartner",
+    "household.propertyTaxPaidLastYear",
+    "partner.ageAtEndOfIncomeYear",
+    "person.ageAtEndOfIncomeYear",
+    "person.inPrison90DaysOrMore",
+    "person.isResidentForTax",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The spouse or partner who is 64 or older. Only one of you can apply.",
+    "fr": "L’époux ou conjoint de fait de 64 ans ou plus. Un seul de vous peut faire la demande."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "max": [
+        {
+          "cents": 0
+        },
+        {
+          "subtract": [
+            {
+              "min": [
+                {
+                  "cents": 50000
+                },
+                {
+                  "input": "household.propertyTaxPaidLastYear"
+                }
+              ]
+            },
+            {
+              "times": {
+                "if": {
+                  "input": "household.hasPartner",
+                  "is": "eq",
+                  "value": true
+                },
+                "then": {
+                  "max": [
+                    {
+                      "cents": 0
+                    },
+                    {
+                      "subtract": [
+                        {
+                          "input": "family.adjustedNetIncome"
+                        },
+                        {
+                          "cents": 4500000
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "else": {
+                  "max": [
+                    {
+                      "cents": 0
+                    },
+                    {
+                      "subtract": [
+                        {
+                          "input": "family.adjustedNetIncome"
+                        },
+                        {
+                          "cents": 3500000
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "rate": "0.0333"
+            }
+          ]
+        }
+      ]
+    },
+    "duration": {
+      "en": "Paid once a year, about four to eight weeks after your notice of assessment.",
+      "fr": "Versée une fois par année, environ quatre à huit semaines après votre avis de cotisation."
+    }
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out Form ON-BEN with your tax return and tick box 61070.",
+        "fr": "Remplissez le formulaire ON-BEN avec votre déclaration et cochez la case 61070."
+      },
+      {
+        "en": "Enter the property tax you paid in box 61120. Apply again each year.",
+        "fr": "Inscrivez l’impôt foncier payé à la case 61120. Faites la demande chaque année."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-senior-homeowners-property-tax-grant-oshptg-questions-answers.html",
+    "automaticTrigger": {
+      "en": "Form ON-BEN with your tax return",
+      "fr": "Le formulaire ON-BEN avec votre déclaration"
+    },
+    "forms": [
+      {
+        "number": "5006-TG",
+        "title": {
+          "en": "ON-BEN, Application for the 2026 Ontario Trillium Benefit and Ontario Senior Homeowners’ Property Tax Grant",
+          "fr": "ON-BEN, Demande pour la Prestation Trillium de l’Ontario et pour la Subvention aux personnes âgées propriétaires pour l’impôt foncier de l’Ontario de 2026"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-tg.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Property tax bill, only if CRA asks",
+          "fr": "Relevé d’impôt foncier, seulement si l’ARC le demande"
+        },
+        "whereToGet": {
+          "en": "Your municipality",
+          "fr": "Votre municipalité"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-877-627-6645",
+    "processingTime": {
+      "en": "About four to eight weeks after your notice of assessment",
+      "fr": "Environ quatre à huit semaines après votre avis de cotisation"
+    },
+    "ifRefused": {
+      "en": "Call CRA at 1-877-627-6645. If you still disagree, you can object in writing.",
+      "fr": "Appelez l’ARC au 1-877-627-6645. Si vous êtes toujours en désaccord, vous pouvez présenter une opposition écrite."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-senior-homeowners-property-tax-grant-oshptg-questions-answers.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, $500 maximum, 3.33% reduction and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,139 @@
+{
+  "id": "ontario-drug-benefit",
+  "name": {
+    "en": "Ontario Drug Benefit",
+    "fr": "Programme de médicaments de l’Ontario"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Health",
+    "fr": "Ministère de la Santé de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hasOntarioHealthCard",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.age",
+            "is": "gte",
+            "value": 65
+          },
+          {
+            "input": "person.livesInLongTermCare",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesOntarioWorksOrOdsp",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesProfessionalHomeCare",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.hasOntarioHealthCard",
+    "person.livesInLongTermCare",
+    "person.province",
+    "person.receivesOntarioWorksOrOdsp",
+    "person.receivesProfessionalHomeCare"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A person aged 65 or older, or younger in some situations",
+    "fr": "Une personne de 65 ans ou plus, ou plus jeune dans certains cas"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It pays most of the cost of more than 5,900 drugs. Most seniors pay the first $100 each year, then up to $6.11 for each prescription.",
+      "fr": "Il paie la plus grande partie du coût de plus de 5 900 médicaments. La plupart des personnes âgées paient les 100 premiers dollars chaque année, puis jusqu’à 6,11 $ par ordonnance."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "You join automatically on the first day of the month after you turn 65. A letter comes about three months before.",
+        "fr": "Vous êtes inscrit automatiquement le premier jour du mois suivant vos 65 ans. Une lettre arrive environ trois mois avant."
+      },
+      {
+        "en": "Show your Ontario health card at any Ontario pharmacy.",
+        "fr": "Présentez votre carte Santé dans une pharmacie de l’Ontario."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/get-coverage-prescription-drugs",
+    "automaticTrigger": {
+      "en": "Turning 65 with an Ontario health card",
+      "fr": "Avoir 65 ans et une carte Santé de l’Ontario"
+    },
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Ontario health card",
+          "fr": "Carte Santé de l’Ontario"
+        },
+        "whereToGet": {
+          "en": "ServiceOntario",
+          "fr": "ServiceOntario"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Your pharmacy",
+      "fr": "Votre pharmacie"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your pharmacist or the program to explain.",
+      "fr": "Demandez des explications à votre pharmacien ou au programme."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/get-coverage-prescription-drugs",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is covered, what is covered and what you pay",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

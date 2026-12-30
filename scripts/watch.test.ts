@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Program } from '@charles/data-schema';
 import { describe, expect, it } from 'vitest';
-import { compareText, draftUpdate, figureChanges, isStale, judge, meaningfulText, pagesToWatch } from './lib/watch.ts';
+import { compareText, draftUpdate, figureChanges, isStale, judge, meaningfulText, pagesToWatch, parseRobots } from './lib/watch.ts';
 
 const record = (id: string): Program =>
   Program.parse(JSON.parse(readFileSync(join(import.meta.dirname, '..', 'data', 'programs', 'ca', `${id}.json`), 'utf8')));
@@ -67,4 +67,19 @@ it('watches every source and application page once', () => {
   const pages = pagesToWatch([program, program], []);
   expect(new Set(pages.map((p) => p.url)).size).toBe(pages.length);
   for (const s of program.sources) expect(pages.find((p) => p.url === s.url)?.usedBy).toEqual([program.id]);
+});
+
+describe('rules for automated readers', () => {
+  const site = parseRobots('User-agent: SomeBot\nDisallow: /\n\nUser-agent: *\nCrawl-delay: 1\nDisallow: /forms/\nAllow: /forms/open\nDisallow: /files/20*-*/gazette*.pdf$ # old\n');
+  it('stays out of folders the site closes, and ignores rules meant for another reader', () => {
+    expect(site.allows('/forms/t1.pdf')).toBe(false);
+    expect(site.allows('/forms/open/t1.html')).toBe(true);
+    expect(site.allows('/page/benefits')).toBe(true);
+  });
+  it('understands wildcards, line ends and the delay between requests', () => {
+    expect(site.allows('/files/2026-01/gazette-2.pdf')).toBe(false);
+    expect(site.allows('/files/2026-01/gazette-2.pdf.html')).toBe(true);
+    expect(site.delaySeconds).toBe(1);
+    expect(parseRobots('').allows('/anything')).toBe(true);
+  });
 });

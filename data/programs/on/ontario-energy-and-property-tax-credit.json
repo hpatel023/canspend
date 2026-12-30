@@ -1,0 +1,536 @@
+{
+  "id": "ontario-energy-and-property-tax-credit",
+  "name": {
+    "en": "Ontario Energy and Property Tax Credit",
+    "fr": "Crédit d’impôt de l’Ontario pour les coûts d’énergie et les impôts fonciers"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Finance, paid by the Canada Revenue Agency",
+    "fr": "Ministère des Finances de l’Ontario, versé par l’Agence du revenu du Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.age",
+            "is": "gte",
+            "value": 18
+          },
+          {
+            "input": "person.hasOrHadPartner",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.isOrWasParentLivingWithChild",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "not": {
+          "input": "person.inPrison90DaysOrMore",
+          "is": "eq",
+          "value": true
+        }
+      },
+      {
+        "any": [
+          {
+            "any": [
+              {
+                "input": "household.rentPaidLastYear",
+                "is": "gt",
+                "value": {
+                  "cents": 0
+                }
+              },
+              {
+                "input": "household.propertyTaxPaidLastYear",
+                "is": "gt",
+                "value": {
+                  "cents": 0
+                }
+              },
+              {
+                "input": "household.publicCareHomeCostLastYear",
+                "is": "gt",
+                "value": {
+                  "cents": 0
+                }
+              },
+              {
+                "input": "household.reserveEnergyCostLastYear",
+                "is": "gt",
+                "value": {
+                  "cents": 0
+                }
+              }
+            ]
+          },
+          {
+            "input": "household.livedInStudentResidenceLastYear",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "family.childrenUnder18",
+    "household.hasPartner",
+    "household.livedInStudentResidenceLastYear",
+    "household.propertyTaxPaidLastYear",
+    "household.publicCareHomeCostLastYear",
+    "household.rentPaidLastYear",
+    "household.reserveEnergyCostLastYear",
+    "partner.ageAtEndOfIncomeYear",
+    "person.age",
+    "person.ageAtEndOfIncomeYear",
+    "person.hasOrHadPartner",
+    "person.inPrison90DaysOrMore",
+    "person.isOrWasParentLivingWithChild",
+    "person.isResidentForTax",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "One person for the couple or family",
+    "fr": "Une seule personne pour le couple ou la famille"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "max": [
+        {
+          "cents": 0
+        },
+        {
+          "subtract": [
+            {
+              "add": [
+                {
+                  "min": [
+                    {
+                      "cents": 29000
+                    },
+                    {
+                      "add": [
+                        {
+                          "times": {
+                            "input": "household.publicCareHomeCostLastYear"
+                          },
+                          "rate": "0.2"
+                        },
+                        {
+                          "input": "household.reserveEnergyCostLastYear"
+                        },
+                        {
+                          "add": [
+                            {
+                              "times": {
+                                "input": "household.rentPaidLastYear"
+                              },
+                              "rate": "0.2"
+                            },
+                            {
+                              "input": "household.propertyTaxPaidLastYear"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "min": [
+                    {
+                      "add": [
+                        {
+                          "times": {
+                            "input": "household.rentPaidLastYear"
+                          },
+                          "rate": "0.2"
+                        },
+                        {
+                          "input": "household.propertyTaxPaidLastYear"
+                        },
+                        {
+                          "if": {
+                            "input": "household.livedInStudentResidenceLastYear",
+                            "is": "eq",
+                            "value": true
+                          },
+                          "then": {
+                            "cents": 2500
+                          },
+                          "else": {
+                            "cents": 0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "if": {
+                        "any": [
+                          {
+                            "input": "person.ageAtEndOfIncomeYear",
+                            "is": "gte",
+                            "value": 64
+                          },
+                          {
+                            "input": "partner.ageAtEndOfIncomeYear",
+                            "is": "gte",
+                            "value": 64
+                          }
+                        ]
+                      },
+                      "then": {
+                        "add": [
+                          {
+                            "cents": 61700
+                          },
+                          {
+                            "min": [
+                              {
+                                "cents": 58100
+                              },
+                              {
+                                "times": {
+                                  "add": [
+                                    {
+                                      "times": {
+                                        "input": "household.rentPaidLastYear"
+                                      },
+                                      "rate": "0.2"
+                                    },
+                                    {
+                                      "input": "household.propertyTaxPaidLastYear"
+                                    },
+                                    {
+                                      "if": {
+                                        "input": "household.livedInStudentResidenceLastYear",
+                                        "is": "eq",
+                                        "value": true
+                                      },
+                                      "then": {
+                                        "cents": 2500
+                                      },
+                                      "else": {
+                                        "cents": 0
+                                      }
+                                    }
+                                  ]
+                                },
+                                "rate": "0.1"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "else": {
+                        "add": [
+                          {
+                            "cents": 7300
+                          },
+                          {
+                            "min": [
+                              {
+                                "cents": 94400
+                              },
+                              {
+                                "times": {
+                                  "add": [
+                                    {
+                                      "times": {
+                                        "input": "household.rentPaidLastYear"
+                                      },
+                                      "rate": "0.2"
+                                    },
+                                    {
+                                      "input": "household.propertyTaxPaidLastYear"
+                                    },
+                                    {
+                                      "if": {
+                                        "input": "household.livedInStudentResidenceLastYear",
+                                        "is": "eq",
+                                        "value": true
+                                      },
+                                      "then": {
+                                        "cents": 2500
+                                      },
+                                      "else": {
+                                        "cents": 0
+                                      }
+                                    }
+                                  ]
+                                },
+                                "rate": "0.1"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "times": {
+                "if": {
+                  "any": [
+                    {
+                      "input": "household.hasPartner",
+                      "is": "eq",
+                      "value": true
+                    },
+                    {
+                      "input": "family.childrenUnder18",
+                      "is": "gte",
+                      "value": 1
+                    }
+                  ]
+                },
+                "then": {
+                  "if": {
+                    "any": [
+                      {
+                        "input": "person.ageAtEndOfIncomeYear",
+                        "is": "gte",
+                        "value": 64
+                      },
+                      {
+                        "input": "partner.ageAtEndOfIncomeYear",
+                        "is": "gte",
+                        "value": 64
+                      }
+                    ]
+                  },
+                  "then": {
+                    "max": [
+                      {
+                        "cents": 0
+                      },
+                      {
+                        "subtract": [
+                          {
+                            "input": "family.adjustedNetIncome"
+                          },
+                          {
+                            "cents": 4357100
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "else": {
+                    "max": [
+                      {
+                        "cents": 0
+                      },
+                      {
+                        "subtract": [
+                          {
+                            "input": "family.adjustedNetIncome"
+                          },
+                          {
+                            "cents": 3630900
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "else": {
+                  "if": {
+                    "any": [
+                      {
+                        "input": "person.ageAtEndOfIncomeYear",
+                        "is": "gte",
+                        "value": 64
+                      },
+                      {
+                        "input": "partner.ageAtEndOfIncomeYear",
+                        "is": "gte",
+                        "value": 64
+                      }
+                    ]
+                  },
+                  "then": {
+                    "max": [
+                      {
+                        "cents": 0
+                      },
+                      {
+                        "subtract": [
+                          {
+                            "input": "family.adjustedNetIncome"
+                          },
+                          {
+                            "cents": 3630900
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "else": {
+                    "max": [
+                      {
+                        "cents": 0
+                      },
+                      {
+                        "subtract": [
+                          {
+                            "input": "family.adjustedNetIncome"
+                          },
+                          {
+                            "cents": 2904700
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "rate": "0.02"
+            }
+          ]
+        }
+      ]
+    },
+    "duration": {
+      "en": "Paid on the 10th of each month as part of the Ontario Trillium Benefit. A total of $500 or less is paid once, usually in July.",
+      "fr": "Versé le 10 de chaque mois dans la Prestation Trillium de l’Ontario. Un total de 500 $ ou moins est versé une seule fois, habituellement en juillet."
+    }
+  },
+  "incomeYearUsed": "benefit-year",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out Form ON-BEN with your tax return and tick box 61020.",
+        "fr": "Remplissez le formulaire ON-BEN avec votre déclaration et cochez la case 61020."
+      },
+      {
+        "en": "Enter the rent or property tax that you paid for the year. If only one of you is 64 or older, that person must apply.",
+        "fr": "Inscrivez le loyer ou l’impôt foncier payé pour l’année. Si un seul de vous a 64 ans ou plus, cette personne doit faire la demande."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-questions-answers.html",
+    "automaticTrigger": {
+      "en": "Form ON-BEN with your tax return",
+      "fr": "Le formulaire ON-BEN avec votre déclaration"
+    },
+    "forms": [
+      {
+        "number": "5006-TG",
+        "title": {
+          "en": "ON-BEN, Application for the 2026 Ontario Trillium Benefit and Ontario Senior Homeowners’ Property Tax Grant",
+          "fr": "ON-BEN, Demande pour la Prestation Trillium de l’Ontario et pour la Subvention aux personnes âgées propriétaires pour l’impôt foncier de l’Ontario de 2026"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-tg.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Rent receipts or lease, only if CRA asks",
+          "fr": "Reçus de loyer ou bail, seulement si l’ARC les demande"
+        },
+        "whereToGet": {
+          "en": "Your landlord",
+          "fr": "Votre propriétaire"
+        }
+      },
+      {
+        "item": {
+          "en": "Property tax bill, only if CRA asks",
+          "fr": "Relevé d’impôt foncier, seulement si l’ARC le demande"
+        },
+        "whereToGet": {
+          "en": "Your municipality",
+          "fr": "Votre municipalité"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-877-627-6645",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call CRA at 1-877-627-6645. If you still disagree, you can object in writing.",
+      "fr": "Appelez l’ARC au 1-877-627-6645. Si vous êtes toujours en désaccord, vous pouvez présenter une opposition écrite."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-questions-answers.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, how to apply and the largest amounts ($1,307, or $1,488 for seniors)",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-oeptc-calculation-sheets/2026-ontario-energy-property-tax-credit-calculation-sheets.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Steps and income limits for each family type, July 2026 to June 2027",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

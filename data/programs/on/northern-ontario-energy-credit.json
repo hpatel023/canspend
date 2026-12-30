@@ -1,0 +1,314 @@
+{
+  "id": "northern-ontario-energy-credit",
+  "name": {
+    "en": "Northern Ontario Energy Credit",
+    "fr": "Crédit pour les coûts d’énergie dans le Nord de l’Ontario"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Finance, paid by the Canada Revenue Agency",
+    "fr": "Ministère des Finances de l’Ontario, versé par l’Agence du revenu du Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.livesInNorthernOntario",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.age",
+            "is": "gte",
+            "value": 18
+          },
+          {
+            "input": "person.hasOrHadPartner",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.isOrWasParentLivingWithChild",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "not": {
+          "input": "person.inPrison90DaysOrMore",
+          "is": "eq",
+          "value": true
+        }
+      },
+      {
+        "any": [
+          {
+            "input": "household.rentPaidLastYear",
+            "is": "gt",
+            "value": {
+              "cents": 0
+            }
+          },
+          {
+            "input": "household.propertyTaxPaidLastYear",
+            "is": "gt",
+            "value": {
+              "cents": 0
+            }
+          },
+          {
+            "input": "household.publicCareHomeCostLastYear",
+            "is": "gt",
+            "value": {
+              "cents": 0
+            }
+          },
+          {
+            "input": "household.reserveEnergyCostLastYear",
+            "is": "gt",
+            "value": {
+              "cents": 0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "family.childrenUnder18",
+    "household.hasPartner",
+    "household.propertyTaxPaidLastYear",
+    "household.publicCareHomeCostLastYear",
+    "household.rentPaidLastYear",
+    "household.reserveEnergyCostLastYear",
+    "person.age",
+    "person.hasOrHadPartner",
+    "person.inPrison90DaysOrMore",
+    "person.isOrWasParentLivingWithChild",
+    "person.isResidentForTax",
+    "person.livesInNorthernOntario",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "One person for the couple or family",
+    "fr": "Une seule personne pour le couple ou la famille"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "if": {
+        "any": [
+          {
+            "input": "household.hasPartner",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "family.childrenUnder18",
+            "is": "gte",
+            "value": 1
+          }
+        ]
+      },
+      "then": {
+        "max": [
+          {
+            "cents": 0
+          },
+          {
+            "subtract": [
+              {
+                "cents": 29000
+              },
+              {
+                "times": {
+                  "max": [
+                    {
+                      "cents": 0
+                    },
+                    {
+                      "subtract": [
+                        {
+                          "input": "family.adjustedNetIncome"
+                        },
+                        {
+                          "cents": 6535600
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "rate": "0.01"
+              }
+            ]
+          }
+        ]
+      },
+      "else": {
+        "max": [
+          {
+            "cents": 0
+          },
+          {
+            "subtract": [
+              {
+                "cents": 18900
+              },
+              {
+                "times": {
+                  "max": [
+                    {
+                      "cents": 0
+                    },
+                    {
+                      "subtract": [
+                        {
+                          "input": "family.adjustedNetIncome"
+                        },
+                        {
+                          "cents": 5083300
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "rate": "0.01"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "duration": {
+      "en": "Paid on the 10th of each month as part of the Ontario Trillium Benefit. A total of $500 or less is paid once, usually in July.",
+      "fr": "Versé le 10 de chaque mois dans la Prestation Trillium de l’Ontario. Un total de 500 $ ou moins est versé une seule fois, habituellement en juillet."
+    }
+  },
+  "incomeYearUsed": "benefit-year",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out Form ON-BEN with your tax return and tick box 61040.",
+        "fr": "Remplissez le formulaire ON-BEN avec votre déclaration et cochez la case 61040."
+      },
+      {
+        "en": "Enter the rent or property tax that you paid for the year. If only one of you is 64 or older, that person must apply.",
+        "fr": "Inscrivez le loyer ou l’impôt foncier payé pour l’année. Si un seul de vous a 64 ans ou plus, cette personne doit faire la demande."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/northern-ontario-energy-credit-questions-answers.html",
+    "automaticTrigger": {
+      "en": "Form ON-BEN with your tax return",
+      "fr": "Le formulaire ON-BEN avec votre déclaration"
+    },
+    "forms": [
+      {
+        "number": "5006-TG",
+        "title": {
+          "en": "ON-BEN, Application for the 2026 Ontario Trillium Benefit and Ontario Senior Homeowners’ Property Tax Grant",
+          "fr": "ON-BEN, Demande pour la Prestation Trillium de l’Ontario et pour la Subvention aux personnes âgées propriétaires pour l’impôt foncier de l’Ontario de 2026"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-tg.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Rent receipts or lease, only if CRA asks",
+          "fr": "Reçus de loyer ou bail, seulement si l’ARC les demande"
+        },
+        "whereToGet": {
+          "en": "Your landlord",
+          "fr": "Votre propriétaire"
+        }
+      },
+      {
+        "item": {
+          "en": "Property tax bill, only if CRA asks",
+          "fr": "Relevé d’impôt foncier, seulement si l’ARC le demande"
+        },
+        "whereToGet": {
+          "en": "Your municipality",
+          "fr": "Votre municipalité"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-877-627-6645",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call CRA at 1-877-627-6645. If you still disagree, you can object in writing.",
+      "fr": "Appelez l’ARC au 1-877-627-6645. Si vous êtes toujours en désaccord, vous pouvez présenter une opposition écrite."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/northern-ontario-energy-credit-questions-answers.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, the districts of Northern Ontario and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/2026-northern-ontario-energy-credit-noec-calculation-sheets.html",
+      "checkedOn": "2026-12-30",
+      "supports": "$189 or $290, reduced by 1% of income above the limit",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

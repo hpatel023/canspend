@@ -1,0 +1,177 @@
+{
+  "id": "ontario-guaranteed-annual-income-system",
+  "name": {
+    "en": "Guaranteed Annual Income System (GAINS)",
+    "fr": "Régime de revenu annuel garanti (RRAG)"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Finance",
+    "fr": "Ministère des Finances de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 65
+      },
+      {
+        "input": "person.receivesOldAgeSecurity",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.receivesGuaranteedIncomeSupplement",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.livedInCanada10YearsAndOntarioLastYear",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": false
+              },
+              {
+                "input": "household.privateIncomeLastYear",
+                "is": "lte",
+                "value": {
+                  "cents": 441600
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "household.privateIncomeLastYear",
+                "is": "lte",
+                "value": {
+                  "cents": 883200
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "partner.age",
+                "is": "lt",
+                "value": 65
+              },
+              {
+                "discretionary": {
+                  "en": "Other income limits apply when your partner is under 65. Ontario checks them for you.",
+                  "fr": "D’autres limites de revenu s’appliquent si votre conjoint a moins de 65 ans. L’Ontario les vérifie pour vous."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.hasPartner",
+    "household.privateIncomeLastYear",
+    "partner.age",
+    "person.age",
+    "person.livedInCanada10YearsAndOntarioLastYear",
+    "person.province",
+    "person.receivesGuaranteedIncomeSupplement",
+    "person.receivesOldAgeSecurity"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each senior",
+    "fr": "Chaque personne âgée"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to $92 a month, tax-free, for July 2026 to June 2027. The less private income you have, the more you get.",
+      "fr": "Jusqu’à 92 $ par mois, non imposables, de juillet 2026 à juin 2027. Moins vous avez de revenu privé, plus vous recevez."
+    }
+  },
+  "incomeYearUsed": "benefit-year",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "You do not apply if you already receive OAS and GIS.",
+        "fr": "Vous n’avez pas à faire de demande si vous recevez déjà la SV et le SRG."
+      },
+      {
+        "en": "File your tax return by April 30 each year, even with no income, or send Service Canada a GIS application.",
+        "fr": "Produisez votre déclaration au plus tard le 30 avril chaque année, même sans revenu, ou envoyez une demande de SRG à Service Canada."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/guaranteed-annual-income-system-payments-seniors",
+    "automaticTrigger": {
+      "en": "Your Old Age Security, GIS and tax return",
+      "fr": "Votre SV, votre SRG et votre déclaration"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Automatic, through Service Canada and your tax return",
+      "fr": "Automatique, par Service Canada et votre déclaration"
+    },
+    "phone": "1-866-668-8297",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call the Ministry at 1-866-668-8297. You can send a Notice of Objection within 90 days of the decision.",
+      "fr": "Appelez le ministère au 1-866-668-8297. Vous pouvez envoyer un avis d’opposition dans les 90 jours suivant la décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/guaranteed-annual-income-system-payments-seniors",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, private income limits, $92 maximum and objections",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

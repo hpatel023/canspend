@@ -1,10 +1,8 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import { Program, type Rule, inputsUsed } from '@charles/data-schema';
+import { type Program, type Rule, inputsUsed } from '@charles/data-schema';
 import { describe, expect, it } from 'vitest';
 import { type Answer, type Answers, type Condition, assess, calculate, evaluate, lookAhead, nextQuestions, rank, unclaimedTotal } from '../src/index.ts';
+import { PROGRAMS } from './data.ts';
 
-const DIR = new URL('../../../data/programs/ca/', import.meta.url);
-const PROGRAMS = readdirSync(DIR).filter((f) => f.endsWith('.json')).map((f) => Program.parse(JSON.parse(readFileSync(new URL(f, DIR), 'utf8'))));
 const TODAY = '2026-12-30';
 
 const over18: Rule = { input: 'person.age', is: 'gte', value: 18 };

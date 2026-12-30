@@ -1,0 +1,228 @@
+{
+  "id": "ontario-works",
+  "name": {
+    "en": "Ontario Works",
+    "fr": "Ontario au travail"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 16
+      },
+      {
+        "input": "person.cannotPayForFoodOrHousing",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": false
+              },
+              {
+                "input": "household.countedAssets",
+                "is": "lte",
+                "value": {
+                  "cents": 1000000
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "household.countedAssets",
+                "is": "lte",
+                "value": {
+                  "cents": 1500000
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "family.childrenUnder18",
+                "is": "gte",
+                "value": 1
+              },
+              {
+                "input": "household.countedAssets",
+                "is": "lte",
+                "value": {
+                  "cents": 2000000
+                }
+              },
+              {
+                "discretionary": {
+                  "en": "The limit on what you own is $500 higher for each dependant.",
+                  "fr": "La limite des biens augmente de 500 $ par personne à charge."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "A caseworker looks at your income, housing costs and family. Most people must also take part in work activities.",
+          "fr": "Un responsable du dossier examine votre revenu, vos frais de logement et votre famille. La plupart des gens doivent aussi participer à des activités d’emploi."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.childrenUnder18",
+    "household.countedAssets",
+    "household.hasPartner",
+    "person.age",
+    "person.cannotPayForFoodOrHousing",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "One application for the whole family",
+    "fr": "Une seule demande pour toute la famille"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to $733 a month for one person, and more for a couple or a family. Health benefits are included.",
+      "fr": "Jusqu’à 733 $ par mois pour une personne, et plus pour un couple ou une famille. Des prestations de santé sont incluses."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online from this page. It takes 20 to 30 minutes. You can also call 1-888-999-1142.",
+        "fr": "Faites la demande en ligne à partir de cette page. Il faut de 20 à 30 minutes. Vous pouvez aussi appeler au 1-888-999-1142."
+      },
+      {
+        "en": "Send the documents that the caseworker asks for.",
+        "fr": "Envoyez les documents que le responsable du dossier demande."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/ontario-works",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Identification for each person in the family",
+          "fr": "Pièces d’identité de chaque membre de la famille"
+        },
+        "whereToGet": {
+          "en": "Your own records",
+          "fr": "Vos dossiers"
+        }
+      },
+      {
+        "item": {
+          "en": "Bank statements for at least one month",
+          "fr": "Relevés bancaires d’au moins un mois"
+        },
+        "whereToGet": {
+          "en": "Your bank",
+          "fr": "Votre banque"
+        }
+      },
+      {
+        "item": {
+          "en": "Proof of income and housing costs",
+          "fr": "Preuves de revenu et de frais de logement"
+        },
+        "whereToGet": {
+          "en": "Your employer and landlord",
+          "fr": "Votre employeur et votre propriétaire"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Ontario Works, online, by phone or at a local office",
+      "fr": "Ontario au travail, en ligne, par téléphone ou à un bureau local"
+    },
+    "phone": "1-888-999-1142",
+    "processingTime": {
+      "en": "A decision within four business days of having all the information",
+      "fr": "Une décision dans les quatre jours ouvrables suivant la réception de tous les renseignements"
+    },
+    "ifRefused": {
+      "en": "Ask for an internal review within 30 days. After that, you may be able to appeal to the Social Benefits Tribunal.",
+      "fr": "Demandez une révision interne dans les 30 jours. Ensuite, vous pourriez faire appel au Tribunal de l’aide sociale."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call 1-888-999-1142, or visit a local office.",
+          "fr": "Appelez au 1-888-999-1142 ou rendez-vous à un bureau local."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/ontario-works",
+      "checkedOn": "2026-12-30",
+      "supports": "Amount for a single person, how to apply and decisions",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.ontario.ca/page/eligibility-ontario-works-financial-assistance",
+      "checkedOn": "2026-12-30",
+      "supports": "Age, residence and asset limits",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.ontario.ca/page/internal-reviews-and-appeals-social-assistance",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and appeals",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

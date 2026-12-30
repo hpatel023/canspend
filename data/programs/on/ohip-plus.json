@@ -1,0 +1,129 @@
+{
+  "id": "ohip-plus",
+  "name": {
+    "en": "OHIP+ drug coverage for children and youth",
+    "fr": "Assurance-santé Plus : médicaments pour les enfants et les jeunes"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Health",
+    "fr": "Ministère de la Santé de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hasOntarioHealthCard",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.age",
+            "is": "lte",
+            "value": 24
+          },
+          {
+            "input": "family.childrenUnder19",
+            "is": "gte",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "input": "household.youthHavePrivateDrugPlan",
+        "is": "eq",
+        "value": false
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.childrenUnder19",
+    "household.youthHavePrivateDrugPlan",
+    "person.age",
+    "person.hasOntarioHealthCard",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "A person aged 24 or younger who has OHIP and no private drug plan",
+    "fr": "Une personne de 24 ans ou moins qui a l’Assurance-santé et aucun régime privé de médicaments"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "More than 5,900 drugs are free at the pharmacy.",
+      "fr": "Plus de 5 900 médicaments sont gratuits à la pharmacie."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "You do not sign up. Show the health card and prescription at any Ontario pharmacy.",
+        "fr": "Aucune inscription n’est nécessaire. Présentez la carte Santé et l’ordonnance dans une pharmacie de l’Ontario."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/learn-about-ohip-plus",
+    "automaticTrigger": {
+      "en": "OHIP coverage",
+      "fr": "Couverture de l’Assurance-santé"
+    },
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Ontario health card",
+          "fr": "Carte Santé de l’Ontario"
+        },
+        "whereToGet": {
+          "en": "ServiceOntario",
+          "fr": "ServiceOntario"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Your pharmacy",
+      "fr": "Votre pharmacie"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your pharmacist or the program to explain.",
+      "fr": "Demandez des explications à votre pharmacien ou au programme."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/learn-about-ohip-plus",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is covered, what is covered and how to use it",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

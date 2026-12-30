@@ -1,0 +1,271 @@
+{
+  "id": "ontario-seniors-care-at-home-tax-credit",
+  "name": {
+    "en": "Ontario Seniors Care at Home Tax Credit",
+    "fr": "Crédit d’impôt de l’Ontario pour les soins à domicile à l’intention des aînés"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.ageAtEndOfIncomeYear",
+            "is": "gte",
+            "value": 70
+          },
+          {
+            "input": "partner.ageAtEndOfIncomeYear",
+            "is": "gte",
+            "value": 70
+          }
+        ]
+      },
+      {
+        "input": "family.unreimbursedMedicalExpenses",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      },
+      {
+        "input": "family.adjustedNetIncome",
+        "is": "lt",
+        "value": {
+          "cents": 6500000
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "family.unreimbursedMedicalExpenses",
+    "partner.ageAtEndOfIncomeYear",
+    "person.ageAtEndOfIncomeYear",
+    "person.isResidentForTax",
+    "person.netIncome",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The person who claims the medical costs",
+    "fr": "La personne qui demande les frais médicaux"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "max": [
+        {
+          "cents": 0
+        },
+        {
+          "subtract": [
+            {
+              "min": [
+                {
+                  "cents": 150000
+                },
+                {
+                  "times": {
+                    "max": [
+                      {
+                        "cents": 0
+                      },
+                      {
+                        "subtract": [
+                          {
+                            "input": "family.unreimbursedMedicalExpenses"
+                          },
+                          {
+                            "times": {
+                              "input": "person.netIncome"
+                            },
+                            "rate": "0.03"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rate": "0.25"
+                }
+              ]
+            },
+            {
+              "times": {
+                "max": [
+                  {
+                    "cents": 0
+                  },
+                  {
+                    "subtract": [
+                      {
+                        "input": "family.adjustedNetIncome"
+                      },
+                      {
+                        "cents": 3500000
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rate": "0.05"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Claim your medical costs on your return first.",
+        "fr": "Demandez d’abord vos frais médicaux dans votre déclaration."
+      },
+      {
+        "en": "Then fill out lines 4 to 14 of Form ON479.",
+        "fr": "Remplissez ensuite les lignes 4 à 14 du formulaire ON479."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/ontario-seniors-care-home-tax-credit",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "5006-TC",
+        "title": {
+          "en": "ON479, Ontario Credits",
+          "fr": "ON479, Crédits de l’Ontario"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-tc.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Medical receipts",
+          "fr": "Reçus de frais médicaux"
+        },
+        "whereToGet": {
+          "en": "The pharmacy, clinic or business you paid",
+          "fr": "La pharmacie, la clinique ou l’entreprise que vous avez payée"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/ontario-seniors-care-home-tax-credit",
+      "checkedOn": "2026-12-30",
+      "supports": "25% of claimable costs up to $6,000, less 5% of family income over $35,000",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Conditions and lines on the return",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

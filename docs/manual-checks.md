@@ -84,3 +84,23 @@ These sites did not answer automated requests on 2026-12-30, or the program has 
 | Grants for Payments of Past Losses to Individuals | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1698238788523/1698238823869 |
 | Federal Indian Hospitals (Hardy) settlement | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1769112628171/1769112661887 |
 | RCMP disability pension programs | The Veterans Affairs page now moves elsewhere. Partly covered by veterans-disability-pension. | https://www.veterans.gc.ca/en/royal-canadian-mounted-police-rcmp/disability-pension-programs-and-services |
+
+## CRA files that automated readers are asked not to open
+
+On 2026-12-30 we found that canada.ca's `robots.txt` asks automated readers to stay out of `/content/dam/cra-arc/formspubs/`, where CRA keeps form PDFs and payroll rate files. Earlier work had read the files below by script. That has stopped, and `npm run watch` now obeys these rules. Please open each file in your browser and compare it with our record.
+
+| File | Used by |
+|---|---|
+| https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-25e.pdf | programs/ca/political-contribution-credit.json |
+| https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/gst191/gst191-26e.pdf | programs/ca/gst-hst-new-housing-rebate.json |
+| https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/gst518/gst518-25e.pdf | programs/ca/adapted-vehicle-gst-hst-rebate.json |
+| https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1198/t1198-26e.pdf | programs/ca/retroactive-lump-sum-calculation.json |
+| https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/xe8/xe8-24e.pdf | programs/ca/gasoline-excise-tax-refund.json |
+| https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/cpp-qpp-addntl-01-26e.csv | tax/2026/ca.json |
+| https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/cpp-qpp-br-01-26e.csv | tax/2026/ca.json |
+| https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/cpp-qpp-scnd-addntl-01-26e.csv | tax/2026/ca.json |
+| https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/cpp-qpp-ttl-01-26e.csv | tax/2026/ca.json |
+| https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/ei-01-26e.csv | tax/2026/ca.json |
+| https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/qpip-01-26e.csv | tax/2026/ca.json |
+| https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-26e.csv | tax/2026/ca.json, tax/2026/on.json |
+| https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-26e.csv | tax/2026/ca.json |

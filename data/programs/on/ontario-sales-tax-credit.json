@@ -1,0 +1,281 @@
+{
+  "id": "ontario-sales-tax-credit",
+  "name": {
+    "en": "Ontario Sales Tax Credit",
+    "fr": "Crédit de taxe de vente de l’Ontario"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Finance, paid by the Canada Revenue Agency",
+    "fr": "Ministère des Finances de l’Ontario, versé par l’Agence du revenu du Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.age",
+            "is": "gte",
+            "value": 19
+          },
+          {
+            "input": "person.hasOrHadPartner",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.isOrWasParentLivingWithChild",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "not": {
+          "input": "person.inPrison90DaysOrMore",
+          "is": "eq",
+          "value": true
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "family.childrenUnder19",
+    "household.hasPartner",
+    "partner.ageAtEndOfIncomeYear",
+    "person.age",
+    "person.ageAtEndOfIncomeYear",
+    "person.hasOrHadPartner",
+    "person.inPrison90DaysOrMore",
+    "person.isOrWasParentLivingWithChild",
+    "person.isResidentForTax",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "One person for the whole family",
+    "fr": "Une seule personne pour toute la famille"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "max": [
+        {
+          "cents": 0
+        },
+        {
+          "subtract": [
+            {
+              "add": [
+                {
+                  "if": {
+                    "input": "household.hasPartner",
+                    "is": "eq",
+                    "value": true
+                  },
+                  "then": {
+                    "cents": 75600
+                  },
+                  "else": {
+                    "cents": 37800
+                  }
+                },
+                {
+                  "times": {
+                    "cents": 37800
+                  },
+                  "count": "family.childrenUnder19"
+                }
+              ]
+            },
+            {
+              "times": {
+                "if": {
+                  "any": [
+                    {
+                      "input": "household.hasPartner",
+                      "is": "eq",
+                      "value": true
+                    },
+                    {
+                      "input": "family.childrenUnder19",
+                      "is": "gte",
+                      "value": 1
+                    }
+                  ]
+                },
+                "then": {
+                  "if": {
+                    "any": [
+                      {
+                        "input": "person.ageAtEndOfIncomeYear",
+                        "is": "gte",
+                        "value": 64
+                      },
+                      {
+                        "input": "partner.ageAtEndOfIncomeYear",
+                        "is": "gte",
+                        "value": 64
+                      }
+                    ]
+                  },
+                  "then": {
+                    "max": [
+                      {
+                        "cents": 0
+                      },
+                      {
+                        "subtract": [
+                          {
+                            "input": "family.adjustedNetIncome"
+                          },
+                          {
+                            "cents": 3727300
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "else": {
+                    "max": [
+                      {
+                        "cents": 0
+                      },
+                      {
+                        "subtract": [
+                          {
+                            "input": "family.adjustedNetIncome"
+                          },
+                          {
+                            "cents": 3630900
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "else": {
+                  "max": [
+                    {
+                      "cents": 0
+                    },
+                    {
+                      "subtract": [
+                        {
+                          "input": "family.adjustedNetIncome"
+                        },
+                        {
+                          "cents": 2904700
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "rate": "0.04"
+            }
+          ]
+        }
+      ]
+    },
+    "duration": {
+      "en": "Paid on the 10th of each month as part of the Ontario Trillium Benefit. A total of $500 or less is paid once, usually in July.",
+      "fr": "Versé le 10 de chaque mois dans la Prestation Trillium de l’Ontario. Un total de 500 $ ou moins est versé une seule fois, habituellement en juillet."
+    }
+  },
+  "incomeYearUsed": "benefit-year",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "File your tax return every year, even with no income.",
+        "fr": "Produisez votre déclaration de revenus chaque année, même sans revenu."
+      },
+      {
+        "en": "CRA works it out. You do not need to apply.",
+        "fr": "L’ARC le calcule. Vous n’avez pas à faire de demande."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html",
+    "automaticTrigger": {
+      "en": "Your tax return",
+      "fr": "Votre déclaration de revenus"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-877-627-6645",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call CRA at 1-877-627-6645. If you still disagree, you can object in writing.",
+      "fr": "Appelez l’ARC au 1-877-627-6645. Si vous êtes toujours en désaccord, vous pouvez présenter une opposition écrite."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html",
+      "checkedOn": "2026-12-30",
+      "supports": "$378 a person, 4% reduction and income limits for July 2026 to June 2027",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario/ostc-seniors-income-threshold-qa.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Income limit of $37,273 for families with a person aged 64 or older",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/gst-hst-credit.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Children under 19 count; paid as part of the Ontario Trillium Benefit",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}
