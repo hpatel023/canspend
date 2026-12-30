@@ -26,6 +26,18 @@ export const LINKS = {
     en: 'https://www.canada.ca/en/financial-consumer-agency/services/banking/unclaimed-balances.html',
     fr: 'https://www.canada.ca/fr/agence-consommation-matiere-financiere/services/activites-bancaires/soldes-non-reclames.html',
   },
+  educationSavings: {
+    en: 'https://www.canada.ca/en/services/benefits/education/education-savings/estimating-amounts.html',
+    fr: 'https://www.canada.ca/fr/services/prestations/education/epargne-etudes/estimation-montants.html',
+  },
+  studentAid: {
+    en: 'https://www.canada.ca/en/services/benefits/education/student-aid.html',
+    fr: 'https://www.canada.ca/fr/services/prestations/education/aide-etudiants.html',
+  },
+  repay: {
+    en: 'https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay.html',
+    fr: 'https://www.canada.ca/fr/services/prestations/education/aide-etudiants/bourses-prets/rembourser.html',
+  },
   rental: {
     en: 'https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4036/rental-income.html',
     fr: 'https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/t4036/revenus-location.html',

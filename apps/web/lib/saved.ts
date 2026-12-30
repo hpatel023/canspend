@@ -62,6 +62,26 @@ export interface Property extends Rental {
   id: string;
   name: string;
 }
+export interface SchoolChoice {
+  id: string;
+  name: string;
+  /** Costs, grants and earnings are for one school year. */
+  tuitionCents: number;
+  housingCents: number;
+  foodCents: number;
+  booksCents: number;
+  travelCents: number;
+  grantsCents: number;
+  earnedCents: number;
+  years: number;
+}
+/** Money that arrives in one lump, such as student aid. */
+export interface SchoolMoney {
+  id: string;
+  name: string;
+  cents: number;
+  date: string;
+}
 export type RoomPlan = 'tfsa' | 'rrsp' | 'fhsa' | 'resp';
 /** Contribution room copied from an official statement, and what was added since. */
 export interface Room {
@@ -100,6 +120,8 @@ export interface Saved {
   worth: { date: string; cents: number }[];
   properties: Property[];
   room: Room[];
+  schools: SchoolChoice[];
+  schoolYear: { end: string; haveCents: number; billsCents: number; weekCents: number; money: SchoolMoney[] };
   /** Overview sections the user hid. */
   hiddenSections: string[];
   log: LogEntry[];
@@ -113,7 +135,7 @@ export const newPerson = (): Person => ({
 });
 export const EMPTY: Saved = {
   version: 1, province: 'on', relationship: 'single', relationshipSince: '', partnerAgreed: false, people: [newPerson()], kids: [], answers: {}, ready: false, claims: {}, tracked: {}, items: [], goals: [], split: { by: 'equal' },
-  transactions: [], corrections: {}, subscriptions: [], debts: [], things: [], worth: [], properties: [], room: [], hiddenSections: [], log: [], bankCents: 0, checkedIn: '',
+  transactions: [], corrections: {}, subscriptions: [], debts: [], things: [], worth: [], properties: [], room: [], schools: [], schoolYear: { end: '', haveCents: 0, billsCents: 0, weekCents: 0, money: [] }, hiddenSections: [], log: [], bankCents: 0, checkedIn: '',
 };
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -136,7 +158,7 @@ export function readSaved(text: string): Saved | null {
   const saved = out as unknown as Saved;
   const people = saved.people.filter(isObject).map((p) => ({ ...newPerson(), ...p }));
   const kids = saved.kids.filter(isObject).map((k, i) => ({ ...k, id: typeof k.id === 'string' ? k.id : String(i) }));
-  return { ...saved, kids, people: people.length === 0 ? [newPerson()] : people.slice(0, 2) };
+  return { ...saved, schoolYear: { ...EMPTY.schoolYear, ...saved.schoolYear }, kids, people: people.length === 0 ? [newPerson()] : people.slice(0, 2) };
 }
 
 /** What is owned, less what is owed. */

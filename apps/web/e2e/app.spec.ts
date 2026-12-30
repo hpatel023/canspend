@@ -199,6 +199,22 @@ test('goals, rentals and net worth can be kept over time', async ({ page }) => {
   await expect(page.getByRole('row', { name: /December 30, 2026/ })).toContainText('$700');
 });
 
+test('the school planner warns before age 15 and before money runs out', async ({ page }) => {
+  await begin(page, { ...SINGLE, kids: ['2013-04-02'] });
+  await page.goto('/en/plans');
+  const s = MESSAGES.en.school;
+  await page.getByRole('button', { name: MESSAGES.en.plans.tabs.school, exact: true }).click();
+  await expect(page.getByText(s.fifteen('December 31, 2028'))).toBeVisible();
+  await page.getByLabel(s.end).fill('2027-04-30');
+  await page.getByLabel(s.have).fill('2000');
+  await page.getByLabel(s.week).fill('500');
+  await expect(page.getByText(/money runs out in the week of/)).toBeVisible();
+  await page.getByLabel(s.bills).fill('1500');
+  await expect(page.getByText(/more than your money at one point/)).toBeVisible();
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(results.violations).toEqual([]);
+});
+
 test('choosing single by mistake does not delete the partner', async ({ page }) => {
   await begin(page, COUPLE);
   await page.goto('/en/start');

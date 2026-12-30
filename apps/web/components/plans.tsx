@@ -6,10 +6,11 @@ import { LINKS } from '../lib/links.ts';
 import { newId, patch } from '../lib/people.ts';
 import { type Property, netWorth, recordWorth } from '../lib/saved.ts';
 import { HiddenRows, RowTools } from './rows.tsx';
+import { School } from './school.tsx';
 import { useResults, useStore } from './store.tsx';
 import { Cents, Check, Gate, MoneyField, NumberField, Out, Scroll, Select, TextField } from './ui.tsx';
 
-const TABS = ['debt', 'home', 'money', 'worth', 'future', 'protect'] as const;
+const TABS = ['debt', 'home', 'money', 'worth', 'future', 'school', 'protect'] as const;
 type Tab = (typeof TABS)[number];
 
 export function Plans() {
@@ -22,7 +23,7 @@ export function Plans() {
         <div className="picker" role="group" aria-label={t.plans.title}>
           {TABS.map((x) => <button key={x} type="button" className={x === tab ? undefined : 'second'} aria-pressed={x === tab} onClick={() => { setTab(x); }}>{t.plans.tabs[x]}</button>)}
         </div>
-        {tab === 'debt' ? <Debts /> : tab === 'home' ? <Home /> : tab === 'money' ? <Windfall /> : tab === 'worth' ? <Worth /> : tab === 'future' ? <Future /> : <Protect />}
+        {tab === 'debt' ? <Debts /> : tab === 'home' ? <Home /> : tab === 'money' ? <Windfall /> : tab === 'worth' ? <Worth /> : tab === 'future' ? <Future /> : tab === 'school' ? <School /> : <Protect />}
       </Gate>
     </>
   );
