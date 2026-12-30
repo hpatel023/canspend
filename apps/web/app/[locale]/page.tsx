@@ -1,39 +1,23 @@
-import { notFound } from 'next/navigation';
-import { MESSAGES, isLocale } from '../../lib/i18n.ts';
-import { PRODUCT_NAME } from '../../lib/product.ts';
+import Link from 'next/link';
+import { MESSAGES } from '../../lib/i18n.ts';
+import { localeOf } from '../../lib/titled.ts';
 
-export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
+export default async function Home(props: { params: Promise<{ locale: string }> }) {
+  const locale = await localeOf(props);
   const t = MESSAGES[locale];
-  const other = locale === 'en' ? { href: '/fr', lang: 'fr-CA', label: 'Français' } : { href: '/en', lang: 'en-CA', label: 'English' };
-
   return (
-    <>
-      <a className="skip" href="#main">
-        {t.skip}
-      </a>
-      <header>
-        <span className="name">{PRODUCT_NAME}</span>
-        {/* A plain link, so the page reloads with the right language set on <html>. */}
-        <a href={other.href} lang={other.lang} hrefLang={other.lang}>
-          {other.label}
-        </a>
-      </header>
-      <main id="main">
-        <h1>{t.title}</h1>
-        <p className="intro">{t.intro}</p>
-        <p className="status">{t.status}</p>
-        <h2>{t.questionsTitle}</h2>
-        <ul>
-          {t.questions.map((question) => (
-            <li key={question}>{question}</li>
-          ))}
-        </ul>
-      </main>
-      <footer>
-        <p>{t.independent}</p>
-      </footer>
-    </>
+    <main id="main" className="home">
+      <h1>{t.title}</h1>
+      <p className="intro">{t.intro}</p>
+      <p><Link className="button" href={`/${locale}/start`}>{t.start}</Link></p>
+      <p className="hint">{t.startNote} {t.never}</p>
+      <h2>{t.questionsTitle}</h2>
+      <dl className="answers">
+        {t.questions.map((question, i) => (
+          <div key={question}><dt>{question}</dt><dd>{t.answers[i]}</dd></div>
+        ))}
+      </dl>
+      <p className="note">{t.status}</p>
+    </main>
   );
 }

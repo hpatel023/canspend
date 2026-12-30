@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { Header } from '../../components/shell.tsx';
 import { LOCALES, MESSAGES, isLocale } from '../../lib/i18n.ts';
 import { PRODUCT_NAME } from '../../lib/product.ts';
 import '../globals.css';
@@ -20,15 +22,26 @@ export function generateStaticParams(): { locale: string }[] {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return { title: PRODUCT_NAME, description: MESSAGES[locale].description };
+  return { title: { default: PRODUCT_NAME, template: `%s | ${PRODUCT_NAME}` }, description: MESSAGES[locale].description };
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const t = MESSAGES[locale];
   return (
     <html lang={`${locale}-CA`}>
-      <body>{children}</body>
+      <body>
+        <a className="skip" href="#main">{t.skip}</a>
+        <Header locale={locale} />
+        {children}
+        <footer>
+          <ul>
+            {(['programs', 'ready', 'glossary', 'how', 'privacy'] as const).map((page) => <li key={page}><Link href={`/${locale}/${page}`}>{t.footer[page]}</Link></li>)}
+          </ul>
+          <p>{t.independent}</p>
+        </footer>
+      </body>
     </html>
   );
 }

@@ -6,8 +6,12 @@
 |---|---|
 | 1. Foundation | Built locally; waiting on owner accounts for CI and the preview deployment |
 | 2. Tax engine | Federal and Ontario built. Quebec waiting on owner checks (`docs/manual-checks.md`) |
-| 3. Benefits research | Federal in progress. Batch 1 (11 programs) is recorded as drafts. Nothing is published |
-| 4 to 14 | Not started |
+| 3. Benefits research | Federal: 119 programs recorded in six batches, 117 verified. Nothing is published. Provinces not started |
+| 4. Eligibility engine | Built for federal programs; spec review pending |
+| 5. Design and onboarding | Built in the browser. Accounts wait for the owner's hosting decision |
+| 6 to 9, 11. Budget, bills, plans, tax time, results | First version built in the browser; spec review pending |
+| 10. Kids and students | Teen page built; the rest of the phase is still to do |
+| 12 to 14 | Not started, except the page watcher of Phase 13 |
 
 ## Decisions
 
@@ -22,6 +26,10 @@ On 2026-12-30 the owner asked the lead engineer to make all decisions. Spending,
 | Quick estimate without an account | Yes, in the browser only | Nothing is sent to the server |
 | Hosting | Vercel `yul1` and Supabase `ca-central-1`, provisional | Both list Canadian regions. Code stays portable (plain Postgres, no provider-only features) |
 | Languages | `/en` and `/fr` pages with a typed text file, no library | A missing translation fails the typecheck |
+| Where answers are kept | Only in the visitor's browser, until accounts exist | It works today at no cost, and there is nothing on a server to leak. The limits: one device, and clearing the browser deletes everything, so a copy can be downloaded |
+| Which programs the preview shows | `verified` and `published` records | Before launch, change `shownPrograms` in `apps/web/lib/programs.ts` to `published` only |
+| Look | Cool grey-white background, dark green text, spruce accent, system font. Marigold marks only money there to claim | Calm and readable, loads no font files, follows the light or dark setting |
+| Teen page | Forgets everything when it closes | Safest choice for ages 13 to 17 |
 | Extra package | `packages/data-schema` | Scripts, engines and the site share one definition of the data |
 | Runtime | Node 26 LTS, TypeScript 6 | typescript-eslint does not support TypeScript 7 yet |
 | Tax years | 2025 (final forms, used to prove the annual calculation), 2026 and 2027 (provisional) | The 2026 forms are not out until early 2027 |

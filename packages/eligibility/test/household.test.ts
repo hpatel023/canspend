@@ -1,6 +1,6 @@
 import { inputsUsed } from '@charles/data-schema';
 import { describe, expect, it } from 'vitest';
-import { type Profile, QUESTIONS, TOPICS, ageOn, answersFor, assessHousehold, householdQuestions, householdTotal, incomeYear, situationOn, yearAhead } from '../src/index.ts';
+import { type Profile, QUESTIONS, TOPICS, WORKED_OUT, ageOn, answersFor, assessHousehold, householdQuestions, householdTotal, incomeYear, situationOn, yearAhead } from '../src/index.ts';
 import { PROGRAMS, TABLES, TODAY } from './data.ts';
 import { PERSONAS } from './personas.ts';
 
@@ -23,6 +23,10 @@ describe('questions', () => {
     });
     expect(missing).toEqual([]);
     expect(inputs.length).toBeGreaterThan(250);
+  });
+  it('has words for every fact, so each result can be explained', () => {
+    const asked = new Set(QUESTIONS.map((q) => q.input));
+    expect(inputs.filter((n) => !asked.has(n) && !WORKED_OUT[n])).toEqual([]);
   });
   it('asks nothing twice, and writes every question and topic in both languages', () => {
     expect(new Set(QUESTIONS.map((q) => q.input)).size).toBe(QUESTIONS.length);

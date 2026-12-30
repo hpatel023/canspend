@@ -1,0 +1,118 @@
+'use client';
+import { useState } from 'react';
+import { adultNames } from '../lib/people.ts';
+import { kept, paycheque } from '../lib/results.ts';
+import { useResults, useStore } from './store.tsx';
+import { Cents, Gate, Radios } from './ui.tsx';
+
+export function Pay() {
+  const { t } = useStore();
+  return (
+    <>
+      <h1>{t.pay.title}</h1>
+      <Gate><Figures /></Gate>
+    </>
+  );
+}
+
+function Figures() {
+  const { t, saved, facts, today } = useStore();
+  const results = useResults();
+  const [view, setView] = useState<'all' | '0' | '1'>('all');
+  const p = t.pay;
+  const tax = results?.situation.tax;
+  if (!tax || !facts) return null;
+  const names = adultNames(saved, t);
+  const adult = names.length === 1 ? 0 : view === 'all' ? null : Number(view);
+  const chosen = adult === null ? tax.adults : tax.adults.filter((_, i) => i === adult);
+  const add = (of: (a: (typeof chosen)[number]) => number): number => chosen.reduce((n, a) => n + of(a), 0);
+  const { gross, keep, complete } = kept(tax, adult);
+  const rows: [string, number][] = [
+    [p.federal, -add((a) => a.federalTax)],
+    [p.cpp, -add((a) => a.cppAndEi)],
+    [p.repay, -add((a) => a.benefitRepayment)],
+    [p.credits, add((a) => a.refundableCredits)],
+  ];
+  // Tax each employer takes, compared with the year's tax, gives the likely refund.
+  const withheld = saved.people.slice(0, names.length).map((person) => {
+    const pays = person.pays.map((j) => ({ job: j, pay: paycheque(j, person.pays[0]?.id === j.id ? person.retirementPlanCents : 0, facts.tables, today) }));
+    const known = pays.every(({ job, pay }) => job.cents === 0 || (pay !== null && pay.provincialTax !== null));
+    const periods = { weekly: 52, biweekly: 26, 'semi-monthly': 24, monthly: 12, quarterly: 4, yearly: 1 } as const;
+    return { known, pays, year: pays.reduce((n, { job, pay }) => n + (pay ? (pay.federalTax + (pay.provincialTax ?? 0)) * periods[job.every] : 0), 0) };
+  });
+  const selected = withheld.map((w, i) => ({ ...w, i, result: tax.adults[i] })).filter(({ i }) => adult === null || i === adult);
+
+  return (
+    <>
+      {names.length > 1 ? <Radios legend={t.common.view} value={view} options={[['all', t.common.everyone], ['0', names[0] ?? ''], ['1', names[1] ?? '']]} onChange={setView} /> : null}
+      <section className="card">
+        <h2>{p.perYear}</h2>
+        <table className="sum">
+          <tbody>
+            <tr><th scope="row">{p.gross}</th><td><Cents value={gross} whole /></td></tr>
+            {rows.filter(([, cents]) => cents !== 0).map(([label, cents]) => <tr key={label}><th scope="row">{label}</th><td><Cents value={cents} whole /></td></tr>)}
+            {complete
+              ? <tr><th scope="row">{p.provincial}</th><td><Cents value={-add((a) => a.provincialTax ?? 0)} whole /></td></tr>
+              : <tr><th scope="row">{p.noProvincial}</th><td>{p.notYet}</td></tr>}
+          </tbody>
+          <tfoot><tr><th scope="row">{p.keep}</th><td><Cents value={keep} whole /></td></tr></tfoot>
+        </table>
+        {complete ? null : <p className="note">{t.overview.noProvince}</p>}
+      </section>
+
+      <section>
+        <h2>{p.perPay}</h2>
+        {selected.flatMap(({ pays, i }) => pays.map(({ job, pay }) => (
+          <div className="card" key={job.id}>
+            <h3>{names.length > 1 ? `${names[i] ?? ''}: ` : ''}{p.jobPay(t.frequency[job.every])}</h3>
+            {pay ? (
+              <>
+                <table className="sum">
+                  <tbody>
+                    <tr><th scope="row">{t.onboarding.pay}</th><td><Cents value={job.cents} /></td></tr>
+                    <tr><th scope="row">{p.federal}</th><td><Cents value={-pay.federalTax} /></td></tr>
+                    {pay.provincialTax === null ? null : <tr><th scope="row">{p.provincial}</th><td><Cents value={-pay.provincialTax} /></td></tr>}
+                    <tr><th scope="row">{p.cpp}</th><td><Cents value={-(pay.cpp + pay.cpp2 + pay.ei + pay.qpip)} /></td></tr>
+                  </tbody>
+                  {pay.takeHome === null ? null : <tfoot><tr><th scope="row">{p.takeHome}</th><td><Cents value={pay.takeHome} /></td></tr></tfoot>}
+                </table>
+                {pay.provincialTax === null ? <p className="note">{p.quebec}</p> : null}
+              </>
+            ) : <p className="note">{p.otherProvince}</p>}
+          </div>
+        )))}
+      </section>
+
+      {selected.map(({ i, result, year, known }) => {
+        // Without withholding figures for every job, a refund would be a guess.
+        if (!result || result.totalPayable === null || !known) return null;
+        const refund = year + result.refundableCredits - result.totalPayable + (result.lines.find((l) => l.line === '44800')?.cents ?? 0) + (result.lines.find((l) => l.line === '45000')?.cents ?? 0);
+        return (
+          <section className="card" key={i}>
+            <h2>{p.refund}{names.length > 1 ? `: ${names[i] ?? ''}` : ''}</h2>
+            <p>{refund >= 0 ? p.refundLikely : p.owing}</p>
+            <p className="big"><Cents value={Math.abs(refund)} whole /></p>
+            {refund < 0 ? <p>{p.setAside}: <strong><Cents value={Math.ceil(-refund / 12)} whole /></strong></p> : null}
+            <p className="hint">{p.refundNote}</p>
+          </section>
+        );
+      })}
+
+      <details>
+        <summary>{p.how}</summary>
+        <p>{p.howNote(tax.year)} {tax.provisional ? p.provisional : ''}</p>
+        {chosen.map((a, k) => (
+          <div key={k}>
+            {names.length > 1 ? <h3>{names[adult ?? k]}</h3> : null}
+            <table className="sum">
+              <tbody>
+                {a.lines.filter((l) => l.cents !== 0).map((l) => <tr key={l.line}><th scope="row">{/^\d+$/.test(l.line) ? `${p.line} ${l.line}` : p.provincial}</th><td><Cents value={l.cents} /></td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        ))}
+        {tax.omissions.length > 0 ? <><h3>{p.left}</h3><ul>{tax.omissions.map((x) => <li key={x}>{t.omissions[x]}</li>)}</ul></> : null}
+      </details>
+    </>
+  );
+}

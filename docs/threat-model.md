@@ -1,14 +1,19 @@
 # Threat model
 
-Target: OWASP ASVS Level 2 (current version). Last updated: 2026-12-30 (Phase 1). Update this file whenever a phase adds a data flow.
+Target: OWASP ASVS Level 2 (current version). Last updated: 2026-12-30 (browser-only app). Update this file whenever a phase adds a data flow.
 
 ## What exists today
 
-A static bilingual page, public tax and program data files, and build tooling. There are no accounts, forms, cookies, database or analytics, and the app does not collect personal data.
+A static bilingual site, public tax and program data files, and build tooling. There are no accounts, cookies, database or analytics. People type income, family, health and budget details into the app. These stay in their own browser (`localStorage`, key `canspend`) and the server never receives them. The teen page keeps nothing at all.
 
 | Data flow | Contains | Protection |
 |---|---|---|
 | Visitor to website host | IP address and browser headers, as with any site | HTTPS, security headers, no third-party requests (tested) |
+| Form to the browser's own storage | All answers, budget, imported transactions, claim progress | Never sent: tests check that every request goes to this site and that none is a POST. Undo, full delete and a shared-computer warning. Not encrypted, so anyone who can open this browser profile can read it |
+| Bank file to browser | Transactions | Read in the browser with a 10 MB limit. Nothing is saved until the user agrees |
+| Backup file to and from browser | A full copy of the answers, unencrypted | Made only when the user asks. A restored file is parsed as data, its outer shape is checked, and a damaged one leads to a recovery page |
+| Site to browser (`/data/*.json`) | Public program and tax facts. The same files for everyone, so the request says nothing about the person | Built from validated records; drafts are left out |
+| Browser to an official page | Only that a link was followed | New tab with `noopener noreferrer`; no answers in the address |
 | Data files to website | Public facts | Schema validation, official-source allowlist, review before merge |
 | Official pages to `watch/` (weekly) | Public page text | Official-site allowlist checked before and after redirects, size and time limits, text compared but never run, never written to `data/`; the reading job has no write access or secrets |
 | Developer to repo to host | Code | CI checks, secret scan, dependency scan, pinned actions |
@@ -25,20 +30,22 @@ Income, family, disability, Indigenous identity and immigration answers; budgets
 | Lookalike or unofficial links | Exact-domain allowlist, HTTPS only | Built and tested |
 | Malicious dependency or CI action | Lockfile, exact versions, actions pinned to commits, audit, install scripts not approved by default | Built |
 | Secret committed to the repo | `.gitignore`, gitleaks over full history, denied reads in Claude settings | Built |
-| Script injection | React escaping and a content security policy. The policy still allows inline scripts, which Next.js static pages need | **Must be tightened with nonces or hashes before accounts exist (Phase 5)** |
+| Script injection | React escaping and a content security policy. The policy still allows inline scripts, which Next.js static pages need | Answers now sit in the browser, so an injected script could read them. No page inserts raw HTML and no outside script loads. **Must be tightened with nonces or hashes before accounts exist or the site is published** |
 | Clickjacking, content sniffing, downgrade | `frame-ancestors 'none'`, `nosniff`, HSTS | Built and tested |
 | One user reading another's data | Database row-level security, with tests | Phase 5 |
 | Account takeover or enumeration | Passkeys, two-factor authentication, rate limits, uniform responses, safe recovery | Phase 5 |
 | Database or backup exposure | Encryption at rest, plus application-level encryption for sensitive answers | Phase 5 |
 | Personal data leaving Canada | Canadian region for functions, database and backups; no personal data in middleware, caches or logs | Function region set; provider confirmation pending |
-| Personal data in logs, analytics or AI services | Never sent; tests check this | Phase 5 |
-| Partner or child data shared without consent | Minimum data, nicknames, consent confirmation | Phase 5 |
+| Personal data in logs, analytics or AI services | Never sent; tests check this | Built and tested |
+| Partner or child data shared without consent | Minimum data, nicknames, consent confirmation | Built |
 | Coercive partner with access to a shared household | Consider quick exit, neutral reminder text and session list | Phase 5 design question |
-| Hostile bank import file | Parse in the browser with size limits; save only what the user keeps | Phase 6 |
+| Hostile bank import file | Parse in the browser with size limits; save only what the user keeps | Built and tested |
+| Someone else uses the same browser | Warning on the privacy and household pages, one-step delete | Built; a quick-exit button is still to be decided |
+| Browser storage is cleared or full | Warning when saving fails, and a downloadable copy | Built |
 | Malicious text in a fetched government page | Isolated job with no user data, secrets or merge permission; changes are only drafts until the owner approves | Job built; approval console in Phase 13 |
 | Owner console misuse | Two-factor authentication and no access to personal data | Phase 11 |
 
 ## Accepted for now
 
-- Preview pages are public to anyone with the link, but marked `noindex` and contain no personal data.
+- Preview pages are public to anyone with the link, but marked `noindex` and hold no personal data on the server.
 - The commit hook covers commits made through Claude Code. CI covers every pull request.

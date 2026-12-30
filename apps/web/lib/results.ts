@@ -1,0 +1,43 @@
+import { type Frequency, FREQUENCIES } from '@charles/budget';
+import type { HouseholdAssessment, Tables } from '@charles/eligibility';
+import { type HouseholdResult, type PayResult, calculatePay } from '@charles/tax-engine';
+import type { Person } from './saved.ts';
+
+/** A paycheque for work in Ontario, or the federal part for Quebec. Null where the engine has no rules yet. */
+export function paycheque(job: Person['pays'][number], yearlyPension: number, tables: Tables, date: string): PayResult | null {
+  const table = tables[date.slice(0, 4)];
+  if (!table?.ontario || (job.province !== 'on' && job.province !== 'qc') || job.cents === 0) return null;
+  const periodsPerYear = FREQUENCIES[job.every];
+  return calculatePay({ province: job.province, periodsPerYear, pay: job.cents, retirementSavings: Math.round(yearlyPension / periodsPerYear) }, table.federal, table.ontario);
+}
+
+/** Money kept in a year: income less tax, CPP and EI. Provincial tax is left out when it is not known. */
+export function kept(result: HouseholdResult, adult: number | null): { gross: number; keep: number; complete: boolean } {
+  const list = adult === null ? result.adults : result.adults.filter((_, i) => i === adult);
+  const add = (of: (a: HouseholdResult['adults'][number]) => number): number => list.reduce((t, a) => t + of(a), 0);
+  const gross = add((a) => a.totalIncome);
+  const keep = gross - add((a) => a.federalTax + (a.provincialTax ?? 0) + a.cppAndEi + a.benefitRepayment - a.refundableCredits);
+  return { gross, keep, complete: list.every((a) => a.provincialTax !== null) };
+}
+
+export type Group = 'gateway' | 'claim' | 'tax' | 'plan' | 'info' | 'receiving' | 'no' | 'hidden';
+const PLANS = new Set(['registered-plan', 'loan']);
+const TAX = new Set(['deduction', 'non-refundable-credit', 'refundable-credit']);
+
+/** The claim plan's order: gateways, then claims by deadline and value, then the tax return, then the rest. */
+export function groupOf(a: HouseholdAssessment): Group {
+  if (a.claim === 'not-for-me') return 'hidden';
+  if (a.outcome === 'not-eligible' || a.outcome === 'not-available') return 'no';
+  if (a.outcome === 'needs-info') return 'info';
+  if (a.receiving) return 'receiving';
+  if (a.program.unlocks.length > 0) return 'gateway';
+  if (PLANS.has(a.program.type)) return 'plan';
+  return TAX.has(a.program.type) ? 'tax' : 'claim';
+}
+
+export const periodsAYear = (every: Frequency): number => FREQUENCIES[every];
+
+/** Yearly money from programs the household receives now, for the budget. Only exact, repeating amounts. */
+export function receivedBenefits(all: readonly HouseholdAssessment[]): { id: string; key: string; yearly: number }[] {
+  return all.flatMap((a) => (a.receiving && a.program.type === 'benefit' && a.value.kind === 'exact' && a.value.period !== 'once' && a.yearly ? [{ id: a.program.id, key: a.key, yearly: a.yearly.minCents }] : []));
+}

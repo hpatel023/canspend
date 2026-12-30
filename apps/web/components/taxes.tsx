@@ -1,0 +1,173 @@
+'use client';
+import { FREQUENCIES, type Frequency } from '@charles/budget';
+import { rank, type HouseholdAssessment } from '@charles/eligibility';
+import { type IncomeKind, calculatePay } from '@charles/tax-engine';
+import { useState } from 'react';
+import { longDate, money } from '../lib/format.ts';
+import { LINKS } from '../lib/links.ts';
+import { adultNames, newId } from '../lib/people.ts';
+import type { LogKind } from '../lib/saved.ts';
+import { useResults, useStore } from './store.tsx';
+import { Cents, DateField, Gate, MoneyField, Out, Scroll, Select, TextField } from './ui.tsx';
+
+export function Taxes() {
+  const { t, locale } = useStore();
+  return (
+    <>
+      <h1>{t.taxes.title}</h1>
+      <p><Out href={LINKS.clinics[locale]}>{t.overview.fileLink}</Out> · <Out href={LINKS.software[locale]}>{t.taxes.filing}</Out></p>
+      <Gate>
+        <Summary />
+        <Log />
+        <CheckPay />
+        <Room />
+      </Gate>
+    </>
+  );
+}
+
+const TAX_TYPES = new Set(['deduction', 'non-refundable-credit', 'refundable-credit']);
+const FROM_INCOME: [IncomeKind[], 'slipEi' | 'slipOas' | 'slipCpp' | 'slipPension' | 'slipInvest' | 'slipSocial'][] = [
+  [['eiRegular', 'eiSpecial'], 'slipEi'], [['oas', 'gis'], 'slipOas'], [['cppBenefits', 'cppDisability'], 'slipCpp'], [['pension'], 'slipPension'], [['interest', 'eligibleDividends', 'otherDividends'], 'slipInvest'], [['socialAssistance', 'workersCompensation'], 'slipSocial'],
+];
+
+function Summary() {
+  const { t, locale, saved } = useStore();
+  const results = useResults();
+  const x = t.taxes;
+  const tax = results?.situation.tax;
+  if (!results || !tax) return null;
+  const names = adultNames(saved, t);
+  const { choices } = tax;
+  const claims = (rank(results.all) as HouseholdAssessment[]).filter((a) => a.outcome === 'likely' && TAX_TYPES.has(a.program.type));
+  const household = results.situation.household;
+  const who: string[] = [];
+  if (names.length === 2) {
+    if ((household?.children ?? []).some((c) => (c.childcare ?? 0) > 0)) who.push(`${x.whoChild}: ${names[choices.childcareBy] ?? ''}`);
+    who.push(`${x.whoCredits}: ${names[choices.creditsBy] ?? ''}`);
+    if ((household?.medicalExpenses ?? 0) > 0) who.push(`${x.whoMedical}: ${names[choices.medicalBy] ?? ''}`);
+    if ((household?.donations ?? 0) > 0) who.push(`${x.whoDonations}: ${names[choices.donationsBy] ?? ''}`);
+    if (choices.pensionSplit) who.push(x.whoPension(money(choices.pensionSplit.cents, locale, true), names[choices.pensionSplit.from] ?? ''));
+  }
+  return (
+    <section>
+      <h2>{x.summary}</h2>
+      <p>{x.summaryNote} <button type="button" className="quiet" onClick={() => { window.print(); }}>{t.benefits.print}</button></p>
+      {names.map((name, i) => {
+        const person = saved.people[i];
+        const kinds = new Set(person?.others.map((o) => o.kind));
+        const slips = [
+          ...((person?.pays.length ?? 0) > 0 ? [x.slipJob] : []),
+          ...FROM_INCOME.filter(([list]) => list.some((k) => kinds.has(k))).map(([, key]) => x[key]),
+          ...(typeof person?.answers['person.eligibleTuitionFees'] === 'number' && person.answers['person.eligibleTuitionFees'] > 0 ? [x.slipSchool] : []),
+        ];
+        const mine = claims.filter((a) => a.subject.adult === i);
+        const lines = tax.adults[i]?.lines.filter((l) => /^\d{5}$/.test(l.line) && l.cents !== 0) ?? [];
+        return (
+          <div className="card" key={i}>
+            <h3>{name}</h3>
+            {slips.length > 0 ? <><h4>{x.slips}</h4><ul>{slips.map((s) => <li key={s}>{s}</li>)}</ul></> : null}
+            <h4>{x.summary}</h4>
+            <ul>{mine.map((a) => <li key={a.key}><a href={`/${locale}/programs/${a.program.id}`}>{a.program.name[locale]}</a>{a.program.claim?.documents[0] ? <><br /><span className="hint">{a.program.claim.documents[0].item[locale]}</span></> : null}</li>)}</ul>
+            <details><summary>{x.lines}</summary><p className="hint">{x.lineNote}</p><table className="sum"><tbody>{lines.map((l) => <tr key={l.line}><th scope="row">{t.pay.line} {l.line}</th><td><Cents value={l.cents} /></td></tr>)}</tbody></table></details>
+          </div>
+        );
+      })}
+      {who.length > 0 ? <><h3>{x.who}</h3><ul>{who.map((w) => <li key={w}>{w}</li>)}</ul></> : null}
+    </section>
+  );
+}
+
+const LOGS: LogKind[] = ['medical', 'child-care', 'donation', 'moving', 'tuition', 'work', 'business'];
+function Log() {
+  const { t, locale, saved, update, today } = useStore();
+  const x = t.taxes;
+  const [kind, setKind] = useState<LogKind>('medical');
+  const [cents, setCents] = useState(0);
+  const [date, setDate] = useState('');
+  const [note, setNote] = useState('');
+  const [n, setN] = useState(0);
+  const totals = LOGS.map((k) => ({ k, cents: saved.log.filter((l) => l.kind === k && l.date.startsWith(today.slice(0, 4))).reduce((a, l) => a + l.cents, 0) })).filter((l) => l.cents > 0);
+  return (
+    <section>
+      <h2>{x.log}</h2>
+      <p>{x.logNote}</p>
+      <form className="card" onSubmit={(e) => {
+        e.preventDefault();
+        if (cents === 0) return;
+        update((s) => ({ ...s, log: [{ id: newId(), kind, cents, date: date || today, note: note.trim() }, ...s.log] }), t.common.changed);
+        setCents(0);
+        setNote('');
+        setN(n + 1);
+      }}>
+        <Select label={t.budget.category} value={kind} options={LOGS.map((k) => [k, x.logKinds[k]] as const)} onChange={setKind} />
+        <MoneyField key={n} label={t.common.amount} value={cents} onChange={setCents} />
+        <DateField label={t.common.date} value={date || today} onChange={setDate} />
+        <TextField label={`${x.receipt} (${t.common.optional})`} value={note} onChange={setNote} max={80} />
+        <button type="submit">{t.common.add}</button>
+      </form>
+      {saved.log.length === 0 ? <p className="hint">{x.noLog}</p> : (
+        <>
+          <table className="sum"><caption>{today.slice(0, 4)}</caption><tbody>{totals.map(({ k, cents: c }) => <tr key={k}><th scope="row">{x.logKinds[k]}</th><td><Cents value={c} /></td></tr>)}</tbody></table>
+          <ul className="rows">{saved.log.map((l) => <li key={l.id} className="line"><span>{x.logKinds[l.kind]}<br /><span className="hint">{longDate(l.date, locale)}{l.note ? ` · ${l.note}` : ''}</span></span><Cents value={l.cents} /><button type="button" className="quiet" aria-label={`${t.common.remove}: ${x.logKinds[l.kind]} ${money(l.cents, locale)}`} onClick={() => { update((s) => ({ ...s, log: s.log.filter((y) => y.id !== l.id) }), t.common.removed(x.logKinds[l.kind])); }}>{t.common.remove}</button></li>)}</ul>
+        </>
+      )}
+    </section>
+  );
+}
+
+function CheckPay() {
+  const { t, facts, today } = useStore();
+  const x = t.taxes;
+  const [pay, setPay] = useState(0);
+  const [every, setEvery] = useState<Frequency>('biweekly');
+  const [stub, setStub] = useState({ tax: 0, cpp: 0, ei: 0 });
+  const table = facts?.tables[today.slice(0, 4)];
+  const expected = pay > 0 && table?.ontario ? calculatePay({ province: 'on', periodsPerYear: FREQUENCIES[every], pay }, table.federal, table.ontario) : null;
+  const rows: [string, number, number][] = expected ? [
+    [x.taxRow, stub.tax, expected.federalTax + (expected.provincialTax ?? 0)], [x.cppRow, stub.cpp, expected.cpp + expected.cpp2], [x.eiRow, stub.ei, expected.ei],
+  ] : [];
+  const filled = stub.tax + stub.cpp + stub.ei > 0;
+  return (
+    <section>
+      <h2>{x.check}</h2>
+      <p>{x.checkNote}</p>
+      <div className="grid">
+        <MoneyField label={x.grossPay} value={pay} onChange={setPay} />
+        <Select label={t.common.howOften} value={every} options={(Object.keys(FREQUENCIES) as Frequency[]).map((f) => [f, t.frequency[f]] as const)} onChange={setEvery} />
+        <MoneyField label={x.taxRow} value={stub.tax} onChange={(tax) => { setStub({ ...stub, tax }); }} />
+        <MoneyField label={x.cppRow} value={stub.cpp} onChange={(cpp) => { setStub({ ...stub, cpp }); }} />
+        <MoneyField label={x.eiRow} value={stub.ei} onChange={(ei) => { setStub({ ...stub, ei }); }} />
+      </div>
+      {expected ? (
+        <div role="status">
+          <Scroll label={x.check}><table><thead><tr><td /><th scope="col">{x.taken}</th><th scope="col">{x.expected}</th><th scope="col">{x.difference}</th></tr></thead><tbody>{rows.map(([label, got, want]) => <tr key={label}><th scope="row">{label}</th><td><Cents value={got} /></td><td><Cents value={want} /></td><td>{filled ? <Cents value={got - want} /> : null}</td></tr>)}</tbody></table></Scroll>
+          {filled ? <p className="note">{rows.every(([, got, want]) => Math.abs(got - want) <= 200) ? x.close : x.off} {x.less}</p> : null}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+const ROOMS = ['tfsa', 'rrsp', 'fhsa', 'resp'] as const;
+function Room() {
+  const { t, locale } = useStore();
+  const x = t.taxes;
+  const [plan, setPlan] = useState<(typeof ROOMS)[number]>('tfsa');
+  const [room, setRoom] = useState(0);
+  const [add, setAdd] = useState(0);
+  return (
+    <section>
+      <h2>{x.room}</h2>
+      <p>{x.roomNote}</p>
+      <div className="grid">
+        <Select label={x.plan} value={plan} options={ROOMS.map((r) => [r, x.plansNames[r]] as const)} onChange={setPlan} />
+        <MoneyField label={x.roomLeft} value={room} onChange={setRoom} />
+        <MoneyField label={x.planned} value={add} onChange={setAdd} />
+      </div>
+      {add > 0 ? <p role="status" className={add > room ? 'note warn' : 'note'}>{add > room ? x.over(money(add - room, locale)) : x.ok}</p> : null}
+      <h3>{x.work}</h3>
+      <ul>{x.workItems.map((w) => <li key={w}>{w}</li>)}</ul>
+    </section>
+  );
+}
