@@ -1,0 +1,264 @@
+{
+  "id": "first-time-home-buyers-gst-hst-rebate",
+  "name": {
+    "en": "First-time home buyers’ GST/HST rebate",
+    "fr": "Remboursement de la TPS/TVH pour acheteurs d’une première habitation"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "input": "person.livedInOwnedHomeLast4Years",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.usedFirstTimeBuyerGstRebateBefore",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "household.boughtOrBuiltNewHome",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.newHomeIsPrimaryResidence",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.newHomeAgreementWithinRebateDates",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.newHomePrice",
+        "is": "lt",
+        "value": {
+          "cents": 150000000
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.boughtOrBuiltNewHome",
+    "household.gstPaidOnNewHome",
+    "household.newHomeAgreementWithinRebateDates",
+    "household.newHomeIsPrimaryResidence",
+    "household.newHomePrice",
+    "person.age",
+    "person.immigrationStatus",
+    "person.livedInOwnedHomeLast4Years",
+    "person.usedFirstTimeBuyerGstRebateBefore"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The first-time buyer. A partner’s home counts for the four-year test.",
+    "fr": "L’acheteur d’une première habitation. La maison d’un conjoint compte pour la règle des quatre ans."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "once",
+    "formula": {
+      "min": [
+        {
+          "input": "household.gstPaidOnNewHome"
+        },
+        {
+          "max": [
+            {
+              "cents": 0
+            },
+            {
+              "subtract": [
+                {
+                  "cents": 5000000
+                },
+                {
+                  "times": {
+                    "max": [
+                      {
+                        "cents": 0
+                      },
+                      {
+                        "subtract": [
+                          {
+                            "input": "household.newHomePrice"
+                          },
+                          {
+                            "cents": 100000000
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rate": "0.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duration": {
+      "en": "GST or the federal part of the HST only. Ontario has its own rebate on top.",
+      "fr": "TPS ou partie fédérale de la TVH seulement. L’Ontario offre aussi son propre remboursement."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your builder first. The builder may credit the rebate to you at closing and send the form for you.",
+        "fr": "Demandez d’abord à votre constructeur. Il peut vous créditer le remboursement à la clôture et envoyer le formulaire pour vous."
+      },
+      {
+        "en": "If not, apply yourself in your CRA account or by mail. Use GST190 for a home bought from a builder and GST191 for a home you built.",
+        "fr": "Sinon, faites la demande dans votre compte de l’ARC ou par la poste. Utilisez le GST190 pour une maison achetée d’un constructeur et le GST191 pour une maison que vous avez construite."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate/how-apply.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "GST190",
+        "title": {
+          "en": "GST/HST New Housing Rebate Application for Houses Purchased from a Builder",
+          "fr": "Demande de remboursement de la TPS/TVH pour habitations neuves – maisons achetées d’un constructeur"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/gst190.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "GST191",
+        "title": {
+          "en": "GST/HST New Housing Rebate Application for Owner-Built Houses",
+          "fr": "Demande de remboursement de la TPS/TVH pour habitations neuves – maisons construites par le propriétaire"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/gst191.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Purchase agreement or building invoices, and proof you live there",
+          "fr": "Contrat d’achat ou factures de construction, et preuve d’occupation"
+        },
+        "whereToGet": {
+          "en": "Your builder, lawyer or suppliers",
+          "fr": "Votre constructeur, avocat ou fournisseurs"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, in your CRA account or by mail",
+      "fr": "L’ARC, dans votre compte de l’ARC ou par la poste"
+    },
+    "phone": "1-800-959-5525",
+    "processingTime": {
+      "en": "About 120 days, longer if it is audited",
+      "fr": "Environ 120 jours, plus en cas de vérification"
+    },
+    "ifRefused": {
+      "en": "File a GST/HST objection with CRA.",
+      "fr": "Présentez à l’ARC une opposition relative à la TPS/TVH."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form.",
+          "fr": "Postez le formulaire papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Usually within two years of taking ownership or finishing construction",
+    "fr": "Habituellement dans les deux ans suivant le transfert de propriété ou la fin de la construction"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate/who-can-apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and date limits",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate/what-rebate.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Up to $50,000; falls to zero from $1 million to $1.5 million",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate/how-apply/home-purchased-from-builder.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who files the form and deadlines",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate/after-apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Processing time, records and objections",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

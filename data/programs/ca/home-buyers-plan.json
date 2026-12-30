@@ -1,0 +1,161 @@
+{
+  "id": "home-buyers-plan",
+  "name": {
+    "en": "Home Buyers’ Plan",
+    "fr": "Régime d’accession à la propriété (RAP)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "registered-plan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.hasRrspSavings",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.hasAgreementToBuyOrBuildHome",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.livedInOwnedHomeLast4Years",
+            "is": "eq",
+            "value": false
+          },
+          {
+            "input": "person.buyingHomeForDisabledPerson",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "input": "person.owesHomeBuyersPlanBalance",
+        "is": "eq",
+        "value": false
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.buyingHomeForDisabledPerson",
+    "person.hasAgreementToBuyOrBuildHome",
+    "person.hasRrspSavings",
+    "person.isResidentForTax",
+    "person.livedInOwnedHomeLast4Years",
+    "person.owesHomeBuyersPlanBalance"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The owner of the RRSP",
+    "fr": "Le titulaire du REER"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You can take up to $60,000 out of your RRSPs without tax. It is not free money: you pay it back to your RRSP over 15 years.",
+      "fr": "Vous pouvez retirer jusqu’à 60 000 $ de vos REER sans impôt. Ce n’est pas un don : vous le remboursez à votre REER sur 15 ans."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out Form T1036 for each withdrawal and give it to your RRSP issuer.",
+        "fr": "Remplissez le formulaire T1036 pour chaque retrait et remettez-le à l’émetteur de votre REER."
+      },
+      {
+        "en": "For a first withdrawal from 2026 to 2028, repayment starts in the fifth year after.",
+        "fr": "Pour un premier retrait de 2026 à 2028, le remboursement commence la cinquième année suivante."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan/participate-home-buyers-plan.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "T1036",
+        "title": {
+          "en": "Home Buyers’ Plan (HBP) Request to Withdraw Funds from an RRSP",
+          "fr": "Régime d’accession à la propriété (RAP) – Demande de retirer des fonds d’un REER"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1036.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Your bank, credit union, trust company or insurer",
+      "fr": "Votre banque, caisse, société de fiducie ou assureur"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your financial institution first, then CRA at 1-800-959-8281.",
+      "fr": "Adressez-vous d’abord à votre institution financière, puis à l’ARC au 1-800-959-8281."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Buy or build the home before October 1 of the year after you take the money out.",
+    "fr": "Achetez ou construisez l’habitation avant le 1er octobre de l’année suivant le retrait."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan/participate-home-buyers-plan.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Conditions and $60,000 limit",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Repayment relief for 2026 to 2028",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Key dates",
+      "fields": [
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

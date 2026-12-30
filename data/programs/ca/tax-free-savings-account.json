@@ -1,0 +1,112 @@
+{
+  "id": "tax-free-savings-account",
+  "name": {
+    "en": "Tax-free savings account (TFSA)",
+    "fr": "Compte d’épargne libre d’impôt (CELI)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "registered-plan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.isResidentForTax"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Any adult resident. In some provinces you must be 19.",
+    "fr": "Tout résident adulte. Dans certaines provinces, il faut avoir 19 ans."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "What you earn in it is tax-free. The room added is $7,000 for 2026 and $7,500 for 2027, plus any room you have not used.",
+      "fr": "Ce que vous y gagnez est libre d’impôt. Les droits ajoutés sont de 7 000 $ pour 2026 et de 7 500 $ pour 2027, en plus des droits inutilisés."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Work out your room from your own records before you contribute. Putting in too much is taxed.",
+        "fr": "Calculez vos droits à partir de vos propres dossiers avant de cotiser. Les cotisations excédentaires sont imposées."
+      },
+      {
+        "en": "Open the account at a financial institution.",
+        "fr": "Ouvrez le compte dans une institution financière."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your bank, credit union, trust company or insurer",
+      "fr": "Votre banque, caisse, société de fiducie ou assureur"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your financial institution first, then CRA at 1-800-959-8281.",
+      "fr": "Adressez-vous d’abord à votre institution financière, puis à l’ARC au 1-800-959-8281."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can open one",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How room works",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2026 dollar limits",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

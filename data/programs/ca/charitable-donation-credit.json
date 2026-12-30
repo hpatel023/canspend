@@ -1,0 +1,243 @@
+{
+  "id": "charitable-donation-credit",
+  "name": {
+    "en": "Charitable donation tax credit",
+    "fr": "Crédit d’impôt pour dons de bienfaisance"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.eligibleDonations",
+    "is": "gt",
+    "value": {
+      "cents": 0
+    }
+  },
+  "inputsNeeded": [
+    "person.eligibleDonations",
+    "person.federalTaxBeforeThisCredit",
+    "person.netIncome"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "You or your partner. One person can claim the donations of both.",
+    "fr": "Vous ou votre conjoint. Une seule personne peut demander les dons des deux."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "min": [
+        {
+          "add": [
+            {
+              "times": {
+                "min": [
+                  {
+                    "cents": 20000
+                  },
+                  {
+                    "input": "person.eligibleDonations"
+                  }
+                ]
+              },
+              "rate": "0.14"
+            },
+            {
+              "times": {
+                "max": [
+                  {
+                    "cents": 0
+                  },
+                  {
+                    "subtract": [
+                      {
+                        "min": [
+                          {
+                            "input": "person.eligibleDonations"
+                          },
+                          {
+                            "times": {
+                              "input": "person.netIncome"
+                            },
+                            "rate": "0.75"
+                          }
+                        ]
+                      },
+                      {
+                        "cents": 20000
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rate": "0.29"
+            }
+          ]
+        },
+        {
+          "input": "person.federalTaxBeforeThisCredit"
+        }
+      ]
+    },
+    "duration": {
+      "en": "Federal part only. Part of it is 33% if your taxable income is over $258,482.",
+      "fr": "Partie fédérale seulement. Une partie est de 33 % si votre revenu imposable dépasse 258 482 $."
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Adding up to 5 years of donations in one claim can pay more, because amounts over $200 get a higher rate.",
+        "fr": "Regrouper jusqu’à 5 ans de dons dans une demande peut rapporter plus, car les montants au-delà de 200 $ ont un taux plus élevé."
+      },
+      {
+        "en": "Fill out Schedule 9 and claim it on line 34900.",
+        "fr": "Remplissez l’annexe 9 et demandez-le à la ligne 34900."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-34900-donations-gifts/who-claim.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "5000-S9",
+        "title": {
+          "en": "Schedule 9, Donations and Gifts",
+          "fr": "Annexe 9, Dons"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s9.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Official donation receipts",
+          "fr": "Reçus officiels de dons"
+        },
+        "whereToGet": {
+          "en": "The charity",
+          "fr": "L’organisme de bienfaisance"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-34900-donations-gifts/who-claim.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can claim; 5-year carry-forward",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-34900-donations-gifts/how-much-claim.html",
+      "checkedOn": "2026-12-30",
+      "supports": "75% limit and rates",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2026 indexed amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Credits are worth 14% in 2026; 2026 maximum amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

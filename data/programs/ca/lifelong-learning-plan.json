@@ -1,0 +1,141 @@
+{
+  "id": "lifelong-learning-plan",
+  "name": {
+    "en": "Lifelong Learning Plan",
+    "fr": "Régime d’encouragement à l’éducation permanente (REP)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "registered-plan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.hasRrspSavings",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.ageAtYearEnd",
+        "is": "lte",
+        "value": 71
+      },
+      {
+        "input": "couple.memberInFullTimeQualifyingProgram",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "couple.memberInFullTimeQualifyingProgram",
+    "person.ageAtYearEnd",
+    "person.hasRrspSavings",
+    "person.isResidentForTax"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The owner of the RRSP, for their own or their partner’s studies, not for children",
+    "fr": "Le titulaire du REER, pour ses études ou celles de son conjoint, pas pour celles des enfants"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You can take up to $10,000 a year and $20,000 in total out of your RRSPs without tax. You pay it back, usually over 10 years.",
+      "fr": "Vous pouvez retirer jusqu’à 10 000 $ par année et 20 000 $ au total de vos REER sans impôt. Vous le remboursez, habituellement sur 10 ans."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out Form RC96 for each withdrawal and give it to your RRSP issuer. A student with a disability can study part-time.",
+        "fr": "Remplissez le formulaire RC96 pour chaque retrait et remettez-le à l’émetteur de votre REER. Un étudiant ayant une invalidité peut étudier à temps partiel."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/lifelong-learning-plan/who-participate.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "RC96",
+        "title": {
+          "en": "Lifelong Learning Plan (LLP) Request to Withdraw Funds from an RRSP",
+          "fr": "Régime d’encouragement à l’éducation permanente (REP) – Demande de retirer des fonds d’un REER"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc96.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Your bank, credit union, trust company or insurer",
+      "fr": "Votre banque, caisse, société de fiducie ou assureur"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your financial institution first, then CRA at 1-800-959-8281.",
+      "fr": "Adressez-vous d’abord à votre institution financière, puis à l’ARC au 1-800-959-8281."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "The student needs a written offer to enrol before March of the year after the money is taken out.",
+    "fr": "L’étudiant doit avoir une offre écrite d’inscription avant mars de l’année suivant le retrait."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/lifelong-learning-plan/who-participate.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Conditions and limits",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/lifelong-learning-plan/participate.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to withdraw",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Key dates",
+      "fields": [
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

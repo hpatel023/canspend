@@ -1,0 +1,243 @@
+{
+  "id": "political-contribution-credit",
+  "name": {
+    "en": "Federal political contribution tax credit",
+    "fr": "Crédit d’impôt pour contributions politiques fédérales"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.federalPoliticalContributions",
+    "is": "gt",
+    "value": {
+      "cents": 0
+    }
+  },
+  "inputsNeeded": [
+    "person.federalPoliticalContributions",
+    "person.federalTaxBeforeThisCredit"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who gave, or their partner",
+    "fr": "La personne qui a versé la contribution, ou son conjoint"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "min": [
+        {
+          "min": [
+            {
+              "cents": 65000
+            },
+            {
+              "add": [
+                {
+                  "times": {
+                    "min": [
+                      {
+                        "cents": 40000
+                      },
+                      {
+                        "input": "person.federalPoliticalContributions"
+                      }
+                    ]
+                  },
+                  "rate": "0.75"
+                },
+                {
+                  "times": {
+                    "min": [
+                      {
+                        "cents": 35000
+                      },
+                      {
+                        "max": [
+                          {
+                            "cents": 0
+                          },
+                          {
+                            "subtract": [
+                              {
+                                "input": "person.federalPoliticalContributions"
+                              },
+                              {
+                                "cents": 40000
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rate": "0.5"
+                },
+                {
+                  "times": {
+                    "max": [
+                      {
+                        "cents": 0
+                      },
+                      {
+                        "subtract": [
+                          {
+                            "input": "person.federalPoliticalContributions"
+                          },
+                          {
+                            "cents": 75000
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "rate": "0.3333"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "input": "person.federalTaxBeforeThisCredit"
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Enter your contributions on line 40900 and the credit on line 41000.",
+        "fr": "Inscrivez vos contributions à la ligne 40900 et le crédit à la ligne 41000."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/federal-political-contributions-line-40900-total-contributions-line-41000-tax-credit.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "5000-D1",
+        "title": {
+          "en": "Federal Worksheet",
+          "fr": "Feuille de travail fédérale"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-d1.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Official receipt",
+          "fr": "Reçu officiel"
+        },
+        "whereToGet": {
+          "en": "The party, association or candidate",
+          "fr": "Le parti, l’association ou le candidat"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/federal-political-contributions-line-40900-total-contributions-line-41000-tax-credit.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can claim; $650 maximum",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-25e.pdf",
+      "checkedOn": "2026-12-30",
+      "supports": "Federal Worksheet: 75%, 50% and 33.33% steps",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

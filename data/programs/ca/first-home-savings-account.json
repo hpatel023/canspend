@@ -1,0 +1,158 @@
+{
+  "id": "first-home-savings-account",
+  "name": {
+    "en": "First home savings account (FHSA)",
+    "fr": "Compte d’épargne libre d’impôt pour l’achat d’une première propriété (CELIAPP)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "registered-plan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.ageAtYearEnd",
+        "is": "lte",
+        "value": 71
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.livedInOwnedHomeLast4Years",
+        "is": "eq",
+        "value": false
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.ageAtYearEnd",
+    "person.isResidentForTax",
+    "person.livedInOwnedHomeLast4Years"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A first-time home buyer. In some provinces you must be 19.",
+    "fr": "L’acheteur d’une première habitation. Dans certaines provinces, il faut avoir 19 ans."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You can put in up to $8,000 in the first year and $40,000 in total. Contributions lower your taxable income, and money taken out for a first home is tax-free.",
+      "fr": "Vous pouvez verser jusqu’à 8 000 $ la première année et 40 000 $ au total. Les cotisations réduisent votre revenu imposable, et l’argent retiré pour une première habitation est libre d’impôt."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Open the account at a financial institution. Do it early: room starts only when the account is open.",
+        "fr": "Ouvrez le compte dans une institution financière. Faites-le tôt : les droits ne commencent qu’à l’ouverture."
+      },
+      {
+        "en": "Claim your contributions on line 20805 of your tax return.",
+        "fr": "Demandez la déduction de vos cotisations à la ligne 20805 de votre déclaration."
+      },
+      {
+        "en": "Use Form RC725 to take the money out for your home.",
+        "fr": "Utilisez le formulaire RC725 pour retirer l’argent pour votre habitation."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "RC725",
+        "title": {
+          "en": "Request to Make a Qualifying Withdrawal from your FHSA",
+          "fr": "Demande de retrait admissible de votre CELIAPP"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc725.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Your bank, credit union, trust company or insurer",
+      "fr": "Votre banque, caisse, société de fiducie ou assureur"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your financial institution first, then CRA at 1-800-959-8281.",
+      "fr": "Adressez-vous d’abord à votre institution financière, puis à l’ARC au 1-800-959-8281."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Contributions count for a tax year only if made by December 31 of that year.",
+    "fr": "Les cotisations ne comptent pour une année d’imposition que si elles sont versées au plus tard le 31 décembre de cette année."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can open one",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html",
+      "checkedOn": "2026-12-30",
+      "supports": "$8,000 first-year room and $40,000 lifetime limit",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/withdrawals-transfers-out-your-fhsas.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Tax-free withdrawals for a first home",
+      "fields": [
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Key dates",
+      "fields": [
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

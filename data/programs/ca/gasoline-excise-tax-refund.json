@@ -1,0 +1,150 @@
+{
+  "id": "gasoline-excise-tax-refund",
+  "name": {
+    "en": "Federal excise gasoline tax refund",
+    "fr": "Remboursement de la taxe d’accise fédérale sur l’essence"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.hasPermanentMobilityImpairment",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.cannotSafelyUsePublicTransport",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.gasolineLitresTaxedLast2Years",
+        "is": "gt",
+        "value": 0
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.cannotSafelyUsePublicTransport",
+    "person.gasolineLitresTaxedLast2Years",
+    "person.hasPermanentMobilityImpairment"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person with the impairment",
+    "fr": "La personne ayant la déficience"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "once",
+    "formula": {
+      "times": {
+        "times": {
+          "cents": 15
+        },
+        "rate": "0.1"
+      },
+      "count": "person.gasolineLitresTaxedLast2Years"
+    },
+    "duration": {
+      "en": "1.5 cents a litre. Gasoline sold while the federal tax was suspended, April 20 to September 7, 2026, may not count.",
+      "fr": "1,5 cent le litre. L’essence vendue pendant la suspension de la taxe fédérale, du 20 avril au 7 septembre 2026, pourrait ne pas compter."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Keep your gasoline receipts.",
+        "fr": "Conservez vos reçus d’essence."
+      },
+      {
+        "en": "Have a medical practitioner certify the impairment on Form XE8, then mail it to CRA.",
+        "fr": "Faites attester la déficience par un professionnel de la santé sur le formulaire XE8, puis postez-le à l’ARC."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/xe8.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "XE8",
+        "title": {
+          "en": "Application for Refund of Federal Excise Tax on Gasoline",
+          "fr": "Demande de remboursement de la taxe d’accise fédérale sur l’essence"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/xe8.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA, by mail to the address on the form",
+      "fr": "L’ARC, par la poste à l’adresse indiquée sur le formulaire"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask CRA to review the decision. The phone number is 1-800-959-8281.",
+      "fr": "Demandez à l’ARC de réviser la décision. Le numéro est le 1-800-959-8281."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Within two years after you bought the gasoline",
+    "fr": "Dans les deux ans suivant l’achat de l’essence"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/excise-gasoline-tax-refund.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/xe8/xe8-24e.pdf",
+      "checkedOn": "2026-12-30",
+      "supports": "Rate of $0.015 a litre and the two-year limit",
+      "fields": [
+        "amount",
+        "deadline",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/department-finance/news/2026/04/temporarily-suspending-the-federal-fuel-excise-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Tax suspended April 20 to September 7, 2026",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}
