@@ -1,0 +1,163 @@
+{
+  "id": "principal-residence-exemption",
+  "name": {
+    "en": "Principal residence exemption",
+    "fr": "Exemption pour résidence principale"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "deduction",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.soldPrincipalResidence",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "person.soldPrincipalResidence"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The owner. A family can name only one home for each year.",
+    "fr": "Le propriétaire. Une famille ne peut désigner qu’une habitation par année."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "If the home was your main home for every year you owned it, you pay no tax on the gain. Otherwise part of the gain may be taxed. A home sold within 365 days of buying it usually does not count.",
+      "fr": "Si l’habitation a été votre résidence principale pendant toutes les années où vous l’avez possédée, vous ne payez pas d’impôt sur le gain. Sinon, une partie peut être imposée. Une habitation revendue dans les 365 jours suivant l’achat ne compte habituellement pas."
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "You must report the sale on Schedule 3 and Form T2091(IND), even when no tax is due. CRA allows the exemption only if you do.",
+        "fr": "Vous devez déclarer la vente à l’annexe 3 et sur le formulaire T2091(IND), même si aucun impôt n’est dû. L’ARC accorde l’exemption seulement dans ce cas."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/principal-residence-other-real-estate.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "5000-S3",
+        "title": {
+          "en": "Schedule 3, Capital Gains or Losses",
+          "fr": "Annexe 3, Gains ou pertes en capital"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s3.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "T2091(IND)",
+        "title": {
+          "en": "Designation of a Property as a Principal Residence by an Individual (Other Than a Personal Trust)",
+          "fr": "Désignation d’un bien comme résidence principale par un particulier (autre qu’une fiducie personnelle)"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2091ind.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/principal-residence-other-real-estate.html",
+      "checkedOn": "2026-12-30",
+      "supports": "What qualifies, one home per family, and how to report a sale",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

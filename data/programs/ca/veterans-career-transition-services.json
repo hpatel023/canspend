@@ -1,0 +1,130 @@
+{
+  "id": "veterans-career-transition-services",
+  "name": {
+    "en": "Career Transition Services for Veterans",
+    "fr": "Services de réorientation professionnelle pour vétérans"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Veterans Affairs Canada",
+    "fr": "Anciens Combattants Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.veteranStatus",
+        "is": "in",
+        "value": [
+          "caf-member",
+          "caf-veteran"
+        ]
+      },
+      {
+        "input": "person.completedMilitaryBasicTraining",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.veteranStatus",
+            "is": "eq",
+            "value": "caf-member"
+          },
+          {
+            "input": "person.releasedFromMilitarySinceApril2006",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.completedMilitaryBasicTraining",
+    "person.releasedFromMilitarySinceApril2006",
+    "person.veteranStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The member or Veteran. A spouse, partner or survivor can also apply. You cannot use this while you are in the department’s vocational rehabilitation.",
+    "fr": "Le militaire ou le vétéran. Un époux, conjoint de fait ou survivant peut aussi faire la demande. Ce service n’est pas offert pendant la réadaptation professionnelle du ministère."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It is free career counselling, help with a resume and help to find work, not a payment.",
+      "fr": "Ce sont des services gratuits d’orientation, de rédaction de CV et de recherche d’emploi, et non un paiement."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply in My VAC Account with the guided form, or mail the paper form.",
+        "fr": "Faites la demande dans Mon dossier ACC avec le formulaire guidé, ou postez le formulaire papier."
+      }
+    ],
+    "applyUrl": "https://www.veterans.gc.ca/eng/education-and-jobs/finding-a-job/career-transition-services",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Online in My VAC Account, or by mail to Veterans Affairs Canada, PO Box 6000, Matane QC G4W 0E4",
+      "fr": "En ligne dans Mon dossier ACC, ou par la poste à Anciens Combattants Canada, C.P. 6000, Matane (Québec) G4W 0E4"
+    },
+    "phone": "1-866-522-2122",
+    "processingTime": {
+      "en": "A decision within four weeks",
+      "fr": "Une décision dans les quatre semaines"
+    },
+    "ifRefused": {
+      "en": "Ask Veterans Affairs Canada for a review. For disability decisions, the Bureau of Pensions Advocates gives free legal help at 1-877-228-2250.",
+      "fr": "Demandez une révision à Anciens Combattants Canada. Pour les décisions sur l’invalidité, le Bureau de services juridiques des pensions offre une aide juridique gratuite au 1-877-228-2250."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form, or call 1-866-522-2122 for help.",
+          "fr": "Postez le formulaire papier, ou appelez le 1-866-522-2122 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.veterans.gc.ca/eng/education-and-jobs/finding-a-job/career-transition-services",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, services and four-week decision",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/veterans-rights/how-to-appeal",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and appeals",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

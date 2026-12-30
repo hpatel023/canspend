@@ -1,0 +1,133 @@
+{
+  "id": "explore-language-bursary",
+  "name": {
+    "en": "Explore second-language program",
+    "fr": "Explore – Programme d’immersion en langue seconde"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canadian Heritage and the Council of Ministers of Education, Canada",
+    "fr": "Patrimoine canadien et le Conseil des ministres de l’Éducation (Canada)"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 13
+      },
+      {
+        "input": "person.wasStudentThisOrLastSchoolYear",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.wantsLanguageImmersion",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.immigrationStatus",
+    "person.wantsLanguageImmersion",
+    "person.wasStudentThisOrLastSchoolYear"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "once",
+    "formula": {
+      "if": {
+        "input": "person.age",
+        "is": "gte",
+        "value": 16
+      },
+      "then": {
+        "cents": 400000
+      },
+      "else": {
+        "cents": 280000
+      }
+    },
+    "duration": {
+      "en": "It pays for the course, materials, meals and lodging, not cash to you.",
+      "fr": "Le montant couvre le cours, le matériel, les repas et l’hébergement. Il ne vous est pas versé en argent."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply on the program’s website, linked from this page. Check the deadline there.",
+        "fr": "Faites la demande sur le site du programme, accessible à partir de cette page. Vérifiez-y la date limite."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/canadian-heritage/services/funding/explore.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The program, online",
+      "fr": "Le programme, en ligne"
+    },
+    "phone": "1-877-866-4242",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact the program at 1-877-866-4242.",
+      "fr": "Communiquez avec le programme au 1-877-866-4242."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "February 2, 2027 for the main draw",
+    "fr": "2 février 2027 pour le tirage principal"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://englishfrench.ca/explore-timeline/",
+      "checkedOn": "2026-12-30",
+      "supports": "February 2, 2027 deadline for the draw",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/canadian-heritage/services/funding/explore.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can apply; $4,000 from age 16, $2,800 for ages 13 to 15",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

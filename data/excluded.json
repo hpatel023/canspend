@@ -1,1 +1,2378 @@
-[]
+[
+  {
+    "id": "2027-canada-groceries-and-essentials-benefit-supplement",
+    "name": "2027 Canada Groceries and Essentials Benefit Supplement",
+    "jurisdiction": "ca",
+    "reason": "Proposed only. It is not law yet. Check again after the budget bill passes.",
+    "url": "https://budget.canada.ca/2026/report-rapport/tm-mf-en.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "aboriginal-head-start-on-reserve",
+    "name": "Aboriginal Head Start on Reserve",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.sac-isc.gc.ca/eng/1572379399301/1572379483050",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "accessibility-complaints-about-transportation-services",
+    "name": "Accessibility complaints about transportation services",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://otc-cta.gc.ca/eng/accessibility-complaints-about-transportation-services",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "accessible-navigation-to-employment-ante-program",
+    "name": "Accessible Navigation to Employment (ANTE) Program",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "add-lines-14400-to-14600",
+    "name": "Add lines 14400 to 14600",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "additional-deductions",
+    "name": "Additional deductions",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25600-additional-deductions.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "additional-security-options-deduction",
+    "name": "Additional security options deduction",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-24900-security-options-deductions.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "adult-basic-education-tuition-assistance-deduction",
+    "name": "Adult basic education tuition assistance deduction",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25600-additional-deductions.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "agriinnovate-program",
+    "name": "AgriInnovate Program",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://agriculture.canada.ca/en/programs/agriinnovate",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "agrimarketing-program",
+    "name": "AgriMarketing Program",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://agriculture.canada.ca/en/programs/agrimarketing",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "apprenticeship-completion-grant-acg",
+    "name": "Apprenticeship Completion Grant (ACG)",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/funding-opportunities.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "apprenticeship-continuation-support-team-canada-strong",
+    "name": "Apprenticeship Continuation Support (Team Canada Strong)",
+    "jurisdiction": "ca",
+    "reason": "Not open yet, or free admission rather than money. Check again in spring 2027.",
+    "url": "https://www.canada.ca/en/employment-social-development/news/2026/11/backgrounder--team-canada-strong.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "apprenticeship-incentive-grant-aig",
+    "name": "Apprenticeship Incentive Grant (AIG)",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/funding-opportunities.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "apprenticeship-incentive-grant-for-women-aig-w",
+    "name": "Apprenticeship Incentive Grant for Women (AIG-W)",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/funding-opportunities.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "apprenticeship-service",
+    "name": "Apprenticeship Service",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.canada.ca/en/employment-social-development/programs/apprentice-service-program.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "assault-style-firearms-compensation-program-individuals",
+    "name": "Assault-Style Firearms Compensation Program (individuals)",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/public-safety-canada/campaigns/firearms-buyback.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "automatic-federal-benefits-pre-filled-returns",
+    "name": "Automatic federal benefits (pre-filled returns)",
+    "jurisdiction": "ca",
+    "reason": "A search or a free service. It is on the “Money owed to you” or “Tax time” page.",
+    "url": "https://budget.canada.ca/2026/report-rapport/chap3-en.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "balance-owing",
+    "name": "Balance owing",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-48500-balance-owing.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "base-cpp-or-qpp-contributions",
+    "name": "Base CPP or QPP contributions",
+    "jurisdiction": "ca",
+    "reason": "Worked out from pay slips on every return. The tax calculator includes it.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30800-cpp-qpp-contributions-through-employment.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "base-cpp-or-qpp-contributions-through-employment-income",
+    "name": "Base CPP or QPP contributions through employment income",
+    "jurisdiction": "ca",
+    "reason": "Worked out from pay slips on every return. The tax calculator includes it.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30800-cpp-qpp-contributions-through-employment.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "basic-federal-tax",
+    "name": "Basic federal tax",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "build-canada-workers-benefit",
+    "name": "Build Canada Workers Benefit",
+    "jurisdiction": "ca",
+    "reason": "Proposed only. It is not law yet. Check again after the budget bill passes.",
+    "url": "https://budget.canada.ca/2026/report-rapport/tm-mf-en.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "cadet-instructor-cadre-officers",
+    "name": "Cadet Instructor Cadre Officers",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/cadets-junior-canadian-rangers/leadership-of-the-programs/ciccoats.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "cadets",
+    "name": "Cadets",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/cadets-junior-canadian-rangers/cadets.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "caf-addictions-treatment-program",
+    "name": "CAF Addictions Treatment Program",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/programs/caf-mental-health-services.html#atp",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "caf-maternity-and-parental-leave-benefits",
+    "name": "CAF maternity and parental leave benefits",
+    "jurisdiction": "ca",
+    "reason": "A term of military employment that the member’s unit or pay office arranges.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/preparing-maternity-parental-leave.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "caf-mental-health-program",
+    "name": "CAF Mental Health Program",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/programs/caf-mental-health-services.html#mhp",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "caf-operational-trauma-and-stress-support-program",
+    "name": "CAF Operational Trauma and Stress Support Program",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/programs/caf-mental-health-services.html#otssp",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "caf-paid-education",
+    "name": "CAF paid education",
+    "jurisdiction": "ca",
+    "reason": "A term of military employment that the member’s unit or pay office arranges.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "caf-psychosocial-services-program",
+    "name": "CAF Psychosocial Services Program",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/programs/caf-mental-health-services.html#psp",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "caf-relocation-travel-and-accommodation-benefits",
+    "name": "CAF relocation, travel, and accommodation benefits",
+    "jurisdiction": "ca",
+    "reason": "A term of military employment that the member’s unit or pay office arranges.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/relocation-travel-accommodation.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "caf-road-to-mental-readiness-program",
+    "name": "CAF Road to Mental Readiness Program",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/programs/road-to-mental-readiness.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "caf-the-royal-canadian-chaplain-service",
+    "name": "CAF - The Royal Canadian Chaplain Service",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/programs/royal-canadian-chaplain.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-carbon-rebate-ccr",
+    "name": "Canada Carbon Rebate (CCR)",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-carbon-rebate.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-carbon-rebate-for-individuals",
+    "name": "Canada Carbon Rebate for individuals",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-carbon-rebate.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-council-grants-for-artists",
+    "name": "Canada Council grants for artists",
+    "jurisdiction": "ca",
+    "reason": "A competitive award with its own judges. It belongs in the awards search, not in the eligibility rules.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-creative-credit",
+    "name": "Canada Creative Credit",
+    "jurisdiction": "ca",
+    "reason": "Proposed only. It is not law yet. Check again after the budget bill passes.",
+    "url": "https://www.canada.ca/en/department-finance/news/2026/11/budget-2026-key-measures.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-dental-benefit-interim",
+    "name": "Canada Dental Benefit (interim)",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/dental-benefit.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-graduate-research-scholarship-doctoral",
+    "name": "Canada Graduate Research Scholarship - Doctoral",
+    "jurisdiction": "ca",
+    "reason": "A competitive award with its own judges. It belongs in the awards search, not in the eligibility rules.",
+    "url": "https://cihr-irsc.gc.ca/e/54348.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-graduate-research-scholarship-masters",
+    "name": "Canada Graduate Research Scholarship - Master's",
+    "jurisdiction": "ca",
+    "reason": "A competitive award with its own judges. It belongs in the awards search, not in the eligibility rules.",
+    "url": "https://nserc-crsng.canada.ca/en/funding-opportunity/canada-graduate-research-scholarship-masters-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-graduate-research-scholarship-masters-program",
+    "name": "Canada Graduate Research Scholarship – Master's program",
+    "jurisdiction": "ca",
+    "reason": "A competitive award with its own judges. It belongs in the awards search, not in the eligibility rules.",
+    "url": "https://www.nserc-crsng.gc.ca/Students-Etudiants/PG-CS/CGSM-BESCM_eng.asp",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-greener-affordable-housing",
+    "name": "Canada Greener Affordable Housing",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/funding-programs/all-funding-programs/canada-greener-affordable-housing-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-greener-homes-grant",
+    "name": "Canada Greener Homes Grant",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-greener-homes-loan",
+    "name": "Canada Greener Homes Loan",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative/canada-greener-homes-loan.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-growth-incentive-capital-gains-exemption",
+    "name": "Canada Growth Incentive capital gains exemption",
+    "jurisdiction": "ca",
+    "reason": "Proposed only. It is not law yet. Check again after the budget bill passes.",
+    "url": "https://budget.canada.ca/2026/report-rapport/tm-mf-en.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-housing-benefit",
+    "name": "Canada Housing Benefit",
+    "jurisdiction": "ca",
+    "reason": "Run by each province. It is recorded with the province.",
+    "url": "https://www.cmhc-schl.gc.ca/nhs/federal-provincial-territorial-housing-agreements",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-pension-plan-cpp-international-benefits",
+    "name": "Canada Pension Plan (CPP) International Benefits",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-international.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-service-corps",
+    "name": "Canada Service Corps",
+    "jurisdiction": "ca",
+    "reason": "A paid job or volunteer placement, not a benefit.",
+    "url": "https://www.canada.ca/en/services/youth/canada-service-corps.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-strong-pass",
+    "name": "Canada Strong Pass",
+    "jurisdiction": "ca",
+    "reason": "Not open yet, or free admission rather than money. Check again in spring 2027.",
+    "url": "https://www.canada.ca/en/canadian-heritage/news/2026/05/canada-strong-pass-is-back-this-summer-to-help-canadians-save-on-vacation-plans.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-summer-jobs-youth",
+    "name": "Canada Summer Jobs (youth)",
+    "jurisdiction": "ca",
+    "reason": "A paid job or volunteer placement, not a benefit.",
+    "url": "https://www.canada.ca/en/employment-social-development/services/funding/canada-summer-jobs/youth.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-wide-early-learning-and-child-care-reduced-fees",
+    "name": "Canada-wide Early Learning and Child Care (reduced fees)",
+    "jurisdiction": "ca",
+    "reason": "Run by each province. It is recorded with the province.",
+    "url": "https://www.canada.ca/en/employment-social-development/campaigns/child-care.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canada-workers-benefit-questions-and-working-amounts-schedule-6",
+    "name": "Canada workers benefit questions and working amounts (Schedule 6)",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canadian-armed-forces-caf-summer-training-programs",
+    "name": "Canadian Armed Forces (CAF) summer training programs",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canadian-forces-housing-differential",
+    "name": "Canadian Forces Housing Differential",
+    "jurisdiction": "ca",
+    "reason": "A term of military employment that the member’s unit or pay office arranges.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/canadian-forces-housing-differential.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canadian-forces-superannuation-survivor-benefits",
+    "name": "Canadian Forces Superannuation survivor benefits",
+    "jurisdiction": "ca",
+    "reason": "A term of military employment that the member’s unit or pay office arranges.",
+    "url": "https://www.canada.ca/en/department-national-defence/corporate/reports-publications/the-guide.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canadian-government-annuities",
+    "name": "Canadian government annuities",
+    "jurisdiction": "ca",
+    "reason": "Closed to new buyers. People who already have one are paid without applying.",
+    "url": "https://www.canada.ca/en/employment-social-development/services/cpp-annuities.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canadian-hard-of-hearing-association-chha-mentorship-program",
+    "name": "Canadian Hard of Hearing Association (CHHA) - Mentorship Program",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canadian-journalism-labour-tax-credit",
+    "name": "Canadian journalism labour tax credit",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-47555-canadian-journalism-labour-tax-credit.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canadian-mental-health-association-cmha-bounce-back",
+    "name": "Canadian Mental Health Association (CMHA) - Bounce Back",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canadian-mental-health-association-cmha-not-myself-today",
+    "name": "Canadian Mental Health Association (CMHA) - Not Myself Today",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canadian-mental-health-association-cmha-psychological-health-safety-tr",
+    "name": "Canadian Mental Health Association (CMHA) - Psychological Health & Safety Training",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canadian-mental-health-association-cmha-recovery-colleges",
+    "name": "Canadian Mental Health Association (CMHA) - Recovery Colleges",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canadian-mental-health-association-cmha-resilient-minds",
+    "name": "Canadian Mental Health Association (CMHA) - Resilient Minds",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canadian-mental-health-association-cmha-suicide-crisis-help-line",
+    "name": "Canadian Mental Health Association (CMHA) - Suicide Crisis Help Line",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "canadian-thalidomide-survivors-support-program",
+    "name": "Canadian Thalidomide Survivors Support Program",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/health-canada/services/canadian-thalidomide-survivors-support-program.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "capital-gain-and-loss-detail-schedule-3",
+    "name": "Capital gain and loss detail (Schedule 3)",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "capital-gains-deferral-from-eligible-small-business-corporation-shares",
+    "name": "Capital gains deferral from eligible small business corporation shares",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s3.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "capital-gains-reserve",
+    "name": "Capital gains reserve",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2017.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "case-management-program",
+    "name": "Case Management Program",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/programs/case-management-program.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ccohs-scholarship-awards-dick-martin-scholarship",
+    "name": "CCOHS scholarship awards (Dick Martin Scholarship)",
+    "jurisdiction": "ca",
+    "reason": "A competitive award with its own judges. It belongs in the awards search, not in the eligibility rules.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "cf-member-assistance-program",
+    "name": "CF Member Assistance Program",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/programs/member-assistance.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "child-care-calculation-form-t778",
+    "name": "Child care calculation (Form T778)",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "childrens-education-management",
+    "name": "Children’s Education Management",
+    "jurisdiction": "ca",
+    "reason": "A term of military employment that the member’s unit or pay office arranges.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/children-education-management/about-childrens-education-management.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "childrens-special-allowances-csa",
+    "name": "Children's special allowances (CSA)",
+    "jurisdiction": "ca",
+    "reason": "Paid to the agency that cares for a child, not to a household. The app asks about it where it affects other benefits.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/childrens-special-allowances.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "commissions",
+    "name": "Commissions",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "community-volunteer-income-tax-program-free-tax-clinics",
+    "name": "Community Volunteer Income Tax Program (free tax clinics)",
+    "jurisdiction": "ca",
+    "reason": "A search or a free service. It is on the “Money owed to you” or “Tax time” page.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/community-volunteer-income-tax-program.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "correctional-service-canada-release-money-travel-and-clothing",
+    "name": "Correctional Service Canada release money, travel and clothing",
+    "jurisdiction": "ca",
+    "reason": "Given by the correctional service itself. There is nothing to apply for before release.",
+    "url": "https://www.canada.ca/en/correctional-service/corporate/acts-regulations-policy/commissioners-directives/712-4.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "cpp-contributions-payable",
+    "name": "CPP contributions payable",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "cpp-contributions-payable-on-self-employment-income-and-other-earnings",
+    "name": "CPP contributions payable on self-employment income and other earnings",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-42100-cpp-contributions-payable-on-self-employment-other-earnings.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "cpp-earnings-contributions-and-elections-schedule-8",
+    "name": "CPP earnings, contributions and elections (Schedule 8)",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "cpp-or-qpp-benefits",
+    "name": "CPP or QPP benefits",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "cpp-or-qpp-overpayment",
+    "name": "CPP or QPP overpayment",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-44800-cpp-overpayment.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "credit-for-subscriptions-to-canadian-digital-news-media",
+    "name": "Credit for subscriptions to Canadian digital news media",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/department-finance/services/publications/federal-tax-expenditures/2026/part-2.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "credits-multiplied-by-rate",
+    "name": "Credits multiplied by rate",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "crisis-texting-service-for-kids-of-caf-families",
+    "name": "Crisis Texting Service for Kids of CAF Families",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "death-gratuity-reserve-force",
+    "name": "Death gratuity - Reserve Force",
+    "jurisdiction": "ca",
+    "reason": "A term of military employment that the member’s unit or pay office arranges.",
+    "url": "https://www.canada.ca/en/department-national-defence/corporate/reports-publications/the-guide.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "deduction-for-cpp-or-qpp-enhanced-contributions-on-employment-income",
+    "name": "Deduction for CPP or QPP enhanced contributions on employment income",
+    "jurisdiction": "ca",
+    "reason": "Worked out from pay slips on every return. The tax calculator includes it.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22215-deduction-for-cpp-or-qpp-enhanced-contributions-on-employment-income.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "deduction-for-employees-of-prescribed-international-organizations",
+    "name": "Deduction for employees of prescribed international organizations",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25600-additional-deductions.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "deduction-for-excess-registered-pension-plan-transfers-withdrawn",
+    "name": "Deduction for excess registered pension plan transfers withdrawn",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1043.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "deduction-for-income-subject-to-tax-on-split-income",
+    "name": "Deduction for income subject to tax on split income",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23200-other-deductions.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "deduction-for-ppip-premiums-on-self-employment-income",
+    "name": "Deduction for PPIP premiums on self-employment income",
+    "jurisdiction": "ca",
+    "reason": "Worked out from pay slips on every return. The tax calculator includes it.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22300-deduction-provincial-parental-insurance-plan-ppip-premiums-on-self-employment-income.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "deduction-for-refund-of-unused-rrsp-prpp-and-spp-contributions",
+    "name": "Deduction for refund of unused RRSP, PRPP and SPP contributions",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t746.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "deduction-when-fhsa-property-is-no-longer-pledged-as-loan-security",
+    "name": "Deduction when FHSA property is no longer pledged as loan security",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23200-other-deductions.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "dependant-income-and-status-details-schedule-5",
+    "name": "Dependant income and status details (Schedule 5)",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "dependants-dental-care-plan-caf",
+    "name": "Dependants' Dental Care Plan (CAF)",
+    "jurisdiction": "ca",
+    "reason": "A term of military employment that the member’s unit or pay office arranges.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/medical-dental/dependant-dental-care-plan.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "digital-news-subscription-expenses",
+    "name": "Digital news subscription expenses",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31350-digital-news-subscription-expenses.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "direct-lending-program-for-first-nation-communities",
+    "name": "Direct Lending Program for First Nation Communities",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/funding-programs/all-funding-programs/funding-first-nations-development/direct-lending-program-first-nation-communities",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "disability-benefits-included-on-line-11400",
+    "name": "Disability benefits included on line 11400",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "disability-tick-box-and-months-enrolled-schedule-11",
+    "name": "Disability tick box and months enrolled (Schedule 11)",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "dividends-other-than-eligible",
+    "name": "Dividends other than eligible",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "eccc-meteorology-awards",
+    "name": "ECCC Meteorology Awards",
+    "jurisdiction": "ca",
+    "reason": "A competitive award with its own judges. It belongs in the awards search, not in the eligibility rules.",
+    "url": "https://www.canada.ca/en/services/finance/educationfunding/scholarships.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "education-reimbursement-in-the-canadian-armed-forces",
+    "name": "Education reimbursement in the Canadian Armed Forces",
+    "jurisdiction": "ca",
+    "reason": "A term of military employment that the member’s unit or pay office arranges.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/education-training/reimbursements-allowances/education.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ei-and-other-benefits",
+    "name": "EI and other benefits",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ei-insurable-earnings-amounts-schedule-13",
+    "name": "EI insurable earnings amounts (Schedule 13)",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ei-premiums-payable",
+    "name": "EI premiums payable",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "elected-split-pension-amount",
+    "name": "Elected split-pension amount",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "elections-canada",
+    "name": "Elections Canada",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "employer-death-benefit-income-exemption-up-to-a-limit",
+    "name": "Employer death benefit income exemption (up to a limit)",
+    "jurisdiction": "ca",
+    "reason": "An income rule for a payment from an employer, not a program to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-13000-other-income.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "employment-income",
+    "name": "Employment income",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "employment-insurance-ei-overpayment",
+    "name": "Employment insurance (EI) overpayment",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45000-employment-insurance-overpayment.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "employment-insurance-ei-workers-and-residents-outside-of-canada",
+    "name": "Employment Insurance (EI) -Workers and residents outside of Canada",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/ei/ei-outside-canada.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "employment-insurance-premiums",
+    "name": "Employment insurance premiums",
+    "jurisdiction": "ca",
+    "reason": "Worked out from pay slips on every return. The tax calculator includes it.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31200-employment-insurance-premiums-through-employment.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "employment-insurance-premiums-on-self-employment-and-other-eligible-ea",
+    "name": "Employment insurance premiums on self-employment and other eligible earnings",
+    "jurisdiction": "ca",
+    "reason": "Worked out from pay slips on every return. The tax calculator includes it.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31217-employment-insurance-premiums-on-self-employment-other-eligible-earnings.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "employment-insurance-premiums-payable-on-self-employment-and-other-eli",
+    "name": "Employment insurance premiums payable on self-employment and other eligible earnings",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-42120-employment-insurance-premiums-payable-on-self-employment-other-eligible-earnings.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "employment-insurance-premiums-through-employment",
+    "name": "Employment insurance premiums through employment",
+    "jurisdiction": "ca",
+    "reason": "Worked out from pay slips on every return. The tax calculator includes it.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31200-employment-insurance-premiums-through-employment.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "enabling-accessibility-fund-small-projects",
+    "name": "Enabling Accessibility Fund - Small Projects",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.canada.ca/en/employment-social-development/services/funding/enabling-accessibility-fund-small-projects.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "estate-services-for-first-nations",
+    "name": "Estate services for First Nations",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.sac-isc.gc.ca/eng/1100100032357/1581866877231",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "exempt-foreign-income-tax-treaty-including-u-s-social-security",
+    "name": "Exempt foreign income (tax treaty, including U.S. Social Security)",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25600-additional-deductions.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "exploration-and-development-expenses",
+    "name": "Exploration and development expenses",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22400-exploration-development-expenses.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "family-support-enforcement-garnishment",
+    "name": "Family support enforcement (garnishment)",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.justice.gc.ca/eng/fl-df/enforce-execution/pwr-pqr.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "family-violence-prevention-program",
+    "name": "Family Violence Prevention Program",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.sac-isc.gc.ca/eng/1100100035253/1533304683142",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "federal-indian-day-schools-mclean-settlement",
+    "name": "Federal Indian Day Schools (McLean) settlement",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.rcaanc-cirnac.gc.ca/eng/1552427234180/1552427274599",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "federal-internship-for-newcomers-program",
+    "name": "Federal Internship for Newcomers Program",
+    "jurisdiction": "ca",
+    "reason": "A paid job or volunteer placement, not a benefit.",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/prepare-life-canada/prepare-work/federal-internship.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "federal-tax",
+    "name": "Federal tax",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "federal-tax-after-credits",
+    "name": "Federal tax after credits",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "federal-tax-before-credits",
+    "name": "Federal tax before credits",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "federal-tax-on-split-income-tosi",
+    "name": "Federal tax on split income (TOSI)",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-40424-federal-tax-on-split-income.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "fhsa-contributions-and-transfers-schedule-15",
+    "name": "FHSA contributions and transfers (Schedule 15)",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "financial-advice-veterans",
+    "name": "Financial Advice (Veterans)",
+    "jurisdiction": "ca",
+    "reason": "An insurance plan or service for a set group, arranged by the employer or Veterans Affairs.",
+    "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/financial-advice",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "first-nation-on-reserve-housing-program",
+    "name": "First Nation On-Reserve Housing Program",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.sac-isc.gc.ca/eng/1100100010752/1535115367287",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "first-time-home-buyer-incentive",
+    "name": "First-Time Home Buyer Incentive",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.cmhc-schl.gc.ca/consumers/home-buying/first-time-home-buyer-incentive",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "flipped-property-questions-schedule-3",
+    "name": "Flipped property questions (Schedule 3)",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "free-admission-to-national-museums-for-under-25",
+    "name": "Free admission to national museums for under 25",
+    "jurisdiction": "ca",
+    "reason": "Not open yet, or free admission rather than money. Check again in spring 2027.",
+    "url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/minister-miller-announces-permanent-free-admission-to-national-museums-for-children-and-youth-under-25.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "free-parks-canada-admission-for-youth-17-and-under",
+    "name": "Free Parks Canada admission for youth 17 and under",
+    "jurisdiction": "ca",
+    "reason": "Not open yet, or free admission rather than money. Check again in spring 2027.",
+    "url": "https://parks.canada.ca/voyage-travel/admission",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "general-gst-hst-rebates-amounts-paid-in-error-and-other-reasons",
+    "name": "General GST/HST rebates (amounts paid in error and other reasons)",
+    "jurisdiction": "ca",
+    "reason": "A rebate for unusual sales, such as tax charged by mistake. Ask CRA at 1-800-959-5525.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/gst189.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "government-funded-language-classes-linc-clic",
+    "name": "Government-funded language classes (LINC/CLIC)",
+    "jurisdiction": "ca",
+    "reason": "A free service, not money.",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/new-life-canada/improve-english-french/classes.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "government-of-canada-programs-and-initiatives-to-support-indigenous-wo",
+    "name": "Government of Canada programs and initiatives to support Indigenous women, girls and 2SLGBTQI+ people",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.rcaanc-cirnac.gc.ca/eng/1671807890017/1671807916721",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "grave-marker-maintenance",
+    "name": "Grave marker maintenance",
+    "jurisdiction": "ca",
+    "reason": "An insurance plan or service for a set group, arranged by the employer or Veterans Affairs.",
+    "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/death-and-bereavement/death-and-bereavement-programs/grave-marker-maintenance",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "gross-or-total-amounts",
+    "name": "Gross or total amounts",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "group-health-insurance-public-service-health-care-plan-for-veterans-an",
+    "name": "Group health insurance (Public Service Health Care Plan) for Veterans and families",
+    "jurisdiction": "ca",
+    "reason": "An insurance plan or service for a set group, arranged by the employer or Veterans Affairs.",
+    "url": "https://veterans.gc.ca/en/families-and-caregivers/health-programs-and-services/group-health-insurance",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "group-health-insurance-veterans",
+    "name": "Group Health Insurance (Veterans)",
+    "jurisdiction": "ca",
+    "reason": "An insurance plan or service for a set group, arranged by the employer or Veterans Affairs.",
+    "url": "https://veterans.gc.ca/en/families-and-caregivers/health-programs-and-services/group-health-insurance",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "gst-hst-new-residential-rental-property-rebate",
+    "name": "GST/HST new residential rental property rebate",
+    "jurisdiction": "ca",
+    "reason": "For landlords and builders of rental housing, not households.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/new-residential-rental-property-rebate.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "gst-hst-rebate-for-amounts-paid-in-error",
+    "name": "GST/HST rebate for amounts paid in error",
+    "jurisdiction": "ca",
+    "reason": "A rebate for unusual sales, such as tax charged by mistake. Ask CRA at 1-800-959-5525.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/reason-code-1c.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "gst-hst-rebate-for-amounts-paid-in-error-by-individuals-registered-und",
+    "name": "GST/HST rebate for amounts paid in error by individuals registered under the Indian Act",
+    "jurisdiction": "ca",
+    "reason": "A rebate for unusual sales, such as tax charged by mistake. Ask CRA at 1-800-959-5525.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/reason-code-1a.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "gst-hst-rebate-for-land-leased-for-residential-purposes",
+    "name": "GST/HST rebate for land leased for residential purposes",
+    "jurisdiction": "ca",
+    "reason": "A rebate for unusual sales, such as tax charged by mistake. Ask CRA at 1-800-959-5525.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/reason-code-9.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "gst-hst-rebate-for-real-property-sold-by-a-non-registrant",
+    "name": "GST/HST rebate for real property sold by a non-registrant",
+    "jurisdiction": "ca",
+    "reason": "A rebate for unusual sales, such as tax charged by mistake. Ask CRA at 1-800-959-5525.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/reason-code-7.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "gst-hst-rebate-provincial-part-of-hst-on-goods-moved-to-a-non-particip",
+    "name": "GST/HST rebate: provincial part of HST on goods moved to a non-participating province",
+    "jurisdiction": "ca",
+    "reason": "Run by each province. It is recorded with the province.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/provincial-part-hst.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "h-l-holmes-award-for-post-doctoral-studies",
+    "name": "H.L. Holmes Award for Post-Doctoral Studies",
+    "jurisdiction": "ca",
+    "reason": "A competitive award with its own judges. It belongs in the awards search, not in the eligibility rules.",
+    "url": "https://nrc.canada.ca/en/corporate/careers/hl-holmes-award-post-doctoral-studies",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "hbp-llp-and-transfer-details-schedule-7",
+    "name": "HBP, LLP and transfer details (Schedule 7)",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "home-child-care-provider-pilot-and-home-support-worker-pilot",
+    "name": "Home Child Care Provider Pilot and Home Support Worker Pilot",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/caregivers/child-care-home-support-worker.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "hope-for-wellness-helpline",
+    "name": "Hope for Wellness Helpline",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.sac-isc.gc.ca/eng/1576089519527/1576089566478",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "idrc-research-awards-for-students",
+    "name": "IDRC research awards for students",
+    "jurisdiction": "ca",
+    "reason": "A competitive award with its own judges. It belongs in the awards search, not in the eligibility rules.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "incentives-for-zero-emission-vehicles-izev",
+    "name": "Incentives for Zero-Emission Vehicles (iZEV)",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/services/transport/electric-vehicles/electric-vehicle-incentives.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "incentives-for-zero-emission-vehicles-izev-program",
+    "name": "Incentives for Zero-Emission Vehicles (iZEV) Program",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/services/transport/electric-vehicles/electric-vehicle-incentives.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "indian-residential-schools-day-scholars-gottfriedson-settlement",
+    "name": "Indian Residential Schools Day Scholars (Gottfriedson) settlement",
+    "jurisdiction": "ca",
+    "reason": "The claims period has ended or could not be confirmed on an official page.",
+    "url": "https://www.rcaanc-cirnac.gc.ca/eng/1641331043370/1641331075419",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "indigenous-bursaries-search-tool",
+    "name": "Indigenous Bursaries Search Tool",
+    "jurisdiction": "ca",
+    "reason": "A competitive award with its own judges. It belongs in the awards search, not in the eligibility rules.",
+    "url": "https://www.sac-isc.gc.ca/eng/1351185180120/1351685455328",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "indigenous-leadership-opportunity-year-iloy",
+    "name": "Indigenous Leadership Opportunity Year (ILOY)",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "insured-loans-for-on-reserve-first-nation-housing",
+    "name": "Insured Loans for On-Reserve First Nation Housing",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/funding-programs/all-funding-programs/funding-first-nations-development/insured-loans-on-reserve-first-nation-housing",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "interest-and-investment-income",
+    "name": "Interest and investment income",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "international-scholarships-for-canadians",
+    "name": "International Scholarships for Canadians",
+    "jurisdiction": "ca",
+    "reason": "A competitive award with its own judges. It belongs in the awards search, not in the eligibility rules.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "junior-canadian-rangers",
+    "name": "Junior Canadian Rangers",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/cadets-junior-canadian-rangers/junior-canadian-rangers.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "language-classes-for-new-immigrants",
+    "name": "Language Classes for New Immigrants",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/new-life-canada/improve-english-french/classes.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "limited-partnership-losses-of-other-years",
+    "name": "Limited partnership losses of other years",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25100-limited-partnership-losses-other-years.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "literature-for-the-blind-free-mailing",
+    "name": "Literature for the Blind (free mailing)",
+    "jurisdiction": "ca",
+    "reason": "Free mailing for libraries and organizations, not money.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "livestock-tax-deferral",
+    "name": "Livestock Tax Deferral",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://agriculture.canada.ca/en/agricultural-production/weather/livestock-tax-deferral-provision",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "maintenance-allowance-for-offenders-in-the-community",
+    "name": "Maintenance allowance for offenders in the community",
+    "jurisdiction": "ca",
+    "reason": "Given by the correctional service itself. There is nothing to apply for before release.",
+    "url": "https://www.canada.ca/en/correctional-service/corporate/acts-regulations-policy/commissioners-directives/870.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "medical-and-dental-benefits-caf",
+    "name": "Medical and Dental Benefits (CAF)",
+    "jurisdiction": "ca",
+    "reason": "A term of military employment that the member’s unit or pay office arranges.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/medical-dental.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "military-benefits-for-the-ill-and-injured",
+    "name": "Military - Benefits for the Ill and Injured",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/benefits-ill-injured.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "military-death-benefits",
+    "name": "Military death benefits",
+    "jurisdiction": "ca",
+    "reason": "A term of military employment that the member’s unit or pay office arranges.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/military-death-benefits.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "military-family-information-line",
+    "name": "Military - Family Information Line",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "military-family-resource-centres-mfrc",
+    "name": "Military Family Resource Centres (MFRC)",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "military-leave-benefits",
+    "name": "Military - Leave Benefits",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.canada.ca/en/department-national-defence/corporate/policies-standards/leave-policy-manual.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "mineral-exploration-and-critical-mineral-exploration-tax-credits",
+    "name": "Mineral exploration and critical mineral exploration tax credits",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://budget.canada.ca/2026/report-rapport/tm-mf-en.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "mineral-exploration-tax-credit-critical-mineral-exploration-tax-credit",
+    "name": "Mineral Exploration Tax Credit / Critical Mineral Exploration Tax Credit (flow-through shares)",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://budget.canada.ca/2026/report-rapport/tm-mf-en.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "mortgage-loan-insurance",
+    "name": "Mortgage Loan Insurance",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.cmhc-schl.gc.ca/en/finance-and-investing/mortgage-loan-insurance",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "movable-cultural-property-grants",
+    "name": "Movable Cultural Property Grants",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.canada.ca/en/canadian-heritage/services/funding/movable-cultural-property.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "national-heat-pump-rebate",
+    "name": "National Heat Pump Rebate",
+    "jurisdiction": "ca",
+    "reason": "Announced in Budget 2026. No application page yet. Check again in spring 2027.",
+    "url": "https://budget.canada.ca/2026/report-rapport/chap3-en.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "national-school-food-program",
+    "name": "National School Food Program",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.canada.ca/en/employment-social-development/programs/school-food/feeding-future.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "net-exempt-income-form-t90",
+    "name": "Net exempt income (Form T90)",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "net-federal-supplements",
+    "name": "Net federal supplements",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "net-federal-tax",
+    "name": "Net federal tax",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-42000-net-federal-tax.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "net-income",
+    "name": "Net income",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23600-net-income.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "net-income-before-adjustments",
+    "name": "Net income before adjustments",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "net-partnership-income",
+    "name": "Net partnership income",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "new-construction-funding-for-indigenous-housing",
+    "name": "New construction funding for Indigenous housing",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/funding-programs/indigenous/new-construction",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "newcomer-services-finder",
+    "name": "Newcomer Services Finder",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.cic.gc.ca/english/newcomers/services/index.asp",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "nobodys-perfect-parenting-program",
+    "name": "Nobody's Perfect Parenting Program",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/public-health/services/health-promotion/childhood-adolescence/parent/nobody-perfect.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "non-capital-losses-of-other-years",
+    "name": "Non-capital losses of other years",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25200-non-capital-losses-other-years.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "northern-residents-calculation-form-t2222",
+    "name": "Northern residents calculation (Form T2222)",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "number-of-infirm-children",
+    "name": "Number of infirm children",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "odyssey-language-assistant-program",
+    "name": "Odyssey - Language Assistant Program",
+    "jurisdiction": "ca",
+    "reason": "A paid job or volunteer placement, not a benefit.",
+    "url": "https://www.canada.ca/en/canadian-heritage/services/funding/odyssey.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "oil-to-heat-pump-affordability-program",
+    "name": "Oil to Heat Pump Affordability Program",
+    "jurisdiction": "ca",
+    "reason": "Closed. The last day to apply was July 31, 2026.",
+    "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative/oil-heat-pump-affordability-program.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-enhanced-new-housing-hst-rebate-cra-administered",
+    "name": "Ontario enhanced new housing HST rebate (CRA-administered)",
+    "jurisdiction": "ca",
+    "reason": "Run by each province. It is recorded with the province.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/housing-rebates/ontario-enhanced-new-housing.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "other-employment-income",
+    "name": "Other employment income",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "other-income",
+    "name": "Other income",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "other-pensions",
+    "name": "Other pensions",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "overseas-employment-tax-credit",
+    "name": "Overseas employment tax credit",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t626.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "oyster-licence-retirement-grant-program",
+    "name": "Oyster Licence Retirement Grant Program",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.dfo-mpo.gc.ca/fisheries-peches/initiatives/oyster-licence-retirement-retrait-permis-huitres/index-eng.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "part-xii-2-tax-credit",
+    "name": "Part XII.2 tax credit",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45600-part-2-trust-tax-credit.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "pension-adjustment",
+    "name": "Pension adjustment",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-20600-pension-adjustment.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "pension-splitting-calculation-form-t1032",
+    "name": "Pension splitting calculation (Form T1032)",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ppip-premiums-payable-on-employment-income",
+    "name": "PPIP premiums payable on employment income",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31210-ppip-premiums-payable-on-employment-income.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ppip-premiums-payable-on-self-employment-income",
+    "name": "PPIP premiums payable on self-employment income",
+    "jurisdiction": "ca",
+    "reason": "Worked out from pay slips on every return. The tax calculator includes it.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31215-ppip-premiums-payable-on-self-employment-income.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "provincial-and-territorial-benefits-administered-by-cra",
+    "name": "Provincial and territorial benefits administered by CRA",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "provincial-or-territorial-credits",
+    "name": "Provincial or territorial credits",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-47900-provincial-territorial-credits.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "provincial-or-territorial-tax",
+    "name": "Provincial or territorial tax",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-42800-provincial-territorial-tax.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "provincial-parental-insurance-plan-ppip-premiums",
+    "name": "Provincial parental insurance plan (PPIP) premiums",
+    "jurisdiction": "ca",
+    "reason": "Worked out from pay slips on every return. The tax calculator includes it.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31205-provincial-parental-insurance-plan-ppip-premiums-paid.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "provincial-parental-insurance-plan-ppip-premiums-paid",
+    "name": "Provincial parental insurance plan (PPIP) premiums paid",
+    "jurisdiction": "ca",
+    "reason": "Worked out from pay slips on every return. The tax calculator includes it.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31205-provincial-parental-insurance-plan-ppip-premiums-paid.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "prpp-employer-contributions",
+    "name": "PRPP employer contributions",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "public-service-dental-care-plan",
+    "name": "Public Service Dental Care Plan",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/benefit-plans/plans/dental-care-plan.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "public-service-health-care-plan",
+    "name": "Public Service Health Care Plan",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/benefit-plans/plans/health-care-plan.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "public-service-pension-plan",
+    "name": "Public service pension plan",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/pension-plan.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "purpose-built-rental-housing-rebate",
+    "name": "Purpose-built Rental Housing Rebate",
+    "jurisdiction": "ca",
+    "reason": "For landlords and builders of rental housing, not households.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/19-3-9/purpose-built-rental-housing-rebate.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "rdsp-income",
+    "name": "RDSP income",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "reduced-fares-and-tolls-confederation-bridge-marine-atlantic-eastern-f",
+    "name": "Reduced fares and tolls (Confederation Bridge, Marine Atlantic, Eastern ferries)",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/campaign/affordability.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "refund",
+    "name": "Refund",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-48400-refund.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "refund-of-investment-tax-credit",
+    "name": "Refund of investment tax credit",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45400-refund-investment-tax-credit.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "refundable-canada-caregiver-credit",
+    "name": "Refundable Canada Caregiver Credit",
+    "jurisdiction": "ca",
+    "reason": "Proposed only. It is not law yet. Check again after the budget bill passes.",
+    "url": "https://budget.canada.ca/2026/report-rapport/tm-mf-en.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "refundable-quebec-abatement",
+    "name": "Refundable Quebec abatement",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-44000-refundable-quebec-abatement.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "register-as-a-victim-of-crime",
+    "name": "Register as a Victim of Crime",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/parole-board/services/victims/how-to-register-as-a-victim.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "renovation-funding-for-indigenous-housing",
+    "name": "Renovation funding for Indigenous housing",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/funding-programs/indigenous/repair-and-renewal",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "rental-expenses-deduction",
+    "name": "Rental expenses deduction",
+    "jurisdiction": "ca",
+    "reason": "An ordinary business or rental cost, used to work out income. The app covers it in the budget and rental tools.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/rental-income/completing-form-t776-statement-real-estate-rentals/rental-expenses-you-deduct.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "rental-income",
+    "name": "Rental income",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "reserve-dental-care-plan",
+    "name": "Reserve Dental Care Plan",
+    "jurisdiction": "ca",
+    "reason": "A term of military employment that the member’s unit or pay office arranges.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/medical-dental/reserve-dental-care-plan.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "residential-schools-missing-children-community-support-fund",
+    "name": "Residential Schools Missing Children Community Support Fund",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.rcaanc-cirnac.gc.ca/eng/1622742779529/1628608766235",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "return-of-fuel-charge-proceeds-to-farmers-tax-credit",
+    "name": "Return of fuel charge proceeds to farmers tax credit",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/deductions-credits-expenses/line-47556-other-refundable-credits.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "rrsp-income",
+    "name": "RRSP income",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "schedule-3-totals",
+    "name": "Schedule 3 totals",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "schedule-7-total-contributions",
+    "name": "Schedule 7 total contributions",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "scholarship-search-tool",
+    "name": "Scholarship Search Tool",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "self-employment-income",
+    "name": "Self-employment income",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "sexual-misconduct-support-and-resource-centre-smsrc-community-consulta",
+    "name": "Sexual Misconduct Support and Resource Centre (SMSRC) - Community Consultations",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/health-support/sexual-misconduct-response/smsrc-community-consultation-group.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "sexual-misconduct-support-and-resource-centre-smsrc-peer-support-group",
+    "name": "Sexual Misconduct Support and Resource Centre (SMSRC) - Peer support group services",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/health-support/sexual-misconduct-response/mst-peer-support-program-consultations/gathering-feedback.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "sexual-misconduct-support-and-resource-centre-smsrc-support-services",
+    "name": "Sexual Misconduct Support and Resource Centre (SMSRC) - Support Services",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/health-support/sexual-misconduct-response/get-support.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "sexual-misconduct-support-resources-search-tool",
+    "name": "Sexual misconduct support resources search tool",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/health-support/sexual-misconduct-response/resources-search-tool.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "skills-for-success-assessment-and-training-tools",
+    "name": "Skills for Success – Assessment and training tools",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/jobs/training/initiatives/skills-success/tools.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "social-assistance-payments",
+    "name": "Social assistance payments",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "social-benefits-repayment",
+    "name": "Social benefits repayment",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23500-social-benefits-repayment.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "soldier-on",
+    "name": "Soldier On",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "special-taxes",
+    "name": "Special taxes",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-41800-special-taxes.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "specified-foreign-property",
+    "name": "Specified foreign property",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "spouse-income-calculation-schedule-2",
+    "name": "Spouse income calculation (Schedule 2)",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "statement-of-employment-expenses-for-working-at-home-due-to-covid-19",
+    "name": "Statement of Employment Expenses for Working at Home Due to COVID-19",
+    "jurisdiction": "ca",
+    "reason": "Closed to new claims.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t777s.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "supplementary-death-benefit-caf",
+    "name": "Supplementary death benefit (CAF)",
+    "jurisdiction": "ca",
+    "reason": "A term of military employment that the member’s unit or pay office arranges.",
+    "url": "https://www.canada.ca/en/department-national-defence/corporate/reports-publications/the-guide.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "support-payments-received",
+    "name": "Support payments received",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "tax-paid-by-instalments",
+    "name": "Tax paid by instalments",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-47600-tax-paid-instalments.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "tax-preparer-and-office-use-boxes",
+    "name": "Tax preparer and office-use boxes",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "tax-shelter-loss-or-deduction",
+    "name": "Tax shelter loss or deduction",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t5004.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "tax-transfer-for-residents-of-quebec",
+    "name": "Tax transfer for residents of Quebec",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-43800-tax-transfer-residents-quebec.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "taxable-capital-gains",
+    "name": "Taxable capital gains",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "taxable-dividends",
+    "name": "Taxable dividends",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "taxable-fhsa-income",
+    "name": "Taxable FHSA income",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "taxable-fhsa-income-other",
+    "name": "Taxable FHSA income - other",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "taxable-income",
+    "name": "Taxable income",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-26000-taxable-income.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "team-canada-strong-youth-placements",
+    "name": "Team Canada Strong Youth Placements",
+    "jurisdiction": "ca",
+    "reason": "Not open yet, or free admission rather than money. Check again in spring 2027.",
+    "url": "https://www.canada.ca/en/employment-social-development/news/2026/11/backgrounder--team-canada-strong.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "the-national-residential-school-crisis-line",
+    "name": "The National Residential School Crisis Line",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "total-before-rate",
+    "name": "Total before rate",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "total-credits",
+    "name": "Total credits",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "total-deductions",
+    "name": "Total deductions",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "total-deductions-from-net-income",
+    "name": "Total deductions from net income",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "total-federal-non-refundable-tax-credits",
+    "name": "Total federal non-refundable tax credits",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-35000-total-federal-non-refundable-tax-credits.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "total-income",
+    "name": "Total income",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "total-income-tax-deducted",
+    "name": "Total income tax deducted",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-43700-total-income-tax-deducted.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "total-of-lines-41000-to-41400",
+    "name": "Total of lines 41000 to 41400",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "total-payable",
+    "name": "Total payable",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-43500-total-payable.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "transfer-of-farm-or-fishing-property-to-a-child-tax-deferred",
+    "name": "Transfer of farm or fishing property to a child (tax-deferred)",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/transfers-capital-property.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "tri-agency-postdoctoral-research-awards",
+    "name": "Tri-agency postdoctoral research awards",
+    "jurisdiction": "ca",
+    "reason": "A competitive award with its own judges. It belongs in the awards search, not in the eligibility rules.",
+    "url": "https://cihr-irsc.gc.ca/e/50513.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "uccb",
+    "name": "UCCB",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "uccb-designated-to-a-dependant",
+    "name": "UCCB designated to a dependant",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "uncashed-cra-cheques",
+    "name": "Uncashed CRA cheques",
+    "jurisdiction": "ca",
+    "reason": "A search, on the “Money owed to you” page.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/uncashed-cheque.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "unclaimed-balances-bank-of-canada",
+    "name": "Unclaimed balances (Bank of Canada)",
+    "jurisdiction": "ca",
+    "reason": "A search or a free service. It is on the “Money owed to you” or “Tax time” page.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "unclaimed-bank-balances",
+    "name": "Unclaimed bank balances",
+    "jurisdiction": "ca",
+    "reason": "A search or a free service. It is on the “Money owed to you” or “Tax time” page.",
+    "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "unclaimed-dividends-bankruptcy",
+    "name": "Unclaimed dividends (bankruptcy)",
+    "jurisdiction": "ca",
+    "reason": "A search or a free service. It is on the “Money owed to you” or “Tax time” page.",
+    "url": "https://ised-isde.canada.ca/site/office-superintendent-bankruptcy/en/you-owe-money/unclaimed-dividends-search-how-submit-claim",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "undergraduate-student-research-awards",
+    "name": "Undergraduate Student Research Awards",
+    "jurisdiction": "ca",
+    "reason": "A competitive award with its own judges. It belongs in the awards search, not in the eligibility rules.",
+    "url": "https://www.nserc-crsng.gc.ca/Students-Etudiants/UG-PC/index_eng.asp",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "union-training-and-innovation-program-investments-in-training-equipmen",
+    "name": "Union Training and Innovation Program - Investments in Training Equipment",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.canada.ca/en/employment-social-development/services/funding/investments-training-equipment.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "universal-child-care-benefit-uccb-repayment",
+    "name": "Universal child care benefit (UCCB) repayment",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21300-universal-child-care-benefit-uccb-repayment.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "update-the-indian-register",
+    "name": "Update the Indian Register",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.sac-isc.gc.ca/eng/1100100032475/1572459510512",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "urban-programming-for-indigenous-peoples",
+    "name": "Urban Programming for Indigenous Peoples",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.sac-isc.gc.ca/eng/1471368138533/1536932634432",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "veteran-and-family-well-being-fund",
+    "name": "Veteran and Family Well-being Fund",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.veterans.gc.ca/eng/family-caregiver/well-being-fund",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "veteran-family-program",
+    "name": "Veteran Family Program",
+    "jurisdiction": "ca",
+    "reason": "An insurance plan or service for a set group, arranged by the employer or Veterans Affairs.",
+    "url": "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/counselling-services/veteran-family-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "veterans-career-transition-services-other",
+    "name": "Veterans - Career Transition Services",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.veterans.gc.ca/eng/education-and-jobs/finding-a-job/career-transition-services",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "veterans-family-peer-support-osiss",
+    "name": "Veterans - Family Peer Support (OSISS)",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://veterans.gc.ca/en/families-and-caregivers/health-programs-and-services/family-peer-support-osiss",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "veterans-help-from-the-bureau-of-pensions-advocates",
+    "name": "Veterans - Help from the Bureau of Pensions Advocates",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.veterans.gc.ca/eng/veterans-rights/how-to-appeal/bureau-pensions-advocates",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "veterans-operational-stress-injury-osi-clinics",
+    "name": "Veterans - Operational Stress Injury (OSI) Clinics",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/assessment-and-treatment/osi-clinics",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "veterans-peer-support",
+    "name": "Veterans - Peer support",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/counselling-services/talk-someone-who-can-relate",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "veterans-review-and-appeal-board",
+    "name": "Veterans Review and Appeal Board",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.vrab-tacra.gc.ca/Home-accueil-eng.cfm",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "veterans-speak-to-a-chaplain",
+    "name": "Veterans - Speak to a chaplain",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.veterans.gc.ca/en/health-programs-and-services/mental-health-and-wellness/counselling-services/speak-chaplain",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "veterans-support-for-families-and-caregivers",
+    "name": "Veterans - Support for families and caregivers",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://veterans.gc.ca/en/families-and-caregivers/health-programs-and-services/support-families-and-caregivers",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "veterans-talk-to-a-mental-health-professional",
+    "name": "Veterans - Talk to a Mental Health Professional",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.veterans.gc.ca/eng/contact/talk-to-a-professional",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "victims-services-directory-vsd",
+    "name": "Victims Services Directory (VSD)",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.justice.gc.ca/eng/cj-jp/victims-victimes/information-renseignements.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "vow-of-perpetual-poverty-deduction",
+    "name": "Vow of perpetual poverty deduction",
+    "jurisdiction": "ca",
+    "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25600-additional-deductions.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "wage-loss-replacement-contributions",
+    "name": "Wage-loss replacement contributions",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "work-temporarily-as-a-caregiver",
+    "name": "Work temporarily as a caregiver",
+    "jurisdiction": "ca",
+    "reason": "Information or a service. No money is paid to the person.",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/caregivers/work-temporarily-caregiver.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "workforce-retention-and-retraining-program-retraining-grant",
+    "name": "Workforce Retention and Retraining Program - Retraining Grant",
+    "jurisdiction": "ca",
+    "reason": "Pays organizations or businesses, not households.",
+    "url": "https://www.canada.ca/en/employment-social-development/services/funding/retraining-grant.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "young-canada-works",
+    "name": "Young Canada Works",
+    "jurisdiction": "ca",
+    "reason": "A paid job or volunteer placement, not a benefit.",
+    "url": "https://www.canada.ca/en/canadian-heritage/services/funding/young-canada-works/students-graduates.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "youth-employment-and-skills-strategy-programs",
+    "name": "Youth Employment and Skills Strategy programs",
+    "jurisdiction": "ca",
+    "reason": "A paid job or volunteer placement, not a benefit.",
+    "url": "https://www.canada.ca/en/employment-social-development/services/funding/youth-employment-strategy.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "yukon-first-nations-tax",
+    "name": "Yukon First Nations tax",
+    "jurisdiction": "ca",
+    "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  }
+]

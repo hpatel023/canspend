@@ -1,0 +1,111 @@
+{
+  "id": "ei-while-training",
+  "name": {
+    "en": "Keeping EI while you take a course",
+    "fr": "Maintien de l’AE pendant une formation"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.receivesEiRegularOrFishing",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.takingOrPlanningCourse",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Service Canada, or your province or an Indigenous organization, must approve the training. Otherwise you must stay ready for work.",
+          "fr": "Service Canada, votre province ou une organisation autochtone doit approuver la formation. Sinon, vous devez rester prêt à travailler."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.receivesEiRegularOrFishing",
+    "person.takingOrPlanningCourse"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person receiving EI",
+    "fr": "La personne qui reçoit l’AE"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Your EI payments continue. They do not last longer because of the course.",
+      "fr": "Vos versements d’AE continuent. Ils ne sont pas prolongés par la formation."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask about a referral before you sign up for a course.",
+        "fr": "Renseignez-vous sur une recommandation avant de vous inscrire."
+      },
+      {
+        "en": "Tell Service Canada about the course before it starts. If you do not, you may have to pay benefits back.",
+        "fr": "Déclarez la formation à Service Canada avant son début. Sinon, vous pourriez devoir rembourser des prestations."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/courses-training.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Service Canada",
+      "fr": "Service Canada"
+    },
+    "phone": "1-800-206-7218",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 30 days of being told the decision.",
+      "fr": "Demandez une révision à Service Canada dans les 30 jours suivant l’avis de la décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/courses-training.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Referred and non-referred training, and declaring it",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-reconsideration.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reconsideration within 30 days",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

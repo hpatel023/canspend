@@ -1,0 +1,180 @@
+{
+  "id": "cpp-pension-sharing",
+  "name": {
+    "en": "Canada Pension Plan pension sharing",
+    "fr": "Partage des pensions du Régime de pensions du Canada"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.hasPartner",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 60
+      },
+      {
+        "input": "partner.age",
+        "is": "gte",
+        "value": 60
+      },
+      {
+        "input": "person.receivesCppRetirementPension",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "partner.hasNotAppliedForOwnCppPension",
+        "is": "eq",
+        "value": false
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "partner.age",
+    "partner.hasNotAppliedForOwnCppPension",
+    "person.age",
+    "person.hasPartner",
+    "person.receivesCppRetirementPension"
+  ],
+  "assessedOn": "couple",
+  "claimant": {
+    "en": "Either partner. A common-law couple must have lived together for at least one year.",
+    "fr": "L’un ou l’autre des conjoints. Des conjoints de fait doivent avoir vécu ensemble au moins un an."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "The total of your pensions stays the same. Sharing them may lower your tax together.",
+      "fr": "Le total de vos pensions reste le même. Le partage peut réduire votre impôt commun."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Sign in to My Service Canada Account and choose “Apply for Canada Pension Plan pension sharing” in the Canada Pension Plan section, or mail the paper form.",
+        "fr": "Ouvrez une session dans Mon dossier Service Canada et choisissez la demande « partage des pensions » dans la section Régime de pensions du Canada, ou postez le formulaire papier."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/share-cpp.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "ISP-1002",
+        "title": {
+          "en": "Application for Canada Pension Plan Pension Sharing of Retirement Pension(s)",
+          "fr": "Demande de partage des pensions de retraite du Régime de pensions du Canada"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1002",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada, online in My Service Canada Account or by mail",
+      "fr": "Service Canada, en ligne dans Mon dossier Service Canada ou par la poste"
+    },
+    "phone": "1-800-277-9914",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 90 days of receiving the decision letter.",
+      "fr": "Demandez une révision à Service Canada dans les 90 jours suivant la réception de la lettre de décision."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Use the paper form, or call Service Canada.",
+          "fr": "Utilisez le formulaire papier ou appelez Service Canada."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "No deadline. Sharing starts once it is approved.",
+    "fr": "Aucune date limite. Le partage commence une fois approuvé."
+  },
+  "lookback": {
+    "en": "None. It cannot be backdated.",
+    "fr": "Aucune. Le partage ne peut pas être rétroactif."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/share-cpp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, effect, no back pay and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1002",
+      "checkedOn": "2026-12-30",
+      "supports": "Paper form",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/request-reconsideration.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reconsideration within 90 days",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/corporate/contact/cpp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

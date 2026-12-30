@@ -1,0 +1,108 @@
+{
+  "id": "destination-clic",
+  "name": {
+    "en": "Destination Clic",
+    "fr": "Destination Clic"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canadian Heritage and the Council of Ministers of Education, Canada",
+    "fr": "Patrimoine canadien et le Conseil des ministres de l’Éducation (Canada)"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "child.francophoneStudentGrade8To10",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.province",
+        "is": "neq",
+        "value": "qc"
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.francophoneStudentGrade8To10",
+    "person.province"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "A French-speaking student outside Quebec in Grades 8 to 10 who is a citizen or permanent resident",
+    "fr": "Un élève francophone hors Québec de la 8e à la 10e année, citoyen ou résident permanent"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "once",
+    "formula": {
+      "cents": 280000
+    },
+    "duration": {
+      "en": "It pays for a three-week summer program, including meals and lodging, not cash to you.",
+      "fr": "Le montant couvre un programme d’été de trois semaines, avec repas et hébergement. Il ne vous est pas versé en argent."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply on the program’s website, linked from this page. Check the deadline there.",
+        "fr": "Faites la demande sur le site du programme, accessible à partir de cette page. Vérifiez-y la date limite."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/canadian-heritage/services/funding/destination-clic.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The program, online",
+      "fr": "Le programme, en ligne"
+    },
+    "phone": "1-877-866-4242",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact the program at 1-877-866-4242.",
+      "fr": "Communiquez avec le programme au 1-877-866-4242."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "February 23, 2027 for the main draw",
+    "fr": "23 février 2027 pour le tirage principal"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://englishfrench.ca/destination-clic/destination-clic-timeline/",
+      "checkedOn": "2026-12-30",
+      "supports": "February 23, 2027 deadline for the draw",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/canadian-heritage/services/funding/destination-clic.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can apply; $2,800",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,210 @@
+{
+  "id": "vaccine-impact-assistance-program",
+  "name": {
+    "en": "Vaccine Impact Assistance Program",
+    "fr": "Programme d’assistance en cas d’incidents liés à la vaccination"
+  },
+  "formerNames": [
+    {
+      "en": "Vaccine Injury Support Program",
+      "fr": "Programme de soutien aux victimes d’une vaccination"
+    }
+  ],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Public Health Agency of Canada",
+    "fr": "Agence de la santé publique du Canada"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.hasSeriousPermanentVaccineInjury",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.vaccinatedInCanadaOutsideQuebecSinceDec2020",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.vaccineClaimWithin3Years",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Medical experts decide if the vaccine was a likely cause.",
+          "fr": "Des experts médicaux décident si le vaccin est une cause probable."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasSeriousPermanentVaccineInjury",
+    "person.vaccinatedInCanadaOutsideQuebecSinceDec2020",
+    "person.vaccineClaimWithin3Years"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The injured person, or the family if they died",
+    "fr": "La personne blessée, ou sa famille en cas de décès"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It depends on how severe the injury is: a lump sum of up to $329,759, income support of up to $106,853 a year, treatment costs, and a death benefit.",
+      "fr": "Il dépend de la gravité des séquelles : un montant forfaitaire d’au plus 329 759 $, un soutien du revenu d’au plus 106 853 $ par année, des frais de traitement et une prestation de décès."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask a health care professional to complete the Medical History Form.",
+        "fr": "Demandez à un professionnel de la santé de remplir le formulaire d’antécédents médicaux."
+      },
+      {
+        "en": "Apply in the program’s online portal, or call for a printed form.",
+        "fr": "Faites la demande dans le portail en ligne du programme, ou appelez pour obtenir un formulaire imprimé."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/apply.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "Medical History Form",
+        "title": {
+          "en": "Medical History Form for the Vaccine Impact Assistance Program",
+          "fr": "Formulaire d’antécédents médicaux du Programme d’assistance en cas d’incidents liés à la vaccination"
+        },
+        "pageUrl": "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/forms.html",
+        "completedBy": [
+          {
+            "who": "doctor",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Record of vaccination",
+          "fr": "Dossier de vaccination"
+        },
+        "whereToGet": {
+          "en": "Your province’s health service, pharmacy or doctor",
+          "fr": "Le service de santé de votre province, votre pharmacie ou votre médecin"
+        }
+      },
+      {
+        "item": {
+          "en": "Government photo identification",
+          "fr": "Pièce d’identité gouvernementale avec photo"
+        },
+        "whereToGet": {
+          "en": "A passport, driver’s licence or provincial card",
+          "fr": "Un passeport, un permis de conduire ou une carte provinciale"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "The program, online or by mail",
+      "fr": "Le programme, en ligne ou par la poste"
+    },
+    "phone": "1-833-489-0839",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can appeal to the program. See its appeals page for the time limits.",
+      "fr": "Vous pouvez faire appel auprès du programme. Consultez sa page sur les appels pour les délais."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call for a printed form and mail it.",
+          "fr": "Appelez pour obtenir un formulaire imprimé et postez-le."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Within three years of the vaccination or the death. For a slow injury, within three years of when it became apparent or was linked to the vaccine.",
+    "fr": "Dans les trois ans suivant la vaccination ou le décès. Pour des séquelles graduelles, dans les trois ans suivant le moment où elles deviennent apparentes ou sont liées au vaccin."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program.html",
+      "checkedOn": "2026-12-30",
+      "supports": "What the program is; federal since April 1, 2026",
+      "fields": [
+        "status"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/eligibility-guidance.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and the three-year limit",
+      "fields": [
+        "eligibility",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/supports-you-could-receive.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Kinds of support",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/policy-framework.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Maximum lump sum and income support",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Documents and how to apply",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/appeals-guidance.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Appeals",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/contact-us.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

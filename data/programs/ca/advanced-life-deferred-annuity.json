@@ -1,0 +1,115 @@
+{
+  "id": "advanced-life-deferred-annuity",
+  "name": {
+    "en": "Advanced life deferred annuity (ALDA)",
+    "fr": "Rente viagère différée à un âge avancé (RVDAA)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "registered-plan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.hasRrspSavings",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.ageAtYearEnd",
+        "is": "lt",
+        "value": 85
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.ageAtYearEnd",
+    "person.hasRrspSavings"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who owns the RRSP, RRIF or similar plan",
+    "fr": "La personne qui détient le REER, le FERR ou un régime semblable"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It pays you for life, starting no later than the end of the year you turn 85. You can move in up to 25% of a plan, and no more than $180,000 in total in 2026 ($190,000 in 2027).",
+      "fr": "Elle vous verse un revenu à vie, qui commence au plus tard à la fin de l’année de vos 85 ans. Vous pouvez y transférer jusqu’à 25 % d’un régime, et au plus 180 000 $ au total en 2026 (190 000 $ en 2027)."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out Form T2157 and give it to a licensed annuity provider.",
+        "fr": "Remplissez le formulaire T2157 et remettez-le à un fournisseur de rentes autorisé."
+      },
+      {
+        "en": "Stay under both limits. Extra amounts are taxed 1% a month.",
+        "fr": "Respectez les deux limites. L’excédent est imposé à 1 % par mois."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/alda.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "T2157",
+        "title": {
+          "en": "Direct Transfer from a Registered Plan to Purchase an ALDA",
+          "fr": "Transfert direct d’un régime enregistré pour acheter une RVDAA"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2157.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Your bank, credit union, trust company or insurer",
+      "fr": "Votre banque, caisse, société de fiducie ou assureur"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your financial institution first, then CRA at 1-800-959-8281.",
+      "fr": "Adressez-vous d’abord à votre institution financière, puis à l’ARC au 1-800-959-8281."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/alda.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Start age, 25% limit, limits for 2026 and 2027, and the tax on excess",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

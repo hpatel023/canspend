@@ -39,3 +39,48 @@ Please enter these ten cases in the Financial Consumer Agency of Canada's Mortga
 | 800,000 | 4.59% | 30 | semi-monthly | 2035.93 |
 | 150,000 | 6.99% | 10 | monthly | 1733.16 |
 | 500,000 | 2.34% | 25 | monthly | 2200.19 |
+
+## Federal programs on pages that did not open (Phase 3)
+
+These sites did not answer automated requests on 2026-12-30, or the program has another gap named below. The programs are not in the catalogue yet. Please open each page in your browser and save it as a PDF in `docs/owner-files/federal/`. The programs can then be recorded from your copies.
+
+| Program | Why it is waiting | Page |
+|---|---|---|
+| Advance Payments Program | agriculture.canada.ca did not answer. For farm and fishing businesses. | https://agriculture.canada.ca/en/programs/advance-payments |
+| AgriInsurance | agriculture.canada.ca did not answer. For farm and fishing businesses. | https://agriculture.canada.ca/en/programs/agriinsurance |
+| AgriInvest | agriculture.canada.ca did not answer. For farm and fishing businesses. | https://agriculture.canada.ca/en/programs/agriinvest |
+| AgriRecovery | agriculture.canada.ca did not answer. For farm and fishing businesses. | https://agriculture.canada.ca/en/programs/agrirecovery |
+| AgriStability | agriculture.canada.ca did not answer. For farm and fishing businesses. | https://agriculture.canada.ca/en/programs/agristability |
+| Canadian Agricultural Loans Act Program | agriculture.canada.ca did not answer. For farm and fishing businesses. | https://agriculture.canada.ca/en/programs/canadian-agricultural-loans-act |
+| Dairy Direct Payment Program | agriculture.canada.ca did not answer. For farm and fishing businesses. | https://agriculture.canada.ca/en/programs/dairy-direct-payment |
+| Farm Debt Mediation Service | agriculture.canada.ca did not answer. For farm and fishing businesses. | https://agriculture.canada.ca/en/programs/farm-debt-mediation-service |
+| Connecting Families Initiative | ised-isde.canada.ca did not answer. | https://ised-isde.canada.ca/site/ised/en/programs-and-initiatives/connecting-families-initiative |
+| Public Lending Right Program | No government page was found that names the program’s website, which the site rules require. | https://publiclendingright.ca/ |
+| Inuit Post-Secondary Education Strategy | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://sac-isc.gc.ca/eng/1100100033679/1531406248822 |
+| Metis Nation Post-Secondary Education Strategy | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://sac-isc.gc.ca/eng/1100100033679/1531406248822 |
+| On-reserve Residential Rehabilitation Assistance Program (RRAP) | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.cmhc-schl.gc.ca/en/professionals/project-funding-and-mortgage-financing/funding-programs/indigenous/repair-and-renewal |
+| Legal Studies for Indigenous People Program | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.justice.gc.ca/eng/fund-fina/acf-fca/lsap-aeda.html |
+| Financial Assistance for Canadians Victimized Abroad | justice.gc.ca did not answer. | https://www.justice.gc.ca/eng/fund-fina/cj-jp/fund-fond/abroad-etranger.html |
+| Financial assistance for victims to attend Parole Board of Canada hearings | justice.gc.ca did not answer. | https://www.justice.gc.ca/eng/fund-fina/cj-jp/fund-fond/attend-audience.html |
+| Nutrition North Canada retail subsidy | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.nutritionnorthcanada.gc.ca/eng/1415385762263/1415385790537 |
+| Harvesters Support Grant | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.nutritionnorthcanada.gc.ca/eng/1586274027728/1586274048849 |
+| Pacific Salmon Commercial Licence Retirement Program | agriculture.canada.ca did not answer. For farm and fishing businesses. | https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/comm-licence-retirement-retrait-permis/overview-apercu-page01-eng.html |
+| Memorial Grant Program for First Responders | publicsafety.gc.ca did not answer. | https://www.publicsafety.gc.ca/cnt/bt/mmrl-grnt-prgrm/index-en.aspx |
+| Ministerial Loan Guarantees (on-reserve housing) | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1100100010759/1533297595541 |
+| Treaty annuity payments | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1100100032294/1581869772685 |
+| Post-Secondary Student Support Program | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1100100033682/1531933580211 |
+| University and College Entrance Preparation Program (UCEPP) | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1100100033688/1531936422341 |
+| Assisted Living Program | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1100100035250/1533317440443 |
+| On-reserve Income Assistance Program | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1100100035256/1533307528663 |
+| Inuit Child First Initiative | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1536348095773/1536348148664 |
+| Jordan's Principle | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1568396042341/1568396159824 |
+| Non-Insured Health Benefits for First Nations and Inuit | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1572537161086/1572537234517 |
+| Mental health counselling benefits for First Nations and Inuit | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1576088923626/1576088963494 |
+| Substance use treatment centres for First Nations and Inuit | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1576090254932/1576090371511 |
+| Indian Residential Schools Resolution Health Support Program | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1581971225188/1581971250953 |
+| First Nations and Inuit Home and Community Care | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1582550638699/1582550666787 |
+| Federal Indian Day Schools health support services | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1594067962949/1594068284591 |
+| First Nations Child and Family Services – post-majority support services | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1648577221890/1648577242550 |
+| Grants for Payments of Past Losses to Individuals | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1698238788523/1698238823869 |
+| Federal Indian Hospitals (Hardy) settlement | sac-isc.gc.ca and nutritionnorthcanada.gc.ca did not answer. | https://www.sac-isc.gc.ca/eng/1769112628171/1769112661887 |
+| RCMP disability pension programs | The Veterans Affairs page now moves elsewhere. Partly covered by veterans-disability-pension. | https://www.veterans.gc.ca/en/royal-canadian-mounted-police-rcmp/disability-pension-programs-and-services |

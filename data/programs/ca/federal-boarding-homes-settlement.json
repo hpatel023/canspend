@@ -1,0 +1,110 @@
+{
+  "id": "federal-boarding-homes-settlement",
+  "name": {
+    "en": "Federal Indian Boarding Homes settlement (Percival)",
+    "fr": "Règlement relatif aux foyers fédéraux pour Indiens (Percival)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Court-approved claims administrator",
+    "fr": "Administrateur des réclamations approuvé par le tribunal"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": "2027-02-22",
+  "eligibility": {
+    "input": "person.placedInFederalBoardingHome",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "person.placedInFederalBoardingHome"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A First Nations, Inuit or Métis person placed by Canada in a private home to attend school between September 1, 1951 and June 30, 1992. An estate can also claim.",
+    "fr": "Une personne des Premières Nations, inuite ou métisse placée par le Canada dans un foyer privé pour fréquenter l’école entre le 1er septembre 1951 et le 30 juin 1992. Une succession peut aussi présenter une demande."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 1000000,
+    "maxCents": 21000000,
+    "duration": {
+      "en": "$10,000 for being placed, plus $10,000 to $200,000 for abuse.",
+      "fr": "10 000 $ pour le placement, plus 10 000 $ à 200 000 $ en cas de sévices."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Follow the link on this page to the claims website and fill out the claim form.",
+        "fr": "Suivez le lien de cette page vers le site des réclamations et remplissez le formulaire."
+      },
+      {
+        "en": "Support is available day and night from the Hope for Wellness Helpline, 1-855-242-3310.",
+        "fr": "Du soutien est offert jour et nuit par la Ligne d’écoute d’espoir, au 1-855-242-3310."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2024/08/indigenous-survivors-of-federal-boarding-homes-can-now-submit-claims-under-the-percival-settlement-agreement.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The claims administrator",
+      "fr": "L’administrateur des réclamations"
+    },
+    "phone": "1-888-499-1144",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call the claims administrator at 1-888-499-1144.",
+      "fr": "Appelez l’administrateur des réclamations au 1-888-499-1144."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "February 22, 2027",
+    "fr": "22 février 2027"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://boardinghomesclassaction.com/who-qualifies-for-boarding-homes-compensation/",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can claim, including Métis people and estates",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://boardinghomesclassaction.com/frequently-asked-questions/",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number and extensions",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2024/08/indigenous-survivors-of-federal-boarding-homes-can-now-submit-claims-under-the-percival-settlement-agreement.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can claim, amounts and the February 22, 2027 deadline",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

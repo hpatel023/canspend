@@ -1,0 +1,92 @@
+{
+  "id": "ei-work-sharing",
+  "name": {
+    "en": "Work-Sharing (EI for reduced hours)",
+    "fr": "Travail partagé (AE pour horaire réduit)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.employerAppliesForWorkSharing",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "person.employerAppliesForWorkSharing"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Your employer, with the agreement of the workers and any union",
+    "fr": "Votre employeur, avec l’accord des travailleurs et du syndicat, s’il y a lieu"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "EI replaces part of the pay you lose while everyone works a shorter week. Agreements last 4 to 26 weeks and can be extended to 38, or to 152 under the special measures for tariffs.",
+      "fr": "L’AE remplace une partie de la paie perdue pendant que tous travaillent une semaine réduite. Les ententes durent de 4 à 26 semaines et peuvent atteindre 38 semaines, ou 152 selon les mesures spéciales liées aux droits de douane."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your employer to apply. You cannot apply alone, and you must be eligible for EI.",
+        "fr": "Demandez à votre employeur de faire la demande. Vous ne pouvez pas la faire seul, et vous devez être admissible à l’AE."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/employment-social-development/services/work-sharing.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Service Canada, by the employer",
+      "fr": "Service Canada, par l’employeur"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your employer, who deals with Service Canada.",
+      "fr": "Adressez-vous à votre employeur, qui communique avec Service Canada."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/work-sharing/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Length of agreements, including special measures",
+      "fields": [
+        "amount",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/work-sharing.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How an agreement works and how long it lasts",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

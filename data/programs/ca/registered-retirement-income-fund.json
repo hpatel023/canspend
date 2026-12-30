@@ -1,0 +1,93 @@
+{
+  "id": "registered-retirement-income-fund",
+  "name": {
+    "en": "Registered Retirement Income Fund (RRIF)",
+    "fr": "Fonds enregistré de revenu de retraite (FERR)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "registered-plan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.hasRrspSavings",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "person.hasRrspSavings"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who owns the RRSP or other plan",
+    "fr": "La personne qui détient le REER ou un autre régime"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It turns RRSP savings into income. Money inside keeps growing without tax. A minimum must be paid to you each year from the second year, and payments are taxable.",
+      "fr": "Il transforme l’épargne d’un REER en revenu. L’argent qui y reste croît sans impôt. Un minimum doit vous être versé chaque année à partir de la deuxième, et les versements sont imposables."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask a financial institution to open a RRIF and transfer your savings to it directly.",
+        "fr": "Demandez à une institution financière d’ouvrir un FERR et d’y transférer directement votre épargne."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-retirement-income-fund-rrif.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your bank, credit union, trust company or insurer",
+      "fr": "Votre banque, caisse, société de fiducie ou assureur"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your financial institution first, then CRA at 1-800-959-8281.",
+      "fr": "Adressez-vous d’abord à votre institution financière, puis à l’ARC au 1-800-959-8281."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "pension-income-credit",
+    "pension-income-splitting"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-retirement-income-fund-rrif.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Transfers, minimum payment and tax",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-retirement-income-fund-rrif/setting-a-rrif.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to open one",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

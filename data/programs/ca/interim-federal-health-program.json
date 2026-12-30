@@ -1,0 +1,135 @@
+{
+  "id": "interim-federal-health-program",
+  "name": {
+    "en": "Interim Federal Health Program",
+    "fr": "Programme fédéral de santé intérimaire"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Immigration, Refugees and Citizenship Canada",
+    "fr": "Immigration, Réfugiés et Citoyenneté Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "any": [
+          {
+            "input": "person.immigrationStatus",
+            "is": "eq",
+            "value": "protected-person"
+          },
+          {
+            "input": "person.isRefugeeClaimant",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "input": "person.hasProvincialHealthCoverage",
+        "is": "eq",
+        "value": false
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasProvincialHealthCoverage",
+    "person.immigrationStatus",
+    "person.isRefugeeClaimant"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each refugee claimant, protected person or resettled refugee, and some others, such as people with a permit as victims of trafficking or family violence",
+    "fr": "Chaque demandeur d’asile, personne protégée ou réfugié réinstallé, et d’autres personnes, comme les titulaires d’un permis à titre de victime de la traite ou de violence familiale"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It is short-term health coverage, not a payment. Doctors and hospitals are free. You pay $4 for each prescription and 30% of other care, such as urgent dental or vision care.",
+      "fr": "C’est une couverture de santé temporaire, pas un paiement. Les médecins et les hôpitaux sont gratuits. Vous payez 4 $ par ordonnance et 30 % des autres soins, comme les soins dentaires urgents ou les soins de la vue."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "In most cases you do not apply. Coverage starts on its own, based on your immigration status.",
+        "fr": "Dans la plupart des cas, aucune demande n’est requise. La couverture commence d’elle-même, selon votre statut d’immigration."
+      },
+      {
+        "en": "Use the Medavie Blue Cross portal on the program page to check your coverage and find a provider.",
+        "fr": "Utilisez le portail de Croix Bleue Medavie sur la page du programme pour vérifier votre couverture et trouver un fournisseur."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care/interim-federal-health-program.html",
+    "automaticTrigger": {
+      "en": "Your immigration status",
+      "fr": "Votre statut d’immigration"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "No application in most cases",
+      "fr": "Aucune demande dans la plupart des cas"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact Immigration, Refugees and Citizenship Canada.",
+      "fr": "Communiquez avec Immigration, Réfugiés et Citoyenneté Canada."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is covered; no application in most cases",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care/interim-federal-health-program/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Groups covered, including some permit holders",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care/interim-federal-health-program/coverage-summary.html",
+      "checkedOn": "2026-12-30",
+      "supports": "$4 for prescriptions; 30% of supplemental care",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care/interim-federal-health-program.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Coverage ends when provincial insurance starts or you leave; portal",
+      "fields": [
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

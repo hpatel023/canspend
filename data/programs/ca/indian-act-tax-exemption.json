@@ -1,0 +1,171 @@
+{
+  "id": "indian-act-tax-exemption",
+  "name": {
+    "en": "Section 87 tax exemption (Indian Act)",
+    "fr": "Exonération fiscale de l’article 87 (Loi sur les Indiens)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "deduction",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.isRegisteredUnderIndianAct",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.hasIncomeSituatedOnReserve",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasIncomeSituatedOnReserve",
+    "person.isRegisteredUnderIndianAct"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A person registered, or entitled to be registered, under the Indian Act. “Indian” is the legal word used in that Act.",
+    "fr": "Une personne inscrite, ou ayant le droit de l’être, selon la Loi sur les Indiens. « Indien » est le terme juridique de cette loi."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Income situated on a reserve is not taxed. Whether pay counts depends on facts such as where you work and live.",
+      "fr": "Le revenu situé dans une réserve n’est pas imposé. Pour un salaire, cela dépend de faits comme le lieu de travail et de résidence."
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your employer about Form TD1-IN, so that tax is not taken from exempt pay.",
+        "fr": "Demandez à votre employeur le formulaire TD1-IN, pour que l’impôt ne soit pas retenu sur une paie exonérée."
+      },
+      {
+        "en": "File a return every year to get the Canada Child Benefit and GST/HST credit, even with no income to report. You can report exempt income on Form T90 if it helps you get provincial benefits.",
+        "fr": "Produisez une déclaration chaque année pour recevoir l’Allocation canadienne pour enfants et le crédit pour la TPS/TVH, même sans revenu à déclarer. Vous pouvez déclarer un revenu exonéré au formulaire T90 si cela vous aide à obtenir des prestations provinciales."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/indigenous-peoples/information-indians.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "T90",
+        "title": {
+          "en": "Income Exempt From Tax Under the Indian Act",
+          "fr": "Revenu exonéré d’impôt selon la Loi sur les Indiens"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t90.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Proof of registration, if CRA asks",
+          "fr": "Preuve d’inscription, si l’ARC la demande"
+        },
+        "whereToGet": {
+          "en": "Indigenous Services Canada",
+          "fr": "Services aux Autochtones Canada"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/indigenous-peoples/information-indians.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who and what income is exempt; proof of registration",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

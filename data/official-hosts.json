@@ -17,6 +17,16 @@
       "host": "parl.ca",
       "namedOn": "https://www.canada.ca/en/department-finance/news/2026/03/legislation-passes-to-implement-budget-2025-canada-strong.html",
       "checkedOn": "2026-12-30"
+    },
+    {
+      "host": "englishfrench.ca",
+      "namedOn": "https://www.canada.ca/en/canadian-heritage/services/funding/explore.html",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "host": "boardinghomesclassaction.com",
+      "namedOn": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2024/08/indigenous-survivors-of-federal-boarding-homes-can-now-submit-claims-under-the-percival-settlement-agreement.html",
+      "checkedOn": "2026-12-30"
     }
   ]
 }

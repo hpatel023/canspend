@@ -1,0 +1,159 @@
+{
+  "id": "rdsp-rollover-deduction",
+  "name": {
+    "en": "Deduction for a rollover to a disability savings plan",
+    "fr": "Déduction pour roulement à un REEI"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "deduction",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.rolledRetirementSavingsToRdsp",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "person.rolledRetirementSavingsToRdsp"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A person with a disability who depended on a parent or grandparent who died, and who moved money from that person’s RRSP, RRIF or pension into their own RDSP",
+    "fr": "Une personne handicapée qui était à la charge d’un parent ou grand-parent décédé, et qui a transféré dans son propre REEI une somme du REER, du FERR ou de la pension de celui-ci"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It lowers your taxable income, so what you save depends on your tax rate and province. It offsets the amount that was added to your income. The RDSP’s $200,000 lifetime limit applies.",
+      "fr": "Elle réduit votre revenu imposable; l’économie dépend donc de votre taux d’imposition et de votre province. Elle compense la somme ajoutée à votre revenu. La limite à vie de 200 000 $ du REEI s’applique."
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out Form RC4625, or get a letter from the plan issuer.",
+        "fr": "Remplissez le formulaire RC4625, ou obtenez une lettre de l’émetteur du régime."
+      },
+      {
+        "en": "Claim it on line 23200 of your tax return.",
+        "fr": "Demandez-le à la ligne 23200 de votre déclaration."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23200-other-deductions.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "RC4625",
+        "title": {
+          "en": "Rollover to a Registered Disability Savings Plan (RDSP) Under Paragraph 60(m)",
+          "fr": "Roulement à un régime enregistré d’épargne-invalidité (REEI) selon l’alinéa 60m)"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc4625.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23200-other-deductions.html",
+      "checkedOn": "2026-12-30",
+      "supports": "What can be deducted and how",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc4625.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can roll over and the $200,000 limit",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

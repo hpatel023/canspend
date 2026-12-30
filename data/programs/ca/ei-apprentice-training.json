@@ -1,0 +1,111 @@
+{
+  "id": "ei-apprentice-training",
+  "name": {
+    "en": "EI during apprenticeship training",
+    "fr": "AE pendant la formation d’apprenti"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.inTechnicalTraining",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.hasApprenticeTrainingReferral",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must also meet the usual rules for EI regular benefits.",
+          "fr": "Vous devez aussi respecter les règles habituelles des prestations régulières de l’AE."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasApprenticeTrainingReferral",
+    "person.inTechnicalTraining"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The apprentice",
+    "fr": "L’apprenti"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You can receive EI regular benefits while you are in full-time technical training. The one-week wait applies only once for the same apprenticeship.",
+      "fr": "Vous pouvez recevoir les prestations régulières de l’AE pendant la formation technique à temps plein. Le délai d’une semaine s’applique une seule fois par apprentissage."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get the 16-digit reference code from your province or training institution. You need a new one for each block.",
+        "fr": "Obtenez le code de référence à 16 chiffres de votre province ou établissement. Il en faut un nouveau pour chaque bloc."
+      },
+      {
+        "en": "Apply online up to seven days before your last day of work, and enter the code.",
+        "fr": "Faites la demande en ligne jusqu’à sept jours avant votre dernier jour de travail, et inscrivez le code."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/ei-apprentices.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Service Canada",
+      "fr": "Service Canada"
+    },
+    "phone": "1-800-206-7218",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 30 days of being told the decision.",
+      "fr": "Demandez une révision à Service Canada dans les 30 jours suivant l’avis de la décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/ei-apprentices.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Referral, code, waiting period and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-reconsideration.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reconsideration within 30 days",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

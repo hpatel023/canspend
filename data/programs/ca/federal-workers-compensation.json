@@ -1,0 +1,99 @@
+{
+  "id": "federal-workers-compensation",
+  "name": {
+    "en": "Workers’ compensation for federal employees",
+    "fr": "Indemnisation des travailleurs fédéraux"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.injuredInFederalGovernmentJob",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "person.injuredInFederalGovernmentJob"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The federal employee, through the employer",
+    "fr": "L’employé fédéral, par l’entremise de l’employeur"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It depends on your injury and your province’s workers’ compensation board, which pays the benefits.",
+      "fr": "Cela dépend de votre blessure et de la commission des accidents du travail de votre province, qui verse les prestations."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Tell your supervisor right away and get medical care.",
+        "fr": "Avisez immédiatement votre superviseur et obtenez des soins médicaux."
+      },
+      {
+        "en": "Fill out the Worker’s Report of Injury for your provincial workers’ compensation board and send it there.",
+        "fr": "Remplissez le rapport d’accident du travailleur de la commission des accidents du travail de votre province et envoyez-le-lui."
+      },
+      {
+        "en": "Your supervisor sends the employer’s report to the Federal Workers’ Compensation Service.",
+        "fr": "Votre superviseur envoie le rapport de l’employeur au Service fédéral d’indemnisation des accidentés du travail."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/jobs/workplace/health-safety/compensation/federal-workers.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your provincial workers’ compensation board",
+      "fr": "La commission des accidents du travail de votre province"
+    },
+    "phone": "1-855-535-7299",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your provincial workers’ compensation board how to appeal.",
+      "fr": "Demandez à la commission des accidents du travail de votre province comment faire appel."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/jobs/workplace/health-safety/compensation/federal-workers/accident-illness-what-to-do.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Steps after an injury and phone number",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/jobs/workplace/health-safety/compensation/federal-workers.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is covered and who handles claims",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

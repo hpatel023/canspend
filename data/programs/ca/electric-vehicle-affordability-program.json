@@ -1,0 +1,120 @@
+{
+  "id": "electric-vehicle-affordability-program",
+  "name": {
+    "en": "Electric Vehicle Affordability Program",
+    "fr": "Programme pour l’abordabilité des véhicules électriques"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Transport Canada",
+    "fr": "Transports Canada"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "household.buyingOrLeasingElectricVehicle",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "household.electricVehicleMadeInCanada",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "input": "household.electricVehicleFromFreeTradeCountry",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "household.electricVehiclePriceAtMost50000",
+                "is": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.buyingOrLeasingElectricVehicle",
+    "household.electricVehicleFromFreeTradeCountry",
+    "household.electricVehicleMadeInCanada",
+    "household.electricVehiclePriceAtMost50000"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person buying or leasing the vehicle",
+    "fr": "La personne qui achète ou loue le véhicule"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 500000,
+    "duration": {
+      "en": "Up to $5,000 in 2026 and 2027, then less each year. It depends on the vehicle.",
+      "fr": "Jusqu’à 5 000 $ en 2026 et 2027, puis moins chaque année. Le montant dépend du véhicule."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask the dealer if the vehicle is on the program’s list.",
+        "fr": "Demandez au concessionnaire si le véhicule figure sur la liste du programme."
+      },
+      {
+        "en": "The amount comes off the price at the dealer. Check that it is on your contract.",
+        "fr": "Le montant est déduit du prix chez le concessionnaire. Vérifiez qu’il figure sur votre contrat."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/transport/electric-vehicles/electric-vehicle-incentives.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The dealer",
+      "fr": "Le concessionnaire"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the dealer, then Transport Canada.",
+      "fr": "Adressez-vous au concessionnaire, puis à Transports Canada."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/transport/electric-vehicles/electric-vehicle-incentives.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Up to $5,000 at the point of sale; $50,000 limit except for Canadian-made vehicles",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

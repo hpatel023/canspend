@@ -1,0 +1,125 @@
+{
+  "id": "veterans-mental-health-benefits",
+  "name": {
+    "en": "Mental Health Benefits for Veterans",
+    "fr": "Avantages pour soins de santé mentale des vétérans"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Veterans Affairs Canada",
+    "fr": "Anciens Combattants Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.veteranStatus",
+        "is": "in",
+        "value": [
+          "caf-member",
+          "caf-veteran"
+        ]
+      },
+      {
+        "input": "person.appliedForMentalHealthDisabilityBenefits",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.notCoveredByMilitaryHealthPlan",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.appliedForMentalHealthDisabilityBenefits",
+    "person.notCoveredByMilitaryHealthPlan",
+    "person.veteranStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A former member, or a Class A or short-term Class B reservist",
+    "fr": "Un ancien militaire, ou un réserviste de classe A ou de classe B de courte durée"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It pays for mental health treatment and drugs for two years, or until your disability claim is approved.",
+      "fr": "Ils paient des traitements et des médicaments en santé mentale pendant deux ans, ou jusqu’à l’approbation de votre demande d’invalidité."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply for disability benefits for an anxiety, depressive or trauma-related condition. There is no separate form.",
+        "fr": "Demandez des prestations d’invalidité pour un trouble anxieux, dépressif ou lié à un traumatisme. Il n’y a pas de formulaire distinct."
+      }
+    ],
+    "applyUrl": "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/medical-costs/mental-health-benefits",
+    "automaticTrigger": {
+      "en": "A disability benefits application for one of these conditions",
+      "fr": "Une demande de prestations d’invalidité pour l’une de ces affections"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Online in My VAC Account, or by mail to Veterans Affairs Canada, PO Box 6000, Matane QC G4W 0E4",
+      "fr": "En ligne dans Mon dossier ACC, ou par la poste à Anciens Combattants Canada, C.P. 6000, Matane (Québec) G4W 0E4"
+    },
+    "phone": "1-866-522-2122",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Veterans Affairs Canada for a review. For disability decisions, the Bureau of Pensions Advocates gives free legal help at 1-877-228-2250.",
+      "fr": "Demandez une révision à Anciens Combattants Canada. Pour les décisions sur l’invalidité, le Bureau de services juridiques des pensions offre une aide juridique gratuite au 1-877-228-2250."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form, or call 1-866-522-2122 for help.",
+          "fr": "Postez le formulaire papier, ou appelez le 1-866-522-2122 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Send receipts within 18 months of the treatment.",
+    "fr": "Envoyez vos reçus dans les 18 mois suivant le traitement."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/medical-costs/mental-health-benefits",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, two-year coverage and claims within 18 months",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/veterans-rights/how-to-appeal",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and appeals",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

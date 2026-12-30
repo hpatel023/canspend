@@ -1,0 +1,191 @@
+{
+  "id": "red-seal-completion-bonus",
+  "name": {
+    "en": "Red Seal Completion Bonus",
+    "fr": "Prime à la réussite Sceau rouge"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person"
+        ]
+      },
+      {
+        "input": "person.completedApprenticeshipInRedSealTrade",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.redSealCertifiedSinceApril2025",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.isHighSchoolStudent",
+        "is": "eq",
+        "value": false
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.completedApprenticeshipInRedSealTrade",
+    "person.immigrationStatus",
+    "person.isHighSchoolStudent",
+    "person.redSealCertifiedSinceApril2025"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The certified journeyperson",
+    "fr": "Le compagnon certifié"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "once",
+    "formula": {
+      "cents": 500000
+    },
+    "duration": {
+      "en": "For each Red Seal trade you complete. It is taxable.",
+      "fr": "Pour chaque métier désigné Sceau rouge terminé. Elle est imposable."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get the certificates your province asks for. They are listed on the program page.",
+        "fr": "Obtenez les certificats exigés par votre province. Ils figurent sur la page du programme."
+      },
+      {
+        "en": "Apply online. Upload the documents within 28 days, or you must start again.",
+        "fr": "Faites la demande en ligne. Téléversez les documents dans les 28 jours, sinon il faut recommencer."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/employment-social-development/services/funding/red-seal-completion-bonus/apply.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      },
+      {
+        "item": {
+          "en": "Certificate of qualification and proof that you completed the apprenticeship",
+          "fr": "Certificat de qualification et preuve d’achèvement de l’apprentissage"
+        },
+        "whereToGet": {
+          "en": "Your province’s apprenticeship office",
+          "fr": "Le bureau d’apprentissage de votre province"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada, online, by mail or in person",
+      "fr": "Service Canada, en ligne, par la poste ou en personne"
+    },
+    "phone": "1-866-742-3644",
+    "processingTime": {
+      "en": "A decision within 28 days of a complete application",
+      "fr": "Une décision dans les 28 jours suivant une demande complète"
+    },
+    "ifRefused": {
+      "en": "Call the program to ask about the decision. You can apply again while you are within the time limit.",
+      "fr": "Appelez le programme au sujet de la décision. Vous pouvez refaire une demande dans les délais."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call to ask for a paper form.",
+          "fr": "Appelez pour demander un formulaire papier."
+        }
+      },
+      {
+        "barrier": "no-bank-account",
+        "alternative": {
+          "en": "Payment by cheque is available.",
+          "fr": "Le paiement par chèque est possible."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Certified April 1, 2025 to November 15, 2026: apply by May 31, 2027. Certified later: within 12 months of your certification date.",
+    "fr": "Certifié du 1er avril 2025 au 15 novembre 2026 : au plus tard le 31 mai 2027. Certifié après : dans les 12 mois suivant la date de certification."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/funding/red-seal-completion-bonus.html",
+      "checkedOn": "2026-12-30",
+      "supports": "$5,000 for each trade; intake is open",
+      "fields": [
+        "status",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/funding/red-seal-completion-bonus/qualify.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and deadlines",
+      "fields": [
+        "eligibility",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/funding/red-seal-completion-bonus/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/funding/red-seal-completion-bonus/after-apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Decision time and tax",
+      "fields": [
+        "claim",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/funding/red-seal-completion-bonus/contact-us.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

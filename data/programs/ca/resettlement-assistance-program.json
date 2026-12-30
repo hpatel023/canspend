@@ -1,0 +1,102 @@
+{
+  "id": "resettlement-assistance-program",
+  "name": {
+    "en": "Resettlement Assistance Program",
+    "fr": "Programme d’aide à la réinstallation"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Immigration, Refugees and Citizenship Canada",
+    "fr": "Immigration, Réfugiés et Citoyenneté Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.isGovernmentAssistedRefugee",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.arrivedWithinLastYear",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.arrivedWithinLastYear",
+    "person.isGovernmentAssistedRefugee"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A refugee chosen abroad and supported by the government. People who claimed protection inside Canada cannot get it.",
+    "fr": "Un réfugié sélectionné à l’étranger et pris en charge par le gouvernement. Les personnes qui ont demandé l’asile au Canada n’y ont pas droit."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It covers first housing, basic household items and income support for up to one year. Rates differ by province.",
+      "fr": "Il couvre le premier logement, des articles ménagers de base et un soutien du revenu pendant au plus un an. Les taux varient selon la province."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "A service organization helps you when you arrive. If you have not had help, contact a newcomer service near you.",
+        "fr": "Un organisme vous aide à votre arrivée. Si vous n’avez pas reçu d’aide, communiquez avec un service aux nouveaux arrivants près de chez vous."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/financial.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The service organization for your city",
+      "fr": "L’organisme de services de votre ville"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the service organization, or contact Immigration, Refugees and Citizenship Canada.",
+      "fr": "Adressez-vous à l’organisme, ou à Immigration, Réfugiés et Citoyenneté Canada."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/financial.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can get help, what it covers and for how long",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/government-assisted-refugee-program.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Up to one year of support",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

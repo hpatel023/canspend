@@ -1,0 +1,105 @@
+{
+  "id": "ei-seasonal-additional-weeks",
+  "name": {
+    "en": "Extra weeks of EI for seasonal workers",
+    "fr": "Semaines supplémentaires d’AE pour travailleurs saisonniers"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": "2028-10-07",
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.seasonalWorkerInListedEiRegion",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.threeEiClaimsIn5YearsTwoSameSeason",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.seasonalWorkerInListedEiRegion",
+    "person.threeEiClaimsIn5YearsTwoSameSeason"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The seasonal worker",
+    "fr": "Le travailleur saisonnier"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to 5 more weeks at your usual EI rate.",
+      "fr": "Jusqu’à 5 semaines de plus à votre taux d’AE habituel."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply for EI regular benefits as soon as you stop working. The extra weeks are added on their own.",
+        "fr": "Demandez les prestations régulières de l’AE dès que vous cessez de travailler. Les semaines s’ajoutent d’elles-mêmes."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/employment-social-development/corporate/portfolio/service-canada/ei-seasonal-workers.html",
+    "automaticTrigger": {
+      "en": "An EI regular claim that meets the rules",
+      "fr": "Une demande de prestations régulières de l’AE qui respecte les règles"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Service Canada",
+      "fr": "Service Canada"
+    },
+    "phone": "1-800-206-7218",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 30 days of being told the decision.",
+      "fr": "Demandez une révision à Service Canada dans les 30 jours suivant l’avis de la décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/corporate/portfolio/service-canada/ei-seasonal-workers.html",
+      "checkedOn": "2026-12-30",
+      "supports": "13 regions, claim history, 5 weeks, until October 7, 2028",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-reconsideration.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reconsideration within 30 days",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,259 @@
+{
+  "id": "parents-of-young-victims-of-crime",
+  "name": {
+    "en": "Canadian Benefit for Parents of Young Victims of Crime",
+    "fr": "Allocation canadienne aux parents de jeunes victimes de crimes"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.childDiedOrMissingFromCrime",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.crimeWithinLast3Years",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.legallyResponsibleForThatChild",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.earned5000BeforeIncident",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.offWorkOrAtMostHalfTimeSinceIncident",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.receivesEiOrParentalInsurance",
+        "is": "eq",
+        "value": false
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.childDiedOrMissingFromCrime",
+    "person.crimeWithinLast3Years",
+    "person.earned5000BeforeIncident",
+    "person.legallyResponsibleForThatChild",
+    "person.offWorkOrAtMostHalfTimeSinceIncident",
+    "person.receivesEiOrParentalInsurance"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each parent or legal guardian applies. Eligible parents share the weeks. A person charged with the crime cannot receive it.",
+    "fr": "Chaque parent ou tuteur légal fait sa demande. Les parents admissibles se partagent les semaines. Une personne accusée du crime ne peut pas la recevoir."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "week",
+    "formula": {
+      "cents": 50000
+    },
+    "duration": {
+      "en": "Up to 35 weeks within 3 years of the incident. Tax is taken off.",
+      "fr": "Jusqu’à 35 semaines dans les 3 ans suivant l’incident. L’impôt est retenu."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your employer to sign the employment form, and the police to complete the incident report form.",
+        "fr": "Demandez à votre employeur de signer le formulaire relatif à l’emploi, et à la police de remplir le rapport d’incident."
+      },
+      {
+        "en": "Apply online and upload both forms, or mail the paper form or take it to a Service Canada Centre.",
+        "fr": "Faites la demande en ligne et téléversez les deux formulaires, ou postez le formulaire papier ou apportez-le à un Centre Service Canada."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/employment-social-development/services/parents-young-victims-crime/apply.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "EMP5632",
+        "title": {
+          "en": "Application for the Canadian Benefit for Parents of Young Victims of Crime Grant",
+          "fr": "Demande de subvention d’Allocation canadienne aux parents de jeunes victimes de crimes"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=EMP5632",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "Only if you cannot apply online",
+              "fr": "Seulement si vous ne pouvez pas faire la demande en ligne"
+            }
+          }
+        ]
+      },
+      {
+        "number": "EMP5635",
+        "title": {
+          "en": "Employment Form",
+          "fr": "Formulaire relatif à l’emploi"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=EMP5635",
+        "completedBy": [
+          {
+            "who": "employer",
+            "part": {
+              "en": "All of it. If you are self-employed, you complete it yourself.",
+              "fr": "Au complet. Si vous travaillez à votre compte, vous le remplissez vous-même."
+            }
+          }
+        ]
+      },
+      {
+        "number": "EMP5633",
+        "title": {
+          "en": "Incident Report Form",
+          "fr": "Rapport d’incident"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=EMP5633",
+        "completedBy": [
+          {
+            "who": "other",
+            "part": {
+              "en": "Completed and stamped by the police",
+              "fr": "Rempli et estampillé par la police"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      },
+      {
+        "item": {
+          "en": "Police incident report number",
+          "fr": "Numéro du rapport d’incident de la police"
+        },
+        "whereToGet": {
+          "en": "The police service that took the report",
+          "fr": "Le service de police qui a reçu le signalement"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada, online, by mail or in person",
+      "fr": "Service Canada, en ligne, par la poste ou en personne"
+    },
+    "phone": "1-800-622-6232",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact the program to ask about the decision.",
+      "fr": "Communiquez avec le programme au sujet de la décision."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form or bring it to a Service Canada Centre.",
+          "fr": "Postez le formulaire papier ou apportez-le à un Centre Service Canada."
+        }
+      },
+      {
+        "barrier": "no-bank-account",
+        "alternative": {
+          "en": "Payment by cheque is available.",
+          "fr": "Le paiement par chèque est possible."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Payments stop 3 years (156 weeks) after the incident.",
+    "fr": "Les paiements cessent 3 ans (156 semaines) après l’incident."
+  },
+  "lookback": null,
+  "excludes": [
+    "ei-regular-benefits",
+    "ei-sickness-benefits",
+    "ei-maternity-benefits",
+    "ei-parental-benefits",
+    "ei-adoption-benefits",
+    "ei-compassionate-care-benefits",
+    "ei-family-caregiver-benefit-adults",
+    "ei-family-caregiver-benefit-children",
+    "ei-fishing-benefits"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/parents-young-victims-crime.html",
+      "checkedOn": "2026-12-30",
+      "supports": "$500 a week, 35 weeks, 3 years",
+      "fields": [
+        "status",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/parents-young-victims-crime/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and which incidents count",
+      "fields": [
+        "eligibility",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/parents-young-victims-crime/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Forms and how to apply",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/parents-young-victims-crime/follow-up.html",
+      "checkedOn": "2026-12-30",
+      "supports": "When payments stop; not with EI or QPIP",
+      "fields": [
+        "deadline",
+        "interactions",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/parents-young-victims-crime/contact-us.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

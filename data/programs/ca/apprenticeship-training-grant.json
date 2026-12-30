@@ -1,0 +1,64 @@
+{
+  "id": "apprenticeship-training-grant",
+  "name": {
+    "en": "Apprenticeship Training Grant (Team Canada Strong)",
+    "fr": "Subvention à la formation d’apprentissage (Équipe Canada fort)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "grant",
+  "status": "upcoming",
+  "effectiveFrom": "2027-01-03",
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.inTechnicalTraining",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "person.inTechnicalTraining"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The apprentice, in a Red Seal trade or another trade",
+    "fr": "L’apprenti, dans un métier désigné Sceau rouge ou un autre métier"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "week",
+    "formula": {
+      "cents": 40000
+    },
+    "duration": {
+      "en": "On top of EI, for weeks of technical training from January 3, 2027. Applications are expected to open in spring 2027.",
+      "fr": "En plus de l’AE, pour les semaines de formation technique à partir du 3 janvier 2027. Les demandes devraient ouvrir au printemps 2027."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": null,
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/news/2026/11/backgrounder--team-canada-strong.html",
+      "checkedOn": "2026-12-30",
+      "supports": "$400 a week from January 3, 2027; launch expected in spring 2027",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

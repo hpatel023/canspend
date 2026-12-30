@@ -1,0 +1,95 @@
+{
+  "id": "international-pension-agreements",
+  "name": {
+    "en": "Pensions from more than one country",
+    "fr": "Pensions de plus d’un pays"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.livedOrWorkedInAnotherCountry",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "person.livedOrWorkedInAnotherCountry"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A person who lived or worked in Canada and another country, or their spouse or child",
+    "fr": "Une personne qui a vécu ou travaillé au Canada et dans un autre pays, ou son conjoint ou enfant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "An agreement can help you meet the minimum years for a Canadian or foreign pension. It does not raise the amount.",
+      "fr": "Un accord peut vous aider à atteindre le nombre minimal d’années pour une pension canadienne ou étrangère. Il n’en augmente pas le montant."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Find the other country in the list on this page and follow its steps.",
+        "fr": "Trouvez l’autre pays dans la liste de cette page et suivez les étapes indiquées."
+      },
+      {
+        "en": "Apply for each country’s pension, even if you are not sure that you meet the rules.",
+        "fr": "Demandez la pension de chaque pays, même si vous n’êtes pas certain de respecter les règles."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/international/agreements.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Service Canada, or the other country’s pension office",
+      "fr": "Service Canada, ou l’organisme de pension de l’autre pays"
+    },
+    "phone": "1-800-454-8731",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "For a Canadian pension, ask Service Canada to reconsider. For a foreign pension, ask that country.",
+      "fr": "Pour une pension canadienne, demandez une révision à Service Canada. Pour une pension étrangère, adressez-vous à ce pays."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/international/agreements.html",
+      "checkedOn": "2026-12-30",
+      "supports": "What agreements do and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/international/qualify.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Minimum contributions and residence",
+      "fields": [
+        "eligibility"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,110 @@
+{
+  "id": "canada-greener-homes-affordability-program",
+  "name": {
+    "en": "Canada Greener Homes Affordability Program",
+    "fr": "Programme canadien pour des maisons abordables plus vertes"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Natural Resources Canada, through provinces",
+    "fr": "Ressources naturelles Canada, par l’entremise des provinces"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "in",
+        "value": [
+          "bc",
+          "mb",
+          "nl",
+          "ns",
+          "pe",
+          "qc"
+        ]
+      },
+      {
+        "input": "household.wantsEnergyRetrofit",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Your province sets the income limit and the other rules.",
+          "fr": "Votre province fixe la limite de revenu et les autres règles."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.wantsEnergyRetrofit",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A homeowner or tenant with a low to median income",
+    "fr": "Un propriétaire ou locataire à revenu faible ou médian"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It is free work on your home, such as insulation or a heat pump, not a payment.",
+      "fr": "Ce sont des travaux gratuits dans votre logement, comme l’isolation ou une thermopompe, et non un paiement."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Choose your province on the program page and apply to the program listed there.",
+        "fr": "Choisissez votre province sur la page du programme et faites la demande au programme indiqué."
+      },
+      {
+        "en": "The government does not phone, email or go door to door about this. Such offers are not from the program.",
+        "fr": "Le gouvernement ne fait ni appel, ni courriel, ni porte-à-porte à ce sujet. De telles offres ne viennent pas du programme."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative/canada-greener-homes-affordability-program.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The provincial program",
+      "fr": "Le programme provincial"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the provincial program.",
+      "fr": "Adressez-vous au programme provincial."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative/canada-greener-homes-affordability-program.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who it is for, participating provinces and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

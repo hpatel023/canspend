@@ -26,6 +26,7 @@ export const WORKED_OUT: Readonly<Record<string, Words | undefined>> = {
   'household.adultsFiledLatestReturn': { en: 'Every adult filed the latest return', fr: 'Chaque adulte a produit la dernière déclaration' },
   'household.childrenCountedForLearningBond': { en: 'Children in the family', fr: 'Enfants dans la famille' },
   'household.hasPartner': { en: 'You have a spouse or partner', fr: 'Vous avez un conjoint' },
+  'partner.age': { en: 'Your partner’s age', fr: 'Âge de votre conjoint' },
   'partner.eligibleForGis': { en: 'Your partner is likely eligible for the Guaranteed Income Supplement', fr: 'Votre conjoint est probablement admissible au Supplément de revenu garanti' },
   'partner.hasUnusedTransferableCredits': { en: 'Your partner has credits they cannot use', fr: 'Votre conjoint a des crédits qu’il ne peut pas utiliser' },
   'partner.immigrationStatus': { en: 'Your partner’s status in Canada', fr: 'Statut de votre conjoint au Canada' },

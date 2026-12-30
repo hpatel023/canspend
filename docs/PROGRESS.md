@@ -6,7 +6,7 @@
 |---|---|
 | 1. Foundation | Built locally; waiting on owner accounts for CI and the preview deployment |
 | 2. Tax engine | Federal and Ontario built. Quebec waiting on owner checks (`docs/manual-checks.md`) |
-| 3. Benefits research | Federal: 119 programs recorded in six batches, 117 verified. Nothing is published. Provinces not started |
+| 3. Benefits research | Federal: 177 programs recorded in eight batches, 173 verified. Nothing is published. 38 federal programs wait on pages that did not open. Ontario is next |
 | 4. Eligibility engine | Built for federal programs; spec review done and its bugs fixed |
 | 5. Design and onboarding | Built in the browser. Accounts wait for the owner's hosting decision |
 | 6 to 9, 11. Budget, bills, plans, tax time, results | First version built in the browser; spec review done, its bugs fixed and missing features built |
@@ -88,6 +88,12 @@ Not asked for yet, so not included: political contributions, other Ontario refun
 - Batch 5 limits: veterans rates change on 2027-01-01. Re-read the rates page and its PDF tables then, and update the records before publishing. The official pages give no amount for the detention benefit or the educational assistance for children. The pages for the death benefit, educational assistance and survivors’ income support link a form for another program, so the records tell people to call first.
 - Batch 6 drafts (31): volunteer, employment, adoption, donation, political and educator credits; RRSP, FHSA, TFSA, Home Buyers’ Plan and Lifelong Learning Plan; new-home rebates; work, northern, support, union and pension-splitting deductions. On 2026-12-30 all 66 links opened and 20 of 20 calculations matched. Two blind checks the same day matched every amount and formula, so all 31 are verified.
 - Batch 6 limits: amounts are for the 2026 tax year. CRA had not published a final act text for the gasoline tax pause (April 20 to September 7, 2026), so that record warns that this gasoline may not count.
+- Batch 7 (17) and batch 8 (39), verified on 2026-12-30 by blind checks: CPP sharing and splitting, victims of crime, trades, electric vehicles, refugees, savings plans, business and capital losses, less common deductions, EI for special cases, language programs, athletes, pharmacare, settlements. The checks found errors, now fixed: two swapped phone numbers, and Métis survivors left out of the boarding homes settlement. They also added deadlines and conditions.
+- Two late drafts need a blind check: Indigenous Skills and Employment Training, and the military Independent Legal Assistance Program.
+- Coverage: `data/excluded.json` lists 297 programs and form lines that are not in the catalogue, each with a reason. The 38 programs whose pages did not open are listed in `docs/manual-checks.md`. Coverage is not complete until they are resolved.
+- Batch 8 limits: the pharmacare law and Yukon's page were not readable. The electric vehicle record rests on the canada.ca summary, because Transport Canada's site refused access. The boarding homes and language program sites were added to the official hosts; canada.ca pages link to both.
+- Dates to recheck: boarding homes claims close on 2027-02-22; Explore's draw deadline is 2027-02-02 and Destination Clic's is 2027-02-23; the Apprenticeship Training Grant opens in spring 2027.
+- Six form pages on catalogue.servicecanada.gc.ca did not answer on the last try on 2026-12-30: EMP5632, EMP5633, EMP5635, ISP1002, ISP1640 and ISP1901. They must open before those programs are published.
 - CRA’s page on the Canada employment amount says the person is “not self-employed”. The record does not exclude people who have both a job and a business, because the amount is based on employment income. Ask the tax reviewer.
 - Savings plans are recorded without a dollar value, because they defer or shelter tax rather than pay money.
 - CRA pages that are out of date: the home accessibility page still allows a double claim with medical expenses, which section 42 of Bill C-15 ended on 2026-01-01; the renovation credit page shows the 2025 rate (14.5%, $7,250), and 14% gives $7,000 for 2026. The records follow the law.
@@ -155,9 +161,12 @@ Under Plans, School: savings for each child with a range, a warning before the a
 - Automatic failover on Vercel can move functions outside Canada. Confirm it can be turned off.
 - When the 2026 T1 and ON428 are published (early 2027), replace the provisional 2026 rates and rerun the form checks.
 - Budget 2026 proposes to replace the Canada workers benefit from 2027. It is not law, so the current amounts are used. Recheck in Phase 13.
+- Before publishing, decide with the tax reviewer how to word the Indian Act tax exemption record.
 - `data/official-hosts.json` lists government domains that were not each checked against a government page. Confirm each when its jurisdiction is researched.
 
 ## Pages for the owner to check
+
+- Federal program pages that did not open: see the table in `docs/manual-checks.md`.
 
 - Revenu Québec guide TP-1015.F-V: https://www.revenuquebec.ca/en/online-services/forms-and-publications/current-details/tp-1015.f-v/ (refused automated access with error 403 on 2026-12-30).
 

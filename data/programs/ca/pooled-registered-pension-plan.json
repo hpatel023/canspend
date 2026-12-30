@@ -1,0 +1,91 @@
+{
+  "id": "pooled-registered-pension-plan",
+  "name": {
+    "en": "Pooled Registered Pension Plan (PRPP)",
+    "fr": "Régime de pension agréé collectif (RPAC)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "registered-plan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.canJoinPooledPensionPlan",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "person.canJoinPooledPensionPlan"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "An employee whose employer takes part, or a self-employed person where the law allows it",
+    "fr": "Un employé dont l’employeur participe, ou un travailleur indépendant là où la loi le permet"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It is a pension savings plan with lower fees. What you can put in is limited by your RRSP deduction limit.",
+      "fr": "C’est un régime d’épargne-retraite à frais réduits. Vos cotisations sont limitées par votre maximum déductible au titre des REER."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your employer, or a bank or insurer that runs a plan.",
+        "fr": "Adressez-vous à votre employeur, ou à une banque ou un assureur qui gère un régime."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/pooled-registered-pension-plan-prpp-information-individuals/joining-a-prpp.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your bank, credit union, trust company or insurer",
+      "fr": "Votre banque, caisse, société de fiducie ou assureur"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your financial institution first, then CRA at 1-800-959-8281.",
+      "fr": "Adressez-vous d’abord à votre institution financière, puis à l’ARC au 1-800-959-8281."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/pooled-registered-pension-plan-prpp-information-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "What the plan is",
+      "fields": [
+        "status",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/pooled-registered-pension-plan-prpp-information-individuals/joining-a-prpp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can join and the limit",
+      "fields": [
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

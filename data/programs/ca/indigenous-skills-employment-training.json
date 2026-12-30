@@ -1,0 +1,87 @@
+{
+  "id": "indigenous-skills-employment-training",
+  "name": {
+    "en": "Indigenous Skills and Employment Training",
+    "fr": "Formation pour les compétences et l’emploi destinée aux Autochtones"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.isIndigenousAndWantsJobTraining",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "person.isIndigenousAndWantsJobTraining"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A First Nations, Inuit or Métis person",
+    "fr": "Une personne des Premières Nations, inuite ou métisse"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It is job training and help to find work, not a set payment. Help with child care and transportation may be offered while you train.",
+      "fr": "C’est de la formation et de l’aide à l’emploi, et non un paiement fixe. De l’aide pour la garde d’enfants et le transport peut être offerte pendant la formation."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Find an Indigenous organization near you in the list on this page.",
+        "fr": "Trouvez un organisme autochtone près de chez vous dans la liste de cette page."
+      },
+      {
+        "en": "Ask it which training and support it offers.",
+        "fr": "Demandez-lui quelle formation et quel soutien il offre."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/employment-social-development/programs/indigenous-skills-employment-training/service-delivery-organizations.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The Indigenous organization you choose",
+      "fr": "L’organisme autochtone de votre choix"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the organization to explain, or try another one in your area.",
+      "fr": "Demandez des explications à l’organisme, ou adressez-vous à un autre dans votre région."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/programs/indigenous-skills-employment-training/service-delivery-organizations.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is served, what is offered and where to go",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

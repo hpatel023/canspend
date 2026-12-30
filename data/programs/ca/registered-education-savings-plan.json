@@ -1,0 +1,113 @@
+{
+  "id": "registered-education-savings-plan",
+  "name": {
+    "en": "Registered Education Savings Plan (RESP)",
+    "fr": "Régime enregistré d’épargne-études (REEE)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "registered-plan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.wantsToSaveForEducation",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "person.wantsToSaveForEducation"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Usually a parent, but anyone can open one for a child. A family plan is only for children related by blood or adoption.",
+    "fr": "Habituellement un parent, mais toute personne peut en ouvrir un pour un enfant. Un régime familial est réservé aux enfants liés par le sang ou l’adoption."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Savings grow without tax, and government grants can be added. You can put in up to $50,000 in total for each child.",
+      "fr": "L’épargne croît sans impôt et des subventions gouvernementales peuvent s’ajouter. Vous pouvez verser jusqu’à 50 000 $ au total par enfant."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get a Social Insurance Number for the child.",
+        "fr": "Obtenez un numéro d’assurance sociale pour l’enfant."
+      },
+      {
+        "en": "Open the plan at a financial institution and ask it to apply for the grants and the Canada Learning Bond.",
+        "fr": "Ouvrez le régime dans une institution financière et demandez-lui de faire la demande des subventions et du Bon d’études canadien."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your bank, credit union, trust company or insurer",
+      "fr": "Votre banque, caisse, société de fiducie ou assureur"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your financial institution first, then CRA at 1-800-959-8281.",
+      "fr": "Adressez-vous d’abord à votre institution financière, puis à l’ARC au 1-800-959-8281."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "canada-education-savings-grant",
+    "canada-learning-bond"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How a plan works",
+      "fields": [
+        "status",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/who-a-subscriber.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can open a plan",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/resp-contributions.html",
+      "checkedOn": "2026-12-30",
+      "supports": "$50,000 limit; contributions are not deductible",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/resp-works.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How a plan works",
+      "fields": [
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

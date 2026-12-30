@@ -1,0 +1,101 @@
+{
+  "id": "caf-ill-and-injured-benefits",
+  "name": {
+    "en": "Benefits for ill and injured military members",
+    "fr": "Prestations pour les militaires malades ou blessés"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "National Defence",
+    "fr": "Défense nationale"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.veteranStatus",
+        "is": "eq",
+        "value": "caf-member"
+      },
+      {
+        "input": "person.isIllOrInjuredServingMember",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.isIllOrInjuredServingMember",
+    "person.veteranStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The serving member. Some benefits are for the family.",
+    "fr": "Le militaire en service. Certaines prestations visent la famille."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "They pay back costs such as changes to a home or vehicle, help at home, family travel and care for children. Each has its own limit.",
+      "fr": "Elles remboursent des frais comme l’adaptation du logement ou du véhicule, l’aide à domicile, les déplacements de la famille et la garde d’enfants. Chacune a sa propre limite."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Contact your transition centre before you spend money. Some costs must be approved first.",
+        "fr": "Communiquez avec votre centre de transition avant de dépenser. Certains frais doivent d’abord être approuvés."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/benefits-ill-injured.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your Canadian Armed Forces transition centre",
+      "fr": "Votre centre de transition des Forces armées canadiennes"
+    },
+    "phone": "1-800-883-6094",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your transition centre at 1-800-883-6094.",
+      "fr": "Adressez-vous à votre centre de transition au 1-800-883-6094."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/benefits-ill-injured.html",
+      "checkedOn": "2026-12-30",
+      "supports": "List of benefits",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/benefits-ill-injured/spousal-education-upgrade-benefit.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Transition centre phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

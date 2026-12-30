@@ -1,0 +1,87 @@
+{
+  "id": "immigration-loans-program",
+  "name": {
+    "en": "Immigration loans for resettled refugees",
+    "fr": "Prêts aux immigrants pour réfugiés réinstallés"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Immigration, Refugees and Citizenship Canada",
+    "fr": "Immigration, Réfugiés et Citoyenneté Canada"
+  },
+  "type": "loan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.isResettledRefugee",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "person.isResettledRefugee"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A refugee selected for resettlement",
+    "fr": "Un réfugié sélectionné aux fins de réinstallation"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It is a loan for travel to Canada and some settlement costs. You start to pay it back after 12 months in Canada.",
+      "fr": "C’est un prêt pour le voyage au Canada et certains frais d’établissement. Le remboursement commence après 12 mois au Canada."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask about the loan during your resettlement process.",
+        "fr": "Renseignez-vous sur le prêt pendant votre processus de réinstallation."
+      },
+      {
+        "en": "If you cannot pay, ask for your repayment plan to be reviewed at 1-800-667-7301.",
+        "fr": "Si vous ne pouvez pas payer, demandez la révision de votre plan de remboursement au 1-800-667-7301."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/financial.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Immigration, Refugees and Citizenship Canada",
+      "fr": "Immigration, Réfugiés et Citoyenneté Canada"
+    },
+    "phone": "1-800-667-7301",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call 1-800-667-7301.",
+      "fr": "Appelez le 1-800-667-7301."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/financial.html",
+      "checkedOn": "2026-12-30",
+      "supports": "What the loan covers and repayment",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

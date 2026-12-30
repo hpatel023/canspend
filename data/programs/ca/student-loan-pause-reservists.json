@@ -1,0 +1,83 @@
+{
+  "id": "student-loan-pause-reservists",
+  "name": {
+    "en": "Student loan pause for reservists",
+    "fr": "Pause du remboursement du prêt étudiant pour réservistes"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "loan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.reservistLeftStudiesForOperation",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "person.reservistLeftStudiesForOperation"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The reservist who left full-time studies to serve",
+    "fr": "Le réserviste qui a quitté des études à temps plein pour servir"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You do not start to repay your Canada Student Loan while you serve in a designated operation.",
+      "fr": "Vous ne commencez pas à rembourser votre prêt d’études canadien pendant que vous servez dans une opération désignée."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out the Confirmation of Posting Assignment form on this page and attach your posting instructions.",
+        "fr": "Remplissez le formulaire de confirmation d’affectation sur cette page et joignez vos instructions d’affectation."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/education/student-aid/reservists.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "National Student Loans Service Centre, at the address on the form",
+      "fr": "Centre de service national de prêts aux étudiants, à l’adresse indiquée sur le formulaire"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact the National Student Loans Service Centre.",
+      "fr": "Communiquez avec le Centre de service national de prêts aux étudiants."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/reservists.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

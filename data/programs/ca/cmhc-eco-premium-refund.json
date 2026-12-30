@@ -1,0 +1,113 @@
+{
+  "id": "cmhc-eco-premium-refund",
+  "name": {
+    "en": "CMHC mortgage insurance refund for efficient homes",
+    "fr": "Remboursement de prime de la SCHL pour habitations écoénergétiques"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Mortgage and Housing Corporation",
+    "fr": "Société canadienne d’hypothèques et de logement"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "household.hasCmhcInsuredMortgage",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.energyEfficientNewOrRenovatedHome",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.energyEfficientNewOrRenovatedHome",
+    "household.hasCmhcInsuredMortgage"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The homeowner who paid the insurance premium",
+    "fr": "Le propriétaire qui a payé la prime d’assurance"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "25% of the CMHC insurance premium on your mortgage.",
+      "fr": "25 % de la prime d’assurance de la SCHL sur votre prêt hypothécaire."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Choose Eco Plus for an efficient new home, or Eco Improvement for at least $20,000 of energy renovations to a home you bought.",
+        "fr": "Choisissez Éco Plus pour une habitation neuve écoénergétique, ou Éco Amélioration pour au moins 20 000 $ de rénovations écoénergétiques d’une habitation achetée."
+      },
+      {
+        "en": "Apply to CMHC from that page.",
+        "fr": "Faites la demande à la SCHL à partir de cette page."
+      }
+    ],
+    "applyUrl": "https://www.cmhc-schl.gc.ca/consumers/home-buying/mortgage-loan-insurance-for-consumers/cmhc-eco-products",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "CMHC",
+      "fr": "La SCHL"
+    },
+    "phone": null,
+    "processingTime": {
+      "en": "About 8 to 10 weeks",
+      "fr": "Environ 8 à 10 semaines"
+    },
+    "ifRefused": {
+      "en": "Ask CMHC to explain the decision.",
+      "fr": "Demandez à la SCHL d’expliquer la décision."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Within 2 years of your mortgage closing date",
+    "fr": "Dans les 2 ans suivant la date de clôture de votre prêt hypothécaire"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.cmhc-schl.gc.ca/consumers/home-buying/mortgage-loan-insurance-for-consumers/cmhc-eco-products/cmhc-eco-improvement",
+      "checkedOn": "2026-12-30",
+      "supports": "$20,000 minimum, two-year limit and processing time",
+      "fields": [
+        "eligibility",
+        "deadline",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.cmhc-schl.gc.ca/consumers/home-buying/mortgage-loan-insurance-for-consumers/cmhc-eco-products",
+      "checkedOn": "2026-12-30",
+      "supports": "25% refund for new efficient homes and energy renovations",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

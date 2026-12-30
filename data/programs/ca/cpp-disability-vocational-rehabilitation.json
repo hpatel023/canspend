@@ -1,0 +1,111 @@
+{
+  "id": "cpp-disability-vocational-rehabilitation",
+  "name": {
+    "en": "Vocational rehabilitation for CPP disability recipients",
+    "fr": "Réadaptation professionnelle pour les bénéficiaires de prestations d’invalidité du RPC"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.receivesCppDisabilityBenefit",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.conditionStableAndWantsToWork",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Service Canada decides if the program is likely to help you return to work.",
+          "fr": "Service Canada décide si le programme peut vraisemblablement vous aider à retourner au travail."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.conditionStableAndWantsToWork",
+    "person.receivesCppDisabilityBenefit"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person receiving the disability benefit",
+    "fr": "La personne qui reçoit la prestation d’invalidité"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It pays for services such as counselling, training and job search. Your disability benefit continues while you take part.",
+      "fr": "Il paie des services comme l’orientation, la formation et la recherche d’emploi. Votre prestation d’invalidité continue pendant votre participation."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Call the Canada Pension Plan and ask to take part.",
+        "fr": "Appelez le Régime de pensions du Canada et demandez à participer."
+      },
+      {
+        "en": "You, your doctor or nurse practitioner, a specialist and Service Canada sign a return-to-work plan.",
+        "fr": "Vous, votre médecin ou infirmière praticienne, un spécialiste et Service Canada signez un plan de retour au travail."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/vocational-rehabilitation.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Service Canada, by phone",
+      "fr": "Service Canada, par téléphone"
+    },
+    "phone": "1-800-277-9914",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call the Canada Pension Plan and ask for the decision to be explained.",
+      "fr": "Appelez le Régime de pensions du Canada et demandez une explication de la décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/vocational-rehabilitation.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can take part, services and payment during the program",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/corporate/contact/cpp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

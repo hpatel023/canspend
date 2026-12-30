@@ -1,0 +1,113 @@
+{
+  "id": "athlete-assistance-program",
+  "name": {
+    "en": "Athlete Assistance Program",
+    "fr": "Programme d’aide aux athlètes"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Sport Canada",
+    "fr": "Sport Canada"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "input": "person.isNationalTeamAthlete",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Your national sport organization must nominate you, and Sport Canada decides.",
+          "fr": "Votre organisme national de sport doit proposer votre candidature, et Sport Canada décide."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.immigrationStatus",
+    "person.isNationalTeamAthlete"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The athlete",
+    "fr": "L’athlète"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 138000,
+    "maxCents": 230000,
+    "duration": {
+      "en": "Living and training allowance by type of card: development or senior. Tuition support is extra.",
+      "fr": "Allocation de subsistance et d’entraînement selon le type de brevet : développement ou senior. L’aide aux droits de scolarité s’ajoute."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your national sport organization for the application forms.",
+        "fr": "Demandez les formulaires à votre organisme national de sport."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/canadian-heritage/services/funding/athlete-assistance.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your national sport organization",
+      "fr": "Votre organisme national de sport"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your sport organization about its appeal process, or see the appeals section of the program’s policies.",
+      "fr": "Renseignez-vous auprès de votre organisme de sport sur son processus d’appel, ou consultez la section sur les appels dans les politiques du programme."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/canadian-heritage/services/funding/athlete-assistance.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can be nominated and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/canadian-heritage/services/funding/athlete-assistance/policies-procedures.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Monthly allowance table and appeals",
+      "fields": [
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

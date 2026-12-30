@@ -1,0 +1,102 @@
+{
+  "id": "national-pharmacare",
+  "name": {
+    "en": "Free contraception and diabetes products (national pharmacare)",
+    "fr": "Contraceptifs et produits pour le diabète gratuits (assurance médicaments)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Health Canada, through provinces and territories",
+    "fr": "Santé Canada, par l’entremise des provinces et territoires"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "in",
+        "value": [
+          "bc",
+          "mb",
+          "pe",
+          "yt"
+        ]
+      },
+      {
+        "input": "person.usesContraceptionOrDiabetesProducts",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.usesContraceptionOrDiabetesProducts"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A resident of British Columbia, Manitoba, Prince Edward Island or Yukon",
+    "fr": "Un résident de la Colombie-Britannique, du Manitoba, de l’Île-du-Prince-Édouard ou du Yukon"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Many products are free at the pharmacy. Each province and territory has its own list.",
+      "fr": "De nombreux produits sont gratuits à la pharmacie. Chaque province et territoire a sa propre liste."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get a prescription if your product needs one.",
+        "fr": "Obtenez une ordonnance si votre produit en exige une."
+      },
+      {
+        "en": "Go to a pharmacy with your health card. See the program page for your province’s steps.",
+        "fr": "Présentez-vous à la pharmacie avec votre carte d’assurance maladie. Consultez la page du programme pour les étapes de votre province."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/health-canada/services/health-services-benefits/national-pharmacare/how-access.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your pharmacy",
+      "fr": "Votre pharmacie"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact your provincial or territorial health ministry.",
+      "fr": "Communiquez avec le ministère de la Santé de votre province ou territoire."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/health-canada/services/health-services-benefits/national-pharmacare/how-access.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Where it applies and how to get the products",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

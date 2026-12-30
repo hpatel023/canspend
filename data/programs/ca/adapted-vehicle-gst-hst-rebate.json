@@ -1,0 +1,128 @@
+{
+  "id": "adapted-vehicle-gst-hst-rebate",
+  "name": {
+    "en": "GST/HST rebate for vehicles adapted for a disability",
+    "fr": "Remboursement de la TPS/TVH pour véhicules spécialement équipés"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "household.paidGstOnAdaptedVehicle",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "household.paidGstOnAdaptedVehicle"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who bought or adapted the vehicle",
+    "fr": "La personne qui a acheté ou adapté le véhicule"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It returns the GST/HST on the part of the price that is for the adaptation. Most adaptations done in Canada are not taxed, so check your invoice.",
+      "fr": "Il rembourse la TPS/TVH sur la partie du prix qui se rapporte à l’adaptation. La plupart des adaptations faites au Canada ne sont pas taxées; vérifiez votre facture."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask the dealer first. It may credit the rebate to you.",
+        "fr": "Demandez d’abord au concessionnaire. Il peut vous créditer le remboursement."
+      },
+      {
+        "en": "If not, send Form GST518 to CRA with copies of your receipts. You can claim only once for each vehicle.",
+        "fr": "Sinon, envoyez le formulaire GST518 à l’ARC avec des copies de vos reçus. Une seule demande est permise par véhicule."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/gst518.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "GST518",
+        "title": {
+          "en": "GST/HST Specially Equipped Motor Vehicle Rebate Application",
+          "fr": "Demande de remboursement de la TPS/TVH pour véhicules spécialement équipés"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/gst518.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Invoice that states the price of the special features",
+          "fr": "Facture indiquant le prix des dispositifs spéciaux"
+        },
+        "whereToGet": {
+          "en": "The dealer or installer",
+          "fr": "Le concessionnaire ou l’installateur"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, by mail",
+      "fr": "L’ARC, par la poste"
+    },
+    "phone": "1-800-959-5525",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "File a GST/HST objection with CRA.",
+      "fr": "Présentez à l’ARC une opposition relative à la TPS/TVH."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Within four years after the tax was paid or became payable",
+    "fr": "Dans les quatre ans suivant le jour où la taxe a été payée ou est devenue payable"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-specific-situations/motor-vehicles.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can claim",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/gst518/gst518-25e.pdf",
+      "checkedOn": "2026-12-30",
+      "supports": "Which vehicles and work count, the amount and the four-year limit",
+      "fields": [
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

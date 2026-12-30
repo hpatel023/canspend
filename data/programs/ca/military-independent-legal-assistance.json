@@ -1,0 +1,108 @@
+{
+  "id": "military-independent-legal-assistance",
+  "name": {
+    "en": "Independent Legal Assistance Program",
+    "fr": "Programme d’assistance juridique indépendante"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "National Defence",
+    "fr": "Défense nationale"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.experiencedMilitarySexualMisconduct",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "person.experiencedMilitarySexualMisconduct"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A person who experienced sexual misconduct connected to National Defence or the Canadian Armed Forces. You do not have to report it.",
+    "fr": "Une personne ayant subi une inconduite sexuelle liée à la Défense nationale ou aux Forces armées canadiennes. Vous n’avez pas à la signaler."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It gives free, confidential legal help. It can also pay back the cost of your own lawyer, for costs since April 1, 2019.",
+      "fr": "Il offre une aide juridique gratuite et confidentielle. Il peut aussi rembourser les frais de votre propre avocat engagés depuis le 1er avril 2019."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Call 1-844-750-1648, day or night. Staff can tell you whether you are eligible and refer you.",
+        "fr": "Appelez au 1-844-750-1648, jour et nuit. Le personnel peut vous dire si vous êtes admissible et vous diriger."
+      },
+      {
+        "en": "To be paid back for a lawyer, send the reimbursement form with the documents listed here.",
+        "fr": "Pour vous faire rembourser un avocat, envoyez le formulaire de remboursement avec les documents indiqués ici."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/department-national-defence/services/benefits-military/health-support/sexual-misconduct-response/legal-assistance-program/legal-services.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Invoice from your lawyer that shows the hours and hourly rate",
+          "fr": "Facture de votre avocat indiquant les heures et le taux horaire"
+        },
+        "whereToGet": {
+          "en": "Your lawyer",
+          "fr": "Votre avocat"
+        }
+      },
+      {
+        "item": {
+          "en": "Proof that you paid the invoice",
+          "fr": "Preuve de paiement de la facture"
+        },
+        "whereToGet": {
+          "en": "Your bank",
+          "fr": "Votre banque"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "The support centre, by phone or email",
+      "fr": "Le centre de soutien, par téléphone ou par courriel"
+    },
+    "phone": "1-844-750-1648",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call 1-844-750-1648 and ask for an explanation.",
+      "fr": "Appelez au 1-844-750-1648 pour demander des explications."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/health-support/sexual-misconduct-response/legal-assistance-program/legal-services.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, services, reimbursement and contact",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

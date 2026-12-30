@@ -1,0 +1,158 @@
+{
+  "id": "retroactive-lump-sum-calculation",
+  "name": {
+    "en": "Special tax calculation for back payments",
+    "fr": "Calcul spécial de l’impôt pour paiements rétroactifs"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "deduction",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "input": "person.receivedRetroactiveLumpSum3000",
+    "is": "eq",
+    "value": true
+  },
+  "inputsNeeded": [
+    "person.receivedRetroactiveLumpSum3000"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A person who got $3,000 or more that was owed for past years, such as EI, a pension, support or a court award for wages",
+    "fr": "Une personne qui a reçu 3 000 $ ou plus dus pour des années passées, par exemple l’AE, une pension, une pension alimentaire ou un salaire accordé par un tribunal"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "CRA taxes the past-year part as if you had received it in those years, if that costs you less.",
+      "fr": "L’ARC impose la partie des années passées comme si vous l’aviez reçue ces années-là, si cela vous coûte moins cher."
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask the payer to complete Form T1198.",
+        "fr": "Demandez au payeur de remplir le formulaire T1198."
+      },
+      {
+        "en": "Report the full payment, and attach the form to a paper return. If you file online, ask for the calculation and keep the form.",
+        "fr": "Déclarez le paiement complet et joignez le formulaire à une déclaration papier. Si vous produisez en ligne, demandez le calcul et conservez le formulaire."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1198.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "T1198",
+        "title": {
+          "en": "Statement of Qualifying Retroactive Lump-Sum Payment",
+          "fr": "État d’un paiement forfaitaire rétroactif admissible"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1198.html",
+        "completedBy": [
+          {
+            "who": "other",
+            "part": {
+              "en": "All of it, by the payer",
+              "fr": "Au complet, par le payeur"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can ask CRA to change a return from the last 10 calendar years.",
+    "fr": "Vous pouvez demander à l’ARC de modifier une déclaration des 10 dernières années civiles."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1198.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Current form",
+      "fields": [
+        "status",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1198/t1198-26e.pdf",
+      "checkedOn": "2026-12-30",
+      "supports": "Which payments qualify; $3,000 minimum",
+      "fields": [
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

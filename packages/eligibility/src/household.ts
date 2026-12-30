@@ -405,7 +405,7 @@ export function answersFor(s: Situation, program: Program, { adult: i, child }: 
     out,
     other
       ? {
-          'partner.immigrationStatus': mine('person.immigrationStatus'),
+          'partner.immigrationStatus': mine('person.immigrationStatus'), 'partner.age': mine('person.age'),
           'partner.netIncome': mine('person.netIncome'),
           'partner.receivesOldAgeSecurity': mine('person.receivesOldAgeSecurity'),
           'partner.receivesAllowance': mine('person.receivesAllowance'),
@@ -413,7 +413,7 @@ export function answersFor(s: Situation, program: Program, { adult: i, child }: 
           'partner.eligibleForGis': s.gis?.[1 - i] === true ? true : mine('person.receivesGuaranteedIncomeSupplement'),
         }
       : {
-          'partner.immigrationStatus': 'none', 'partner.netIncome': 0, 'partner.receivesOldAgeSecurity': false, 'partner.receivesAllowance': false,
+          'partner.immigrationStatus': 'none', 'partner.age': 0, 'partner.hasNotAppliedForOwnCppPension': false, 'partner.netIncome': 0, 'partner.receivesOldAgeSecurity': false, 'partner.receivesAllowance': false,
           'partner.sponsorshipAgreementActive': false, 'partner.eligibleForGis': false, 'partner.dependsOnPersonDueToInfirmity': false,
         },
   );

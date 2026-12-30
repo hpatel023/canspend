@@ -1,0 +1,166 @@
+{
+  "id": "cpp-child-rearing-provision",
+  "name": {
+    "en": "Canada Pension Plan child-rearing provisions",
+    "fr": "Clauses pour élever des enfants du Régime de pensions du Canada"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.hasValidCppContribution",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.hadLowEarningsRaisingChildUnder7",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.familyQualifiedForChildBenefitThen",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.familyQualifiedForChildBenefitThen",
+    "person.hadLowEarningsRaisingChildUnder7",
+    "person.hasValidCppContribution"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The parent who was mainly responsible for the child’s daily needs",
+    "fr": "Le parent principalement responsable des besoins quotidiens de l’enfant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It can raise a CPP pension by leaving out, or crediting, low-earning years spent raising a child under 7.",
+      "fr": "Elles peuvent augmenter une pension du RPC en excluant ou en créditant les années de faibles gains passées à élever un enfant de moins de 7 ans."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask for it when you apply for a CPP retirement or disability pension. It is on the same form.",
+        "fr": "Demandez-les en même temps que votre pension de retraite ou d’invalidité du RPC. C’est sur le même formulaire."
+      },
+      {
+        "en": "If you already receive CPP, ask in My Service Canada Account or mail form ISP-1640.",
+        "fr": "Si vous recevez déjà le RPC, faites la demande dans Mon dossier Service Canada ou postez le formulaire ISP-1640."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/child-rearing.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "ISP-1640",
+        "title": {
+          "en": "Request for a Child Rearing Provision",
+          "fr": "Demande concernant la clause pour élever des enfants"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1640",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      },
+      {
+        "item": {
+          "en": "Each child’s name, birth date and date of entry to Canada if born abroad",
+          "fr": "Nom et date de naissance de chaque enfant, et date d’arrivée au Canada s’il est né à l’étranger"
+        },
+        "whereToGet": {
+          "en": "Your own records",
+          "fr": "Vos propres dossiers"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada, online in My Service Canada Account or by mail",
+      "fr": "Service Canada, en ligne dans Mon dossier Service Canada ou par la poste"
+    },
+    "phone": "1-800-277-9914",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 90 days of receiving the decision letter.",
+      "fr": "Demandez une révision à Service Canada dans les 90 jours suivant la réception de la lettre de décision."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Use the paper form, or call Service Canada.",
+          "fr": "Utilisez le formulaire papier ou appelez Service Canada."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/child-rearing.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, effect and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/request-reconsideration.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reconsideration within 90 days",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/corporate/contact/cpp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

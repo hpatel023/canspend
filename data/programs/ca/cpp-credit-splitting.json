@@ -1,0 +1,217 @@
+{
+  "id": "cpp-credit-splitting",
+  "name": {
+    "en": "Canada Pension Plan credit splitting",
+    "fr": "Partage des crédits du Régime de pensions du Canada"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "not": {
+          "input": "person.province",
+          "is": "eq",
+          "value": "qc"
+        }
+      },
+      {
+        "input": "person.relationshipEndedAfter1986",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.livedWithFormerPartner12Months",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.endedRelationshipType",
+            "is": "eq",
+            "value": "divorced"
+          },
+          {
+            "all": [
+              {
+                "input": "person.endedRelationshipType",
+                "is": "eq",
+                "value": "separated-married"
+              },
+              {
+                "input": "person.livedApart12Months",
+                "is": "eq",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.endedRelationshipType",
+                "is": "eq",
+                "value": "common-law"
+              },
+              {
+                "input": "person.livedApart12Months",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "any": [
+                  {
+                    "input": "person.commonLawEndedWithin48Months",
+                    "is": "eq",
+                    "value": true
+                  },
+                  {
+                    "discretionary": {
+                      "en": "Your former partner would have to agree in writing to waive the 48-month limit.",
+                      "fr": "Votre ancien conjoint devrait renoncer par écrit au délai de 48 mois."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.commonLawEndedWithin48Months",
+    "person.endedRelationshipType",
+    "person.livedApart12Months",
+    "person.livedWithFormerPartner12Months",
+    "person.province",
+    "person.relationshipEndedAfter1986"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Either former partner. The split is permanent and changes both records.",
+    "fr": "L’un ou l’autre des anciens conjoints. Le partage est permanent et modifie les deux dossiers."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It divides equally the pension credits built up while you lived together. It can raise or lower a future CPP benefit.",
+      "fr": "Il divise également les crédits de pension accumulés pendant la vie commune. Il peut augmenter ou réduire une future prestation du RPC."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Sign in to My Service Canada Account and choose “Apply for Canada Pension Plan credit split” in the Canada Pension Plan section, or mail the paper form.",
+        "fr": "Ouvrez une session dans Mon dossier Service Canada et choisissez la demande « partage des crédits » dans la section Régime de pensions du Canada, ou postez le formulaire papier."
+      },
+      {
+        "en": "If you live in Quebec, apply to Retraite Québec instead.",
+        "fr": "Si vous habitez au Québec, adressez-vous plutôt à Retraite Québec."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-split-credits.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "ISP-1901",
+        "title": {
+          "en": "Application for Canada Pension Plan Credit Split (upon separation or divorce)",
+          "fr": "Demande pour la division des crédits de pension du Régime de pensions du Canada (à la suite d’une séparation ou d’un divorce)"
+        },
+        "pageUrl": "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1901",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada, online in My Service Canada Account or by mail",
+      "fr": "Service Canada, en ligne dans Mon dossier Service Canada ou par la poste"
+    },
+    "phone": "1-800-277-9914",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Service Canada to reconsider within 90 days of receiving the decision letter.",
+      "fr": "Demandez une révision à Service Canada dans les 90 jours suivant la réception de la lettre de décision."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Use the paper form, or call Service Canada.",
+          "fr": "Utilisez le formulaire papier ou appelez Service Canada."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Common-law: within 48 months of living apart. Divorced, or married and separated: no limit, but if a separated spouse dies, apply within 36 months of the death.",
+    "fr": "Conjoints de fait : dans les 48 mois suivant le début de la vie séparée. Divorcés, ou mariés et séparés : aucune limite, mais si l’époux séparé décède, faites la demande dans les 36 mois du décès."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-split-credits.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, time limits, effect and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/request-reconsideration.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Reconsideration within 90 days",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/corporate/contact/cpp.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}
