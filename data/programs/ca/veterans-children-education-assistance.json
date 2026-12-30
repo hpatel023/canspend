@@ -76,6 +76,10 @@
         "fr": "Refaites la demande chaque année pendant vos études à temps plein."
       },
       {
+        "en": "Call 1-866-522-2122 to confirm the right form. The official page links a form for another program.",
+        "fr": "Appelez le 1-866-522-2122 pour confirmer le bon formulaire. La page officielle renvoie au formulaire d’un autre programme."
+      },
+      {
         "en": "Apply in My VAC Account with the guided form, or mail the paper form.",
         "fr": "Faites la demande dans Mon dossier ACC avec le formulaire guidé, ou postez le formulaire papier."
       }
@@ -130,6 +134,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

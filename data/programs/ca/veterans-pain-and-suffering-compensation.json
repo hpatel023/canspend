@@ -25,6 +25,11 @@
         ]
       },
       {
+        "input": "person.appliedForDisabilityBeforeApril2006",
+        "is": "eq",
+        "value": false
+      },
+      {
         "input": "person.hasServiceRelatedCondition",
         "is": "eq",
         "value": true
@@ -37,9 +42,10 @@
     ]
   },
   "inputsNeeded": [
+    "person.appliedForDisabilityBeforeApril2006",
     "person.hasDiagnosedCondition",
     "person.hasServiceRelatedCondition",
-    "person.serviceDisabilityPercent",
+    "person.serviceDisabilityPercentPaid",
     "person.veteranStatus"
   ],
   "assessedOn": "person",
@@ -58,11 +64,11 @@
         },
         "rate": "0.01"
       },
-      "count": "person.serviceDisabilityPercent"
+      "count": "person.serviceDisabilityPercentPaid"
     },
     "duration": {
-      "en": "For life. You can choose one lump sum instead: $461,956.71 at 100%.",
-      "fr": "À vie. Vous pouvez plutôt choisir une somme forfaitaire : 461 956,71 $ à 100 %."
+      "en": "For life, by the percentage on your decision letter. From 5%, it moves in steps of 5. You can choose one lump sum instead: $461,956.71 at 100%.",
+      "fr": "À vie, selon le pourcentage indiqué dans votre lettre de décision. À partir de 5 %, il augmente par tranches de 5. Vous pouvez plutôt choisir une somme forfaitaire : 461 956,71 $ à 100 %."
     }
   },
   "incomeYearUsed": null,
@@ -180,6 +186,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

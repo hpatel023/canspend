@@ -57,31 +57,17 @@
   "claim": {
     "steps": [
       {
+        "en": "Call 1-866-522-2122 to confirm the right form. The official page links a form for another program.",
+        "fr": "Appelez le 1-866-522-2122 pour confirmer le bon formulaire. La page officielle renvoie au formulaire d’un autre programme."
+      },
+      {
         "en": "Apply in My VAC Account with the guided form, or mail the paper form.",
         "fr": "Faites la demande dans Mon dossier ACC avec le formulaire guidé, ou postez le formulaire papier."
       }
     ],
     "applyUrl": "https://www.veterans.gc.ca/en/families-and-caregivers/death-and-bereavement/death-benefit",
     "automaticTrigger": null,
-    "forms": [
-      {
-        "number": "VAC 2523",
-        "title": {
-          "en": "Rehabilitation Services and Vocational Assistance Program for Surviving Spouse/Common-law Partner",
-          "fr": "Programme de services de réadaptation et d’assistance professionnelle pour l’époux ou conjoint de fait survivant"
-        },
-        "pageUrl": "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-2523",
-        "completedBy": [
-          {
-            "who": "applicant",
-            "part": {
-              "en": "All of it",
-              "fr": "Au complet"
-            }
-          }
-        ]
-      }
-    ],
+    "forms": [],
     "documents": [],
     "submitTo": {
       "en": "Online in My VAC Account, or by mail to Veterans Affairs Canada, PO Box 6000, Matane QC G4W 0E4",
@@ -137,6 +123,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

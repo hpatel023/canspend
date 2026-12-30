@@ -78,6 +78,10 @@
   "claim": {
     "steps": [
       {
+        "en": "Use your own savings first. The fund does not cover ongoing costs such as rent or mortgage payments.",
+        "fr": "Utilisez d’abord vos propres économies. Le fonds ne couvre pas les coûts courants comme le loyer ou l’hypothèque."
+      },
+      {
         "en": "Gather invoices, notices or quotes that show the emergency.",
         "fr": "Rassemblez les factures, avis ou soumissions qui montrent l’urgence."
       },
@@ -177,6 +181,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

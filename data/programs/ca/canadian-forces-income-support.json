@@ -51,9 +51,18 @@
             ]
           },
           {
-            "input": "person.deceasedMilitaryReceivedIncomeSupport",
-            "is": "eq",
-            "value": true
+            "any": [
+              {
+                "input": "person.deceasedMilitaryReceivedIncomeSupport",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "person.survivorEarningsLossBenefitEnded",
+                "is": "eq",
+                "value": true
+              }
+            ]
           },
           {
             "input": "household.incomeBelowVeteransSupportLevel",
@@ -76,6 +85,7 @@
     "person.livesInCanada",
     "person.lookingForWorkOrInCareerTransition",
     "person.relationshipToDeceasedMilitary",
+    "person.survivorEarningsLossBenefitEnded",
     "person.veteranStatus"
   ],
   "assessedOn": "couple",
@@ -146,8 +156,8 @@
     ]
   },
   "deadline": {
-    "en": "Veterans: within 6 months after the Income Replacement Benefit ends. Survivors: within 6 months after the month of a death not related to service.",
-    "fr": "Vétérans : dans les 6 mois suivant la fin de la prestation de remplacement du revenu. Survivants : dans les 6 mois suivant le mois d’un décès non lié au service."
+    "en": "Veterans: within 6 months after the Income Replacement Benefit ends. Survivors: within 6 months after the month of a death not related to service. This limit does not apply to orphans.",
+    "fr": "Vétérans : dans les 6 mois suivant la fin de la prestation de remplacement du revenu. Survivants : dans les 6 mois suivant le mois d’un décès non lié au service. Cette limite ne vise pas les orphelins."
   },
   "lookback": null,
   "excludes": [
@@ -195,6 +205,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

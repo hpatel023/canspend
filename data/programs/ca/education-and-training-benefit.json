@@ -32,7 +32,7 @@
         "value": 2191
       },
       {
-        "input": "person.within10YearsOfReleaseOrTransfer",
+        "input": "person.withinEducationBenefitTimeLimit",
         "is": "eq",
         "value": true
       },
@@ -54,7 +54,7 @@
     "person.paidDaysOfService",
     "person.receivesCanadianForcesIncomeSupport",
     "person.veteranStatus",
-    "person.within10YearsOfReleaseOrTransfer"
+    "person.withinEducationBenefitTimeLimit"
   ],
   "assessedOn": "person",
   "claimant": {
@@ -128,8 +128,8 @@
     ]
   },
   "deadline": {
-    "en": "Within 10 years of release or transfer to the Supplementary Reserve. If you were released from April 1, 2006 to March 31, 2018: until April 1, 2028.",
-    "fr": "Dans les 10 ans suivant la libération ou le transfert à la Réserve supplémentaire. Si vous avez été libéré du 1er avril 2006 au 31 mars 2018 : jusqu’au 1er avril 2028."
+    "en": "Within 10 years of release or transfer to the Supplementary Reserve. If you were released from April 1, 2006 to March 31, 2018: until April 1, 2028. If you were in the Supplementary Reserve on July 5, 2019: until July 5, 2029.",
+    "fr": "Dans les 10 ans suivant la libération ou le transfert à la Réserve supplémentaire. Si vous avez été libéré du 1er avril 2006 au 31 mars 2018 : jusqu’au 1er avril 2028. Si vous étiez dans la Réserve supplémentaire le 5 juillet 2019 : jusqu’au 5 juillet 2029."
   },
   "lookback": null,
   "excludes": [
@@ -169,6 +169,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

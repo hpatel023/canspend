@@ -54,8 +54,8 @@
   "amount": {
     "kind": "unknown",
     "reason": {
-      "en": "It is based on what the member or Veteran would have received: half to the survivor and half shared by the orphans. Other income paid because of the death is subtracted for the survivor.",
-      "fr": "Elle est fondée sur ce que le militaire ou le vétéran aurait reçu : la moitié au survivant et la moitié répartie entre les orphelins. Les autres revenus versés en raison du décès sont soustraits pour le survivant."
+      "en": "It is based on what the member or Veteran would have received: half to the survivor and half shared by the orphans. Other income paid because of the death is subtracted for the survivor. If the death was before 65 and not related to service, it is one lump sum.",
+      "fr": "Elle est fondée sur ce que le militaire ou le vétéran aurait reçu : la moitié au survivant et la moitié répartie entre les orphelins. Les autres revenus versés en raison du décès sont soustraits pour le survivant. Si le décès est survenu avant 65 ans et n’est pas lié au service, c’est une somme forfaitaire."
     }
   },
   "incomeYearUsed": null,
@@ -152,6 +152,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }
