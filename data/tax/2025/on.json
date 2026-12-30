@@ -1,0 +1,520 @@
+{
+  "year": 2025,
+  "jurisdiction": "on",
+  "status": "final",
+  "provisionalReason": null,
+  "sources": [
+    {
+      "id": "on428",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-c.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2025 Form ON428: rates, credits, surtax, tax reduction and health premium"
+    },
+    {
+      "id": "on428-worksheet",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-d.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2025 Worksheet ON428: age, caregiver and dividend credits"
+    },
+    {
+      "id": "on428-a",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-a.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2025 Schedule ON428-A: LIFT credit"
+    }
+  ],
+  "brackets": [
+    {
+      "fromCents": 0,
+      "rate": "0.0505",
+      "source": "on428"
+    },
+    {
+      "fromCents": 5288600,
+      "rate": "0.0915",
+      "source": "on428"
+    },
+    {
+      "fromCents": 10577500,
+      "rate": "0.1116",
+      "source": "on428"
+    },
+    {
+      "fromCents": 15000000,
+      "rate": "0.1216",
+      "source": "on428"
+    },
+    {
+      "fromCents": 22000000,
+      "rate": "0.1316",
+      "source": "on428"
+    }
+  ],
+  "credits": [
+    {
+      "id": "basic-personal",
+      "label": {
+        "en": "Basic personal amount",
+        "fr": "Montant personnel de base"
+      },
+      "value": {
+        "cents": 1274700
+      },
+      "source": "on428"
+    },
+    {
+      "id": "age",
+      "label": {
+        "en": "Age amount",
+        "fr": "Montant en raison de l’âge"
+      },
+      "value": {
+        "cents": 622300
+      },
+      "source": "on428-worksheet"
+    },
+    {
+      "id": "age-threshold",
+      "label": {
+        "en": "Net income where the age amount starts to fall",
+        "fr": "Revenu net à partir duquel le montant en raison de l’âge diminue"
+      },
+      "value": {
+        "cents": 4633000
+      },
+      "source": "on428-worksheet"
+    },
+    {
+      "id": "age-reduction-rate",
+      "label": {
+        "en": "Age amount reduction rate",
+        "fr": "Taux de réduction du montant en raison de l’âge"
+      },
+      "value": {
+        "rate": "0.15"
+      },
+      "source": "on428-worksheet"
+    },
+    {
+      "id": "spouse",
+      "label": {
+        "en": "Spouse or partner amount, maximum",
+        "fr": "Montant pour époux ou conjoint de fait, maximum"
+      },
+      "value": {
+        "cents": 1082300
+      },
+      "source": "on428"
+    },
+    {
+      "id": "spouse-base",
+      "label": {
+        "en": "Spouse or partner amount, base",
+        "fr": "Montant pour époux ou conjoint de fait, base"
+      },
+      "value": {
+        "cents": 1190500
+      },
+      "source": "on428"
+    },
+    {
+      "id": "caregiver",
+      "label": {
+        "en": "Ontario caregiver amount, maximum",
+        "fr": "Montant de l’Ontario pour aidant naturel, maximum"
+      },
+      "value": {
+        "cents": 600800
+      },
+      "source": "on428-worksheet"
+    },
+    {
+      "id": "caregiver-base",
+      "label": {
+        "en": "Ontario caregiver amount, base",
+        "fr": "Montant de l’Ontario pour aidant naturel, base"
+      },
+      "value": {
+        "cents": 2656200
+      },
+      "source": "on428-worksheet"
+    },
+    {
+      "id": "pension-income",
+      "label": {
+        "en": "Pension income amount",
+        "fr": "Montant pour revenu de pension"
+      },
+      "value": {
+        "cents": 176200
+      },
+      "source": "on428"
+    },
+    {
+      "id": "disability",
+      "label": {
+        "en": "Disability amount",
+        "fr": "Montant pour personnes handicapées"
+      },
+      "value": {
+        "cents": 1029800
+      },
+      "source": "on428"
+    },
+    {
+      "id": "medical-rate",
+      "label": {
+        "en": "Share of net income used for the medical threshold",
+        "fr": "Part du revenu net pour le seuil des frais médicaux"
+      },
+      "value": {
+        "rate": "0.03"
+      },
+      "source": "on428"
+    },
+    {
+      "id": "donation-rate",
+      "label": {
+        "en": "Donation credit rate above the first amount",
+        "fr": "Taux du crédit pour dons au-delà du premier montant"
+      },
+      "value": {
+        "rate": "0.1116"
+      },
+      "source": "on428"
+    },
+    {
+      "id": "dividend-eligible-credit",
+      "label": {
+        "en": "Dividend tax credit, eligible dividends",
+        "fr": "Crédit d’impôt pour dividendes déterminés"
+      },
+      "value": {
+        "rate": "0.1"
+      },
+      "source": "on428-worksheet"
+    },
+    {
+      "id": "disability-child",
+      "label": {
+        "en": "Disability supplement for a child",
+        "fr": "Supplément pour enfant handicapé"
+      },
+      "value": {
+        "cents": 600700
+      },
+      "source": "on428-worksheet"
+    },
+    {
+      "id": "disability-care-threshold",
+      "label": {
+        "en": "Care expenses that start to reduce the child supplement",
+        "fr": "Frais de garde à partir desquels le supplément diminue"
+      },
+      "value": {
+        "cents": 351800
+      },
+      "source": "on428-worksheet"
+    },
+    {
+      "id": "medical-threshold",
+      "label": {
+        "en": "Medical expense threshold, maximum",
+        "fr": "Seuil des frais médicaux, maximum"
+      },
+      "value": {
+        "cents": 288500
+      },
+      "source": "on428"
+    },
+    {
+      "id": "dividend-other-credit",
+      "label": {
+        "en": "Dividend tax credit, other dividends",
+        "fr": "Crédit d’impôt pour dividendes autres que déterminés"
+      },
+      "value": {
+        "rate": "0.029863"
+      },
+      "source": "on428-worksheet"
+    }
+  ],
+  "contributions": [],
+  "other": [
+    {
+      "id": "surtax-1",
+      "label": {
+        "en": "First surtax threshold",
+        "fr": "Premier seuil de la surtaxe"
+      },
+      "value": {
+        "cents": 571000
+      },
+      "source": "on428"
+    },
+    {
+      "id": "surtax-1-rate",
+      "label": {
+        "en": "First surtax rate",
+        "fr": "Premier taux de la surtaxe"
+      },
+      "value": {
+        "rate": "0.2"
+      },
+      "source": "on428"
+    },
+    {
+      "id": "surtax-2",
+      "label": {
+        "en": "Second surtax threshold",
+        "fr": "Deuxième seuil de la surtaxe"
+      },
+      "value": {
+        "cents": 730700
+      },
+      "source": "on428"
+    },
+    {
+      "id": "surtax-2-rate",
+      "label": {
+        "en": "Second surtax rate",
+        "fr": "Deuxième taux de la surtaxe"
+      },
+      "value": {
+        "rate": "0.36"
+      },
+      "source": "on428"
+    },
+    {
+      "id": "reduction-basic",
+      "label": {
+        "en": "Ontario tax reduction, basic",
+        "fr": "Réduction de l’impôt de l’Ontario, base"
+      },
+      "value": {
+        "cents": 29400
+      },
+      "source": "on428"
+    },
+    {
+      "id": "reduction-dependant",
+      "label": {
+        "en": "Ontario tax reduction, each dependant",
+        "fr": "Réduction de l’impôt de l’Ontario, par personne à charge"
+      },
+      "value": {
+        "cents": 54400
+      },
+      "source": "on428"
+    },
+    {
+      "id": "health-1-from",
+      "label": {
+        "en": "Ontario health premium, step 1: income",
+        "fr": "Contribution-santé de l’Ontario, palier 1 : revenu"
+      },
+      "value": {
+        "cents": 2000000
+      },
+      "source": "on428"
+    },
+    {
+      "id": "health-1-rate",
+      "label": {
+        "en": "Ontario health premium, step 1: rate",
+        "fr": "Contribution-santé de l’Ontario, palier 1 : taux"
+      },
+      "value": {
+        "rate": "0.06"
+      },
+      "source": "on428"
+    },
+    {
+      "id": "health-1-max",
+      "label": {
+        "en": "Ontario health premium, step 1: maximum",
+        "fr": "Contribution-santé de l’Ontario, palier 1 : maximum"
+      },
+      "value": {
+        "cents": 30000
+      },
+      "source": "on428"
+    },
+    {
+      "id": "health-2-from",
+      "label": {
+        "en": "Ontario health premium, step 2: income",
+        "fr": "Contribution-santé de l’Ontario, palier 2 : revenu"
+      },
+      "value": {
+        "cents": 3600000
+      },
+      "source": "on428"
+    },
+    {
+      "id": "health-2-rate",
+      "label": {
+        "en": "Ontario health premium, step 2: rate",
+        "fr": "Contribution-santé de l’Ontario, palier 2 : taux"
+      },
+      "value": {
+        "rate": "0.06"
+      },
+      "source": "on428"
+    },
+    {
+      "id": "health-2-max",
+      "label": {
+        "en": "Ontario health premium, step 2: maximum",
+        "fr": "Contribution-santé de l’Ontario, palier 2 : maximum"
+      },
+      "value": {
+        "cents": 45000
+      },
+      "source": "on428"
+    },
+    {
+      "id": "health-3-from",
+      "label": {
+        "en": "Ontario health premium, step 3: income",
+        "fr": "Contribution-santé de l’Ontario, palier 3 : revenu"
+      },
+      "value": {
+        "cents": 4800000
+      },
+      "source": "on428"
+    },
+    {
+      "id": "health-3-rate",
+      "label": {
+        "en": "Ontario health premium, step 3: rate",
+        "fr": "Contribution-santé de l’Ontario, palier 3 : taux"
+      },
+      "value": {
+        "rate": "0.25"
+      },
+      "source": "on428"
+    },
+    {
+      "id": "health-3-max",
+      "label": {
+        "en": "Ontario health premium, step 3: maximum",
+        "fr": "Contribution-santé de l’Ontario, palier 3 : maximum"
+      },
+      "value": {
+        "cents": 60000
+      },
+      "source": "on428"
+    },
+    {
+      "id": "health-4-from",
+      "label": {
+        "en": "Ontario health premium, step 4: income",
+        "fr": "Contribution-santé de l’Ontario, palier 4 : revenu"
+      },
+      "value": {
+        "cents": 7200000
+      },
+      "source": "on428"
+    },
+    {
+      "id": "health-4-rate",
+      "label": {
+        "en": "Ontario health premium, step 4: rate",
+        "fr": "Contribution-santé de l’Ontario, palier 4 : taux"
+      },
+      "value": {
+        "rate": "0.25"
+      },
+      "source": "on428"
+    },
+    {
+      "id": "health-4-max",
+      "label": {
+        "en": "Ontario health premium, step 4: maximum",
+        "fr": "Contribution-santé de l’Ontario, palier 4 : maximum"
+      },
+      "value": {
+        "cents": 75000
+      },
+      "source": "on428"
+    },
+    {
+      "id": "health-5-from",
+      "label": {
+        "en": "Ontario health premium, step 5: income",
+        "fr": "Contribution-santé de l’Ontario, palier 5 : revenu"
+      },
+      "value": {
+        "cents": 20000000
+      },
+      "source": "on428"
+    },
+    {
+      "id": "health-5-rate",
+      "label": {
+        "en": "Ontario health premium, step 5: rate",
+        "fr": "Contribution-santé de l’Ontario, palier 5 : taux"
+      },
+      "value": {
+        "rate": "0.25"
+      },
+      "source": "on428"
+    },
+    {
+      "id": "health-5-max",
+      "label": {
+        "en": "Ontario health premium, step 5: maximum",
+        "fr": "Contribution-santé de l’Ontario, palier 5 : maximum"
+      },
+      "value": {
+        "cents": 90000
+      },
+      "source": "on428"
+    },
+    {
+      "id": "lift-max",
+      "label": {
+        "en": "LIFT credit, maximum",
+        "fr": "Crédit LIFT, maximum"
+      },
+      "value": {
+        "cents": 87500
+      },
+      "source": "on428-a"
+    },
+    {
+      "id": "lift-single-threshold",
+      "label": {
+        "en": "LIFT credit: individual income where it falls",
+        "fr": "Crédit LIFT : revenu individuel où il diminue"
+      },
+      "value": {
+        "cents": 3250000
+      },
+      "source": "on428-a"
+    },
+    {
+      "id": "lift-family-threshold",
+      "label": {
+        "en": "LIFT credit: family income where it falls",
+        "fr": "Crédit LIFT : revenu familial où il diminue"
+      },
+      "value": {
+        "cents": 6500000
+      },
+      "source": "on428-a"
+    },
+    {
+      "id": "lift-reduction-rate",
+      "label": {
+        "en": "LIFT credit: rate it falls",
+        "fr": "Crédit LIFT : taux de réduction"
+      },
+      "value": {
+        "rate": "0.05"
+      },
+      "source": "on428-a"
+    }
+  ]
+}

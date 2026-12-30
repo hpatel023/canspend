@@ -1,0 +1,889 @@
+{
+  "year": 2026,
+  "jurisdiction": "ca",
+  "status": "provisional",
+  "provisionalReason": {
+    "en": "The 2026 tax forms are not published yet. Rates that have not been announced follow the 2025 forms.",
+    "fr": "Les formulaires d’impôt de 2026 ne sont pas encore publiés. Les taux qui n’ont pas été annoncés suivent les formulaires de 2025."
+  },
+  "sources": [
+    {
+      "id": "index",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Indexed federal amounts and bracket thresholds"
+    },
+    {
+      "id": "t1",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2025 T1 return: rates, credit rules and limits"
+    },
+    {
+      "id": "worksheet",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-d1.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2025 Federal Worksheet: rates and formulas"
+    },
+    {
+      "id": "schedule-3",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s3.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2025 Schedule 3: taxable half of capital gains"
+    },
+    {
+      "id": "schedule-6",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s6.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2025 Schedule 6: Canada workers benefit rates"
+    },
+    {
+      "id": "schedule-9",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s9.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2025 Schedule 9: donation credit rates"
+    },
+    {
+      "id": "schedule-11",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s11.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2025 Schedule 11: tuition transfer limit"
+    },
+    {
+      "id": "t778",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t778.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Child care expense limits"
+    },
+    {
+      "id": "t4127",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan.html",
+      "checkedOn": "2026-12-30",
+      "supports": "T4127, 124th edition: rates, contribution tables, Quebec abatement and the flat rate for small incomes"
+    },
+    {
+      "id": "t4127-rates",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-26e.csv",
+      "checkedOn": "2026-12-30",
+      "supports": "T4127 table 8.1 for 2026: rates and thresholds"
+    },
+    {
+      "id": "t4127-cpp",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/cpp-qpp-scnd-addntl-01-26e.csv",
+      "checkedOn": "2026-12-30",
+      "supports": "T4127 table 8.6 for 2026: earnings limits and second additional rate"
+    },
+    {
+      "id": "t4127-cpp-total",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/cpp-qpp-ttl-01-26e.csv",
+      "checkedOn": "2026-12-30",
+      "supports": "T4127 table 8.3 for 2026: basic exemption"
+    },
+    {
+      "id": "t4127-cpp-base",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/cpp-qpp-br-01-26e.csv",
+      "checkedOn": "2026-12-30",
+      "supports": "T4127 table 8.4 for 2026: CPP and QPP base rates"
+    },
+    {
+      "id": "t4127-cpp-first",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/cpp-qpp-addntl-01-26e.csv",
+      "checkedOn": "2026-12-30",
+      "supports": "T4127 table 8.5 for 2026: first additional rate"
+    },
+    {
+      "id": "t4127-ei",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/ei-01-26e.csv",
+      "checkedOn": "2026-12-30",
+      "supports": "T4127 table 8.7 for 2026: EI"
+    },
+    {
+      "id": "t4127-qpip",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/qpip-01-26e.csv",
+      "checkedOn": "2026-12-30",
+      "supports": "T4127 table 8.8 for 2026: QPIP"
+    },
+    {
+      "id": "t4127-other",
+      "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-26e.csv",
+      "checkedOn": "2026-12-30",
+      "supports": "T4127 table 8.2 for 2026: Quebec abatement"
+    },
+    {
+      "id": "ei-repayment",
+      "url": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/repayment.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2026 EI repayment threshold and rate"
+    }
+  ],
+  "brackets": [
+    {
+      "fromCents": 0,
+      "rate": "0.14",
+      "source": "t4127-rates"
+    },
+    {
+      "fromCents": 5852300,
+      "rate": "0.205",
+      "source": "t4127-rates"
+    },
+    {
+      "fromCents": 11704500,
+      "rate": "0.26",
+      "source": "t4127-rates"
+    },
+    {
+      "fromCents": 18144000,
+      "rate": "0.29",
+      "source": "t4127-rates"
+    },
+    {
+      "fromCents": 25848200,
+      "rate": "0.33",
+      "source": "t4127-rates"
+    }
+  ],
+  "credits": [
+    {
+      "id": "basic-personal-min",
+      "label": {
+        "en": "Basic personal amount, high income",
+        "fr": "Montant personnel de base, revenu élevé"
+      },
+      "value": {
+        "cents": 1482900
+      },
+      "source": "index"
+    },
+    {
+      "id": "basic-personal-max",
+      "label": {
+        "en": "Basic personal amount, maximum",
+        "fr": "Montant personnel de base, maximum"
+      },
+      "value": {
+        "cents": 1645200
+      },
+      "source": "index"
+    },
+    {
+      "id": "age",
+      "label": {
+        "en": "Age amount",
+        "fr": "Montant en raison de l’âge"
+      },
+      "value": {
+        "cents": 920800
+      },
+      "source": "index"
+    },
+    {
+      "id": "age-threshold",
+      "label": {
+        "en": "Net income where the age amount starts to fall",
+        "fr": "Revenu net à partir duquel le montant en raison de l’âge diminue"
+      },
+      "value": {
+        "cents": 4643200
+      },
+      "source": "index"
+    },
+    {
+      "id": "age-reduction-rate",
+      "label": {
+        "en": "Age amount reduction rate",
+        "fr": "Taux de réduction du montant en raison de l’âge"
+      },
+      "value": {
+        "rate": "0.15"
+      },
+      "source": "worksheet"
+    },
+    {
+      "id": "caregiver-small",
+      "label": {
+        "en": "Canada caregiver amount for a child, partner or eligible dependant",
+        "fr": "Montant canadien pour aidant naturel : enfant, conjoint ou personne à charge admissible"
+      },
+      "value": {
+        "cents": 274000
+      },
+      "source": "index"
+    },
+    {
+      "id": "caregiver-adult",
+      "label": {
+        "en": "Canada caregiver amount for an adult dependant",
+        "fr": "Montant canadien pour aidant naturel : adulte à charge"
+      },
+      "value": {
+        "cents": 877300
+      },
+      "source": "index"
+    },
+    {
+      "id": "caregiver-threshold",
+      "label": {
+        "en": "Dependant’s net income where the caregiver amount starts to fall",
+        "fr": "Revenu net de la personne à charge à partir duquel le montant diminue"
+      },
+      "value": {
+        "cents": 2060100
+      },
+      "source": "index"
+    },
+    {
+      "id": "employment",
+      "label": {
+        "en": "Canada employment amount",
+        "fr": "Montant canadien pour emploi"
+      },
+      "value": {
+        "cents": 150100
+      },
+      "source": "index"
+    },
+    {
+      "id": "home-buyers",
+      "label": {
+        "en": "Home buyers’ amount",
+        "fr": "Montant pour l’achat d’une habitation"
+      },
+      "value": {
+        "cents": 1000000
+      },
+      "source": "t1"
+    },
+    {
+      "id": "pension-income",
+      "label": {
+        "en": "Pension income amount",
+        "fr": "Montant pour revenu de pension"
+      },
+      "value": {
+        "cents": 200000
+      },
+      "source": "t1"
+    },
+    {
+      "id": "disability",
+      "label": {
+        "en": "Disability amount",
+        "fr": "Montant pour personnes handicapées"
+      },
+      "value": {
+        "cents": 1034100
+      },
+      "source": "index"
+    },
+    {
+      "id": "disability-child",
+      "label": {
+        "en": "Disability supplement for a child",
+        "fr": "Supplément pour enfant handicapé"
+      },
+      "value": {
+        "cents": 603200
+      },
+      "source": "index"
+    },
+    {
+      "id": "disability-care-threshold",
+      "label": {
+        "en": "Care expenses that start to reduce the child supplement",
+        "fr": "Frais de garde à partir desquels le supplément diminue"
+      },
+      "value": {
+        "cents": 353300
+      },
+      "source": "index"
+    },
+    {
+      "id": "medical-threshold",
+      "label": {
+        "en": "Medical expense threshold, maximum",
+        "fr": "Seuil des frais médicaux, maximum"
+      },
+      "value": {
+        "cents": 289000
+      },
+      "source": "index"
+    },
+    {
+      "id": "medical-rate",
+      "label": {
+        "en": "Share of net income used for the medical threshold",
+        "fr": "Part du revenu net pour le seuil des frais médicaux"
+      },
+      "value": {
+        "rate": "0.03"
+      },
+      "source": "t1"
+    },
+    {
+      "id": "tuition-transfer",
+      "label": {
+        "en": "Tuition transfer, maximum",
+        "fr": "Transfert des frais de scolarité, maximum"
+      },
+      "value": {
+        "cents": 500000
+      },
+      "source": "schedule-11"
+    },
+    {
+      "id": "donation-first",
+      "label": {
+        "en": "Donations credited at the lower rate",
+        "fr": "Dons crédités au taux inférieur"
+      },
+      "value": {
+        "cents": 20000
+      },
+      "source": "schedule-9"
+    },
+    {
+      "id": "donation-rate",
+      "label": {
+        "en": "Donation credit rate above the first amount",
+        "fr": "Taux du crédit pour dons au-delà du premier montant"
+      },
+      "value": {
+        "rate": "0.29"
+      },
+      "source": "schedule-9"
+    },
+    {
+      "id": "donation-top-rate",
+      "label": {
+        "en": "Donation credit rate for top-bracket income",
+        "fr": "Taux du crédit pour dons, tranche supérieure"
+      },
+      "value": {
+        "rate": "0.33"
+      },
+      "source": "schedule-9"
+    },
+    {
+      "id": "donation-income-limit",
+      "label": {
+        "en": "Share of net income that donations can use",
+        "fr": "Part du revenu net admissible pour les dons"
+      },
+      "value": {
+        "rate": "0.75"
+      },
+      "source": "schedule-9"
+    },
+    {
+      "id": "dividend-eligible-credit",
+      "label": {
+        "en": "Dividend tax credit, eligible dividends",
+        "fr": "Crédit d’impôt pour dividendes déterminés"
+      },
+      "value": {
+        "rate": "0.150198"
+      },
+      "source": "worksheet"
+    },
+    {
+      "id": "dividend-other-credit",
+      "label": {
+        "en": "Dividend tax credit, other dividends",
+        "fr": "Crédit d’impôt pour dividendes autres que déterminés"
+      },
+      "value": {
+        "rate": "0.090301"
+      },
+      "source": "worksheet"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "ympe",
+      "label": {
+        "en": "Maximum pensionable earnings",
+        "fr": "Maximum des gains ouvrant droit à pension"
+      },
+      "value": {
+        "cents": 7460000
+      },
+      "source": "t4127-cpp"
+    },
+    {
+      "id": "yampe",
+      "label": {
+        "en": "Additional maximum pensionable earnings",
+        "fr": "Maximum supplémentaire des gains ouvrant droit à pension"
+      },
+      "value": {
+        "cents": 8500000
+      },
+      "source": "t4127-cpp"
+    },
+    {
+      "id": "cpp-exemption",
+      "label": {
+        "en": "Basic exemption",
+        "fr": "Exemption de base"
+      },
+      "value": {
+        "cents": 350000
+      },
+      "source": "t4127-cpp-total"
+    },
+    {
+      "id": "cpp-base-rate",
+      "label": {
+        "en": "CPP base rate",
+        "fr": "Taux de base du RPC"
+      },
+      "value": {
+        "rate": "0.0495"
+      },
+      "source": "t4127-cpp-base"
+    },
+    {
+      "id": "cpp-first-rate",
+      "label": {
+        "en": "CPP first additional rate",
+        "fr": "Premier taux supplémentaire du RPC"
+      },
+      "value": {
+        "rate": "0.01"
+      },
+      "source": "t4127-cpp-first"
+    },
+    {
+      "id": "cpp-second-rate",
+      "label": {
+        "en": "CPP second additional rate",
+        "fr": "Deuxième taux supplémentaire du RPC"
+      },
+      "value": {
+        "rate": "0.04"
+      },
+      "source": "t4127-cpp"
+    },
+    {
+      "id": "ei-max",
+      "label": {
+        "en": "Maximum insurable earnings",
+        "fr": "Maximum de la rémunération assurable"
+      },
+      "value": {
+        "cents": 6890000
+      },
+      "source": "t4127-ei"
+    },
+    {
+      "id": "ei-rate",
+      "label": {
+        "en": "EI rate",
+        "fr": "Taux de l’AE"
+      },
+      "value": {
+        "rate": "0.0163"
+      },
+      "source": "t4127-ei"
+    },
+    {
+      "id": "ei-rate-qc",
+      "label": {
+        "en": "EI rate in Quebec",
+        "fr": "Taux de l’AE au Québec"
+      },
+      "value": {
+        "rate": "0.013"
+      },
+      "source": "t4127-ei"
+    },
+    {
+      "id": "qpp-base-rate",
+      "label": {
+        "en": "QPP base rate",
+        "fr": "Taux de base du RRQ"
+      },
+      "value": {
+        "rate": "0.053"
+      },
+      "source": "t4127-cpp-base"
+    },
+    {
+      "id": "qpip-max",
+      "label": {
+        "en": "QPIP maximum insurable earnings",
+        "fr": "Maximum de la rémunération assurable du RQAP"
+      },
+      "value": {
+        "cents": 10300000
+      },
+      "source": "t4127-qpip"
+    },
+    {
+      "id": "qpip-rate",
+      "label": {
+        "en": "QPIP rate",
+        "fr": "Taux du RQAP"
+      },
+      "value": {
+        "rate": "0.0043"
+      },
+      "source": "t4127-qpip"
+    }
+  ],
+  "other": [
+    {
+      "id": "oas-threshold",
+      "label": {
+        "en": "Income where OAS repayment starts",
+        "fr": "Revenu à partir duquel la SV est remboursée"
+      },
+      "value": {
+        "cents": 9532300
+      },
+      "source": "index"
+    },
+    {
+      "id": "oas-rate",
+      "label": {
+        "en": "OAS repayment rate",
+        "fr": "Taux de remboursement de la SV"
+      },
+      "value": {
+        "rate": "0.15"
+      },
+      "source": "worksheet"
+    },
+    {
+      "id": "dividend-eligible-gross-up",
+      "label": {
+        "en": "Amount added to eligible dividends",
+        "fr": "Majoration des dividendes déterminés"
+      },
+      "value": {
+        "rate": "0.38"
+      },
+      "source": "worksheet"
+    },
+    {
+      "id": "dividend-other-gross-up",
+      "label": {
+        "en": "Amount added to other dividends",
+        "fr": "Majoration des autres dividendes"
+      },
+      "value": {
+        "rate": "0.15"
+      },
+      "source": "worksheet"
+    },
+    {
+      "id": "capital-gains-inclusion",
+      "label": {
+        "en": "Taxable share of capital gains",
+        "fr": "Part imposable des gains en capital"
+      },
+      "value": {
+        "rate": "0.5"
+      },
+      "source": "schedule-3"
+    },
+    {
+      "id": "cwb-start",
+      "label": {
+        "en": "CWB: working income where it starts",
+        "fr": "ACT : revenu de travail où elle commence"
+      },
+      "value": {
+        "cents": 300000
+      },
+      "source": "index"
+    },
+    {
+      "id": "cwb-rate",
+      "label": {
+        "en": "CWB: rate it builds up",
+        "fr": "ACT : taux d’accumulation"
+      },
+      "value": {
+        "rate": "0.27"
+      },
+      "source": "schedule-6"
+    },
+    {
+      "id": "cwb-reduction-rate",
+      "label": {
+        "en": "CWB: rate it falls",
+        "fr": "ACT : taux de réduction"
+      },
+      "value": {
+        "rate": "0.15"
+      },
+      "source": "schedule-6"
+    },
+    {
+      "id": "cwb-single",
+      "label": {
+        "en": "CWB: maximum, single",
+        "fr": "ACT : maximum, personne seule"
+      },
+      "value": {
+        "cents": 166500
+      },
+      "source": "index"
+    },
+    {
+      "id": "cwb-family",
+      "label": {
+        "en": "CWB: maximum, family",
+        "fr": "ACT : maximum, famille"
+      },
+      "value": {
+        "cents": 286900
+      },
+      "source": "index"
+    },
+    {
+      "id": "cwb-single-threshold",
+      "label": {
+        "en": "CWB: income where it falls, single",
+        "fr": "ACT : revenu où elle diminue, personne seule"
+      },
+      "value": {
+        "cents": 2739200
+      },
+      "source": "index"
+    },
+    {
+      "id": "cwb-family-threshold",
+      "label": {
+        "en": "CWB: income where it falls, family",
+        "fr": "ACT : revenu où elle diminue, famille"
+      },
+      "value": {
+        "cents": 3125100
+      },
+      "source": "index"
+    },
+    {
+      "id": "cwb-second-earner",
+      "label": {
+        "en": "CWB: secondary earner exemption",
+        "fr": "ACT : exemption pour deuxième revenu"
+      },
+      "value": {
+        "cents": 1671400
+      },
+      "source": "index"
+    },
+    {
+      "id": "cwb-disability-start",
+      "label": {
+        "en": "CWB disability supplement: working income where it starts",
+        "fr": "Supplément pour invalidité de l’ACT : revenu de travail où il commence"
+      },
+      "value": {
+        "cents": 115000
+      },
+      "source": "index"
+    },
+    {
+      "id": "cwb-disability",
+      "label": {
+        "en": "CWB disability supplement: maximum",
+        "fr": "Supplément pour invalidité de l’ACT : maximum"
+      },
+      "value": {
+        "cents": 86000
+      },
+      "source": "index"
+    },
+    {
+      "id": "cwb-disability-single-threshold",
+      "label": {
+        "en": "CWB disability supplement: income where it falls, single",
+        "fr": "Supplément pour invalidité de l’ACT : revenu où il diminue, personne seule"
+      },
+      "value": {
+        "cents": 3849500
+      },
+      "source": "index"
+    },
+    {
+      "id": "cwb-disability-family-threshold",
+      "label": {
+        "en": "CWB disability supplement: income where it falls, family",
+        "fr": "Supplément pour invalidité de l’ACT : revenu où il diminue, famille"
+      },
+      "value": {
+        "cents": 5037700
+      },
+      "source": "index"
+    },
+    {
+      "id": "cwb-disability-couple-rate",
+      "label": {
+        "en": "CWB disability supplement: rate when both partners qualify",
+        "fr": "Supplément pour invalidité de l’ACT : taux si les deux conjoints y ont droit"
+      },
+      "value": {
+        "rate": "0.075"
+      },
+      "source": "schedule-6"
+    },
+    {
+      "id": "medical-supplement",
+      "label": {
+        "en": "Refundable medical expense supplement, maximum",
+        "fr": "Supplément remboursable pour frais médicaux, maximum"
+      },
+      "value": {
+        "cents": 153400
+      },
+      "source": "index"
+    },
+    {
+      "id": "medical-supplement-earnings",
+      "label": {
+        "en": "Refundable medical expense supplement: minimum earnings",
+        "fr": "Supplément remboursable pour frais médicaux : gains minimums"
+      },
+      "value": {
+        "cents": 447800
+      },
+      "source": "index"
+    },
+    {
+      "id": "medical-supplement-threshold",
+      "label": {
+        "en": "Refundable medical expense supplement: family income where it falls",
+        "fr": "Supplément remboursable pour frais médicaux : revenu familial où il diminue"
+      },
+      "value": {
+        "cents": 3396000
+      },
+      "source": "index"
+    },
+    {
+      "id": "medical-supplement-rate",
+      "label": {
+        "en": "Refundable medical expense supplement rate",
+        "fr": "Taux du supplément remboursable pour frais médicaux"
+      },
+      "value": {
+        "rate": "0.25"
+      },
+      "source": "worksheet"
+    },
+    {
+      "id": "medical-supplement-reduction-rate",
+      "label": {
+        "en": "Refundable medical expense supplement: rate it falls",
+        "fr": "Supplément remboursable pour frais médicaux : taux de réduction"
+      },
+      "value": {
+        "rate": "0.05"
+      },
+      "source": "worksheet"
+    },
+    {
+      "id": "childcare-under-7",
+      "label": {
+        "en": "Child care limit, under 7",
+        "fr": "Limite des frais de garde, moins de 7 ans"
+      },
+      "value": {
+        "cents": 800000
+      },
+      "source": "t778"
+    },
+    {
+      "id": "childcare-7-to-16",
+      "label": {
+        "en": "Child care limit, 7 to 16",
+        "fr": "Limite des frais de garde, 7 à 16 ans"
+      },
+      "value": {
+        "cents": 500000
+      },
+      "source": "t778"
+    },
+    {
+      "id": "childcare-disability",
+      "label": {
+        "en": "Child care limit, child with a disability",
+        "fr": "Limite des frais de garde, enfant handicapé"
+      },
+      "value": {
+        "cents": 1100000
+      },
+      "source": "t778"
+    },
+    {
+      "id": "quebec-abatement",
+      "label": {
+        "en": "Federal tax reduction for Quebec",
+        "fr": "Abattement du Québec"
+      },
+      "value": {
+        "rate": "0.165"
+      },
+      "source": "t4127-other"
+    },
+    {
+      "id": "small-income-limit",
+      "label": {
+        "en": "Annual income at or below which a flat rate applies to a bonus",
+        "fr": "Revenu annuel en deçà duquel un taux fixe s’applique à une prime"
+      },
+      "value": {
+        "cents": 500000
+      },
+      "source": "t4127"
+    },
+    {
+      "id": "small-income-rate",
+      "label": {
+        "en": "Flat rate on a bonus",
+        "fr": "Taux fixe sur une prime"
+      },
+      "value": {
+        "rate": "0.15"
+      },
+      "source": "t4127"
+    },
+    {
+      "id": "small-income-rate-qc",
+      "label": {
+        "en": "Flat rate on a bonus, Quebec",
+        "fr": "Taux fixe sur une prime, Québec"
+      },
+      "value": {
+        "rate": "0.1"
+      },
+      "source": "t4127"
+    },
+    {
+      "id": "ei-repayment-threshold",
+      "label": {
+        "en": "Income where EI repayment starts",
+        "fr": "Revenu à partir duquel l’AE est remboursée"
+      },
+      "value": {
+        "cents": 8612500
+      },
+      "source": "ei-repayment"
+    },
+    {
+      "id": "ei-repayment-rate",
+      "label": {
+        "en": "EI repayment rate",
+        "fr": "Taux de remboursement de l’AE"
+      },
+      "value": {
+        "rate": "0.3"
+      },
+      "source": "ei-repayment"
+    }
+  ]
+}

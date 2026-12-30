@@ -5,8 +5,9 @@
 | Phase | Status |
 |---|---|
 | 1. Foundation | Built locally; waiting on owner accounts for CI and the preview deployment |
-| 2. Tax engine | Next |
-| 3 to 14 | Not started |
+| 2. Tax engine | Federal and Ontario built. Quebec waiting on owner checks (`docs/manual-checks.md`) |
+| 3. Benefits research | Next: federal, first batch |
+| 4 to 14 | Not started |
 
 ## Decisions
 
@@ -23,18 +24,48 @@ On 2026-12-30 the owner asked the lead engineer to make all decisions. Spending,
 | Languages | `/en` and `/fr` pages with a typed text file, no library | A missing translation fails the typecheck |
 | Extra package | `packages/data-schema` | Scripts, engines and the site share one definition of the data |
 | Runtime | Node 26 LTS, TypeScript 6 | typescript-eslint does not support TypeScript 7 yet |
+| Tax years | 2025 (final forms, used to prove the annual calculation), 2026 and 2027 (provisional) | The 2026 forms are not out until early 2027 |
+| Missing numbers | The engine leaves the item out and names it in `omissions` | A missing number is better than a wrong one |
+| Take-home pay for Quebec work | Federal deductions only, no total | The provincial part needs Revenu Québec's guide |
+| Ontario tax reduction per dependant, 2026 | $554 | The Ontario Fall Statement says $554. CRA guide T4032-ON for 2026 says $575 |
+| OAS repayment threshold, 2025 | $93,454 | CRA's indexation page and the T1 agree. Line 16 of the Federal Worksheet's text version says $93,343 |
+
+## Phase 2 evidence
+
+- Ten Ontario paycheques (five each for 2026 and 2027) and two Quebec ones (federal part) were compared with CRA's Payroll Deductions Online Calculator. Eleven match to the cent. For 2026 weekly pay of $450, Ontario tax is one cent lower than the calculator. Not rounding the enhanced CPP deduction fixes that case but breaks the 2026 biweekly $1,400 one, so the engine keeps the guide's rounding.
+- CRA's worked examples in guide T4032-ON match within one cent.
+- Four 2025 returns match hand calculations on the official forms within two cents.
+- About 3,000 random households across three years, using every input: swapping the partners or reordering the children never changed the household's refund, and no tax was negative.
+- An independent review found no wrong numbers in the data files, but 13 gaps in the rules. All 13 were confirmed against the forms, fixed and given tests (`packages/tax-engine/test/dependants.test.ts`, `payroll.test.ts`). It also led to three smaller fixes: the Ontario caregiver amount no longer covers a spouse (TD1ON lists relatives only), earlier bonuses count when a new one is taxed, and situations the engine cannot handle are reported.
+
+## Known limits of the tax engine
+
+Reported in `omissions` when they apply:
+- 2026 and 2027 top-up tax credit, and Ontario credit for other than eligible dividends: rates not confirmed.
+- 2027 EI repayment, LIFT credit, and Ontario medical and child disability amounts: not published yet.
+- Ontario child care (CARE) credit, foreign tax credit, alternative minimum tax.
+- Child care when someone studied or could not care for children and the weeks were not entered, or when both partners studied.
+- A dependant with income above their basic amount: their other credits are not asked for, so a disability transfer may be shown too low.
+- Tax withheld from pension income that is split, when the pension part was not entered. The household total is still right.
+- EI repayment when the person has not said whether they had regular benefits in the previous 10 years. The repayment is shown.
+- Separation or death during the year and medical costs of other dependants, when the household reports them (`situations`).
+
+Not asked for yet, so not included: political contributions, other Ontario refundable credits, labour-sponsored funds, and tax on split income. In shared custody, the engine counts the child for the Ontario tax reduction in both homes; the form does not say whether that is allowed.
 
 ## Owner tasks
 
 1. Create a free GitHub account and a private repository, so CI can run.
 2. Create a free Vercel account, for the preview. Before relying on the free plan, confirm its terms allow this project.
-3. Before Phase 5: get written confirmation from Supabase that backups stay in Canada, and from Vercel about where logs and cached data are stored.
+3. Download the Revenu Québec documents listed in `docs/manual-checks.md`.
+4. Before Phase 5: get written confirmation from Supabase that backups stay in Canada, and from Vercel about where logs and cached data are stored.
 
 ## Open questions
 
 - Before launch, check the name "CanSpend" for trademarks and an available domain.
 - Supabase marks passkeys as experimental. Recheck in Phase 5, or use another sign-in tool.
 - Automatic failover on Vercel can move functions outside Canada. Confirm it can be turned off.
+- When the 2026 T1 and ON428 are published (early 2027), replace the provisional 2026 rates and rerun the form checks.
+- Budget 2026 proposes to replace the Canada workers benefit from 2027. It is not law, so the current amounts are used. Recheck in Phase 13.
 - `data/official-hosts.json` lists government domains that were not each checked against a government page. Confirm each when its jurisdiction is researched.
 
 ## Pages for the owner to check

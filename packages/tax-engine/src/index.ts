@@ -1,2 +1,5 @@
-// Tax calculations are built in Phase 2. Pure functions only: a result and the steps behind it.
-export {};
+// Pure tax calculations: pass in the published data and the household, get back a result and its steps.
+export { calculateYear } from './annual.ts';
+export * from './household.ts';
+export { type PayInput, type PayResult, type Step, calculatePay } from './payroll.ts';
+export { Table } from './table.ts';
