@@ -1,0 +1,131 @@
+{
+  "id": "veterans-survivors-pension",
+  "name": {
+    "en": "Survivor’s pension (Veterans)",
+    "fr": "Pension de survivant (vétérans)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Veterans Affairs Canada",
+    "fr": "Anciens Combattants Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.partnerDied",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.deceasedPartnerDisabilityPensionPercent",
+        "is": "gte",
+        "value": 5
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.deceasedPartnerDisabilityPensionPercent",
+    "person.partnerDied"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The surviving spouse or partner",
+    "fr": "L’époux ou conjoint de fait survivant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 10980,
+    "maxCents": 263511,
+    "duration": {
+      "en": "After one year at the full pension of the person who died. Children add to it. Remarrying does not end it.",
+      "fr": "Après une année à la pleine pension de la personne décédée. Un supplément est versé pour les enfants. Un remariage n’y met pas fin."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "There is no form. Call 1-866-522-2122 if payments do not continue after the death.",
+        "fr": "Il n’y a pas de formulaire. Appelez le 1-866-522-2122 si les paiements ne continuent pas après le décès."
+      }
+    ],
+    "applyUrl": "https://www.veterans.gc.ca/en/families-and-caregivers/death-and-bereavement/survivors-pension",
+    "automaticTrigger": {
+      "en": "The disability pension continues for one year after the death, then the survivor’s pension starts.",
+      "fr": "La pension d’invalidité continue pendant un an après le décès, puis la pension de survivant commence."
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Online in My VAC Account, or by mail to Veterans Affairs Canada, PO Box 6000, Matane QC G4W 0E4",
+      "fr": "En ligne dans Mon dossier ACC, ou par la poste à Anciens Combattants Canada, C.P. 6000, Matane (Québec) G4W 0E4"
+    },
+    "phone": "1-866-522-2122",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Veterans Affairs Canada for a review. For disability decisions, the Bureau of Pensions Advocates gives free legal help at 1-877-228-2250.",
+      "fr": "Demandez une révision à Anciens Combattants Canada. Pour les décisions sur l’invalidité, le Bureau de services juridiques des pensions offre une aide juridique gratuite au 1-877-228-2250."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form, or call 1-866-522-2122 for help.",
+          "fr": "Postez le formulaire papier, ou appelez le 1-866-522-2122 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.veterans.gc.ca/en/families-and-caregivers/death-and-bereavement/survivors-pension",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies; automatic continuation for one year",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/about-vac/resources/rates",
+      "checkedOn": "2026-12-30",
+      "supports": "Rates from January 1, 2026",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/veterans-rights/how-to-appeal",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and appeals",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://public.cdn.cloud.veterans.gc.ca/pdf/resources/rates/disability-pension-rates-2026.pdf",
+      "checkedOn": "2026-12-30",
+      "supports": "Table B: 2026 survivor rates",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

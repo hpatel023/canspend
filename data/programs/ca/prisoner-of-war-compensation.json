@@ -1,0 +1,150 @@
+{
+  "id": "prisoner-of-war-compensation",
+  "name": {
+    "en": "Prisoner of War Compensation",
+    "fr": "Indemnité de prisonnier de guerre"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Veterans Affairs Canada",
+    "fr": "Anciens Combattants Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.capturedOrEvadedBeforeApril2006",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.daysCapturedOrEvading",
+        "is": "gte",
+        "value": 30
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.capturedOrEvadedBeforeApril2006",
+    "person.daysCapturedOrEvading"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The former prisoner of war. A spouse, partner or dependent child may also qualify.",
+    "fr": "L’ancien prisonnier de guerre. Un époux, conjoint de fait ou enfant à charge peut aussi être admissible."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 17567,
+    "maxCents": 175674,
+    "duration": {
+      "en": "From 5% to 50% of the full disability pension, by time held and by which power. More may be paid for family.",
+      "fr": "De 5 % à 50 % de la pleine pension d’invalidité, selon la durée et la puissance détentrice. Un supplément familial est possible."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply in My VAC Account with the guided form, or mail the paper form.",
+        "fr": "Faites la demande dans Mon dossier ACC avec le formulaire guidé, ou postez le formulaire papier."
+      }
+    ],
+    "applyUrl": "https://www.veterans.gc.ca/en/financial-programs-and-services/prisoner-war-benefits/prisoner-war-compensation",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "PEN 555",
+        "title": {
+          "en": "Application for Prisoner of War Compensation",
+          "fr": "Demande d’indemnité de prisonnier de guerre"
+        },
+        "pageUrl": "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/pen-555",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Online in My VAC Account, or by mail to Veterans Affairs Canada, PO Box 6000, Matane QC G4W 0E4",
+      "fr": "En ligne dans Mon dossier ACC, ou par la poste à Anciens Combattants Canada, C.P. 6000, Matane (Québec) G4W 0E4"
+    },
+    "phone": "1-866-522-2122",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Veterans Affairs Canada for a review. For disability decisions, the Bureau of Pensions Advocates gives free legal help at 1-877-228-2250.",
+      "fr": "Demandez une révision à Anciens Combattants Canada. Pour les décisions sur l’invalidité, le Bureau de services juridiques des pensions offre une aide juridique gratuite au 1-877-228-2250."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form, or call 1-866-522-2122 for help.",
+          "fr": "Postez le formulaire papier, ou appelez le 1-866-522-2122 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "veterans-attendance-allowance",
+    "veterans-independence-program"
+  ],
+  "sources": [
+    {
+      "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/prisoner-war-benefits/prisoner-war-compensation",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and percentages by period",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/about-vac/resources/rates",
+      "checkedOn": "2026-12-30",
+      "supports": "Rates from January 1, 2026",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/veterans-rights/how-to-appeal",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and appeals",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://public.cdn.cloud.veterans.gc.ca/pdf/resources/rates/disability-pension-rates-2026.pdf",
+      "checkedOn": "2026-12-30",
+      "supports": "2026 pension rates",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

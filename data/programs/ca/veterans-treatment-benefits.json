@@ -1,0 +1,142 @@
+{
+  "id": "veterans-treatment-benefits",
+  "name": {
+    "en": "Treatment benefits (Veterans)",
+    "fr": "Avantages médicaux (vétérans)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Veterans Affairs Canada",
+    "fr": "Anciens Combattants Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "any": [
+          {
+            "input": "person.receivesVeteransDisabilityBenefit",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesWarVeteransAllowance",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesVeteransIndependenceProgram",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesVeteransMentalHealthBenefits",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesVeteransLongTermCare",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.receivesVeteransDisabilityBenefit",
+    "person.receivesVeteransIndependenceProgram",
+    "person.receivesVeteransLongTermCare",
+    "person.receivesVeteransMentalHealthBenefits",
+    "person.receivesWarVeteransAllowance"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The Veteran",
+    "fr": "Le vétéran"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It covers care such as prescriptions, dental, vision, hearing and equipment. Coverage depends on how you qualified and your needs.",
+      "fr": "Elle couvre des soins comme les médicaments, les soins dentaires, de la vue et de l’ouïe et l’équipement. La couverture dépend de votre admissibilité et de vos besoins."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Use your health care card at the pharmacy or clinic. Travel for treatment may be covered too: claim it within 18 months.",
+        "fr": "Présentez votre carte de soins de santé à la pharmacie ou à la clinique. Les déplacements pour un traitement peuvent aussi être couverts : demandez le remboursement dans les 18 mois."
+      }
+    ],
+    "applyUrl": "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/medical-costs/coverage-services-prescriptions-and-devices",
+    "automaticTrigger": {
+      "en": "The card is sent after you are approved for one of the listed benefits.",
+      "fr": "La carte est envoyée après l’approbation de l’une des prestations indiquées."
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Online in My VAC Account, or by mail to Veterans Affairs Canada, PO Box 6000, Matane QC G4W 0E4",
+      "fr": "En ligne dans Mon dossier ACC, ou par la poste à Anciens Combattants Canada, C.P. 6000, Matane (Québec) G4W 0E4"
+    },
+    "phone": "1-866-522-2122",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Veterans Affairs Canada for a review. For disability decisions, the Bureau of Pensions Advocates gives free legal help at 1-877-228-2250.",
+      "fr": "Demandez une révision à Anciens Combattants Canada. Pour les décisions sur l’invalidité, le Bureau de services juridiques des pensions offre une aide juridique gratuite au 1-877-228-2250."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form, or call 1-866-522-2122 for help.",
+          "fr": "Postez le formulaire papier, ou appelez le 1-866-522-2122 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/medical-costs/coverage-services-prescriptions-and-devices",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies; the card comes automatically",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/veterans-rights/how-to-appeal",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and appeals",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/medical-costs/health-related-travel-expenses",
+      "checkedOn": "2026-12-30",
+      "supports": "Travel claims within 18 months",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

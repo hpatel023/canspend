@@ -1,0 +1,198 @@
+{
+  "id": "veterans-disability-pension",
+  "name": {
+    "en": "Disability pension (Veterans and RCMP)",
+    "fr": "Pension d’invalidité (vétérans et GRC)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Veterans Affairs Canada",
+    "fr": "Anciens Combattants Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "any": [
+          {
+            "input": "person.veteranStatus",
+            "is": "in",
+            "value": [
+              "ww2-korea-veteran",
+              "ww2-civilian",
+              "rcmp-member",
+              "rcmp-veteran"
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.veteranStatus",
+                "is": "in",
+                "value": [
+                  "caf-member",
+                  "caf-veteran"
+                ]
+              },
+              {
+                "input": "person.appliedForDisabilityBeforeApril2006",
+                "is": "eq",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input": "person.hasServiceRelatedCondition",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.hasDiagnosedCondition",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.appliedForDisabilityBeforeApril2006",
+    "person.hasDiagnosedCondition",
+    "person.hasServiceRelatedCondition",
+    "person.veteranStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The Veteran, RCMP member or qualified civilian",
+    "fr": "Le vétéran, le membre de la GRC ou le civil admissible"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 17567,
+    "maxCents": 351348,
+    "duration": {
+      "en": "For life, by degree of disability. More is paid for a spouse and children. Under 5%, it is one lump sum.",
+      "fr": "À vie, selon le degré d’invalidité. Un supplément est versé pour le conjoint et les enfants. Sous 5 %, c’est une somme forfaitaire."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply in My VAC Account with the guided form, or mail the paper form.",
+        "fr": "Faites la demande dans Mon dossier ACC avec le formulaire guidé, ou postez le formulaire papier."
+      }
+    ],
+    "applyUrl": "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/disability-benefits",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "PEN 923",
+        "title": {
+          "en": "Disability Benefits First Application",
+          "fr": "Première demande de prestations d’invalidité"
+        },
+        "pageUrl": "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/pen-923",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "A diagnosis and evidence that the condition is related to service",
+          "fr": "Un diagnostic et une preuve que l’affection est liée au service"
+        },
+        "whereToGet": {
+          "en": "Your doctor and your service records",
+          "fr": "Votre médecin et vos dossiers de service"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Online in My VAC Account, or by mail to Veterans Affairs Canada, PO Box 6000, Matane QC G4W 0E4",
+      "fr": "En ligne dans Mon dossier ACC, ou par la poste à Anciens Combattants Canada, C.P. 6000, Matane (Québec) G4W 0E4"
+    },
+    "phone": "1-866-522-2122",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Veterans Affairs Canada for a review. For disability decisions, the Bureau of Pensions Advocates gives free legal help at 1-877-228-2250.",
+      "fr": "Demandez une révision à Anciens Combattants Canada. Pour les décisions sur l’invalidité, le Bureau de services juridiques des pensions offre une aide juridique gratuite au 1-877-228-2250."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form, or call 1-866-522-2122 for help.",
+          "fr": "Postez le formulaire papier, ou appelez le 1-866-522-2122 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "veterans-attendance-allowance",
+    "exceptional-incapacity-allowance",
+    "veterans-clothing-allowance",
+    "veterans-independence-program",
+    "veterans-treatment-benefits",
+    "veterans-survivors-pension"
+  ],
+  "sources": [
+    {
+      "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/disability-benefits",
+      "checkedOn": "2026-12-30",
+      "supports": "Who gets a pension rather than compensation, and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/about-vac/resources/rates",
+      "checkedOn": "2026-12-30",
+      "supports": "Rates from January 1, 2026",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/veterans-rights/how-to-appeal",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and appeals",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://public.cdn.cloud.veterans.gc.ca/pdf/resources/rates/disability-pension-rates-2026.pdf",
+      "checkedOn": "2026-12-30",
+      "supports": "Full 2026 rate tables",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

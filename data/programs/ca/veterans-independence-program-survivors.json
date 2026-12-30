@@ -1,0 +1,189 @@
+{
+  "id": "veterans-independence-program-survivors",
+  "name": {
+    "en": "Veterans Independence Program for survivors",
+    "fr": "Programme pour l’autonomie des anciens combattants – survivants"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Veterans Affairs Canada",
+    "fr": "Anciens Combattants Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.survivorOfWarVeteran",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.deceasedVeteranEligibleForPensionOrAllowance",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.deceasedVeteranReceivedVip",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.wasUnpaidCaregiverOneYearAtDeath",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.receivesGuaranteedIncomeSupplement",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.hasDisabilityTaxCredit",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "input": "person.needsHousekeepingOrGroundsHelpForHealth",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.livesInCanada",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.deceasedVeteranEligibleForPensionOrAllowance",
+    "person.deceasedVeteranReceivedVip",
+    "person.hasDisabilityTaxCredit",
+    "person.livesInCanada",
+    "person.needsHousekeepingOrGroundsHelpForHealth",
+    "person.receivesGuaranteedIncomeSupplement",
+    "person.survivorOfWarVeteran",
+    "person.wasUnpaidCaregiverOneYearAtDeath"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The surviving spouse or partner",
+    "fr": "L’époux ou conjoint de fait survivant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 372207,
+    "duration": {
+      "en": "The 2026 limit, for housekeeping and grounds maintenance",
+      "fr": "Limite de 2026, pour l’entretien ménager et du terrain"
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply in My VAC Account with the guided form, or mail the paper form.",
+        "fr": "Faites la demande dans Mon dossier ACC avec le formulaire guidé, ou postez le formulaire papier."
+      }
+    ],
+    "applyUrl": "https://www.veterans.gc.ca/en/families-and-caregivers/financial-programs-and-services/veterans-independence-program-survivors",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "VAC 1145AP",
+        "title": {
+          "en": "Veterans Independence Program Application",
+          "fr": "Demande au Programme pour l’autonomie des anciens combattants"
+        },
+        "pageUrl": "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-1145ap",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Online in My VAC Account, or by mail to Veterans Affairs Canada, PO Box 6000, Matane QC G4W 0E4",
+      "fr": "En ligne dans Mon dossier ACC, ou par la poste à Anciens Combattants Canada, C.P. 6000, Matane (Québec) G4W 0E4"
+    },
+    "phone": "1-866-522-2122",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Veterans Affairs Canada for a review. For disability decisions, the Bureau of Pensions Advocates gives free legal help at 1-877-228-2250.",
+      "fr": "Demandez une révision à Anciens Combattants Canada. Pour les décisions sur l’invalidité, le Bureau de services juridiques des pensions offre une aide juridique gratuite au 1-877-228-2250."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form, or call 1-866-522-2122 for help.",
+          "fr": "Postez le formulaire papier, ou appelez le 1-866-522-2122 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [
+    "veterans-independence-program-caregivers"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.veterans.gc.ca/en/families-and-caregivers/financial-programs-and-services/veterans-independence-program-survivors",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/about-vac/resources/rates",
+      "checkedOn": "2026-12-30",
+      "supports": "Rates from January 1, 2026",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/veterans-rights/how-to-appeal",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and appeals",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://public.cdn.cloud.veterans.gc.ca/pdf/resources/rates/vip-max-rates-table-2026.pdf",
+      "checkedOn": "2026-12-30",
+      "supports": "2026 maximum amounts",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

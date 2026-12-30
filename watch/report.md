@@ -1,6 +1,6 @@
 # Official pages: 2026-12-30
 
-221 pages: 204 unchanged, 0 changed, 2 read for the first time, 0 gone, 15 not checked.
+274 pages: 206 unchanged, 0 changed, 53 read for the first time, 0 gone, 15 not checked.
 
 Nothing here changes the site. Recheck each changed page, update its records, then run `npm run watch -- --reviewed <url>`.
 

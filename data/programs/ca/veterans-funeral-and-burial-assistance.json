@@ -1,0 +1,130 @@
+{
+  "id": "veterans-funeral-and-burial-assistance",
+  "name": {
+    "en": "Funeral and Burial Assistance (Veterans)",
+    "fr": "Aide aux funérailles et à l’inhumation (vétérans)"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Veterans Affairs Canada",
+    "fr": "Anciens Combattants Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.arrangingFuneralOfEligibleVeteran",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.deceasedVeteranDiedFromServiceDisability",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.deceasedVeteranEstateCannotCoverFuneral",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.arrangingFuneralOfEligibleVeteran",
+    "person.deceasedVeteranDiedFromServiceDisability",
+    "person.deceasedVeteranEstateCannotCoverFuneral"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The family or estate of the Veteran",
+    "fr": "La famille ou la succession du vétéran"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 737600,
+    "duration": {
+      "en": "For funeral home costs, plus tax. Burial, cremation and a grave marker can be covered on top.",
+      "fr": "Pour les frais du salon funéraire, plus taxes. L’inhumation, la crémation et une pierre tombale peuvent s’ajouter."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Contact the Last Post Fund online or at 1-800-465-7113. It sends you the application.",
+        "fr": "Communiquez avec le Fonds du Souvenir en ligne ou au 1-800-465-7113. Il vous enverra la demande."
+      },
+      {
+        "en": "Apply in My VAC Account with the guided form, or mail the paper form.",
+        "fr": "Faites la demande dans Mon dossier ACC avec le formulaire guidé, ou postez le formulaire papier."
+      }
+    ],
+    "applyUrl": "https://www.veterans.gc.ca/en/financial-programs-and-services/death-and-bereavement/death-and-bereavement-programs/funeral-and-burial-assistance",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Last Post Fund, which runs the program for Veterans Affairs Canada",
+      "fr": "Fonds du Souvenir, qui gère le programme pour Anciens Combattants Canada"
+    },
+    "phone": "1-800-465-7113",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Veterans Affairs Canada for a review. For disability decisions, the Bureau of Pensions Advocates gives free legal help at 1-877-228-2250.",
+      "fr": "Demandez une révision à Anciens Combattants Canada. Pour les décisions sur l’invalidité, le Bureau de services juridiques des pensions offre une aide juridique gratuite au 1-877-228-2250."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form, or call 1-866-522-2122 for help.",
+          "fr": "Postez le formulaire papier, ou appelez le 1-866-522-2122 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Within one year of the death",
+    "fr": "Dans l’année suivant le décès"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/death-and-bereavement/death-and-bereavement-programs/funeral-and-burial-assistance",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, asset test, limit and time limit",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/veterans-rights/how-to-appeal",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and appeals",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

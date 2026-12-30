@@ -1,0 +1,169 @@
+{
+  "id": "income-replacement-benefit",
+  "name": {
+    "en": "Income Replacement Benefit",
+    "fr": "Prestation de remplacement du revenu"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Veterans Affairs Canada",
+    "fr": "Anciens Combattants Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.veteranStatus",
+        "is": "in",
+        "value": [
+          "caf-member",
+          "caf-veteran"
+        ]
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "person.age",
+                "is": "lt",
+                "value": 65
+              },
+              {
+                "input": "person.inVeteransRehabilitationProgram",
+                "is": "eq",
+                "value": true
+              }
+            ]
+          },
+          {
+            "input": "person.hasDiminishedEarningCapacity",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.hasDiminishedEarningCapacity",
+    "person.inVeteransRehabilitationProgram",
+    "person.veteranStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The Veteran",
+    "fr": "Le vétéran"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It tops up your income to 90% of your military salary before release, or at least $60,002.64 a year before tax (2026). Military pension, CPP and similar income are subtracted. After 65 it falls to 70%.",
+      "fr": "Elle complète votre revenu jusqu’à 90 % de votre solde militaire avant la libération, ou au moins 60 002,64 $ par année avant impôt (2026). La pension militaire, le RPC et les revenus semblables sont soustraits. Après 65 ans, elle passe à 70 %."
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply for the Rehabilitation Program at the same time.",
+        "fr": "Demandez le Programme de réadaptation en même temps."
+      },
+      {
+        "en": "Report other income. You can earn up to $20,000 a year from work without a reduction.",
+        "fr": "Déclarez vos autres revenus. Vous pouvez gagner jusqu’à 20 000 $ par année en travaillant sans réduction."
+      },
+      {
+        "en": "Apply in My VAC Account with the guided form, or mail the paper form.",
+        "fr": "Faites la demande dans Mon dossier ACC avec le formulaire guidé, ou postez le formulaire papier."
+      }
+    ],
+    "applyUrl": "https://www.veterans.gc.ca/en/financial-programs-and-services/income-support/income-replacement-benefit",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "VAC 2502",
+        "title": {
+          "en": "Income Replacement Benefit for Veterans",
+          "fr": "Prestation de remplacement du revenu pour les vétérans"
+        },
+        "pageUrl": "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-2502",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Online in My VAC Account, or by mail to Veterans Affairs Canada, PO Box 6000, Matane QC G4W 0E4",
+      "fr": "En ligne dans Mon dossier ACC, ou par la poste à Anciens Combattants Canada, C.P. 6000, Matane (Québec) G4W 0E4"
+    },
+    "phone": "1-866-522-2122",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Veterans Affairs Canada for a review. For disability decisions, the Bureau of Pensions Advocates gives free legal help at 1-877-228-2250.",
+      "fr": "Demandez une révision à Anciens Combattants Canada. Pour les décisions sur l’invalidité, le Bureau de services juridiques des pensions offre une aide juridique gratuite au 1-877-228-2250."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form, or call 1-866-522-2122 for help.",
+          "fr": "Postez le formulaire papier, ou appelez le 1-866-522-2122 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "canadian-forces-income-support"
+  ],
+  "sources": [
+    {
+      "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/income-support/income-replacement-benefit",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, calculation, offsets and the $20,000 exemption",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/about-vac/resources/rates",
+      "checkedOn": "2026-12-30",
+      "supports": "Rates from January 1, 2026",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/veterans-rights/how-to-appeal",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and appeals",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

@@ -63,6 +63,18 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://public.cdn.cloud.veterans.gc.ca/pdf/resources/rates/disability-pension-rates-2026.pdf": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://public.cdn.cloud.veterans.gc.ca/pdf/resources/rates/psc-2026.pdf": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://public.cdn.cloud.veterans.gc.ca/pdf/resources/rates/vip-max-rates-table-2026.pdf": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/content/dam/canada/employment-social-development/migration/documents/assets/portfolio/docs/en/student_loans/forms/Repayment-Assistance-Plan-Application_EN.pdf": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -880,6 +892,206 @@
     "changedOn": null
   },
   "https://www.pca-cal.ca/en/canada-apprentice-loan-online-service-help/contact-us": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/reports-policies-and-legislation/policies/veterans-emergency-fund": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/pen-555": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/pen-6263": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/pen-6264": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/pen-6265": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/pen-923": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-1033": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-1128": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-1145ap": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-1466ap": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-1537": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-1540": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-1571": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-2502": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-2504": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-2523": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-2526": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-2527": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-2533": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-612": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-613": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/about-vac/resources/rates": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/employment/veterans/go-back-school/education-and-training-benefit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/families-and-caregivers/death-and-bereavement/death-benefit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/families-and-caregivers/death-and-bereavement/educational-assistance-children": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/families-and-caregivers/death-and-bereavement/survivors-pension": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/families-and-caregivers/financial-programs-and-services/canadian-forces-income-support-survivors": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/families-and-caregivers/financial-programs-and-services/income-replacement-benefit-survivors-and-children": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/families-and-caregivers/financial-programs-and-services/veterans-independence-program-primary-caregivers": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/families-and-caregivers/financial-programs-and-services/veterans-independence-program-survivors": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/families-and-caregivers/health-programs-and-services/caregiver-recognition-benefit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/clothing-allowance": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/critical-injury-benefit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/disability-benefits": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/financial-programs-and-services/death-and-bereavement/death-and-bereavement-programs/funeral-and-burial-assistance": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/financial-programs-and-services/emergency-funds/assistance-fund": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/financial-programs-and-services/emergency-funds/veterans-emergency-fund": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/financial-programs-and-services/help-home/veterans-independence-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/financial-programs-and-services/income-support/canadian-forces-income-support": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/financial-programs-and-services/income-support/income-replacement-benefit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/financial-programs-and-services/income-support/war-veterans-allowance": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/financial-programs-and-services/prisoner-war-benefits/detention-benefit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/financial-programs-and-services/prisoner-war-benefits/prisoner-war-compensation": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/compensation-illness-or-injury/additional-pain-and-suffering-compensation": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/compensation-illness-or-injury/attendance-allowance": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/compensation-illness-or-injury/exceptional-incapacity-allowance": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/medical-costs/coverage-services-prescriptions-and-devices": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/medical-costs/health-related-travel-expenses": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/mental-and-physical-health/physical-health-and-wellness/rehabilitation-services": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.veterans.gc.ca/en/veterans-rights/how-to-appeal": {
     "readOn": "2026-12-30",
     "changedOn": null
   }

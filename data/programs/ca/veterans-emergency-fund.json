@@ -1,0 +1,182 @@
+{
+  "id": "veterans-emergency-fund",
+  "name": {
+    "en": "Veterans Emergency Fund",
+    "fr": "Fonds d’urgence pour les vétérans"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Veterans Affairs Canada",
+    "fr": "Anciens Combattants Canada"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "any": [
+          {
+            "input": "person.veteranStatus",
+            "is": "eq",
+            "value": "caf-veteran"
+          },
+          {
+            "input": "person.partnerOfVeteran",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.relationshipToDeceasedMilitary",
+            "is": "in",
+            "value": [
+              "partner",
+              "child"
+            ]
+          }
+        ]
+      },
+      {
+        "input": "person.hasFinancialEmergency",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.livedInCanada183DaysLastFiscalYear",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasFinancialEmergency",
+    "person.livedInCanada183DaysLastFiscalYear",
+    "person.partnerOfVeteran",
+    "person.relationshipToDeceasedMilitary",
+    "person.veteranStatus"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The Veteran, their partner, survivor or orphan",
+    "fr": "Le vétéran, son conjoint, son survivant ou son orphelin"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 250000,
+    "duration": {
+      "en": "For each Veteran’s household from April 1 to March 31. More is possible in exceptional cases.",
+      "fr": "Par ménage de vétéran, du 1er avril au 31 mars. Un montant plus élevé est possible dans des cas exceptionnels."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Gather invoices, notices or quotes that show the emergency.",
+        "fr": "Rassemblez les factures, avis ou soumissions qui montrent l’urgence."
+      },
+      {
+        "en": "Apply in My VAC Account with the guided form, or mail the paper form.",
+        "fr": "Faites la demande dans Mon dossier ACC avec le formulaire guidé, ou postez le formulaire papier."
+      }
+    ],
+    "applyUrl": "https://www.veterans.gc.ca/en/financial-programs-and-services/emergency-funds/veterans-emergency-fund",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "VAC 1571",
+        "title": {
+          "en": "Application for Veterans Emergency Fund",
+          "fr": "Demande au Fonds d’urgence pour les vétérans"
+        },
+        "pageUrl": "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-1571",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Proof of identity, for a first application",
+          "fr": "Preuve d’identité, pour une première demande"
+        },
+        "whereToGet": {
+          "en": "For example, your driver’s licence",
+          "fr": "Par exemple, votre permis de conduire"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Online in My VAC Account, or by mail to Veterans Affairs Canada, PO Box 6000, Matane QC G4W 0E4",
+      "fr": "En ligne dans Mon dossier ACC, ou par la poste à Anciens Combattants Canada, C.P. 6000, Matane (Québec) G4W 0E4"
+    },
+    "phone": "1-866-522-2122",
+    "processingTime": {
+      "en": "A decision within 2 business days of a complete application, and payment within 2 more",
+      "fr": "Une décision dans les 2 jours ouvrables suivant une demande complète, et le paiement dans les 2 jours suivants"
+    },
+    "ifRefused": {
+      "en": "Ask Veterans Affairs Canada for a review. For disability decisions, the Bureau of Pensions Advocates gives free legal help at 1-877-228-2250.",
+      "fr": "Demandez une révision à Anciens Combattants Canada. Pour les décisions sur l’invalidité, le Bureau de services juridiques des pensions offre une aide juridique gratuite au 1-877-228-2250."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form, or call 1-866-522-2122 for help.",
+          "fr": "Postez le formulaire papier, ou appelez le 1-866-522-2122 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/emergency-funds/veterans-emergency-fund",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and decision time",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/veterans-rights/how-to-appeal",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and appeals",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/about-vac/reports-policies-and-legislation/policies/veterans-emergency-fund",
+      "checkedOn": "2026-12-30",
+      "supports": "The $2,500 yearly limit and exceptions",
+      "fields": [
+        "amount",
+        "eligibility"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

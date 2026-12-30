@@ -1,0 +1,174 @@
+{
+  "id": "education-and-training-benefit",
+  "name": {
+    "en": "Education and Training Benefit",
+    "fr": "Allocation pour études et formation"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Veterans Affairs Canada",
+    "fr": "Anciens Combattants Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.veteranStatus",
+        "is": "eq",
+        "value": "caf-veteran"
+      },
+      {
+        "input": "person.honourablyReleasedSinceApril2006OrSupplementaryReserve",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.paidDaysOfService",
+        "is": "gte",
+        "value": 2191
+      },
+      {
+        "input": "person.within10YearsOfReleaseOrTransfer",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.inVeteransRehabilitationProgram",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.receivesCanadianForcesIncomeSupport",
+        "is": "eq",
+        "value": false
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.honourablyReleasedSinceApril2006OrSupplementaryReserve",
+    "person.inVeteransRehabilitationProgram",
+    "person.paidDaysOfService",
+    "person.receivesCanadianForcesIncomeSupport",
+    "person.veteranStatus",
+    "person.within10YearsOfReleaseOrTransfer"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The Veteran only, not family members",
+    "fr": "Seulement le vétéran, pas les membres de sa famille"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 10113994,
+    "duration": {
+      "en": "In total, taxable. Up to $50,569.97 with 6 years of service, or $101,139.94 with 12 years. Short courses are limited to $6,321.24.",
+      "fr": "Au total, imposable. Jusqu’à 50 569,97 $ avec 6 années de service, ou 101 139,94 $ avec 12 années. Les cours de courte durée sont limités à 6 321,24 $."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "First apply to confirm that you qualify. Then apply for funding for your courses.",
+        "fr": "Demandez d’abord la confirmation de votre admissibilité. Demandez ensuite le financement de vos cours."
+      },
+      {
+        "en": "Apply in My VAC Account with the guided form, or mail the paper form.",
+        "fr": "Faites la demande dans Mon dossier ACC avec le formulaire guidé, ou postez le formulaire papier."
+      }
+    ],
+    "applyUrl": "https://www.veterans.gc.ca/en/employment/veterans/go-back-school/education-and-training-benefit",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "VAC 1537",
+        "title": {
+          "en": "Application for Education and Training Benefit",
+          "fr": "Demande d’allocation pour études et formation"
+        },
+        "pageUrl": "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-1537",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Online in My VAC Account, or by mail to Veterans Affairs Canada, PO Box 6000, Matane QC G4W 0E4",
+      "fr": "En ligne dans Mon dossier ACC, ou par la poste à Anciens Combattants Canada, C.P. 6000, Matane (Québec) G4W 0E4"
+    },
+    "phone": "1-866-522-2122",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Veterans Affairs Canada for a review. For disability decisions, the Bureau of Pensions Advocates gives free legal help at 1-877-228-2250.",
+      "fr": "Demandez une révision à Anciens Combattants Canada. Pour les décisions sur l’invalidité, le Bureau de services juridiques des pensions offre une aide juridique gratuite au 1-877-228-2250."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form, or call 1-866-522-2122 for help.",
+          "fr": "Postez le formulaire papier, ou appelez le 1-866-522-2122 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Within 10 years of release or transfer to the Supplementary Reserve. If you were released from April 1, 2006 to March 31, 2018: until April 1, 2028.",
+    "fr": "Dans les 10 ans suivant la libération ou le transfert à la Réserve supplémentaire. Si vous avez été libéré du 1er avril 2006 au 31 mars 2018 : jusqu’au 1er avril 2028."
+  },
+  "lookback": null,
+  "excludes": [
+    "canadian-forces-income-support",
+    "veterans-rehabilitation-services"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.veterans.gc.ca/en/employment/veterans/go-back-school/education-and-training-benefit",
+      "checkedOn": "2026-12-30",
+      "supports": "Service, time limits and exclusions",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "interactions",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/about-vac/resources/rates",
+      "checkedOn": "2026-12-30",
+      "supports": "Rates from January 1, 2026",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/veterans-rights/how-to-appeal",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and appeals",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

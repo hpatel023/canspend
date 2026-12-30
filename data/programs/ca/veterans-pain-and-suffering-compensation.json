@@ -1,0 +1,185 @@
+{
+  "id": "veterans-pain-and-suffering-compensation",
+  "name": {
+    "en": "Pain and Suffering Compensation",
+    "fr": "Indemnité pour douleur et souffrance"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Veterans Affairs Canada",
+    "fr": "Anciens Combattants Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.veteranStatus",
+        "is": "in",
+        "value": [
+          "caf-member",
+          "caf-veteran"
+        ]
+      },
+      {
+        "input": "person.hasServiceRelatedCondition",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.hasDiagnosedCondition",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasDiagnosedCondition",
+    "person.hasServiceRelatedCondition",
+    "person.serviceDisabilityPercent",
+    "person.veteranStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The member or Veteran",
+    "fr": "Le militaire ou le vétéran"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "month",
+    "formula": {
+      "times": {
+        "times": {
+          "cents": 141982
+        },
+        "rate": "0.01"
+      },
+      "count": "person.serviceDisabilityPercent"
+    },
+    "duration": {
+      "en": "For life. You can choose one lump sum instead: $461,956.71 at 100%.",
+      "fr": "À vie. Vous pouvez plutôt choisir une somme forfaitaire : 461 956,71 $ à 100 %."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "A Service Officer of the Royal Canadian Legion can help you apply for free.",
+        "fr": "Un officier d’entraide de la Légion royale canadienne peut vous aider gratuitement à faire la demande."
+      },
+      {
+        "en": "Apply in My VAC Account with the guided form, or mail the paper form.",
+        "fr": "Faites la demande dans Mon dossier ACC avec le formulaire guidé, ou postez le formulaire papier."
+      }
+    ],
+    "applyUrl": "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/disability-benefits",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "PEN 923",
+        "title": {
+          "en": "Disability Benefits First Application",
+          "fr": "Première demande de prestations d’invalidité"
+        },
+        "pageUrl": "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/pen-923",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "A diagnosis and evidence that the condition is related to service",
+          "fr": "Un diagnostic et une preuve que l’affection est liée au service"
+        },
+        "whereToGet": {
+          "en": "Your doctor and your service records",
+          "fr": "Votre médecin et vos dossiers de service"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Online in My VAC Account, or by mail to Veterans Affairs Canada, PO Box 6000, Matane QC G4W 0E4",
+      "fr": "En ligne dans Mon dossier ACC, ou par la poste à Anciens Combattants Canada, C.P. 6000, Matane (Québec) G4W 0E4"
+    },
+    "phone": "1-866-522-2122",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Veterans Affairs Canada for a review. For disability decisions, the Bureau of Pensions Advocates gives free legal help at 1-877-228-2250.",
+      "fr": "Demandez une révision à Anciens Combattants Canada. Pour les décisions sur l’invalidité, le Bureau de services juridiques des pensions offre une aide juridique gratuite au 1-877-228-2250."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form, or call 1-866-522-2122 for help.",
+          "fr": "Postez le formulaire papier, ou appelez le 1-866-522-2122 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "additional-pain-and-suffering-compensation",
+    "caregiver-recognition-benefit",
+    "veterans-independence-program",
+    "veterans-treatment-benefits",
+    "veterans-clothing-allowance"
+  ],
+  "sources": [
+    {
+      "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/disability-benefits",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, the two payment choices and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/about-vac/resources/rates",
+      "checkedOn": "2026-12-30",
+      "supports": "Rates from January 1, 2026",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/veterans-rights/how-to-appeal",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and appeals",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://public.cdn.cloud.veterans.gc.ca/pdf/resources/rates/psc-2026.pdf",
+      "checkedOn": "2026-12-30",
+      "supports": "Full 2026 rate table",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

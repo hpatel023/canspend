@@ -1,0 +1,157 @@
+{
+  "id": "income-replacement-benefit-survivors",
+  "name": {
+    "en": "Income Replacement Benefit for survivors and orphans",
+    "fr": "Prestation de remplacement du revenu pour les survivants et les orphelins"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Veterans Affairs Canada",
+    "fr": "Anciens Combattants Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.relationshipToDeceasedMilitary",
+        "is": "in",
+        "value": [
+          "partner",
+          "child"
+        ]
+      },
+      {
+        "any": [
+          {
+            "input": "person.deceasedMilitaryDiedBefore65FromService",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.deceasedMilitaryReceivedIncomeReplacement",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.deceasedMilitaryDiedBefore65FromService",
+    "person.deceasedMilitaryReceivedIncomeReplacement",
+    "person.relationshipToDeceasedMilitary"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The survivor, and orphans. A guardian receives payments for a child under 18.",
+    "fr": "Le survivant et les orphelins. Un tuteur reçoit les paiements d’un enfant de moins de 18 ans."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It is based on what the member or Veteran would have received: half to the survivor and half shared by the orphans. Other income paid because of the death is subtracted for the survivor.",
+      "fr": "Elle est fondée sur ce que le militaire ou le vétéran aurait reçu : la moitié au survivant et la moitié répartie entre les orphelins. Les autres revenus versés en raison du décès sont soustraits pour le survivant."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply in My VAC Account with the guided form, or mail the paper form.",
+        "fr": "Faites la demande dans Mon dossier ACC avec le formulaire guidé, ou postez le formulaire papier."
+      }
+    ],
+    "applyUrl": "https://www.veterans.gc.ca/en/families-and-caregivers/financial-programs-and-services/income-replacement-benefit-survivors-and-children",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "VAC 2526",
+        "title": {
+          "en": "Income Replacement Benefit for Orphan(s) Over 18",
+          "fr": "Prestation de remplacement du revenu pour orphelins de plus de 18 ans"
+        },
+        "pageUrl": "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-2526",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "VAC 2527",
+        "title": {
+          "en": "Income Replacement Benefit for Orphan(s) Under 18",
+          "fr": "Prestation de remplacement du revenu pour orphelins de moins de 18 ans"
+        },
+        "pageUrl": "https://www.veterans.gc.ca/en/about-vac/resources/forms/document/vac-2527",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Online in My VAC Account, or by mail to Veterans Affairs Canada, PO Box 6000, Matane QC G4W 0E4",
+      "fr": "En ligne dans Mon dossier ACC, ou par la poste à Anciens Combattants Canada, C.P. 6000, Matane (Québec) G4W 0E4"
+    },
+    "phone": "1-866-522-2122",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Veterans Affairs Canada for a review. For disability decisions, the Bureau of Pensions Advocates gives free legal help at 1-877-228-2250.",
+      "fr": "Demandez une révision à Anciens Combattants Canada. Pour les décisions sur l’invalidité, le Bureau de services juridiques des pensions offre une aide juridique gratuite au 1-877-228-2250."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form, or call 1-866-522-2122 for help.",
+          "fr": "Postez le formulaire papier, ou appelez le 1-866-522-2122 pour obtenir de l’aide."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.veterans.gc.ca/en/families-and-caregivers/financial-programs-and-services/income-replacement-benefit-survivors-and-children",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, shares and offsets",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.veterans.gc.ca/en/veterans-rights/how-to-appeal",
+      "checkedOn": "2026-12-30",
+      "supports": "Reviews and appeals",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}
