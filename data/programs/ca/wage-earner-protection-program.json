@@ -1,0 +1,216 @@
+{
+  "id": "wage-earner-protection-program",
+  "name": {
+    "en": "Wage Earner Protection Program",
+    "fr": "Programme de protection des salariés"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.employmentEnded",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.formerEmployerInsolvent",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.unpaidWagesFromInsolventEmployer",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      },
+      {
+        "input": "person.controlledOrManagedInsolventEmployer",
+        "is": "eq",
+        "value": false
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.controlledOrManagedInsolventEmployer",
+    "person.employerInsolvencyYear",
+    "person.employmentEnded",
+    "person.formerEmployerInsolvent",
+    "person.unpaidWagesFromInsolventEmployer"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The worker who is owed wages, vacation pay, termination pay or severance pay",
+    "fr": "Le travailleur à qui l’on doit un salaire, une paie de vacances, une indemnité de préavis ou de départ"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "once",
+    "formula": {
+      "min": [
+        {
+          "input": "person.unpaidWagesFromInsolventEmployer"
+        },
+        {
+          "if": {
+            "input": "person.employerInsolvencyYear",
+            "is": "lte",
+            "value": 2026
+          },
+          "then": {
+            "cents": 927500
+          },
+          "else": {
+            "cents": 953078
+          }
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Send a Proof of Claim to the trustee or receiver.",
+        "fr": "Envoyez une preuve de réclamation au syndic ou au séquestre."
+      },
+      {
+        "en": "Apply online, or get a paper form at a Service Canada Centre.",
+        "fr": "Faites la demande en ligne, ou obtenez un formulaire papier dans un Centre Service Canada."
+      },
+      {
+        "en": "Report the payment if you get Employment Insurance.",
+        "fr": "Déclarez le paiement si vous recevez de l’assurance-emploi."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/employment-social-development/services/wage-earner-protection/employee/apply.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      },
+      {
+        "item": {
+          "en": "Proof of Claim",
+          "fr": "Preuve de réclamation"
+        },
+        "whereToGet": {
+          "en": "The trustee or receiver handling your employer’s insolvency",
+          "fr": "Le syndic ou séquestre chargé de l’insolvabilité de votre employeur"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada, online or by mail",
+      "fr": "Service Canada, en ligne ou par la poste"
+    },
+    "phone": "1-866-683-6516",
+    "processingTime": {
+      "en": "A decision within 35 days once Service Canada has all the information",
+      "fr": "Une décision dans les 35 jours, une fois que Service Canada a tous les renseignements"
+    },
+    "ifRefused": {
+      "en": "Ask for a Ministerial review within 30 days of the decision. After that, you can appeal to the Canada Industrial Relations Board within 60 days, on a question of law or jurisdiction only.",
+      "fr": "Demandez une révision ministérielle dans les 30 jours suivant la décision. Vous pouvez ensuite faire appel au Conseil canadien des relations industrielles dans les 60 jours, sur une question de droit ou de compétence seulement."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Get a paper form at a Service Canada Centre.",
+          "fr": "Obtenez un formulaire papier dans un Centre Service Canada."
+        }
+      },
+      {
+        "barrier": "no-bank-account",
+        "alternative": {
+          "en": "A cheque can be mailed, but the page recommends direct deposit.",
+          "fr": "Un chèque peut être posté, mais la page recommande le dépôt direct."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Within 56 days of the bankruptcy, receivership or court order, or of the day your job ended, whichever is latest. If late, explain why.",
+    "fr": "Dans les 56 jours suivant la faillite, la mise sous séquestre ou l’ordonnance du tribunal, ou la fin de votre emploi, selon la date la plus tardive. En cas de retard, expliquez pourquoi."
+  },
+  "lookback": {
+    "en": "Covers wages earned from 6 months before the insolvency.",
+    "fr": "Couvre les salaires gagnés à partir de 6 mois avant l’insolvabilité."
+  },
+  "excludes": [],
+  "reduces": [
+    "guaranteed-income-supplement",
+    "allowance",
+    "allowance-for-the-survivor",
+    "ei-regular-benefits"
+  ],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/wage-earner-protection/employee/eligibility.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, excluded managers and the 6-month wage period",
+      "fields": [
+        "status",
+        "eligibility",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/wage-earner-protection/employee/benefit-amount.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Maximums: $9,275 for 2026 and $9,530.78 for 2027",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/wage-earner-protection/employee/before-applying.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Proof of Claim, 56-day limit, and effect on EI and the GIS",
+      "fields": [
+        "claim",
+        "deadline",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/wage-earner-protection/employee/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/services/wage-earner-protection/employee/after-applying.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Decision time, review and appeal",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

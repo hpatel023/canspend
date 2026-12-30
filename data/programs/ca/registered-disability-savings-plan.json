@@ -1,0 +1,160 @@
+{
+  "id": "registered-disability-savings-plan",
+  "name": {
+    "en": "Registered Disability Savings Plan",
+    "fr": "Régime enregistré d’épargne-invalidité"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Canada Revenue Agency and Employment and Social Development Canada",
+    "fr": "Agence du revenu du Canada et Emploi et Développement social Canada"
+  },
+  "type": "registered-plan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.hasDisabilityTaxCredit",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.ageAtYearEnd",
+        "is": "lte",
+        "value": 59
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.ageAtYearEnd",
+    "person.hasDisabilityTaxCredit",
+    "person.isResidentForTax"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person approved for the disability tax credit. A parent or legal representative can open the plan for a child.",
+    "fr": "La personne approuvée pour le crédit d’impôt pour personnes handicapées. Un parent ou représentant légal peut ouvrir le régime pour un enfant."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A savings plan, not a payment. Growth is not taxed until it is withdrawn. Up to $200,000 can be contributed over a lifetime.",
+      "fr": "Un régime d’épargne, pas un versement. La croissance n’est imposée qu’au retrait. On peut y cotiser jusqu’à 200 000 $ au cours de la vie."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get approved for the disability tax credit.",
+        "fr": "Faites approuver le crédit d’impôt pour personnes handicapées."
+      },
+      {
+        "en": "Open a Registered Disability Savings Plan at a bank or other financial organization that offers it.",
+        "fr": "Ouvrez un régime enregistré d’épargne-invalidité dans une banque ou un autre établissement financier qui l’offre."
+      },
+      {
+        "en": "Sign the grant and bond application when you open the plan.",
+        "fr": "Signez la demande de subvention et de bon à l’ouverture du régime."
+      },
+      {
+        "en": "Before you take money out: each $1 withdrawn can mean paying back $3 of grants and bonds received in the past 10 years.",
+        "fr": "Avant de retirer de l’argent : chaque dollar retiré peut obliger à rembourser 3 $ de subventions et de bons reçus au cours des 10 dernières années."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/employment-social-development/programs/disability/savings/apply.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Your financial organization",
+      "fr": "Votre établissement financier"
+    },
+    "phone": "1-866-204-0357",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your financial organization why, then call 1-866-204-0357.",
+      "fr": "Demandez la raison à votre établissement financier, puis appelez le 1-866-204-0357."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "December 31 of the year you turn 59",
+    "fr": "Le 31 décembre de l’année de vos 59 ans"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "canada-disability-savings-grant",
+    "canada-disability-savings-bond"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/programs/disability/savings/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can open a plan, and age limits",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/programs/disability/savings/contact.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/programs/disability/savings/how-much.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Lifetime contribution limit",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/eligibility-contributions.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can be a beneficiary",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/canada-disability-savings-grant-canada-disability-savings-bond.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Repayment of grants and bonds after a withdrawal",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

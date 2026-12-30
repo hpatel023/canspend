@@ -1,0 +1,272 @@
+{
+  "id": "canada-disability-savings-grant",
+  "name": {
+    "en": "Canada Disability Savings Grant",
+    "fr": "Subvention canadienne pour l’épargne-invalidité"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.hasDisabilityTaxCredit",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.ageAtYearEnd",
+        "is": "lte",
+        "value": 49
+      },
+      {
+        "input": "person.hasRdsp",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.rdspContributionsThisYear",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "person.ageAtYearEnd",
+    "person.hasDisabilityTaxCredit",
+    "person.hasRdsp",
+    "person.isResidentForTax",
+    "person.rdspContributionsThisYear"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person approved for the disability tax credit. A parent or legal representative can open the plan for a child.",
+    "fr": "La personne approuvée pour le crédit d’impôt pour personnes handicapées. Un parent ou représentant légal peut ouvrir le régime pour un enfant."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "if": {
+        "input": "family.adjustedNetIncome",
+        "is": "lte",
+        "value": {
+          "cents": 11704500
+        }
+      },
+      "then": {
+        "add": [
+          {
+            "min": [
+              {
+                "input": "person.rdspContributionsThisYear"
+              },
+              {
+                "cents": 50000
+              }
+            ]
+          },
+          {
+            "min": [
+              {
+                "input": "person.rdspContributionsThisYear"
+              },
+              {
+                "cents": 50000
+              }
+            ]
+          },
+          {
+            "min": [
+              {
+                "input": "person.rdspContributionsThisYear"
+              },
+              {
+                "cents": 50000
+              }
+            ]
+          },
+          {
+            "min": [
+              {
+                "max": [
+                  {
+                    "cents": 0
+                  },
+                  {
+                    "subtract": [
+                      {
+                        "input": "person.rdspContributionsThisYear"
+                      },
+                      {
+                        "cents": 50000
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "cents": 100000
+              }
+            ]
+          },
+          {
+            "min": [
+              {
+                "max": [
+                  {
+                    "cents": 0
+                  },
+                  {
+                    "subtract": [
+                      {
+                        "input": "person.rdspContributionsThisYear"
+                      },
+                      {
+                        "cents": 50000
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "cents": 100000
+              }
+            ]
+          }
+        ]
+      },
+      "else": {
+        "min": [
+          {
+            "input": "person.rdspContributionsThisYear"
+          },
+          {
+            "cents": 100000
+          }
+        ]
+      }
+    },
+    "duration": {
+      "en": "Until the year you turn 49, up to $70,000 in total",
+      "fr": "Jusqu’à l’année de vos 49 ans, au plus 70 000 $ au total"
+    }
+  },
+  "incomeYearUsed": "two-years-before",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get approved for the disability tax credit.",
+        "fr": "Faites approuver le crédit d’impôt pour personnes handicapées."
+      },
+      {
+        "en": "Open a Registered Disability Savings Plan at a bank or other financial organization that offers it.",
+        "fr": "Ouvrez un régime enregistré d’épargne-invalidité dans une banque ou un autre établissement financier qui l’offre."
+      },
+      {
+        "en": "Sign the grant and bond application when you open the plan.",
+        "fr": "Signez la demande de subvention et de bon à l’ouverture du régime."
+      },
+      {
+        "en": "Put money in the plan. Anyone can contribute with the plan holder’s written permission.",
+        "fr": "Cotisez au régime. Toute personne peut cotiser avec la permission écrite du titulaire."
+      },
+      {
+        "en": "File your tax returns every year, including the past 2 years. From the year you turn 19, your own income and your spouse’s are used.",
+        "fr": "Produisez vos déclarations de revenus chaque année, y compris les 2 dernières. À partir de l’année de vos 19 ans, votre revenu et celui de votre époux sont utilisés."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/employment-social-development/programs/disability/savings/apply.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Your financial organization",
+      "fr": "Votre établissement financier"
+    },
+    "phone": "1-866-204-0357",
+    "processingTime": {
+      "en": "6 to 8 weeks after a contribution",
+      "fr": "De 6 à 8 semaines après une cotisation"
+    },
+    "ifRefused": {
+      "en": "Ask your financial organization why, then call 1-866-204-0357.",
+      "fr": "Demandez la raison à votre établissement financier, puis appelez le 1-866-204-0357."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "December 31 of the year you turn 49",
+    "fr": "Le 31 décembre de l’année de vos 49 ans"
+  },
+  "lookback": {
+    "en": "Unused grant from the past 10 years can be claimed if you had the disability tax credit then, up to $10,500 in one year. The amount shown here does not include this catch-up.",
+    "fr": "La subvention inutilisée des 10 dernières années peut être demandée si vous aviez alors le crédit d’impôt pour personnes handicapées, jusqu’à 10 500 $ par année. Le montant indiqué ici n’inclut pas ce rattrapage."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/programs/disability/savings/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can open a plan, and age limits",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/programs/disability/savings/contact.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/programs/disability/savings/how-much.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2026 income levels (2024 income), matching rates, yearly and lifetime limits, and carry-forward",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "lookback",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

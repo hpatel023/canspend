@@ -1,0 +1,169 @@
+{
+  "id": "repayment-assistance-plan",
+  "name": {
+    "en": "Repayment Assistance Plan",
+    "fr": "Programme d’aide au remboursement"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.hasFederalStudentLoan",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.studentLoanInRepayment",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.studentLoanPaymentsUpToDate",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.livesInCanada",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.isReservistOrSpouseDeployedAbroad",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.onInternationalInternshipUpToOneYear",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasFederalStudentLoan",
+    "person.isReservistOrSpouseDeployedAbroad",
+    "person.livesInCanada",
+    "person.onInternationalInternshipUpToOneYear",
+    "person.studentLoanInRepayment",
+    "person.studentLoanPaymentsUpToDate"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The borrower",
+    "fr": "L’emprunteur"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You may pay nothing if gross monthly family income is under $3,866 for one person, $4,535 for two, $5,556 for three, $6,412 for four, $7,170 for five, $7,854 for six or $8,483 for seven or more. Above that, payments may be reduced.",
+      "fr": "Vous pourriez ne rien payer si le revenu familial brut mensuel est inférieur à 3 866 $ pour une personne, 4 535 $ pour deux, 5 556 $ pour trois, 6 412 $ pour quatre, 7 170 $ pour cinq, 7 854 $ pour six ou 8 483 $ pour sept ou plus. Au-delà, les paiements peuvent être réduits."
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply in your National Student Loans Service Centre account, or by mail.",
+        "fr": "Faites la demande dans votre compte du Centre de service national de prêts aux étudiants, ou par la poste."
+      },
+      {
+        "en": "Reapply every 6 months to stay on the plan.",
+        "fr": "Présentez une nouvelle demande tous les 6 mois pour rester dans le programme."
+      },
+      {
+        "en": "With a Prince Edward Island loan, also apply to the province.",
+        "fr": "Si vous avez un prêt de l’Île-du-Prince-Édouard, faites aussi une demande à la province."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/rap.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "RAP",
+        "title": {
+          "en": "Repayment Assistance Plan Application",
+          "fr": "Demande au Programme d’aide au remboursement"
+        },
+        "pageUrl": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/rap.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "National Student Loans Service Centre, online or by mail",
+      "fr": "Centre de service national de prêts aux étudiants, en ligne ou par la poste"
+    },
+    "phone": "1-888-815-4514",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact the National Student Loans Service Centre. The official page does not describe a formal review.",
+      "fr": "Communiquez avec le Centre de service national de prêts aux étudiants. La page officielle ne décrit pas de révision officielle."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form to National Student Loans Service Centre, P.O. Box 4030, Mississauga ON L5A 4M4.",
+          "fr": "Postez le formulaire papier au Centre de service national de prêts aux étudiants, C.P. 4030, Mississauga (Ontario) L5A 4M4."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Any time while you are repaying. Reapply every 6 months.",
+    "fr": "En tout temps pendant le remboursement. Refaites la demande tous les 6 mois."
+  },
+  "lookback": null,
+  "excludes": [
+    "repayment-assistance-plan-disabilities"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/rap.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, monthly income levels, how it works and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/severe-disability.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

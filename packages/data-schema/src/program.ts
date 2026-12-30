@@ -63,7 +63,7 @@ export const Program = z
     formerNames: z.array(Bilingual),
     jurisdiction: Jurisdiction,
     agency: Bilingual,
-    type: z.enum(['benefit', 'refundable-credit', 'non-refundable-credit', 'deduction', 'grant', 'rebate', 'registered-plan']),
+    type: z.enum(['benefit', 'refundable-credit', 'non-refundable-credit', 'deduction', 'grant', 'rebate', 'registered-plan', 'loan']),
     status: z.enum(['active', 'upcoming', 'proposed', 'closed']),
     effectiveFrom: IsoDate.nullable(),
     effectiveTo: IsoDate.nullable(),

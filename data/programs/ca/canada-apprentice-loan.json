@@ -1,0 +1,102 @@
+{
+  "id": "canada-apprentice-loan",
+  "name": {
+    "en": "Canada Apprentice Loan",
+    "fr": "Prêt canadien aux apprentis"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "loan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.isApprenticeInRedSealTrade",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.inTechnicalTraining",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.province",
+        "is": "neq",
+        "value": "qc"
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.inTechnicalTraining",
+    "person.isApprenticeInRedSealTrade",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The apprentice. It must be repaid. No interest or payments until training ends.",
+    "fr": "L’apprenti. Il doit être remboursé. Aucun intérêt ni paiement avant la fin de la formation."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 400000,
+    "duration": {
+      "en": "For each period of technical training",
+      "fr": "Pour chaque période de formation technique"
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply through the Canada Apprentice Loan Online Service, linked on the official page.",
+        "fr": "Faites la demande au moyen du service en ligne du Prêt canadien aux apprentis, accessible depuis la page officielle."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/loan.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Canada Apprentice Loan Online Service",
+      "fr": "Service en ligne du Prêt canadien aux apprentis"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact the Canada Apprentice Loan service. The official page does not describe a formal review.",
+      "fr": "Communiquez avec le service du Prêt canadien aux apprentis. La page officielle ne décrit pas de révision officielle."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/loan.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who it is for, $4,000 maximum, interest and repayment, and Quebec exception",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

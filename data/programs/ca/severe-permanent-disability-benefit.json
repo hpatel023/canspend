@@ -1,0 +1,154 @@
+{
+  "id": "severe-permanent-disability-benefit",
+  "name": {
+    "en": "Severe Permanent Disability Benefit",
+    "fr": "Prestation pour invalidité grave et permanente"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.hasFederalStudentLoan",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.disabilityPreventsSubstantialWork",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.disabilityIsLifelong",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": "Medical adjudicators decide from the application and medical report"
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.disabilityIsLifelong",
+    "person.disabilityPreventsSubstantialWork",
+    "person.hasFederalStudentLoan"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The borrower, or someone with legal authority to act for them",
+    "fr": "L’emprunteur, ou une personne légalement autorisée à agir en son nom"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It can cancel your Canada Student Loan debt. The value is what you still owe.",
+      "fr": "Elle peut annuler votre dette de prêts d’études canadiens. Sa valeur est le montant que vous devez encore."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Before you apply: once you get this benefit, you can no longer get Canada Student Grants or Loans.",
+        "fr": "Avant de faire la demande : une fois cette prestation reçue, vous ne pouvez plus obtenir de bourses ni de prêts d’études canadiens."
+      },
+      {
+        "en": "Fill out the application and have a doctor or nurse complete the medical report.",
+        "fr": "Remplissez la demande et faites remplir le rapport médical par un médecin ou une infirmière."
+      },
+      {
+        "en": "Mail both signed originals with supporting documents.",
+        "fr": "Postez les deux originaux signés avec les pièces justificatives."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/severe-disability.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "SDE0061",
+        "title": {
+          "en": "Severe Permanent Disability Benefit application",
+          "fr": "Demande de prestation pour invalidité grave et permanente"
+        },
+        "pageUrl": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/severe-disability.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "SDE0061MED",
+        "title": {
+          "en": "Medical report",
+          "fr": "Rapport médical"
+        },
+        "pageUrl": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/severe-disability.html",
+        "completedBy": [
+          {
+            "who": "doctor",
+            "part": {
+              "en": "All of it, by a doctor or nurse. Any fee is not refunded.",
+              "fr": "Au complet, par un médecin ou une infirmière. Les frais ne sont pas remboursés."
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Canada Student Financial Assistance Program, P.O. Box 2090, Station D, Ottawa ON K1P 6C6",
+      "fr": "Programme canadien d’aide financière aux étudiants, C.P. 2090, succursale D, Ottawa (Ontario) K1P 6C6"
+    },
+    "phone": "1-888-815-4514",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact the National Student Loans Service Centre. The official page does not describe a formal review.",
+      "fr": "Communiquez avec le Centre de service national de prêts aux étudiants. La page officielle ne décrit pas de révision officielle."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [
+    "canada-student-loans",
+    "canada-student-grant-full-time",
+    "canada-student-grant-part-time",
+    "canada-student-grant-full-time-dependants",
+    "canada-student-grant-part-time-dependants",
+    "canada-student-grant-disabilities",
+    "canada-student-grant-services-equipment-disabilities"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/severe-disability.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, effect on future student aid, forms, address and phone",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "interactions"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

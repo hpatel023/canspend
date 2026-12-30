@@ -54,7 +54,7 @@ Not asked for yet, so not included: political contributions, other Ontario refun
 
 ## Phase 3, federal: where to resume
 
-- Discovery, first pass: three searches write to `docs/research/federal-by-person.json`, `federal-by-agency.json` and `federal-by-form.json`. The form search is done (109 programs). Combine all three when the others finish, then choose batch 3.
+- Discovery, first pass: three searches write to `docs/research/federal-by-person.json`, `federal-by-agency.json` and `federal-by-form.json`. All three searches are done (109, 287 and 256 entries, with many duplicates). Next: combine them, record `data/excluded.json`, and choose batch 4 (planned: common tax credits and deductions).
 - Batch 1 drafts: child benefit, child disability benefit, groceries and essentials benefit, workers benefit, disability benefit, OAS pension, GIS, Allowance, Allowance for the Survivor, learning bond, education savings grant.
 - Checked so far: the child benefit formula matches CRA's eight worked examples within one cent, and the groceries benefit formula matches all 27 rows of CRA's chart.
 - Batches 1 and 2 were compared with blind checks on 2026-12-30: 25 of 28 records are verified. No recorded amount was wrong, but the checks led to fixes: exclusions for the groceries benefit, provincial income limits and maximums for the workers benefit, the income limit, late-start increase and recovery tax for OAS, residence in Canada for both Allowances, and the age 25 cut-off for the CPP children's benefit.
@@ -66,6 +66,10 @@ Not asked for yet, so not included: political contributions, other Ontario refun
 - Batch 2 decisions: amounts can now be weekly and can say how long payments last, because EI needs both. Self-employed people and fishers are routes into the EI special benefits, not separate programs.
 - Batch 2 limits: the 2027 extended parental maximum ($449 a week) is worked out from the 2027 insurable earnings, not stated. The $25,921 family supplement and the reduction when CPP pensions are combined are not in the amounts. The disability tax credit shows a range; the tax engine gives the exact value.
 - Dates to recheck: EI temporary measures end on 2027-06-12 (extra weeks) and 2027-10-09 (no waiting period). The fishing minimums and the $3,760 route were read on 2026 pages.
+- Batch 3 drafts (17): Canada Student Loans, six student grants, both Repayment Assistance Plans, Severe Permanent Disability Benefit, loan forgiveness, RDSP with its grant and bond, dental care plan, apprentice loan, Wage Earner Protection Program. All 31 links opened and 12 worked amounts match on 2026-12-30. Still to do: independent verification (started; it also rechecks the workers benefit provincial rules).
+- Batch 3 decisions: added the program type `loan`, so money that must be repaid is never shown as a benefit. Reservists and protected persons are routes into student aid, not separate programs.
+- Batch 3 limits: student grants show a range, because the pages do not say how the grant shrinks between the two income limits. The savings bond is a range too: its formula is in the Canada Disability Savings Act, on the blocked Justice site.
+- Dates to recheck: student grant amounts are set only until 2027-07-31; dental renewals for 2027-2028 open in spring 2027.
 - For the eligibility engine: in shared custody, each parent gets half of what full custody would pay on their own family income. The recorded child benefit formula is for full custody.
 
 ## Owner tasks
@@ -89,6 +93,8 @@ Not asked for yet, so not included: political contributions, other Ontario refun
 - Revenu Québec guide TP-1015.F-V: https://www.revenuquebec.ca/en/online-services/forms-and-publications/current-details/tp-1015.f-v/ (refused automated access with error 403 on 2026-12-30).
 
 - Justice Canada's law site, laws-lois.justice.gc.ca, refused automated access with error 403 on 2026-12-30. Eligibility therefore comes from the agencies' own pages. The Canada Disability Benefit Regulations (SOR/2025-35) may give the missing thresholds.
+
+- The searches could not open some pages of Indigenous Services, Crown-Indigenous Relations, Natural Resources, Agriculture, Justice, Public Safety and Transport Canada. The full lists are under `blocked` in the files in `docs/research/`. Some only timed out and can be retried; do not work around those that refused.
 
 ## Suggestions outside the spec
 

@@ -2516,7 +2516,7 @@
       "groups": [
         "Indigenous peoples"
       ],
-      "note": "not opened. Page opened covers support services. Claims open 2026-01-27 to 2028-07-27 per search results"
+      "note": "not opened. Linked page covers support services. Claims open 2026-01-27 to 2028-07-27 per search results"
     },
     {
       "id": "day-scholars-settlement",
@@ -2540,7 +2540,7 @@
       "groups": [
         "Indigenous peoples"
       ],
-      "note": "not opened"
+      "note": "not opened. Search result says claims are closed"
     },
     {
       "id": "thalidomide-survivors-support",
@@ -2904,7 +2904,7 @@
       "groups": [
         "farmers and fishers"
       ],
-      "note": "not opened"
+      "note": "not opened; listed on the AAFC program list opened 2026-12-30"
     },
     {
       "id": "agristability",
@@ -2916,7 +2916,7 @@
       "groups": [
         "farmers and fishers"
       ],
-      "note": "not opened"
+      "note": "not opened; listed on the AAFC program list opened 2026-12-30"
     },
     {
       "id": "agriinsurance",
@@ -2928,7 +2928,7 @@
       "groups": [
         "farmers and fishers"
       ],
-      "note": "not opened"
+      "note": "not opened; listed on the AAFC program list opened 2026-12-30"
     },
     {
       "id": "agrirecovery",
@@ -2940,7 +2940,7 @@
       "groups": [
         "farmers and fishers"
       ],
-      "note": "not opened"
+      "note": "not opened; listed on the AAFC program list opened 2026-12-30"
     },
     {
       "id": "advance-payments-program",
@@ -2952,7 +2952,7 @@
       "groups": [
         "farmers and fishers"
       ],
-      "note": "not opened"
+      "note": "not opened; listed on the AAFC program list opened 2026-12-30"
     },
     {
       "id": "canadian-agricultural-loans-act",
@@ -2964,7 +2964,7 @@
       "groups": [
         "farmers and fishers"
       ],
-      "note": "not opened"
+      "note": "not opened; listed on the AAFC program list opened 2026-12-30"
     },
     {
       "id": "dairy-direct-payment",
@@ -2976,7 +2976,7 @@
       "groups": [
         "farmers and fishers"
       ],
-      "note": "not opened"
+      "note": "not opened; listed on the AAFC program list opened 2026-12-30"
     },
     {
       "id": "farm-debt-mediation",
@@ -2988,7 +2988,7 @@
       "groups": [
         "farmers and fishers"
       ],
-      "note": "not opened"
+      "note": "not opened; listed on the AAFC program list opened 2026-12-30"
     },
     {
       "id": "livestock-tax-deferral",
@@ -3000,7 +3000,7 @@
       "groups": [
         "farmers and fishers"
       ],
-      "note": "not opened"
+      "note": "not opened; listed on the AAFC program list opened 2026-12-30"
     },
     {
       "id": "oyster-licence-retirement",
@@ -3012,7 +3012,7 @@
       "groups": [
         "farmers and fishers"
       ],
-      "note": "not opened"
+      "note": "not opened. Search result says applications ran 2026-09-01 to 2026-11-30"
     },
     {
       "id": "pacific-salmon-licence-retirement",
@@ -3024,7 +3024,7 @@
       "groups": [
         "farmers and fishers"
       ],
-      "note": "not opened"
+      "note": "not opened. Search result suggests intake ended spring 2026"
     },
     {
       "id": "build-canada-workers-benefit",
@@ -3167,37 +3167,37 @@
       "id": "security-options-deduction",
       "name": "Security options deductions",
       "type": "deduction",
-      "status": "unclear",
+      "status": "active",
       "agency": "CRA",
       "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-24900-security-options-deductions.html",
       "groups": [
         "low-income workers"
       ],
-      "note": "not opened"
+      "note": "page modified 2026-05-04"
     },
     {
       "id": "minimum-tax-carryover",
       "name": "Minimum tax carryover",
       "type": "non-refundable-credit",
-      "status": "unclear",
+      "status": "active",
       "agency": "CRA",
       "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-40427-minimum-tax-carryover.html",
       "groups": [
         "gig and self-employed workers"
       ],
-      "note": "not opened"
+      "note": "page modified 2026-01-20"
     },
     {
       "id": "dividend-tax-credit",
       "name": "Federal dividend tax credit",
       "type": "non-refundable-credit",
-      "status": "unclear",
+      "status": "active",
       "agency": "CRA",
       "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-40425-federal-dividend-tax-credit.html",
       "groups": [
         "seniors"
       ],
-      "note": "not opened"
+      "note": "page modified 2026-08-14"
     },
     {
       "id": "izev",
@@ -3266,7 +3266,39 @@
   ],
   "blocked": [
     "https://tc.canada.ca/en/road-transportation/innovative-technologies/electric-vehicles/electric-vehicle-affordability-program",
-    "https://natural-resources.canada.ca/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative"
+    "https://natural-resources.canada.ca/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative",
+    "https://www.publicsafety.gc.ca/cnt/bt/mmrl-grnt-prgrm/index-en.aspx",
+    "https://www.justice.gc.ca/eng/fund-fina/cj-jp/fund-fond/abroad-etranger.html",
+    "https://www.justice.gc.ca/eng/fund-fina/cj-jp/fund-fond/attend-audience.html",
+    "https://www.nserc-crsng.gc.ca/Students-Etudiants/PG-CS/CGSM-BESCM_eng.asp",
+    "https://www.nserc-crsng.gc.ca/Students-Etudiants/UG-PC/index_eng.asp",
+    "https://www.sac-isc.gc.ca/eng/1572537161086/1572537234517",
+    "https://www.sac-isc.gc.ca/eng/1100100035256/1533307528663",
+    "https://www.sac-isc.gc.ca/eng/1100100035250/1533317440443",
+    "https://www.sac-isc.gc.ca/eng/1568396042341/1568396159824",
+    "https://www.sac-isc.gc.ca/eng/1536348095773/1536348148664",
+    "https://www.sac-isc.gc.ca/eng/1100100033682/1531933580211",
+    "https://www.sac-isc.gc.ca/eng/1100100033688/1531936422341",
+    "https://www.sac-isc.gc.ca/eng/1582550638699/1582550666787",
+    "https://www.sac-isc.gc.ca/eng/1648577221890/1648577242550",
+    "https://www.sac-isc.gc.ca/eng/1100100010759/1533297595541",
+    "https://www.justice.gc.ca/eng/fund-fina/acf-fca/lsap-aeda.html",
+    "https://www.sac-isc.gc.ca/eng/1100100032294/1581869772685",
+    "https://www.sac-isc.gc.ca/eng/1769112628171/1769112661887",
+    "https://www.rcaanc-cirnac.gc.ca/eng/1641331043370/1641331075419",
+    "https://www.rcaanc-cirnac.gc.ca/eng/1552427234180/1552427274599",
+    "https://agriculture.canada.ca/en/programs/agriinvest",
+    "https://agriculture.canada.ca/en/programs/agristability",
+    "https://agriculture.canada.ca/en/programs/agriinsurance",
+    "https://agriculture.canada.ca/en/programs/agrirecovery",
+    "https://agriculture.canada.ca/en/programs/advance-payments",
+    "https://agriculture.canada.ca/en/programs/canadian-agricultural-loans-act",
+    "https://agriculture.canada.ca/en/programs/dairy-direct-payment",
+    "https://agriculture.canada.ca/en/programs/farm-debt-mediation-service",
+    "https://agriculture.canada.ca/en/agricultural-production/weather/livestock-tax-deferral-provision",
+    "https://www.dfo-mpo.gc.ca/fisheries-peches/initiatives/oyster-licence-retirement-retrait-permis-huitres/index-eng.html",
+    "https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/comm-licence-retirement-retrait-permis/overview-apercu-page01-eng.html",
+    "https://www.sac-isc.gc.ca/eng/1698238788523/1698238823869"
   ],
   "groupsWithNothingNew": []
 }

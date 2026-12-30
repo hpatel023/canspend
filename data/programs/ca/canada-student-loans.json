@@ -1,0 +1,175 @@
+{
+  "id": "canada-student-loans",
+  "name": {
+    "en": "Canada Student Loans",
+    "fr": "Prêts d’études canadiens"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "loan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "not": {
+          "input": "person.province",
+          "is": "in",
+          "value": [
+            "qc",
+            "nt",
+            "nu"
+          ]
+        }
+      },
+      {
+        "input": "person.hasAssessedStudentNeed",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.inDesignatedProgram",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "full-time",
+          "part-time"
+        ]
+      },
+      {
+        "input": "person.schoolEligibleForFederalAid",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasAssessedStudentNeed",
+    "person.inDesignatedProgram",
+    "person.province",
+    "person.schoolEligibleForFederalAid",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student. It must be repaid, starting 6 months after studies end.",
+    "fr": "L’étudiant. Il doit être remboursé, à partir de 6 mois après la fin des études."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "This is a loan. Your province or territory works out the amount from your costs, income, family and school.",
+      "fr": "Il s’agit d’un prêt. Votre province ou territoire calcule le montant selon vos coûts, votre revenu, votre famille et votre école."
+    }
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply for student aid with your province or territory. One application covers the federal grants and loan.",
+        "fr": "Demandez l’aide financière aux études auprès de votre province ou territoire. Une seule demande couvre les bourses et le prêt fédéraux."
+      },
+      {
+        "en": "Sign the Master Student Financial Assistance Agreement. You sign it once unless you take a 2-year break or move province.",
+        "fr": "Signez l’Entente maîtresse sur l’aide financière aux études. Vous la signez une seule fois, sauf après une pause de 2 ans ou un déménagement dans une autre province."
+      },
+      {
+        "en": "Confirm your enrolment in your National Student Loans Service Centre account, or have your school do it.",
+        "fr": "Confirmez votre inscription dans votre compte du Centre de service national de prêts aux étudiants, ou demandez à votre école de le faire."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/province-apply.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Your provincial or territorial student aid office",
+      "fr": "Le bureau d’aide financière aux études de votre province ou territoire"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact your provincial or territorial student aid office. The federal pages do not describe a formal review.",
+      "fr": "Communiquez avec le bureau d’aide financière aux études de votre province ou territoire. Les pages fédérales ne décrivent pas de révision officielle."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "repayment-assistance-plan",
+    "canada-student-loan-forgiveness"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/how-funding-works.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who offers it, what the amount depends on, 340-week limit (520 with a disability, 400 for doctoral studies) and when repayment starts",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/loan-agreement.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Loan agreement",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/province-apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Where and how to apply",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/how-funding-works.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Grants are assessed with the student aid application; not available in Quebec, Nunavut and the Northwest Territories",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Schools that no longer qualify, and who to contact if refused",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,172 @@
+{
+  "id": "canadian-dental-care-plan",
+  "name": {
+    "en": "Canadian Dental Care Plan",
+    "fr": "Régime canadien de soins dentaires"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Health Canada and Service Canada",
+    "fr": "Santé Canada et Service Canada"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.hasAccessToPrivateDentalInsurance",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "household.adultsFiledLatestReturn",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.adultsAreResidentsForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "family.adjustedNetIncome",
+        "is": "lt",
+        "value": {
+          "cents": 9000000
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "household.adultsAreResidentsForTax",
+    "household.adultsFiledLatestReturn",
+    "person.hasAccessToPrivateDentalInsurance"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "Each adult applies for themselves. A parent applies for children.",
+    "fr": "Chaque adulte fait sa propre demande. Un parent fait la demande pour les enfants."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It pays for care, not cash. With adjusted family net income under $70,000 it covers 100% of eligible costs at the plan’s fees; $70,000 to $79,999, 60%; $80,000 to $89,999, 40%. Your dentist may charge more than the plan’s fees.",
+      "fr": "Il paie des soins, pas de l’argent. Avec un revenu familial net rajusté inférieur à 70 000 $, il couvre 100 % des coûts admissibles selon les tarifs du régime; de 70 000 $ à 79 999 $, 60 %; de 80 000 $ à 89 999 $, 40 %. Votre dentiste peut demander plus que les tarifs du régime."
+    }
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Check box 45 of your T4 or box 015 of your T4A. Code 1 means no dental coverage through that employer or pension.",
+        "fr": "Vérifiez la case 45 de votre T4 ou la case 015 de votre T4A. Le code 1 signifie aucune assurance dentaire par cet employeur ou ce régime de pension."
+      },
+      {
+        "en": "Apply in My Service Canada Account, on Canada.ca or by phone. It is free.",
+        "fr": "Faites la demande dans Mon dossier Service Canada, sur Canada.ca ou par téléphone. C’est gratuit."
+      },
+      {
+        "en": "Wait for your coverage to start before you book care. Renew every year.",
+        "fr": "Attendez le début de votre couverture avant de prendre rendez-vous. Renouvelez chaque année."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/apply.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Service Canada, online or by phone",
+      "fr": "Service Canada, en ligne ou par téléphone"
+    },
+    "phone": "1-833-537-4342",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call 1-833-537-4342. The pages read do not describe a formal review.",
+      "fr": "Appelez le 1-833-537-4342. Les pages consultées ne décrivent pas de révision officielle."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Apply by phone at 1-833-537-4342.",
+          "fr": "Faites la demande par téléphone au 1-833-537-4342."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Apply any time. Coverage ends each June 30, so renew in the spring.",
+    "fr": "Faites la demande en tout temps. La couverture se termine chaque 30 juin; renouvelez au printemps."
+  },
+  "lookback": {
+    "en": "None. Care received before coverage starts, or during a gap, is not paid.",
+    "fr": "Aucune. Les soins reçus avant le début de la couverture ou pendant une interruption ne sont pas payés."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/qualify.html",
+      "checkedOn": "2026-12-30",
+      "supports": "The four conditions",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/coverage.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Share of costs covered by income",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/renew.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Yearly renewal, and no payment for care during a gap",
+      "fields": [
+        "claim",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/contact.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

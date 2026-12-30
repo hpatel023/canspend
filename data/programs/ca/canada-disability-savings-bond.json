@@ -1,0 +1,169 @@
+{
+  "id": "canada-disability-savings-bond",
+  "name": {
+    "en": "Canada Disability Savings Bond",
+    "fr": "Bon canadien pour l’épargne-invalidité"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.hasDisabilityTaxCredit",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.ageAtYearEnd",
+        "is": "lte",
+        "value": 49
+      },
+      {
+        "input": "person.hasRdsp",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "family.adjustedNetIncome",
+        "is": "lt",
+        "value": {
+          "cents": 5852300
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "person.ageAtYearEnd",
+    "person.hasDisabilityTaxCredit",
+    "person.hasRdsp",
+    "person.isResidentForTax"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person approved for the disability tax credit. A parent or legal representative can open the plan for a child.",
+    "fr": "La personne approuvée pour le crédit d’impôt pour personnes handicapées. Un parent ou représentant légal peut ouvrir le régime pour un enfant."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 100000,
+    "duration": {
+      "en": "The full $1,000 applies up to $38,237 of family income. Paid until the year you turn 49, up to $20,000 in total.",
+      "fr": "Le montant complet de 1 000 $ s’applique jusqu’à 38 237 $ de revenu familial. Versé jusqu’à l’année de vos 49 ans, au plus 20 000 $ au total."
+    }
+  },
+  "incomeYearUsed": "two-years-before",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get approved for the disability tax credit.",
+        "fr": "Faites approuver le crédit d’impôt pour personnes handicapées."
+      },
+      {
+        "en": "Open a Registered Disability Savings Plan at a bank or other financial organization that offers it.",
+        "fr": "Ouvrez un régime enregistré d’épargne-invalidité dans une banque ou un autre établissement financier qui l’offre."
+      },
+      {
+        "en": "Sign the grant and bond application when you open the plan.",
+        "fr": "Signez la demande de subvention et de bon à l’ouverture du régime."
+      },
+      {
+        "en": "You do not need to put any money in.",
+        "fr": "Vous n’avez pas à cotiser."
+      },
+      {
+        "en": "File your tax returns every year, including the past 2 years. From the year you turn 19, your own income and your spouse’s are used.",
+        "fr": "Produisez vos déclarations de revenus chaque année, y compris les 2 dernières. À partir de l’année de vos 19 ans, votre revenu et celui de votre époux sont utilisés."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/employment-social-development/programs/disability/savings/apply.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Your financial organization",
+      "fr": "Votre établissement financier"
+    },
+    "phone": "1-866-204-0357",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your financial organization why, then call 1-866-204-0357.",
+      "fr": "Demandez la raison à votre établissement financier, puis appelez le 1-866-204-0357."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "December 31 of the year you turn 49",
+    "fr": "Le 31 décembre de l’année de vos 49 ans"
+  },
+  "lookback": {
+    "en": "Bonds from the past 10 years are paid automatically if you were eligible, up to $11,000 when you open the plan.",
+    "fr": "Les bons des 10 dernières années sont versés automatiquement si vous étiez admissible, jusqu’à 11 000 $ à l’ouverture du régime."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/programs/disability/savings/apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can open a plan, and age limits",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/programs/disability/savings/contact.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/employment-social-development/programs/disability/savings/how-much.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2026 income levels (2024 income), matching rates, yearly and lifetime limits, and carry-forward",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "lookback",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

@@ -1,0 +1,342 @@
+{
+  "id": "canada-student-loan-forgiveness",
+  "name": {
+    "en": "Canada Student Loan Forgiveness",
+    "fr": "Exonération de remboursement de prêts d’études canadien"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.hasFederalStudentLoan",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.studentLoanPaymentsUpToDate",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.loanForgivenessOccupationGroup",
+        "is": "in",
+        "value": [
+          "care-and-early-childhood",
+          "nursing-teaching-social",
+          "medical-dental-pharmacy"
+        ]
+      },
+      {
+        "input": "person.workedInEligibleSmallCommunity",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.completedLoanForgivenessServicePeriod",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.inPersonServiceHours",
+        "is": "gte",
+        "value": 400
+      },
+      {
+        "input": "person.loanForgivenessServiceYear",
+        "is": "lte",
+        "value": 5
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.completedLoanForgivenessServicePeriod",
+    "person.federalStudentLoanBalance",
+    "person.hasFederalStudentLoan",
+    "person.inPersonServiceHours",
+    "person.loanForgivenessOccupationGroup",
+    "person.loanForgivenessServiceYear",
+    "person.studentLoanPaymentsUpToDate",
+    "person.workedInEligibleSmallCommunity"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The borrower. Early childhood educators, dental hygienists and personal support workers; nurses, midwives, teachers, social workers and physiotherapists; family doctors and residents, dentists, psychologists and pharmacists.",
+    "fr": "L’emprunteur. Éducateurs de la petite enfance, hygiénistes dentaires et préposés aux bénéficiaires; infirmiers, sages-femmes, enseignants, travailleurs sociaux et physiothérapeutes; médecins de famille et résidents, dentistes, psychologues et pharmaciens."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "formula": {
+      "min": [
+        {
+          "input": "person.federalStudentLoanBalance"
+        },
+        {
+          "if": {
+            "input": "person.loanForgivenessOccupationGroup",
+            "is": "eq",
+            "value": "care-and-early-childhood"
+          },
+          "then": {
+            "if": {
+              "input": "person.loanForgivenessServiceYear",
+              "is": "eq",
+              "value": 1
+            },
+            "then": {
+              "cents": 200000
+            },
+            "else": {
+              "if": {
+                "input": "person.loanForgivenessServiceYear",
+                "is": "eq",
+                "value": 2
+              },
+              "then": {
+                "cents": 250000
+              },
+              "else": {
+                "if": {
+                  "input": "person.loanForgivenessServiceYear",
+                  "is": "eq",
+                  "value": 3
+                },
+                "then": {
+                  "cents": 300000
+                },
+                "else": {
+                  "if": {
+                    "input": "person.loanForgivenessServiceYear",
+                    "is": "eq",
+                    "value": 4
+                  },
+                  "then": {
+                    "cents": 350000
+                  },
+                  "else": {
+                    "cents": 400000
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "if": {
+              "input": "person.loanForgivenessOccupationGroup",
+              "is": "eq",
+              "value": "nursing-teaching-social"
+            },
+            "then": {
+              "if": {
+                "input": "person.loanForgivenessServiceYear",
+                "is": "eq",
+                "value": 1
+              },
+              "then": {
+                "cents": 400000
+              },
+              "else": {
+                "if": {
+                  "input": "person.loanForgivenessServiceYear",
+                  "is": "eq",
+                  "value": 2
+                },
+                "then": {
+                  "cents": 500000
+                },
+                "else": {
+                  "if": {
+                    "input": "person.loanForgivenessServiceYear",
+                    "is": "eq",
+                    "value": 3
+                  },
+                  "then": {
+                    "cents": 600000
+                  },
+                  "else": {
+                    "if": {
+                      "input": "person.loanForgivenessServiceYear",
+                      "is": "eq",
+                      "value": 4
+                    },
+                    "then": {
+                      "cents": 700000
+                    },
+                    "else": {
+                      "cents": 800000
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "if": {
+                "input": "person.loanForgivenessServiceYear",
+                "is": "eq",
+                "value": 1
+              },
+              "then": {
+                "cents": 800000
+              },
+              "else": {
+                "if": {
+                  "input": "person.loanForgivenessServiceYear",
+                  "is": "eq",
+                  "value": 2
+                },
+                "then": {
+                  "cents": 1000000
+                },
+                "else": {
+                  "if": {
+                    "input": "person.loanForgivenessServiceYear",
+                    "is": "eq",
+                    "value": 3
+                  },
+                  "then": {
+                    "cents": 1200000
+                  },
+                  "else": {
+                    "if": {
+                      "input": "person.loanForgivenessServiceYear",
+                      "is": "eq",
+                      "value": 4
+                    },
+                    "then": {
+                      "cents": 1400000
+                    },
+                    "else": {
+                      "cents": 1600000
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "duration": {
+      "en": "Up to 5 years of service. They do not have to be in a row.",
+      "fr": "Jusqu’à 5 années de service. Elles n’ont pas à être consécutives."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Check your community with the postal code lookup on the official page.",
+        "fr": "Vérifiez votre collectivité avec la recherche par code postal sur la page officielle."
+      },
+      {
+        "en": "Work 12 months in a row, or 10 for early childhood educators, psychologists, social workers and teachers in a school.",
+        "fr": "Travaillez 12 mois consécutifs, ou 10 pour les éducateurs de la petite enfance, psychologues, travailleurs sociaux et enseignants dans une école."
+      },
+      {
+        "en": "Apply online or by mail, with your employer’s attestation. Keep making loan payments.",
+        "fr": "Faites la demande en ligne ou par la poste, avec l’attestation de votre employeur. Continuez vos paiements."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/student-loan-forgiveness.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "SDE0094",
+        "title": {
+          "en": "Canada Student Loan Forgiveness Application",
+          "fr": "Demande d’exonération de remboursement de prêts d’études canadien"
+        },
+        "pageUrl": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/student-loan-forgiveness.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "SDE0110",
+        "title": {
+          "en": "Canada Student Loan Forgiveness Employment Attestation",
+          "fr": "Attestation d’emploi pour l’exonération de remboursement de prêts d’études canadien"
+        },
+        "pageUrl": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/student-loan-forgiveness.html",
+        "completedBy": [
+          {
+            "who": "employer",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "National Student Loans Service Centre, online or by mail",
+      "fr": "Centre de service national de prêts aux étudiants, en ligne ou par la poste"
+    },
+    "phone": "1-888-815-4514",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact the National Student Loans Service Centre. The official page does not describe a formal review.",
+      "fr": "Communiquez avec le Centre de service national de prêts aux étudiants. La page officielle ne décrit pas de révision officielle."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the paper form to National Student Loans Service Centre, P.O. Box 4030, Mississauga ON L5A 4M4.",
+          "fr": "Postez le formulaire papier au Centre de service national de prêts aux étudiants, C.P. 4030, Mississauga (Ontario) L5A 4M4."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Within 90 days after you complete each year of service",
+    "fr": "Dans les 90 jours suivant la fin de chaque année de service"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/student-loan-forgiveness.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Occupations, communities, hours, yearly amounts, 90-day limit and forms",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/severe-disability.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}

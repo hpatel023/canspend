@@ -1,0 +1,212 @@
+{
+  "id": "canada-student-grant-services-equipment-disabilities",
+  "name": {
+    "en": "Canada Student Grant for Services and Equipment – Students with Disabilities",
+    "fr": "Bourse d’études canadienne pour l’obtention d’équipement et de services pour étudiants ayant une invalidité"
+  },
+  "formerNames": [],
+  "jurisdiction": "ca",
+  "agency": {
+    "en": "Service Canada (Employment and Social Development Canada)",
+    "fr": "Service Canada (Emploi et Développement social Canada)"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "not": {
+          "input": "person.province",
+          "is": "in",
+          "value": [
+            "qc",
+            "nt",
+            "nu"
+          ]
+        }
+      },
+      {
+        "input": "person.hasAssessedStudentNeed",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.inDesignatedProgram",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "full-time",
+          "part-time"
+        ]
+      },
+      {
+        "input": "person.hasDisabilityRecognizedForStudentAid",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.needsEducationServicesOrEquipment",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasAssessedStudentNeed",
+    "person.hasDisabilityRecognizedForStudentAid",
+    "person.inDesignatedProgram",
+    "person.needsEducationServicesOrEquipment",
+    "person.province",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 2000000,
+    "duration": {
+      "en": "Each school year, August 1 to July 31",
+      "fr": "Chaque année scolaire, du 1er août au 31 juillet"
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply for student aid with your province or territory. One application covers the federal grants and loan.",
+        "fr": "Demandez l’aide financière aux études auprès de votre province ou territoire. Une seule demande couvre les bourses et le prêt fédéraux."
+      },
+      {
+        "en": "Ask for this grant separately. It is not assessed automatically.",
+        "fr": "Demandez cette bourse séparément. Elle n’est pas évaluée automatiquement."
+      },
+      {
+        "en": "Confirm your enrolment in your National Student Loans Service Centre account, or have your school do it.",
+        "fr": "Confirmez votre inscription dans votre compte du Centre de service national de prêts aux étudiants, ou demandez à votre école de le faire."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/province-apply.html",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Social Insurance Number",
+          "fr": "Numéro d’assurance sociale"
+        },
+        "whereToGet": {
+          "en": "Your SIN card, SIN confirmation letter or tax documents. Give it only to the government, never to this site.",
+          "fr": "Votre carte ou lettre de confirmation de NAS, ou vos documents fiscaux. Donnez-le seulement au gouvernement, jamais à ce site."
+        }
+      },
+      {
+        "item": {
+          "en": "Document showing your disability",
+          "fr": "Document attestant votre invalidité"
+        },
+        "whereToGet": {
+          "en": "Your health professional or school. Your student aid office lists what it accepts.",
+          "fr": "Votre professionnel de la santé ou votre école. Votre bureau d’aide financière indique ce qui est accepté."
+        }
+      },
+      {
+        "item": {
+          "en": "Written confirmation that you need the services or equipment",
+          "fr": "Confirmation écrite que vous avez besoin des services ou de l’équipement"
+        },
+        "whereToGet": {
+          "en": "A rehabilitation caseworker, your school’s disability centre, a guidance counsellor or a financial aid administrator",
+          "fr": "Un intervenant en réadaptation, le centre pour étudiants handicapés de votre école, un conseiller d’orientation ou un administrateur de l’aide financière"
+        }
+      },
+      {
+        "item": {
+          "en": "Document showing the cost",
+          "fr": "Document indiquant le coût"
+        },
+        "whereToGet": {
+          "en": "The seller or service provider",
+          "fr": "Le vendeur ou le fournisseur de services"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Your provincial or territorial student aid office",
+      "fr": "Le bureau d’aide financière aux études de votre province ou territoire"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact your provincial or territorial student aid office. The federal pages do not describe a formal review.",
+      "fr": "Communiquez avec le bureau d’aide financière aux études de votre province ou territoire. Les pages fédérales ne décrivent pas de révision officielle."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/disabilities-service-equipment.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, the $20,000 maximum and documents",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/protected-persons.html",
+      "checkedOn": "2026-12-30",
+      "supports": "A separate application is needed",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/province-apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Where and how to apply",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/how-funding-works.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Grants are assessed with the student aid application; not available in Quebec, Nunavut and the Northwest Territories",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Schools that no longer qualify, and who to contact if refused",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": null,
+  "reviewStatus": "draft"
+}
