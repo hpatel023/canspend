@@ -112,6 +112,10 @@
         "fr": "Remplissez et produisez l’annexe 11, même sans impôt à payer, pour reporter les montants inutilisés."
       },
       {
+        "en": "You cannot transfer fees to a parent or grandparent if your partner claims the partner credit or your transferred amounts.",
+        "fr": "Vous ne pouvez pas transférer de frais à un parent ou grand-parent si votre conjoint demande le crédit pour conjoint ou vos montants transférés."
+      },
+      {
         "en": "Claim it on line 32300 of your tax return.",
         "fr": "Demandez-le à la ligne 32300 de votre déclaration."
       },
@@ -273,6 +277,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

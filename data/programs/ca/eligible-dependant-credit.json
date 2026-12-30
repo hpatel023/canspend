@@ -77,9 +77,29 @@
           {
             "all": [
               {
-                "input": "person.eligibleDependantHasInfirmity",
-                "is": "eq",
-                "value": true
+                "all": [
+                  {
+                    "input": "person.eligibleDependantHasInfirmity",
+                    "is": "eq",
+                    "value": true
+                  },
+                  {
+                    "not": {
+                      "all": [
+                        {
+                          "input": "person.eligibleDependantRelationship",
+                          "is": "eq",
+                          "value": "child"
+                        },
+                        {
+                          "input": "person.eligibleDependantAge",
+                          "is": "lt",
+                          "value": 18
+                        }
+                      ]
+                    }
+                  }
+                ]
               },
               {
                 "input": "person.eligibleDependantNetIncome",
@@ -101,6 +121,20 @@
         "input": "household.someoneElseClaimsEligibleDependant",
         "is": "eq",
         "value": false
+      },
+      {
+        "any": [
+          {
+            "input": "person.eligibleDependantRelationship",
+            "is": "eq",
+            "value": "child"
+          },
+          {
+            "input": "person.eligibleDependantLivesInCanada",
+            "is": "eq",
+            "value": true
+          }
+        ]
       }
     ]
   },
@@ -109,6 +143,7 @@
     "person.basicPersonalAmount",
     "person.eligibleDependantAge",
     "person.eligibleDependantHasInfirmity",
+    "person.eligibleDependantLivesInCanada",
     "person.eligibleDependantNetIncome",
     "person.eligibleDependantRelationship",
     "person.federalTaxBeforeThisCredit",
@@ -140,9 +175,29 @@
                 "subtract": [
                   {
                     "if": {
-                      "input": "person.eligibleDependantHasInfirmity",
-                      "is": "eq",
-                      "value": true
+                      "all": [
+                        {
+                          "input": "person.eligibleDependantHasInfirmity",
+                          "is": "eq",
+                          "value": true
+                        },
+                        {
+                          "not": {
+                            "all": [
+                              {
+                                "input": "person.eligibleDependantRelationship",
+                                "is": "eq",
+                                "value": "child"
+                              },
+                              {
+                                "input": "person.eligibleDependantAge",
+                                "is": "lt",
+                                "value": 18
+                              }
+                            ]
+                          }
+                        }
+                      ]
                     },
                     "then": {
                       "add": [
@@ -177,6 +232,10 @@
       {
         "en": "With shared custody, agree on who will claim. If you cannot agree, neither can.",
         "fr": "En garde partagée, convenez de qui fera la demande. Sans entente, personne ne peut la faire."
+      },
+      {
+        "en": "For your own child under 18 with an infirmity, claim the caregiver amount on line 30500 instead.",
+        "fr": "Pour votre propre enfant de moins de 18 ans ayant une déficience, demandez plutôt le montant pour aidant naturel à la ligne 30500."
       },
       {
         "en": "Complete Schedule 5, then claim it on line 30400.",
@@ -316,8 +375,16 @@
       "fields": [
         "claim"
       ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/series-1-individuals-1/income-tax-folio-s1-f4-c2-basic-personal-dependant-tax-credits.html",
+      "checkedOn": "2026-12-30",
+      "supports": "The dependant must live in Canada, unless they are your child",
+      "fields": [
+        "eligibility"
+      ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

@@ -49,8 +49,8 @@
   "amount": {
     "kind": "unknown",
     "reason": {
-      "en": "It lowers your taxable income, so the value depends on your tax rate. The most you can deduct depends on what you earn and, for students, on weeks of study.",
-      "fr": "Elle réduit votre revenu imposable; sa valeur dépend donc de votre taux d’imposition. Le maximum déductible dépend de vos gains et, pour les étudiants, des semaines d’études."
+      "en": "It lowers your taxable income, so the value depends on your tax rate. You can deduct what you paid, up to your earned income. Students can add up to $375 for each week of study, to a maximum of $15,000.",
+      "fr": "Elle réduit votre revenu imposable; sa valeur dépend donc de votre taux d’imposition. Vous pouvez déduire ce que vous avez payé, jusqu’à concurrence de votre revenu gagné. Les étudiants peuvent ajouter jusqu’à 375 $ par semaine d’études, au maximum 15 000 $."
     }
   },
   "incomeYearUsed": "current",
@@ -199,6 +199,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

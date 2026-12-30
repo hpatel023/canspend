@@ -1,0 +1,61 @@
+name: Watch official pages
+on:
+  schedule:
+    - cron: '17 10 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: watch
+jobs:
+  # Reads untrusted pages, so it has no write access and no secrets.
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      # A dead page makes this fail. The report must still be delivered, so the alert is raised by the last step of the next job.
+      - id: watch
+        run: npm run watch
+        continue-on-error: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: watch, path: watch }
+    outputs:
+      result: ${{ steps.watch.outcome }}
+  # Runs no code from the pages. It can open a pull request but cannot merge one.
+  propose:
+    needs: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rm -rf watch
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: watch, path: watch }
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add watch
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c official-pages
+          git commit -qm 'Official pages: weekly reading'
+          git push --force origin official-pages
+          head -c 60000 watch/report.md > "$RUNNER_TEMP/body.md"
+          if [ "$(gh pr list --head official-pages --state open --json number --jq length)" = 0 ]; then
+            gh pr create --head official-pages --title 'Official pages changed' --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr edit official-pages --body-file "$RUNNER_TEMP/body.md"
+          fi
+      - name: Alert when a page is gone or the reading failed
+        if: needs.read.outputs.result != 'success'
+        run: exit 1

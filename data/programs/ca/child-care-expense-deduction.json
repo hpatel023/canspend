@@ -76,6 +76,10 @@
   "claim": {
     "steps": [
       {
+        "en": "You can claim for your or your partner’s child, or for another child who depends on you and had a net income of $16,452 or less in 2026.",
+        "fr": "Vous pouvez demander la déduction pour votre enfant ou celui de votre conjoint, ou pour un autre enfant à votre charge dont le revenu net était de 16 452 $ ou moins en 2026."
+      },
+      {
         "en": "Get receipts. If you paid an individual, the receipt must show their Social Insurance Number. Never enter it on this site.",
         "fr": "Obtenez des reçus. Si vous avez payé un particulier, le reçu doit indiquer son numéro d’assurance sociale. Ne l’inscrivez jamais sur ce site."
       },
@@ -207,8 +211,16 @@
       "fields": [
         "claim"
       ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+      "checkedOn": "2026-12-30",
+      "supports": "2026 basic personal amount, the income limit for a dependent child",
+      "fields": [
+        "claim"
+      ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

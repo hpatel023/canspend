@@ -10,6 +10,7 @@ A static bilingual page, public tax and program data files, and build tooling. T
 |---|---|---|
 | Visitor to website host | IP address and browser headers, as with any site | HTTPS, security headers, no third-party requests (tested) |
 | Data files to website | Public facts | Schema validation, official-source allowlist, review before merge |
+| Official pages to `watch/` (weekly) | Public page text | Official-site allowlist checked before and after redirects, size and time limits, text compared but never run, never written to `data/`; the reading job has no write access or secrets |
 | Developer to repo to host | Code | CI checks, secret scan, dependency scan, pinned actions |
 
 ## What must be protected later
@@ -34,7 +35,7 @@ Income, family, disability, Indigenous identity and immigration answers; budgets
 | Partner or child data shared without consent | Minimum data, nicknames, consent confirmation | Phase 5 |
 | Coercive partner with access to a shared household | Consider quick exit, neutral reminder text and session list | Phase 5 design question |
 | Hostile bank import file | Parse in the browser with size limits; save only what the user keeps | Phase 6 |
-| Malicious text in a fetched government page | Isolated job with no user data, secrets or merge permission | Phase 13 |
+| Malicious text in a fetched government page | Isolated job with no user data, secrets or merge permission; changes are only drafts until the owner approves | Job built; approval console in Phase 13 |
 | Owner console misuse | Two-factor authentication and no access to personal data | Phase 11 |
 
 ## Accepted for now

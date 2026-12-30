@@ -50,12 +50,37 @@
             }
           }
         ]
+      },
+      {
+        "any": [
+          {
+            "input": "person.relationshipToPersonSupported",
+            "is": "in",
+            "value": [
+              "partner",
+              "child",
+              "grandchild"
+            ]
+          },
+          {
+            "input": "person.personSupportedLivedInCanadaThisYear",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "input": "person.paysChildSupportForPersonSupported",
+        "is": "eq",
+        "value": false
       }
     ]
   },
   "inputsNeeded": [
     "person.ageOfPersonSupported",
     "person.netIncomeOfPersonSupported",
+    "person.paysChildSupportForPersonSupported",
+    "person.personSupportedLivedInCanadaThisYear",
     "person.relationshipToPersonSupported",
     "person.supportsPersonWithInfirmity"
   ],
@@ -80,8 +105,16 @@
   "claim": {
     "steps": [
       {
+        "en": "Check that the person depends on you because of a lasting condition. A temporary illness or injury does not count.",
+        "fr": "Vérifiez que la personne dépend de vous en raison d’un état durable. Une maladie ou une blessure temporaire ne compte pas."
+      },
+      {
         "en": "Complete Schedule 5. Use lines 30300 or 30400 and 30425 for a partner or eligible dependant, line 30450 for another adult, and line 30500 for a child under 18.",
         "fr": "Remplissez l’annexe 5. Utilisez les lignes 30300 ou 30400 et 30425 pour un conjoint ou une personne à charge admissible, la ligne 30450 pour un autre adulte et la ligne 30500 pour un enfant de moins de 18 ans."
+      },
+      {
+        "en": "If you already claim this adult as your partner or eligible dependant, line 30425 only adds the difference between the two amounts.",
+        "fr": "Si vous demandez déjà un montant pour cet adulte comme conjoint ou personne à charge admissible, la ligne 30425 ajoute seulement la différence entre les deux montants."
       },
       {
         "en": "Keep your receipts and documents. CRA may ask for them later.",
@@ -227,6 +260,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

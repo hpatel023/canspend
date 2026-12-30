@@ -1,0 +1,886 @@
+{
+  "https://budget.ontario.ca/2026/fallstatement/provisions.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=CDB0004": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=INS5140": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=INS5216B": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=INS5223": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=INS5242B": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=INS5257": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1151": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1152": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1200": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1300": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1402": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP3008": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP3025": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP3026": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP3550": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/content/dam/canada/employment-social-development/migration/documents/assets/portfolio/docs/en/student_loans/forms/Repayment-Assistance-Plan-Application_EN.pdf": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/content/dam/canada/employment-social-development/migration/documents/assets/portfolio/docs/en/student_loans/forms/SDE0031_EN_.pdf": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/cpp-qpp-addntl-01-26e.csv": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/cpp-qpp-br-01-26e.csv": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/cpp-qpp-scnd-addntl-01-26e.csv": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/cpp-qpp-ttl-01-26e.csv": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/ei-01-26e.csv": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/qpip-01-26e.csv": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-26e.csv": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-26e.csv": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/department-finance/services/publications/federal-tax-expenditures/2026/part-6.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/corporate/contact/cpp.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/corporate/contact/ei-individual.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/programs/designated-schools.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/programs/disability/savings/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/programs/disability/savings/contact.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/programs/disability/savings/how-much.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/premium/rates2027.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/repayment.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/education/grants/disabilities.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/wage-earner-protection/employee/after-applying.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/wage-earner-protection/employee/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/wage-earner-protection/employee/before-applying.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/wage-earner-protection/employee/benefit-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/wage-earner-protection/employee/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/federal-government-budgets/budget-2025-cra-information-select-measures.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/contact.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/how-apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/how-much.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/who-apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/get-benefit.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/how-much/payment-amounts.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/how-much/payments-chart.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/who-eligible.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-disability-benefit.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-d1.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s11.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s13.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s3.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s6.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s8.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s9.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5005-s6.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-a.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-c.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-d.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5009-s6.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5014-s6.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc151.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc66.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1-m.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2201.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2202.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t778.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t929.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables-previous-years/t4032on-jan-2026/t4032on-january-general-information.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/canada-groceries-essentials-benefit.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-d1.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s11.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s12.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s5.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/td1-personal-tax-credits-returns/td1-forms-pay-received-on-january-1-later/td1on-ws.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/td1-personal-tax-credits-returns/td1-forms-pay-received-on-january-1-later/td1on.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/completing-filing-information-returns/t4-information-employers/t4-slip.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/claiming-dtc.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/contact-dtc.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/cra-decision-dtc.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/eligible-dtc.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit/how-apply-dtc.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21400-child-care-expenses.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21500-disability-supports-deduction.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21900-moving-expenses.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30100-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30300-spouse-common-law-partner-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30400-amount-eligible-dependant.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30450-caregiver-infirm-dependant.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31270-home-buyers-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31285-home-accessibility-expenses.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31400-pension-income-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31900-interest-paid-on-your-student-loans.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-32300-your-tuition-education-textbook-amounts.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-32300-your-tuition-education-textbook-amounts/completing-schedule-11.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-32300-your-tuition-education-textbook-amounts/eligible-tuition-fees.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-32300-your-tuition-education-textbook-amounts/transferring-carrying-forward-amounts.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45200-refundable-medical-expense-supplement.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/how-much-you-can-get.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/how-to-claim.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/who-is-eligible.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45350-canada-training-credit.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45355-mhrtc.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45355-mhrtc/expenses-claim-mhrtc.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45355-mhrtc/how-claim-mhrtc.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/lines-33099-33199-eligible-medical-expenses-you-claim-on-your-tax-return.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/multigenerational-home-renovation/eligible-mhrtc.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/canada-disability-savings-grant-canada-disability-savings-bond.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/eligibility-contributions.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/opening-rdsp.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/folio-1-health-medical/income-tax-folio-s1-f1-c3-disability-supports-deduction.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/folio-3-family-unit-issues/income-tax-folio-s1-f3-c1-child-care-expense-deduction.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/series-1-individuals-1/income-tax-folio-s1-f4-c2-basic-personal-dependant-tax-credits.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/contact.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/coverage.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/qualify.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/renew.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/after-apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/contact.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/education-savings/canada-learning-bond.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/education-savings/estimating-amounts.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/education-savings/opening-plan.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/dependants.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/disabilities-service-equipment.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/full-time.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/how-funding-works.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/loan-agreement.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/part-time-dependants.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/part-time.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/province-apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/rap.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/rap/disabilities.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/severe-disability.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/student-loan-forgiveness.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/education/student-aid/protected-persons.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/caregiving.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/caregiving/after-applying.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/caregiving/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/caregiving/benefits-amounts.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/caregiving/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-fishing.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-fishing/after-applying.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-fishing/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-fishing/benefit-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-fishing/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-maternity-adoption-parental/after-applying.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-maternity-adoption-parental/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-maternity-adoption-parental/benefit-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-maternity-adoption-parental/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-maternity-adoption-parental/what-benefits-offer.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-reconsideration.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/after-applying.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/benefit-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-self-employed-workers/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-sickness/after-applying.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-sickness/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-sickness/benefit-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/ei-sickness/qualify.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/ei/temporary-measures-for-major-economic-conditions.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/after-apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/benefit-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/receive-benefits.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-childrens-benefit.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-death-benefit.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-post-retirement-disability-benefit.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-post-retirement.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-post-retirement/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-post-retirement/benefit-amount.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-post-retirement/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-survivor-pension.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/payment-amounts.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/request-reconsideration.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/when-start.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/international/qualify.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/after-apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/after-apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor/after-apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance/after-apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance/while-receiving.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/while-receiving.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/recovery-tax.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/when-start.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/loan.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-15/royal-assent": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.pca-cal.ca/en/apprentice-loan-information/apply-for-a-loan": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.pca-cal.ca/en/apprentice-loan-information/determine-your-eligibility": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.pca-cal.ca/en/canada-apprentice-loan-online-service-help/contact-us": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  }
+}

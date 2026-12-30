@@ -16,6 +16,7 @@
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
     "validate:data": "node scripts/validate-data.ts",
+    "watch": "node scripts/watch-sources.ts",
     "dev": "npm run dev -w apps/web",
     "build": "npm run build -w apps/web",
     "e2e": "npm run e2e -w apps/web"

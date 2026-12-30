@@ -72,8 +72,8 @@
   "claim": {
     "steps": [
       {
-        "en": "Check that your employer certified your eligible earnings on your T4 slip. If not, ask them, then contact CRA.",
-        "fr": "Vérifiez que votre employeur a attesté vos gains admissibles sur votre feuillet T4. Sinon, demandez-lui, puis communiquez avec l’ARC."
+        "en": "Check that your T4 slip shows your eligible earnings under code 96. If not, ask your employer, then contact CRA.",
+        "fr": "Vérifiez que votre feuillet T4 indique vos gains admissibles sous le code 96. Sinon, demandez à votre employeur, puis communiquez avec l’ARC."
       },
       {
         "en": "Claim it on your tax return, starting with 2026.",
@@ -177,8 +177,16 @@
       "fields": [
         "claim"
       ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/completing-filing-information-returns/t4-information-employers/t4-slip.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Code 96 on the T4 slip",
+      "fields": [
+        "claim"
+      ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

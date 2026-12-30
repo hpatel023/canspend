@@ -1,0 +1,138 @@
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { OfficialHosts, Program, TaxYear, isOfficial } from '@charles/data-schema';
+import {
+  type Fetched,
+  type FigureChange,
+  type PageState,
+  compareText,
+  draftUpdate,
+  figureChanges,
+  isStale,
+  judge,
+  meaningfulText,
+  pageKey,
+  pagesToWatch,
+} from './lib/watch.ts';
+
+/**
+ * Reads every official page the data relies on and reports what changed.
+ *   npm run watch                        read all pages, write watch/report.md and drafts
+ *   npm run watch -- --reviewed <url>    accept the new text of a page after its records were rechecked
+ * It never edits the data folder. Pages are untrusted: their text is compared, never run or followed.
+ */
+const root = join(import.meta.dirname, '..');
+const out = join(root, 'watch');
+const file = (kind: 'pages' | 'pending', url: string): string => join(out, kind, `${pageKey(url)}.txt`);
+const json = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'));
+const folder = (path: string): string[] =>
+  readdirSync(path, { recursive: true, withFileTypes: true })
+    .filter((e) => e.isFile() && e.name.endsWith('.json'))
+    .map((e) => join(e.parentPath, e.name));
+
+for (const kind of ['pages', 'pending', 'drafts']) mkdirSync(join(out, kind), { recursive: true });
+const statePath = join(out, 'state.json');
+const states = (existsSync(statePath) ? json(statePath) : {}) as Record<string, PageState>;
+const saveStates = (): void => {
+  const sorted = Object.fromEntries(Object.entries(states).sort(([a], [b]) => a.localeCompare(b, 'en')));
+  writeFileSync(statePath, `${JSON.stringify(sorted, null, 2)}\n`);
+};
+// en-CA formats dates as YYYY-MM-DD.
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date());
+
+const hosts = OfficialHosts.parse(json(join(root, 'data', 'official-hosts.json')));
+const MAX_BYTES = 8_000_000;
+
+async function read(url: string): Promise<Fetched> {
+  if (!isOfficial(url, hosts)) return { kind: 'not-checked', reason: 'not on an official site' };
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(25_000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; page-change-check)' } });
+    if (!isOfficial(response.url, hosts)) return { kind: 'not-checked', reason: 'redirects to a site that is not official' };
+    if (response.status === 404 || response.status === 410) return { kind: 'gone', status: response.status };
+    if (!response.ok) return { kind: 'not-checked', reason: `the site answered ${String(response.status)}` };
+    const bytes = Buffer.from(await response.arrayBuffer());
+    if (bytes.length > MAX_BYTES) return { kind: 'not-checked', reason: 'the file is too large' };
+    // The text of a PDF is not read, so any change to the file counts as a change.
+    if (bytes.subarray(0, 5).toString('latin1') === '%PDF-') return { kind: 'page', text: `PDF file ${createHash('sha256').update(bytes).digest('hex')}` };
+    const text = meaningfulText(bytes.toString('utf8'));
+    return text.length < 80 ? { kind: 'not-checked', reason: 'the page came back empty' } : { kind: 'page', text };
+  } catch (error) {
+    return { kind: 'not-checked', reason: error instanceof Error && error.name === 'TimeoutError' ? 'timed out' : 'could not connect' };
+  }
+}
+
+const reviewed = process.argv.indexOf('--reviewed');
+if (reviewed !== -1) {
+  const url = process.argv[reviewed + 1] ?? '';
+  if (!existsSync(file('pending', url))) throw new Error(`No unreviewed change for "${url}"`);
+  renameSync(file('pending', url), file('pages', url));
+  states[url] = { readOn: states[url]?.readOn ?? today, changedOn: null };
+  saveStates();
+  console.log(`Accepted the new text of ${url}`);
+} else {
+  const programs = folder(join(root, 'data', 'programs')).map((f) => Program.parse(json(f)));
+  const taxYears = folder(join(root, 'data', 'tax')).map((f) => TaxYear.parse(json(f)));
+  const pages = pagesToWatch(programs, taxYears);
+
+  const counts = { new: 0, unchanged: 0, changed: 0, gone: 0, 'not-checked': 0 };
+  const changed: string[] = [];
+  const gone: string[] = [];
+  const failed: string[] = [];
+  const figures = new Map<string, FigureChange[]>();
+  const queue = [...pages];
+  const worker = async (): Promise<void> => {
+    for (let page = queue.shift(); page; page = queue.shift()) {
+      const { url } = page;
+      const fetched = await read(url);
+      const baseline = existsSync(file('pages', url)) ? readFileSync(file('pages', url), 'utf8') : null;
+      const { outcome, state } = judge(baseline, fetched, states[url], today);
+      states[url] = state;
+      counts[outcome] += 1;
+      const records = [...new Set([...page.usedBy, ...page.linkFor])].join(', ');
+      if (fetched.kind === 'page' && outcome === 'new') writeFileSync(file('pages', url), fetched.text);
+      if (outcome === 'unchanged') rmSync(file('pending', url), { force: true });
+      if (fetched.kind === 'page' && outcome === 'changed') {
+        writeFileSync(file('pending', url), fetched.text);
+        const change = compareText(baseline ?? '', fetched.text);
+        const money = figureChanges(change);
+        for (const id of page.usedBy) figures.set(id, [...(figures.get(id) ?? []), ...money]);
+        const show = (mark: string, lines: string[]): string[] => lines.slice(0, 40).map((l) => `    ${mark} ${l.slice(0, 300)}`);
+        const more = Math.max(0, change.removed.length - 40) + Math.max(0, change.added.length - 40);
+        changed.push(
+          [`### ${url}`, '', `First seen ${state.changedOn ?? today}. Used by: ${records}`, '', ...show('-', change.removed), ...show('+', change.added), ...(more > 0 ? [`    (${String(more)} more lines)`] : [])].join('\n'),
+        );
+      }
+      if (fetched.kind === 'gone') gone.push(`- ${page.linkFor.length > 0 ? '**URGENT, people are sent here to apply:** ' : ''}${url} (${records})`);
+      if (fetched.kind === 'not-checked') failed.push(`- ${url}: ${fetched.reason}. Last read: ${state.readOn ?? 'never'} (${records})`);
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, worker));
+  saveStates();
+
+  for (const old of readdirSync(join(out, 'drafts'))) rmSync(join(out, 'drafts', old));
+  const drafts: string[] = [];
+  const dollars = (value: number): string => (value / 100).toLocaleString('en-CA', { style: 'currency', currency: 'CAD' });
+  for (const program of programs) {
+    const update = draftUpdate(program, figures.get(program.id) ?? []);
+    if (!update) continue;
+    writeFileSync(join(out, 'drafts', `${program.id}.json`), `${JSON.stringify(update.draft, null, 2)}\n`);
+    drafts.push(`- **${program.id}**: ${update.replaced.map((c) => `${dollars(c.oldCents)} → ${dollars(c.newCents)}`).join('; ')}`);
+  }
+  const stale = pages.filter((p) => p.usedBy.length > 0 && isStale(states[p.url]?.readOn ?? null, today)).map((p) => `- ${p.url} (${p.usedBy.join(', ')})`);
+
+  const section = (title: string, items: string[], join = '\n'): string => `## ${title} (${String(items.length)})\n\n${items.sort().join(join) || 'None.'}\n`;
+  const report = [
+    `# Official pages: ${today}\n`,
+    `${String(pages.length)} pages: ${String(counts.unchanged)} unchanged, ${String(counts.changed)} changed, ${String(counts.new)} read for the first time, ${String(counts.gone)} gone, ${String(counts['not-checked'])} not checked.\n`,
+    'Nothing here changes the site. Recheck each changed page, update its records, then run `npm run watch -- --reviewed <url>`.\n',
+    section('Drafted updates to approve', drafts),
+    section('Pages that are gone', gone),
+    section('Changed pages', changed, '\n\n'),
+    section('Not checked', failed),
+    section('Not read for 90 days: hide these amounts', stale),
+  ].join('\n');
+  writeFileSync(join(out, 'report.md'), report);
+  console.log(report.split('\n').slice(0, 3).join('\n'), `\nDrafted updates: ${String(drafts.length)}. Full report: watch/report.md`);
+  if (gone.length > 0) process.exitCode = 1;
+}
