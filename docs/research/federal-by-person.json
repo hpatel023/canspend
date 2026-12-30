@@ -1,0 +1,3272 @@
+{
+  "checkedOn": "2026-12-30",
+  "programs": [
+    {
+      "id": "canada-child-benefit",
+      "name": "Canada child benefit (CCB)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit.html",
+      "groups": [
+        "children",
+        "adoptive and foster families",
+        "separated parents",
+        "newcomers",
+        "temporary residents"
+      ],
+      "note": "page modified 2026-10-22"
+    },
+    {
+      "id": "child-disability-benefit",
+      "name": "Child disability benefit (CDB)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-disability-benefit.html",
+      "groups": [
+        "children",
+        "people with disabilities"
+      ],
+      "note": "page modified 2026-12-16"
+    },
+    {
+      "id": "childrens-special-allowances",
+      "name": "Children's special allowances (CSA)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/childrens-special-allowances.html",
+      "groups": [
+        "adoptive and foster families",
+        "youth leaving care"
+      ],
+      "note": "Paid to agencies and institutions caring for a child, not to families; page modified 2026-07-09"
+    },
+    {
+      "id": "canada-groceries-and-essentials-benefit",
+      "name": "Canada Groceries and Essentials Benefit (CGEB)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit.html",
+      "groups": [
+        "low-income workers",
+        "social assistance recipients",
+        "seniors",
+        "newcomers",
+        "people leaving prison",
+        "people without housing"
+      ],
+      "note": "Formerly the GST/HST credit; page modified 2026-06-08"
+    },
+    {
+      "id": "canada-workers-benefit",
+      "name": "Canada workers benefit (CWB)",
+      "type": "refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb.html",
+      "groups": [
+        "low-income workers",
+        "gig and self-employed workers"
+      ],
+      "note": "Includes disability supplement; page modified 2026-01-20"
+    },
+    {
+      "id": "advanced-canada-workers-benefit",
+      "name": "Advanced Canada workers benefit (ACWB)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-41500-canada-workers-benefit-cwb-advance-payments.html",
+      "groups": [
+        "low-income workers"
+      ],
+      "note": "Budget 2026 proposes to halve then end advances; page modified 2026-01-20"
+    },
+    {
+      "id": "canada-disability-benefit",
+      "name": "Canada Disability Benefit",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit.html",
+      "groups": [
+        "people with disabilities"
+      ],
+      "note": "page modified 2026-10-19"
+    },
+    {
+      "id": "canadian-dental-care-plan",
+      "name": "Canadian Dental Care Plan (CDCP)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "Health Canada",
+      "url": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan.html",
+      "groups": [
+        "children",
+        "seniors",
+        "people with disabilities",
+        "low-income workers"
+      ],
+      "note": "page modified 2026-12-17"
+    },
+    {
+      "id": "canada-dental-benefit",
+      "name": "Canada Dental Benefit (interim)",
+      "type": "benefit",
+      "status": "closed",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/dental-benefit.html",
+      "groups": [
+        "children"
+      ],
+      "note": "page modified 2024-07-01"
+    },
+    {
+      "id": "canada-carbon-rebate",
+      "name": "Canada Carbon Rebate for individuals",
+      "type": "benefit",
+      "status": "closed",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-carbon-rebate.html",
+      "groups": [
+        "northern and rural residents",
+        "low-income workers"
+      ],
+      "note": "Page titled closed; page modified 2025-07-30"
+    },
+    {
+      "id": "ei-maternity-parental-benefits",
+      "name": "EI maternity and parental benefits",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-maternity-adoption-parental.html",
+      "groups": [
+        "children"
+      ],
+      "note": "page modified 2026-12-14"
+    },
+    {
+      "id": "ei-adoption-benefits",
+      "name": "EI adoption benefits",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-maternity-adoption-parental/what-benefits-offer.html",
+      "groups": [
+        "adoptive and foster families"
+      ],
+      "note": "In force for placements or arrivals from 2026-12-13; page modified 2026-12-14"
+    },
+    {
+      "id": "ei-family-supplement",
+      "name": "EI family supplement",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/benefit-amount.html",
+      "groups": [
+        "children",
+        "low-income workers",
+        "unemployed people"
+      ],
+      "note": "page modified 2026-10-19"
+    },
+    {
+      "id": "ei-regular-benefits",
+      "name": "EI regular benefits",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit.html",
+      "groups": [
+        "unemployed people"
+      ],
+      "note": "page modified 2026-06-02"
+    },
+    {
+      "id": "ei-temporary-measures",
+      "name": "Temporary EI measures for major changes in economic conditions",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/ei/temporary-measures-for-major-economic-conditions.html",
+      "groups": [
+        "unemployed people"
+      ],
+      "note": "page modified 2026-10-06"
+    },
+    {
+      "id": "ei-seasonal-workers",
+      "name": "Additional EI support for workers in seasonal employment",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/employment-social-development/corporate/portfolio/service-canada/ei-seasonal-workers.html",
+      "groups": [
+        "unemployed people",
+        "northern and rural residents"
+      ],
+      "note": "page modified 2026-10-14"
+    },
+    {
+      "id": "ei-sickness-benefits",
+      "name": "EI sickness benefits",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-sickness.html",
+      "groups": [
+        "people with disabilities"
+      ],
+      "note": "page modified 2026-12-14"
+    },
+    {
+      "id": "ei-caregiving-benefits",
+      "name": "EI caregiving benefits (family caregiver for children, for adults, and compassionate care)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/ei/caregiving.html",
+      "groups": [
+        "caregivers",
+        "children"
+      ],
+      "note": "page modified 2026-06-02"
+    },
+    {
+      "id": "ei-self-employed-benefits",
+      "name": "EI special benefits for self-employed people",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-self-employed-workers.html",
+      "groups": [
+        "gig and self-employed workers"
+      ],
+      "note": "page modified 2026-12-14"
+    },
+    {
+      "id": "ei-fishing-benefits",
+      "name": "EI fishing benefits",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/ei/ei-fishing.html",
+      "groups": [
+        "farmers and fishers"
+      ],
+      "note": "page modified 2026-10-19"
+    },
+    {
+      "id": "ei-apprentices",
+      "name": "EI for apprentices",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/ei-apprentices.html",
+      "groups": [
+        "apprentices",
+        "tradespeople"
+      ],
+      "note": "page modified 2026-06-02"
+    },
+    {
+      "id": "ei-training",
+      "name": "EI while taking a course or training program",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/courses-training.html",
+      "groups": [
+        "unemployed people"
+      ],
+      "note": "page modified 2025-11-10"
+    },
+    {
+      "id": "work-sharing",
+      "name": "Work-Sharing Program (EI income for employees)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/employment-social-development/services/work-sharing.html",
+      "groups": [
+        "low-income workers",
+        "unemployed people"
+      ],
+      "note": "Employer applies; workers receive EI; page modified 2026-10-16"
+    },
+    {
+      "id": "wage-earner-protection-program",
+      "name": "Wage Earner Protection Program (WEPP)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/employment-social-development/services/wage-earner-protection/employee.html",
+      "groups": [
+        "unemployed people"
+      ],
+      "note": "page modified 2026-12-18"
+    },
+    {
+      "id": "indigenous-skills-employment-training",
+      "name": "Indigenous Skills and Employment Training (ISET) Program",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/employment-social-development/programs/indigenous-skills-employment-training.html",
+      "groups": [
+        "Indigenous peoples",
+        "unemployed people"
+      ],
+      "note": "page modified 2025-11-26"
+    },
+    {
+      "id": "old-age-security-pension",
+      "name": "Old Age Security (OAS) pension",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security.html",
+      "groups": [
+        "seniors",
+        "newcomers"
+      ],
+      "note": "page modified 2026-12-29"
+    },
+    {
+      "id": "guaranteed-income-supplement",
+      "name": "Guaranteed Income Supplement (GIS)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "page modified 2026-12-29"
+    },
+    {
+      "id": "oas-allowance",
+      "name": "Allowance (ages 60 to 64)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "page modified 2026-12-29"
+    },
+    {
+      "id": "oas-allowance-survivor",
+      "name": "Allowance for the Survivor",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/allowance-survivor.html",
+      "groups": [
+        "survivors and estates",
+        "seniors"
+      ],
+      "note": "page modified 2026-12-29"
+    },
+    {
+      "id": "cpp-retirement-pension",
+      "name": "Canada Pension Plan (CPP) retirement pension",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "page modified 2026-12-29"
+    },
+    {
+      "id": "cpp-post-retirement-benefit",
+      "name": "CPP post-retirement benefit (PRB)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-post-retirement.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "page modified 2026-11-23"
+    },
+    {
+      "id": "cpp-disability-benefit",
+      "name": "CPP disability benefit",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit.html",
+      "groups": [
+        "people with disabilities"
+      ],
+      "note": "page modified 2026-12-29"
+    },
+    {
+      "id": "cpp-post-retirement-disability-benefit",
+      "name": "CPP post-retirement disability benefit",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-post-retirement-disability-benefit.html",
+      "groups": [
+        "people with disabilities",
+        "seniors"
+      ],
+      "note": "page modified 2026-12-29"
+    },
+    {
+      "id": "cpp-disability-vocational-rehabilitation",
+      "name": "CPP Disability Vocational Rehabilitation Program",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/vocational-rehabilitation.html",
+      "groups": [
+        "people with disabilities"
+      ],
+      "note": "page modified 2025-11-04"
+    },
+    {
+      "id": "cpp-childrens-benefit",
+      "name": "CPP children's benefits (disabled contributor's child and surviving child)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-childrens-benefit.html",
+      "groups": [
+        "children",
+        "survivors and estates",
+        "students"
+      ],
+      "note": "page modified 2026-12-29"
+    },
+    {
+      "id": "cpp-survivors-pension",
+      "name": "CPP survivor's pension",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-survivor-pension.html",
+      "groups": [
+        "survivors and estates"
+      ],
+      "note": "page modified 2026-11-23"
+    },
+    {
+      "id": "cpp-death-benefit",
+      "name": "CPP death benefit",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-death-benefit.html",
+      "groups": [
+        "survivors and estates"
+      ],
+      "note": "page modified 2026-12-01"
+    },
+    {
+      "id": "cpp-credit-splitting",
+      "name": "CPP credit splitting (divorced or separated)",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-split-credits.html",
+      "groups": [
+        "separated parents"
+      ],
+      "note": "page modified 2026-11-23"
+    },
+    {
+      "id": "cpp-pension-sharing",
+      "name": "CPP pension sharing",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/share-cpp.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "page modified 2026-11-23"
+    },
+    {
+      "id": "cpp-child-rearing-provision",
+      "name": "CPP child-rearing provision",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/child-rearing.html",
+      "groups": [
+        "children",
+        "seniors"
+      ],
+      "note": "page modified 2026-11-23"
+    },
+    {
+      "id": "international-benefits",
+      "name": "Pensions and benefits under international social security agreements",
+      "type": "benefit",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-international.html",
+      "groups": [
+        "newcomers",
+        "seniors"
+      ],
+      "note": "page modified 2026-10-08"
+    },
+    {
+      "id": "canadian-government-annuities",
+      "name": "Canadian government annuities",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/employment-social-development/services/cpp-annuities.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "page modified 2017-08-30"
+    },
+    {
+      "id": "parents-young-victims-crime",
+      "name": "Canadian Benefit for Parents of Young Victims of Crime",
+      "type": "grant",
+      "status": "active",
+      "agency": "ESDC / Service Canada",
+      "url": "https://www.canada.ca/en/employment-social-development/services/parents-young-victims-crime.html",
+      "groups": [
+        "survivors and estates",
+        "children"
+      ],
+      "note": "page modified 2026-06-02"
+    },
+    {
+      "id": "first-responders-memorial-grant",
+      "name": "Memorial Grant Program for First Responders",
+      "type": "grant",
+      "status": "unclear",
+      "agency": "Public Safety Canada",
+      "url": "https://www.publicsafety.gc.ca/cnt/bt/mmrl-grnt-prgrm/index-en.aspx",
+      "groups": [
+        "emergency volunteers",
+        "survivors and estates"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "victims-abroad-financial-assistance",
+      "name": "Financial Assistance for Canadians Victimized Abroad",
+      "type": "benefit",
+      "status": "unclear",
+      "agency": "Justice Canada",
+      "url": "https://www.justice.gc.ca/eng/fund-fina/cj-jp/fund-fond/abroad-etranger.html",
+      "groups": [
+        "survivors and estates"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "parole-hearing-attendance",
+      "name": "Financial assistance for victims to attend Parole Board of Canada hearings",
+      "type": "benefit",
+      "status": "unclear",
+      "agency": "Justice Canada",
+      "url": "https://www.justice.gc.ca/eng/fund-fina/cj-jp/fund-fond/attend-audience.html",
+      "groups": [
+        "survivors and estates"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "canada-student-grants-loans",
+      "name": "Canada Student Grants and Loans",
+      "type": "grant",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans.html",
+      "groups": [
+        "students"
+      ],
+      "note": "Umbrella page; Quebec, NWT and Nunavut run their own aid; page modified 2026-10-22"
+    },
+    {
+      "id": "canada-student-grant-full-time",
+      "name": "Canada Student Grant for Full-Time Students",
+      "type": "grant",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/full-time.html",
+      "groups": [
+        "students"
+      ],
+      "note": "page modified 2026-08-31"
+    },
+    {
+      "id": "canada-student-grant-part-time",
+      "name": "Canada Student Grant for Part-Time Students",
+      "type": "grant",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/part-time.html",
+      "groups": [
+        "students"
+      ],
+      "note": "page modified 2026-06-29"
+    },
+    {
+      "id": "canada-student-grant-dependants",
+      "name": "Canada Student Grant for Full-Time Students with Dependants",
+      "type": "grant",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/dependants.html",
+      "groups": [
+        "students",
+        "children"
+      ],
+      "note": "page modified 2026-06-29"
+    },
+    {
+      "id": "canada-student-grant-part-time-dependants",
+      "name": "Canada Student Grant for Part-Time Students with Dependants",
+      "type": "grant",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/part-time-dependants.html",
+      "groups": [
+        "students",
+        "children"
+      ],
+      "note": "page modified 2026-06-29"
+    },
+    {
+      "id": "canada-student-grant-disabilities",
+      "name": "Canada Student Grant for Students with Disabilities",
+      "type": "grant",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/disabilities.html",
+      "groups": [
+        "students",
+        "people with disabilities"
+      ],
+      "note": "page modified 2025-07-25"
+    },
+    {
+      "id": "canada-student-grant-disabilities-equipment",
+      "name": "Canada Student Grant for Services and Equipment – Students with Disabilities",
+      "type": "grant",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/disabilities-service-equipment.html",
+      "groups": [
+        "students",
+        "people with disabilities"
+      ],
+      "note": "Page dated 2022; page modified 2022-08-02"
+    },
+    {
+      "id": "repayment-assistance-plan",
+      "name": "Repayment Assistance Plan (RAP)",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/rap.html",
+      "groups": [
+        "students",
+        "low-income workers"
+      ],
+      "note": "page modified 2026-07-31"
+    },
+    {
+      "id": "repayment-assistance-plan-disabilities",
+      "name": "Repayment Assistance Plan for Borrowers with Disabilities (RAP-D)",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/rap/disabilities.html",
+      "groups": [
+        "students",
+        "people with disabilities"
+      ],
+      "note": "page modified 2026-06-02"
+    },
+    {
+      "id": "severe-permanent-disability-benefit",
+      "name": "Severe Permanent Disability Benefit (student loan forgiveness)",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/severe-disability.html",
+      "groups": [
+        "students",
+        "people with disabilities"
+      ],
+      "note": "page modified 2026-06-02"
+    },
+    {
+      "id": "canada-student-loan-forgiveness",
+      "name": "Canada Student Loan Forgiveness (rural and remote professionals)",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/repay/assistance/student-loan-forgiveness.html",
+      "groups": [
+        "teachers",
+        "northern and rural residents",
+        "students"
+      ],
+      "note": "page modified 2026-12-03"
+    },
+    {
+      "id": "student-aid-reservists",
+      "name": "Student loan aid for reservists",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/reservists.html",
+      "groups": [
+        "students",
+        "veterans"
+      ],
+      "note": "page modified 2023-03-28"
+    },
+    {
+      "id": "student-aid-protected-persons",
+      "name": "Student aid for protected persons",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/protected-persons.html",
+      "groups": [
+        "refugees",
+        "students"
+      ],
+      "note": "page modified 2025-07-30"
+    },
+    {
+      "id": "athlete-assistance-program",
+      "name": "Athlete Assistance Program",
+      "type": "grant",
+      "status": "active",
+      "agency": "Canadian Heritage",
+      "url": "https://www.canada.ca/en/canadian-heritage/services/funding/athlete-assistance.html",
+      "groups": [
+        "students"
+      ],
+      "note": "page modified 2025-09-11"
+    },
+    {
+      "id": "canada-graduate-research-scholarships-masters",
+      "name": "Canada Graduate Research Scholarship – Master's program",
+      "type": "grant",
+      "status": "unclear",
+      "agency": "NSERC / SSHRC / CIHR",
+      "url": "https://www.nserc-crsng.gc.ca/Students-Etudiants/PG-CS/CGSM-BESCM_eng.asp",
+      "groups": [
+        "students"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "undergraduate-student-research-awards",
+      "name": "Undergraduate Student Research Awards",
+      "type": "grant",
+      "status": "unclear",
+      "agency": "NSERC / SSHRC / CIHR",
+      "url": "https://www.nserc-crsng.gc.ca/Students-Etudiants/UG-PC/index_eng.asp",
+      "groups": [
+        "students"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "explore-destination-clic",
+      "name": "Explore (second-language bursary program)",
+      "type": "grant",
+      "status": "active",
+      "agency": "Canadian Heritage",
+      "url": "https://www.canada.ca/en/services/culture/cultural-youth-programs/language-immersion.html",
+      "groups": [
+        "students"
+      ],
+      "note": "page modified 2026-08-07"
+    },
+    {
+      "id": "canada-service-corps",
+      "name": "Canada Service Corps",
+      "type": "grant",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/youth/canada-service-corps.html",
+      "groups": [
+        "students"
+      ],
+      "note": "page modified 2026-03-02"
+    },
+    {
+      "id": "canada-summer-jobs",
+      "name": "Canada Summer Jobs (youth)",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/employment-social-development/services/funding/canada-summer-jobs/youth.html",
+      "groups": [
+        "students",
+        "youth leaving care"
+      ],
+      "note": "Wage subsidy paid to employers; youth apply for jobs; page modified 2026-05-14"
+    },
+    {
+      "id": "federal-internship-newcomers",
+      "name": "Federal Internship for Newcomers Program",
+      "type": "other",
+      "status": "unclear",
+      "agency": "IRCC",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/prepare-life-canada/prepare-work/federal-internship.html",
+      "groups": [
+        "newcomers"
+      ],
+      "note": "Page dated 2025-06-04 says the 2024-2025 process is closed; no newer intake shown; page modified 2025-06-04"
+    },
+    {
+      "id": "youth-employment-skills-strategy",
+      "name": "Youth Employment and Skills Strategy programs",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/employment-social-development/services/funding/youth-employment-strategy.html",
+      "groups": [
+        "youth leaving care",
+        "students",
+        "unemployed people"
+      ],
+      "note": "page modified 2026-05-20"
+    },
+    {
+      "id": "registered-education-savings-plan",
+      "name": "Registered Education Savings Plan (RESP)",
+      "type": "registered-plan",
+      "status": "active",
+      "agency": "CRA / ESDC",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps.html",
+      "groups": [
+        "parents saving for education",
+        "children"
+      ],
+      "note": "page modified 2026-02-27"
+    },
+    {
+      "id": "canada-education-savings-grant",
+      "name": "Canada Education Savings Grant (CESG)",
+      "type": "grant",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/education-savings/estimating-amounts.html",
+      "groups": [
+        "parents saving for education",
+        "children"
+      ],
+      "note": "Includes the additional CESG; page modified 2026-08-10"
+    },
+    {
+      "id": "canada-learning-bond",
+      "name": "Canada Learning Bond (CLB)",
+      "type": "grant",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/education-savings/canada-learning-bond.html",
+      "groups": [
+        "parents saving for education",
+        "children",
+        "youth leaving care"
+      ],
+      "note": "page modified 2026-07-02"
+    },
+    {
+      "id": "canada-learning-bond-children-in-care",
+      "name": "Education savings benefits for children and youth in care",
+      "type": "grant",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/benefits/education/education-savings/children-in-care.html",
+      "groups": [
+        "youth leaving care",
+        "adoptive and foster families"
+      ],
+      "note": "page modified 2026-05-20"
+    },
+    {
+      "id": "lifelong-learning-plan",
+      "name": "Lifelong Learning Plan (LLP)",
+      "type": "registered-plan",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/lifelong-learning-plan.html",
+      "groups": [
+        "students"
+      ],
+      "note": "page modified 2025-12-19"
+    },
+    {
+      "id": "registered-disability-savings-plan",
+      "name": "Registered Disability Savings Plan (RDSP)",
+      "type": "registered-plan",
+      "status": "active",
+      "agency": "CRA / ESDC",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp.html",
+      "groups": [
+        "people with disabilities"
+      ],
+      "note": "page modified 2025-12-23"
+    },
+    {
+      "id": "canada-disability-savings-grant",
+      "name": "Canada Disability Savings Grant",
+      "type": "grant",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/employment-social-development/programs/disability/savings/grants-bonds.html",
+      "groups": [
+        "people with disabilities"
+      ],
+      "note": "page modified 2026-07-10"
+    },
+    {
+      "id": "canada-disability-savings-bond",
+      "name": "Canada Disability Savings Bond",
+      "type": "grant",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/employment-social-development/programs/disability/savings/grants-bonds.html",
+      "groups": [
+        "people with disabilities"
+      ],
+      "note": "page modified 2026-07-10"
+    },
+    {
+      "id": "tax-free-savings-account",
+      "name": "Tax-Free Savings Account (TFSA)",
+      "type": "registered-plan",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "page modified 2025-10-27"
+    },
+    {
+      "id": "first-home-savings-account",
+      "name": "First home savings account (FHSA)",
+      "type": "registered-plan",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account.html",
+      "groups": [
+        "first-time buyers"
+      ],
+      "note": "page modified 2026-02-02"
+    },
+    {
+      "id": "registered-retirement-savings-plan",
+      "name": "Registered Retirement Savings Plan (RRSP)",
+      "type": "registered-plan",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/registered-retirement-savings-plan-rrsp.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "page modified 2026-05-07"
+    },
+    {
+      "id": "registered-retirement-income-fund",
+      "name": "Registered Retirement Income Fund (RRIF)",
+      "type": "registered-plan",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-retirement-income-fund-rrif.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "page modified 2026-01-06"
+    },
+    {
+      "id": "pooled-registered-pension-plan",
+      "name": "Pooled Registered Pension Plan (PRPP)",
+      "type": "registered-plan",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/pooled-registered-pension-plan-prpp-information-individuals.html",
+      "groups": [
+        "gig and self-employed workers"
+      ],
+      "note": "page modified 2025-01-03"
+    },
+    {
+      "id": "advanced-life-deferred-annuity",
+      "name": "Advanced life deferred annuity (ALDA)",
+      "type": "registered-plan",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/alda.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "page modified 2026-10-26"
+    },
+    {
+      "id": "home-buyers-plan",
+      "name": "Home Buyers' Plan (HBP)",
+      "type": "registered-plan",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html",
+      "groups": [
+        "first-time buyers",
+        "people with disabilities"
+      ],
+      "note": "page modified 2026-02-17"
+    },
+    {
+      "id": "canada-apprentice-loan",
+      "name": "Canada Apprentice Loan",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/loan.html",
+      "groups": [
+        "apprentices"
+      ],
+      "note": "page modified 2026-06-02"
+    },
+    {
+      "id": "red-seal-completion-bonus",
+      "name": "Red Seal Completion Bonus",
+      "type": "grant",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/employment-social-development/services/funding/red-seal-completion-bonus.html",
+      "groups": [
+        "apprentices",
+        "tradespeople"
+      ],
+      "note": "page modified 2026-12-22"
+    },
+    {
+      "id": "apprenticeship-incentive-grant",
+      "name": "Apprenticeship Incentive Grant (AIG)",
+      "type": "grant",
+      "status": "closed",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/funding-opportunities.html",
+      "groups": [
+        "apprentices"
+      ],
+      "note": "Entry hidden on the funding page; its own page returned 404 on 2026-12-30. Search result said closed 2025-03-31; page modified 2026-10-27"
+    },
+    {
+      "id": "apprenticeship-incentive-grant-women",
+      "name": "Apprenticeship Incentive Grant for Women (AIG-W)",
+      "type": "grant",
+      "status": "closed",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/funding-opportunities.html",
+      "groups": [
+        "apprentices"
+      ],
+      "note": "Entry hidden on the funding page; its own page returned 404 on 2026-12-30; page modified 2026-10-27"
+    },
+    {
+      "id": "apprenticeship-completion-grant",
+      "name": "Apprenticeship Completion Grant (ACG)",
+      "type": "grant",
+      "status": "closed",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/funding-opportunities.html",
+      "groups": [
+        "apprentices"
+      ],
+      "note": "Entry hidden on the funding page; its own page returned 404 on 2026-12-30. Search result said closed 2025-03-31; page modified 2026-10-27"
+    },
+    {
+      "id": "team-canada-strong-training-grant",
+      "name": "Apprenticeship Training Grant (Team Canada Strong)",
+      "type": "grant",
+      "status": "upcoming",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/employment-social-development/news/2026/11/backgrounder--team-canada-strong.html",
+      "groups": [
+        "apprentices"
+      ],
+      "note": "$400 weekly top-up for training from 2027-01-03; no application page found; page modified 2026-11-24"
+    },
+    {
+      "id": "team-canada-strong-continuation-support",
+      "name": "Apprenticeship Continuation Support (Team Canada Strong)",
+      "type": "grant",
+      "status": "upcoming",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/employment-social-development/news/2026/11/backgrounder--team-canada-strong.html",
+      "groups": [
+        "apprentices",
+        "unemployed people"
+      ],
+      "note": "$200 weekly top-up for up to 8 weeks; no application page found; page modified 2026-11-24"
+    },
+    {
+      "id": "team-canada-strong-youth-placements",
+      "name": "Team Canada Strong Youth Placements",
+      "type": "other",
+      "status": "upcoming",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/employment-social-development/news/2026/11/backgrounder--team-canada-strong.html",
+      "groups": [
+        "apprentices",
+        "youth leaving care"
+      ],
+      "note": "Paid placements; no application page found; page modified 2026-11-24"
+    },
+    {
+      "id": "disability-tax-credit",
+      "name": "Disability tax credit (DTC)",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html",
+      "groups": [
+        "people with disabilities",
+        "caregivers"
+      ],
+      "note": "page modified 2026-10-22"
+    },
+    {
+      "id": "disability-amount-transferred",
+      "name": "Disability amount transferred from a dependant",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31800-disability-amount-transferred-a-dependant.html",
+      "groups": [
+        "caregivers",
+        "people with disabilities"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "canada-caregiver-credit",
+      "name": "Canada caregiver credit (CCC)",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/canada-caregiver-amount.html",
+      "groups": [
+        "caregivers"
+      ],
+      "note": "Budget 2026 proposes a refundable version from 2027; page modified 2026-01-20"
+    },
+    {
+      "id": "canada-caregiver-infirm-children",
+      "name": "Canada caregiver amount for infirm children under 18",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30499-30500-canada-caregiver-infirm-children-under-18-years.html",
+      "groups": [
+        "caregivers",
+        "children"
+      ],
+      "note": "page modified 2026-09-14"
+    },
+    {
+      "id": "medical-expense-tax-credit",
+      "name": "Medical expense tax credit",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/lines-33099-33199-eligible-medical-expenses-you-claim-on-your-tax-return.html",
+      "groups": [
+        "people with disabilities",
+        "seniors"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "refundable-medical-expense-supplement",
+      "name": "Refundable medical expense supplement",
+      "type": "refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45200-refundable-medical-expense-supplement.html",
+      "groups": [
+        "people with disabilities",
+        "low-income workers"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "disability-supports-deduction",
+      "name": "Disability supports deduction",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21500-disability-supports-deduction.html",
+      "groups": [
+        "people with disabilities"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "excise-gasoline-tax-refund",
+      "name": "Federal excise gasoline tax refund program",
+      "type": "rebate",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/excise-gasoline-tax-refund.html",
+      "groups": [
+        "people with disabilities"
+      ],
+      "note": "page modified 2025-01-21"
+    },
+    {
+      "id": "home-accessibility-tax-credit",
+      "name": "Home accessibility tax credit (HATC)",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31285-home-accessibility-expenses.html",
+      "groups": [
+        "people with disabilities",
+        "seniors",
+        "homeowners"
+      ],
+      "note": "page modified 2026-07-24"
+    },
+    {
+      "id": "multigenerational-home-renovation-tax-credit",
+      "name": "Multigenerational home renovation tax credit (MHRTC)",
+      "type": "refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45355-mhrtc.html",
+      "groups": [
+        "homeowners",
+        "caregivers",
+        "seniors"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "home-buyers-amount",
+      "name": "Home buyers' amount",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31270-home-buyers-amount.html",
+      "groups": [
+        "first-time buyers",
+        "people with disabilities"
+      ],
+      "note": "page modified 2026-07-29"
+    },
+    {
+      "id": "first-time-home-buyers-gst-hst-rebate",
+      "name": "First-time home buyers' GST/HST rebate",
+      "type": "rebate",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate.html",
+      "groups": [
+        "first-time buyers"
+      ],
+      "note": "page modified 2026-06-16"
+    },
+    {
+      "id": "gst-hst-new-housing-rebate",
+      "name": "GST/HST new housing rebate",
+      "type": "rebate",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/new-housing-rebate.html",
+      "groups": [
+        "homeowners",
+        "first-time buyers"
+      ],
+      "note": "page modified 2026-09-24"
+    },
+    {
+      "id": "gst-hst-new-residential-rental-property-rebate",
+      "name": "GST/HST new residential rental property rebate",
+      "type": "rebate",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/new-residential-rental-property-rebate.html",
+      "groups": [
+        "landlords"
+      ],
+      "note": "page modified 2026-09-02"
+    },
+    {
+      "id": "purpose-built-rental-housing-rebate",
+      "name": "Purpose-built Rental Housing Rebate",
+      "type": "rebate",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/19-3-9/purpose-built-rental-housing-rebate.html",
+      "groups": [
+        "landlords"
+      ],
+      "note": "page modified 2025-11-03"
+    },
+    {
+      "id": "first-time-home-buyer-incentive",
+      "name": "First-Time Home Buyer Incentive",
+      "type": "other",
+      "status": "closed",
+      "agency": "CMHC",
+      "url": "https://www.cmhc-schl.gc.ca/consumers/home-buying/first-time-home-buyer-incentive",
+      "groups": [
+        "first-time buyers"
+      ]
+    },
+    {
+      "id": "canada-greener-homes-grant",
+      "name": "Canada Greener Homes Grant",
+      "type": "grant",
+      "status": "closed",
+      "agency": "NRCan",
+      "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative.html",
+      "groups": [
+        "homeowners"
+      ],
+      "note": "Closed per a search result for the NRCan page; the page linked here is the initiative overview, which I opened; page modified 2026-11-06"
+    },
+    {
+      "id": "canada-greener-homes-loan",
+      "name": "Canada Greener Homes Loan",
+      "type": "other",
+      "status": "closed",
+      "agency": "NRCan / CMHC",
+      "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative/canada-greener-homes-loan.html",
+      "groups": [
+        "homeowners"
+      ],
+      "note": "Page says closed; existing loans continue; page modified 2026-10-29"
+    },
+    {
+      "id": "canada-greener-homes-affordability-program",
+      "name": "Canada Greener Homes Affordability Program (CGHAP)",
+      "type": "other",
+      "status": "active",
+      "agency": "NRCan",
+      "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative/canada-greener-homes-affordability-program.html",
+      "groups": [
+        "homeowners",
+        "renters",
+        "low-income workers"
+      ],
+      "note": "page modified 2026-11-06"
+    },
+    {
+      "id": "oil-to-heat-pump-affordability",
+      "name": "Oil to Heat Pump Affordability Program",
+      "type": "grant",
+      "status": "closed",
+      "agency": "NRCan",
+      "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative/oil-heat-pump-affordability-program.html",
+      "groups": [
+        "homeowners",
+        "northern and rural residents"
+      ],
+      "note": "Last day to apply was 2026-07-31; page modified 2026-10-29"
+    },
+    {
+      "id": "national-heat-pump-rebate",
+      "name": "National Heat Pump Rebate",
+      "type": "rebate",
+      "status": "proposed",
+      "agency": "NRCan",
+      "url": "https://budget.canada.ca/2026/report-rapport/chap3-en.html",
+      "groups": [
+        "homeowners"
+      ],
+      "note": "Budget 2026; no application page found; page modified 2026-11-05"
+    },
+    {
+      "id": "ev-affordability-program",
+      "name": "Electric Vehicle Affordability Program (EVAP)",
+      "type": "rebate",
+      "status": "active",
+      "agency": "Transport Canada",
+      "url": "https://www.canada.ca/en/services/transport/electric-vehicles/electric-vehicle-incentives.html",
+      "groups": [
+        "gig and self-employed workers"
+      ],
+      "note": "Status read on canada.ca; the Transport Canada program page refused access (403); page modified 2026-12-15"
+    },
+    {
+      "id": "canada-housing-benefit",
+      "name": "Canada Housing Benefit",
+      "type": "benefit",
+      "status": "active",
+      "agency": "CMHC (delivered by provinces and territories)",
+      "url": "https://www.cmhc-schl.gc.ca/nhs/federal-provincial-territorial-housing-agreements",
+      "groups": [
+        "renters",
+        "low-income workers",
+        "people without housing"
+      ],
+      "note": "Page opened lists the agreements; delivered through provincial and territorial programs. Budget 2026 proposes renewal"
+    },
+    {
+      "id": "mortgage-loan-insurance-refund",
+      "name": "CMHC Eco Plus premium refund",
+      "type": "rebate",
+      "status": "active",
+      "agency": "CMHC",
+      "url": "https://www.cmhc-schl.gc.ca/consumers/home-buying/mortgage-loan-insurance-for-consumers",
+      "groups": [
+        "homeowners",
+        "first-time buyers"
+      ],
+      "note": "25% premium refund for energy-efficient homes, shown on this page"
+    },
+    {
+      "id": "basic-personal-amount",
+      "name": "Basic personal amount",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30000-basic-personal-amount.html",
+      "groups": [
+        "low-income workers"
+      ],
+      "note": "page modified 2026-07-29"
+    },
+    {
+      "id": "age-amount",
+      "name": "Age amount",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30100-amount.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "page modified 2026-07-29"
+    },
+    {
+      "id": "spouse-common-law-partner-amount",
+      "name": "Spouse or common-law partner amount",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30300-spouse-common-law-partner-amount.html",
+      "groups": [
+        "caregivers"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "amount-eligible-dependant",
+      "name": "Amount for an eligible dependant",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-30400-amount-eligible-dependant.html",
+      "groups": [
+        "separated parents"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "top-up-tax-credit",
+      "name": "Top-up tax credit",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-34990-top-up-tax-credit.html",
+      "groups": [
+        "people with disabilities",
+        "students"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "canada-employment-amount",
+      "name": "Canada employment amount",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31260-canada-employment-amount.html",
+      "groups": [
+        "low-income workers"
+      ],
+      "note": "page modified 2026-07-29"
+    },
+    {
+      "id": "adoption-expense-tax-credit",
+      "name": "Adoption expenses tax credit",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31300-adoption-expenses.html",
+      "groups": [
+        "adoptive and foster families"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "pension-income-amount",
+      "name": "Pension income amount",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31400-pension-income-amount.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "pension-income-splitting",
+      "name": "Pension income splitting (elected split-pension amount)",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21000-deduction-elected-split-pension-amount.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "amounts-transferred-spouse",
+      "name": "Amounts transferred from spouse or common-law partner",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-32600-amounts-transferred-your-spouse-common-law-partner.html",
+      "groups": [
+        "seniors",
+        "students"
+      ],
+      "note": "page modified 2026-08-31"
+    },
+    {
+      "id": "student-loan-interest-credit",
+      "name": "Interest paid on student loans",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31900-interest-paid-on-your-student-loans.html",
+      "groups": [
+        "students",
+        "apprentices"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "tuition-tax-credit",
+      "name": "Tuition tax credit",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-32300-your-tuition-education-textbook-amounts.html",
+      "groups": [
+        "students"
+      ],
+      "note": "page modified 2026-12-10"
+    },
+    {
+      "id": "tuition-transfer",
+      "name": "Tuition amount transferred from a child or grandchild",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-32400-tuition-education-textbook-amounts-transferred-a-child.html",
+      "groups": [
+        "students",
+        "parents saving for education"
+      ],
+      "note": "page modified 2026-12-16"
+    },
+    {
+      "id": "scholarship-exemption",
+      "name": "Scholarship exemption",
+      "type": "other",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-13000-other-income/line-13010-scholarships-fellowships-bursaries-artists-project-grants-awards.html",
+      "groups": [
+        "students"
+      ],
+      "note": "page modified 2026-11-23"
+    },
+    {
+      "id": "canada-training-credit",
+      "name": "Canada training credit (CTC)",
+      "type": "refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45350-canada-training-credit.html",
+      "groups": [
+        "students",
+        "low-income workers"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "charitable-donations-tax-credit",
+      "name": "Donations and gifts tax credit",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-34900-donations-gifts.html",
+      "groups": [
+        "survivors and estates"
+      ],
+      "note": "page modified 2026-07-06"
+    },
+    {
+      "id": "political-contribution-tax-credit",
+      "name": "Federal political contribution tax credit",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/federal-political-contributions-line-40900-total-contributions-line-41000-tax-credit.html",
+      "groups": [
+        "homeowners"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "volunteer-firefighters-amount",
+      "name": "Volunteer firefighters' amount",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31220-volunteer-firefighters-amount-line-31240-search-rescue-volunteers-amount.html",
+      "groups": [
+        "emergency volunteers"
+      ],
+      "note": "Budget 2026 proposes merging with the search and rescue credit from 2027; page modified 2026-01-20"
+    },
+    {
+      "id": "search-rescue-volunteers-amount",
+      "name": "Search and rescue volunteers' amount",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31220-volunteer-firefighters-amount-line-31240-search-rescue-volunteers-amount.html",
+      "groups": [
+        "emergency volunteers"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "emergency-volunteer-income-exemption",
+      "name": "Emergency services volunteers income exemption",
+      "type": "other",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-10100-employment-income/tax-exempt-income-for-emergency-services-volunteers.html",
+      "groups": [
+        "emergency volunteers"
+      ],
+      "note": "Line 10105; page modified 2026-01-20"
+    },
+    {
+      "id": "educator-school-supply-tax-credit",
+      "name": "Eligible educator school supply tax credit",
+      "type": "refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/lines-46800-46900-eligible-educator-school-supply-tax-credit.html",
+      "groups": [
+        "teachers"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "personal-support-workers-tax-credit",
+      "name": "Personal Support Workers Tax Credit",
+      "type": "refundable-credit",
+      "status": "unclear",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/federal-government-budgets/budget-2025-cra-information-select-measures.html",
+      "groups": [
+        "low-income workers",
+        "caregivers"
+      ],
+      "note": "CRA page of 2026-04-17 describes it as proposed for 2026 to 2030; confirm whether enacted; page modified 2026-04-17"
+    },
+    {
+      "id": "child-care-expenses-deduction",
+      "name": "Child care expenses deduction",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21400-child-care-expenses.html",
+      "groups": [
+        "children",
+        "separated parents"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "support-payments-deduction",
+      "name": "Support payments made deduction",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/lines-21999-22000-support-payments-made.html",
+      "groups": [
+        "separated parents"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "moving-expenses-deduction",
+      "name": "Moving expenses deduction",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21900-moving-expenses.html",
+      "groups": [
+        "students",
+        "low-income workers"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "other-employment-expenses",
+      "name": "Other employment expenses deduction",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22900-other-employment-expenses.html",
+      "groups": [
+        "tradespeople",
+        "truck drivers",
+        "teachers"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "work-space-home-expenses",
+      "name": "Work-space-in-the-home expenses (employees)",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22900-other-employment-expenses/work-space-home-expenses.html",
+      "groups": [
+        "low-income workers"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "tradespersons-tools-deduction",
+      "name": "Tradesperson's tools deduction",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22900-other-employment-expenses/employed-tradespersons-including-apprentice-mechanics/employed-tradespersons-apprentice-mechanics.html",
+      "groups": [
+        "tradespeople",
+        "apprentices"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "apprentice-mechanics-tools-deduction",
+      "name": "Apprentice mechanic's tools deduction",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22900-other-employment-expenses/employed-apprentice-mechanics.html",
+      "groups": [
+        "apprentices"
+      ],
+      "note": "Budget 2026 proposes changes; page modified 2026-01-20"
+    },
+    {
+      "id": "labour-mobility-deduction",
+      "name": "Labour mobility deduction for tradespeople",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4044/employment-expenses.html",
+      "groups": [
+        "tradespeople"
+      ],
+      "note": "Covered in guide T4044; spring 2026 update proposed changes; page modified 2026-01-20"
+    },
+    {
+      "id": "transport-employees-meals-lodging",
+      "name": "Meals and lodging deduction for transport employees (including long-haul truck drivers)",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4044/employment-expenses.html",
+      "groups": [
+        "truck drivers"
+      ],
+      "note": "Covered in guide T4044; form TL2; page modified 2026-01-20"
+    },
+    {
+      "id": "employed-artists-musicians-expenses",
+      "name": "Employed artists' and musicians' expenses",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4044/employment-expenses.html",
+      "groups": [
+        "gig and self-employed workers"
+      ],
+      "note": "Covered in guide T4044; Budget 2026 proposes a higher limit from 2027; page modified 2026-01-20"
+    },
+    {
+      "id": "forestry-power-saw-expenses",
+      "name": "Power saw expenses for forestry workers",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4044/employment-expenses.html",
+      "groups": [
+        "tradespeople",
+        "northern and rural residents"
+      ],
+      "note": "Covered in guide T4044; page modified 2026-01-20"
+    },
+    {
+      "id": "employee-partner-gst-hst-rebate",
+      "name": "Employee and partner GST/HST rebate",
+      "type": "rebate",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45700-employee-partner-gst-hst-rebate.html",
+      "groups": [
+        "truck drivers",
+        "tradespeople"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "union-professional-dues",
+      "name": "Annual union, professional or like dues deduction",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21200-annual-union-professional-like-dues.html",
+      "groups": [
+        "tradespeople",
+        "teachers"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "rrsp-deduction",
+      "name": "RRSP deduction",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-20800-rrsp-deduction.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "page modified 2026-11-18"
+    },
+    {
+      "id": "fhsa-deduction",
+      "name": "FHSA deduction",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-20805-fhsa-deduction.html",
+      "groups": [
+        "first-time buyers"
+      ],
+      "note": "page modified 2026-06-16"
+    },
+    {
+      "id": "rpp-deduction",
+      "name": "Registered pension plan deduction",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-20700-registered-pension-plan-rpp-deduction.html",
+      "groups": [
+        "seniors",
+        "teachers"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "self-employed-cpp-deduction",
+      "name": "Deduction for CPP or QPP contributions on self-employment income",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22200-deduction-cpp-qpp-contributions-on-self-employment-other-earnings.html",
+      "groups": [
+        "gig and self-employed workers"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "self-employed-business-expenses",
+      "name": "Business expenses for self-employed people",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/business-expenses.html",
+      "groups": [
+        "gig and self-employed workers"
+      ],
+      "note": "page modified 2026-12-23"
+    },
+    {
+      "id": "rental-expenses",
+      "name": "Rental expenses deduction",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/rental-income/completing-form-t776-statement-real-estate-rentals/rental-expenses-you-deduct.html",
+      "groups": [
+        "landlords"
+      ],
+      "note": "page modified 2026-05-27"
+    },
+    {
+      "id": "carrying-charges",
+      "name": "Carrying charges and interest expenses",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22100-carrying-charges-interest-expenses.html",
+      "groups": [
+        "landlords"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "business-investment-loss",
+      "name": "Allowable business investment loss",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/lines-21699-21700-business-investment-loss.html",
+      "groups": [
+        "gig and self-employed workers"
+      ],
+      "note": "page modified 2026-02-05"
+    },
+    {
+      "id": "northern-residents-deductions",
+      "name": "Northern residents deductions",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25500-northern-residents-deductions.html",
+      "groups": [
+        "northern and rural residents",
+        "Indigenous peoples"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "clergy-residence-deduction",
+      "name": "Clergy residence deduction",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23100-clergy-residence-deduction.html",
+      "groups": [
+        "renters",
+        "homeowners"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "caf-police-deduction",
+      "name": "Canadian Armed Forces personnel and police deduction",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-24400-canadian-forces-personnel-police-deduction.html",
+      "groups": [
+        "veterans"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "other-payments-deduction",
+      "name": "Other payments deduction (social assistance, workers' compensation, net federal supplements)",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25000-other-payments-deduction.html",
+      "groups": [
+        "social assistance recipients",
+        "seniors"
+      ],
+      "note": "page modified 2026-06-16"
+    },
+    {
+      "id": "other-deductions",
+      "name": "Other deductions (legal fees, repayments of benefits and others)",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23200-other-deductions.html",
+      "groups": [
+        "unemployed people",
+        "separated parents"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "capital-gains-deduction",
+      "name": "Lifetime capital gains deduction (farm, fishing and small business property)",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25400-capital-gains-deduction.html",
+      "groups": [
+        "farmers and fishers",
+        "gig and self-employed workers"
+      ],
+      "note": "page modified 2026-02-05"
+    },
+    {
+      "id": "farm-fishing-property-rollover",
+      "name": "Transfer of farm or fishing property to a child (tax-deferred)",
+      "type": "other",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/transfers-capital-property.html",
+      "groups": [
+        "farmers and fishers",
+        "survivors and estates"
+      ],
+      "note": "Budget 2026 proposes adding nieces and nephews from 2027; page modified 2026-02-05"
+    },
+    {
+      "id": "return-fuel-charge-farmers",
+      "name": "Return of fuel charge proceeds to farmers tax credit",
+      "type": "refundable-credit",
+      "status": "closed",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/deductions-credits-expenses/line-47556-other-refundable-credits.html",
+      "groups": [
+        "farmers and fishers"
+      ],
+      "note": "2024-25 fuel charge year is the final credit; page modified 2026-01-20"
+    },
+    {
+      "id": "principal-residence-exemption",
+      "name": "Principal residence exemption",
+      "type": "other",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/principal-residence-other-real-estate.html",
+      "groups": [
+        "homeowners"
+      ],
+      "note": "page modified 2026-02-05"
+    },
+    {
+      "id": "foreign-tax-credit",
+      "name": "Federal foreign tax credit",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-40500-federal-foreign-tax-credit.html",
+      "groups": [
+        "newcomers"
+      ],
+      "note": "page modified 2026-08-14"
+    },
+    {
+      "id": "investment-tax-credit",
+      "name": "Investment tax credit (individuals)",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-41200-investment-tax-credit.html",
+      "groups": [
+        "farmers and fishers",
+        "gig and self-employed workers"
+      ],
+      "note": "page modified 2026-07-27"
+    },
+    {
+      "id": "labour-sponsored-funds-tax-credit",
+      "name": "Labour-sponsored funds tax credit",
+      "type": "non-refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/lines-413-414-labour-sponsored-funds-tax-credit.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "page modified 2026-12-17"
+    },
+    {
+      "id": "quebec-abatement",
+      "name": "Refundable Quebec abatement",
+      "type": "refundable-credit",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-44000-refundable-quebec-abatement.html",
+      "groups": [
+        "low-income workers"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "lump-sum-retroactive-payments",
+      "name": "Special tax calculation for qualifying retroactive lump-sum payments",
+      "type": "other",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1198.html",
+      "groups": [
+        "people with disabilities",
+        "social assistance recipients",
+        "seniors"
+      ],
+      "note": "page modified 2026-09-10"
+    },
+    {
+      "id": "death-benefit-exemption",
+      "name": "Employer death benefit income exemption (up to a limit)",
+      "type": "other",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-13000-other-income.html",
+      "groups": [
+        "survivors and estates"
+      ],
+      "note": "page modified 2026-01-20"
+    },
+    {
+      "id": "section-87-tax-exemption",
+      "name": "Tax exemption under section 87 of the Indian Act",
+      "type": "other",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/indigenous-peoples/information-indians.html",
+      "groups": [
+        "Indigenous peoples"
+      ],
+      "note": "page modified 2025-08-21"
+    },
+    {
+      "id": "uncashed-cra-cheques",
+      "name": "Uncashed CRA cheques",
+      "type": "other",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/uncashed-cheque.html",
+      "groups": [
+        "survivors and estates",
+        "low-income workers"
+      ],
+      "note": "page modified 2026-10-28"
+    },
+    {
+      "id": "bank-of-canada-unclaimed-balances",
+      "name": "Unclaimed balances (Bank of Canada)",
+      "type": "other",
+      "status": "active",
+      "agency": "Bank of Canada",
+      "url": "https://www.unclaimedproperties.bankofcanada.ca/",
+      "groups": [
+        "survivors and estates"
+      ],
+      "note": "Site loaded but its text needs JavaScript, so content not read"
+    },
+    {
+      "id": "free-tax-clinics",
+      "name": "Community Volunteer Income Tax Program (free tax clinics)",
+      "type": "other",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/community-volunteer-income-tax-program.html",
+      "groups": [
+        "low-income workers",
+        "newcomers",
+        "social assistance recipients",
+        "people without housing"
+      ],
+      "note": "page modified 2026-02-19"
+    },
+    {
+      "id": "automatic-federal-benefits",
+      "name": "Automatic federal benefits (pre-filled returns)",
+      "type": "other",
+      "status": "unclear",
+      "agency": "CRA",
+      "url": "https://budget.canada.ca/2026/report-rapport/chap3-en.html",
+      "groups": [
+        "low-income workers",
+        "social assistance recipients",
+        "people without housing"
+      ],
+      "note": "Named in Budget 2026 as pre-filled returns; start and access not confirmed; page modified 2026-11-05"
+    },
+    {
+      "id": "interim-federal-health-program",
+      "name": "Interim Federal Health Program (IFHP)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "IRCC",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care.html",
+      "groups": [
+        "refugees",
+        "temporary residents"
+      ],
+      "note": "page modified 2026-05-01"
+    },
+    {
+      "id": "resettlement-assistance-program",
+      "name": "Resettlement Assistance Program (government-assisted refugees)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "IRCC",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/government-assisted-refugee-program.html",
+      "groups": [
+        "refugees"
+      ],
+      "note": "page modified 2025-11-07"
+    },
+    {
+      "id": "immigration-loans-program",
+      "name": "Immigration Loans Program",
+      "type": "other",
+      "status": "active",
+      "agency": "IRCC",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/financial.html",
+      "groups": [
+        "refugees",
+        "newcomers"
+      ],
+      "note": "page modified 2025-12-11"
+    },
+    {
+      "id": "language-classes-newcomers",
+      "name": "Government-funded language classes (LINC/CLIC)",
+      "type": "other",
+      "status": "active",
+      "agency": "IRCC",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/new-life-canada/improve-english-french/classes.html",
+      "groups": [
+        "newcomers",
+        "refugees"
+      ],
+      "note": "page modified 2025-04-04"
+    },
+    {
+      "id": "foreign-credential-recognition-loans",
+      "name": "Foreign credential recognition loans",
+      "type": "other",
+      "status": "active",
+      "agency": "ESDC",
+      "url": "https://www.canada.ca/en/employment-social-development/programs/foreign-credential-recognition.html",
+      "groups": [
+        "newcomers"
+      ],
+      "note": "page modified 2026-11-12"
+    },
+    {
+      "id": "non-insured-health-benefits",
+      "name": "Non-Insured Health Benefits for First Nations and Inuit",
+      "type": "benefit",
+      "status": "unclear",
+      "agency": "ISC",
+      "url": "https://www.sac-isc.gc.ca/eng/1572537161086/1572537234517",
+      "groups": [
+        "Indigenous peoples"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "on-reserve-income-assistance",
+      "name": "On-reserve Income Assistance Program",
+      "type": "benefit",
+      "status": "unclear",
+      "agency": "ISC",
+      "url": "https://www.sac-isc.gc.ca/eng/1100100035256/1533307528663",
+      "groups": [
+        "Indigenous peoples",
+        "social assistance recipients"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "assisted-living-program",
+      "name": "Assisted Living Program",
+      "type": "benefit",
+      "status": "unclear",
+      "agency": "ISC",
+      "url": "https://www.sac-isc.gc.ca/eng/1100100035250/1533317440443",
+      "groups": [
+        "Indigenous peoples",
+        "seniors",
+        "people with disabilities"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "jordans-principle",
+      "name": "Jordan's Principle",
+      "type": "benefit",
+      "status": "unclear",
+      "agency": "ISC",
+      "url": "https://www.sac-isc.gc.ca/eng/1568396042341/1568396159824",
+      "groups": [
+        "Indigenous peoples",
+        "children"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "inuit-child-first-initiative",
+      "name": "Inuit Child First Initiative",
+      "type": "benefit",
+      "status": "unclear",
+      "agency": "ISC",
+      "url": "https://www.sac-isc.gc.ca/eng/1536348095773/1536348148664",
+      "groups": [
+        "Indigenous peoples",
+        "children"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "post-secondary-student-support-program",
+      "name": "Post-Secondary Student Support Program",
+      "type": "grant",
+      "status": "unclear",
+      "agency": "ISC",
+      "url": "https://www.sac-isc.gc.ca/eng/1100100033682/1531933580211",
+      "groups": [
+        "Indigenous peoples",
+        "students"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "university-college-entrance-preparation",
+      "name": "University and College Entrance Preparation Program (UCEPP)",
+      "type": "grant",
+      "status": "unclear",
+      "agency": "ISC",
+      "url": "https://www.sac-isc.gc.ca/eng/1100100033688/1531936422341",
+      "groups": [
+        "Indigenous peoples",
+        "students"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "indigenous-bursaries",
+      "name": "Indigenous Bursaries Search Tool",
+      "type": "other",
+      "status": "active",
+      "agency": "ISC",
+      "url": "https://www.sac-isc.gc.ca/eng/1351185180120/1351685455328",
+      "groups": [
+        "Indigenous peoples",
+        "students"
+      ],
+      "note": "page modified 2022-08-05"
+    },
+    {
+      "id": "home-community-care-first-nations",
+      "name": "First Nations and Inuit Home and Community Care",
+      "type": "benefit",
+      "status": "unclear",
+      "agency": "ISC",
+      "url": "https://www.sac-isc.gc.ca/eng/1582550638699/1582550666787",
+      "groups": [
+        "Indigenous peoples",
+        "caregivers"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "fncfs-post-majority-support",
+      "name": "First Nations Child and Family Services – post-majority support services",
+      "type": "benefit",
+      "status": "unclear",
+      "agency": "ISC",
+      "url": "https://www.sac-isc.gc.ca/eng/1648577221890/1648577242550",
+      "groups": [
+        "youth leaving care",
+        "Indigenous peoples"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "ministerial-loan-guarantees",
+      "name": "Ministerial Loan Guarantees (on-reserve housing)",
+      "type": "other",
+      "status": "unclear",
+      "agency": "ISC",
+      "url": "https://www.sac-isc.gc.ca/eng/1100100010759/1533297595541",
+      "groups": [
+        "Indigenous peoples",
+        "homeowners"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "on-reserve-rrap",
+      "name": "On-reserve Residential Rehabilitation Assistance Program (RRAP)",
+      "type": "grant",
+      "status": "active",
+      "agency": "CMHC",
+      "url": "https://www.cmhc-schl.gc.ca/en/professionals/project-funding-and-mortgage-financing/funding-programs/indigenous/repair-and-renewal",
+      "groups": [
+        "Indigenous peoples",
+        "homeowners"
+      ]
+    },
+    {
+      "id": "legal-studies-indigenous-people",
+      "name": "Legal Studies for Indigenous People Program",
+      "type": "grant",
+      "status": "unclear",
+      "agency": "Justice Canada",
+      "url": "https://www.justice.gc.ca/eng/fund-fina/acf-fca/lsap-aeda.html",
+      "groups": [
+        "Indigenous peoples",
+        "students"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "harvesters-support-grant",
+      "name": "Harvesters Support Grant",
+      "type": "grant",
+      "status": "active",
+      "agency": "CIRNAC",
+      "url": "https://www.nutritionnorthcanada.gc.ca/eng/1586274027728/1586274048849",
+      "groups": [
+        "Indigenous peoples",
+        "northern and rural residents"
+      ],
+      "note": "Flows through Indigenous recipient organizations; page modified 2026-12-01"
+    },
+    {
+      "id": "nutrition-north-canada-subsidy",
+      "name": "Nutrition North Canada retail subsidy",
+      "type": "other",
+      "status": "active",
+      "agency": "CIRNAC",
+      "url": "https://www.nutritionnorthcanada.gc.ca/eng/1415385762263/1415385790537",
+      "groups": [
+        "northern and rural residents"
+      ],
+      "note": "Applied in store; no application; page modified 2026-12-02"
+    },
+    {
+      "id": "treaty-annuity-payments",
+      "name": "Treaty annuity payments",
+      "type": "benefit",
+      "status": "unclear",
+      "agency": "ISC",
+      "url": "https://www.sac-isc.gc.ca/eng/1100100032294/1581869772685",
+      "groups": [
+        "Indigenous peoples"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "boarding-homes-settlement",
+      "name": "Federal Indian Boarding Homes (Percival) settlement",
+      "type": "other",
+      "status": "active",
+      "agency": "CIRNAC",
+      "url": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2024/08/indigenous-survivors-of-federal-boarding-homes-can-now-submit-claims-under-the-percival-settlement-agreement.html",
+      "groups": [
+        "Indigenous peoples"
+      ],
+      "note": "Claim deadline 2027-02-22 per a 2024 news release; confirm; page modified 2024-08-22"
+    },
+    {
+      "id": "indian-hospitals-settlement",
+      "name": "Federal Indian Hospitals (Hardy) settlement",
+      "type": "other",
+      "status": "unclear",
+      "agency": "CIRNAC",
+      "url": "https://www.sac-isc.gc.ca/eng/1769112628171/1769112661887",
+      "groups": [
+        "Indigenous peoples"
+      ],
+      "note": "not opened. Page opened covers support services. Claims open 2026-01-27 to 2028-07-27 per search results"
+    },
+    {
+      "id": "day-scholars-settlement",
+      "name": "Indian Residential Schools Day Scholars (Gottfriedson) settlement",
+      "type": "other",
+      "status": "unclear",
+      "agency": "CIRNAC",
+      "url": "https://www.rcaanc-cirnac.gc.ca/eng/1641331043370/1641331075419",
+      "groups": [
+        "Indigenous peoples"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "indian-day-schools-settlement",
+      "name": "Federal Indian Day Schools (McLean) settlement",
+      "type": "other",
+      "status": "closed",
+      "agency": "CIRNAC",
+      "url": "https://www.rcaanc-cirnac.gc.ca/eng/1552427234180/1552427274599",
+      "groups": [
+        "Indigenous peoples"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "thalidomide-survivors-support",
+      "name": "Canadian Thalidomide Survivors Support Program",
+      "type": "benefit",
+      "status": "closed",
+      "agency": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/canadian-thalidomide-survivors-support-program.html",
+      "groups": [
+        "people with disabilities"
+      ],
+      "note": "Applications closed 2024-06-03; payments continue for accepted survivors; page modified 2024-05-14"
+    },
+    {
+      "id": "vaccine-impact-assistance",
+      "name": "Vaccine Impact Assistance Program",
+      "type": "benefit",
+      "status": "active",
+      "agency": "PHAC",
+      "url": "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/apply.html",
+      "groups": [
+        "people with disabilities",
+        "survivors and estates"
+      ],
+      "note": "Replaced the Vaccine Injury Support Program; page modified 2026-11-23"
+    },
+    {
+      "id": "csc-release-allowances",
+      "name": "Correctional Service Canada release money, travel and clothing",
+      "type": "benefit",
+      "status": "active",
+      "agency": "CSC",
+      "url": "https://www.canada.ca/en/correctional-service/corporate/acts-regulations-policy/commissioners-directives/712-4.html",
+      "groups": [
+        "people leaving prison"
+      ],
+      "note": "Directive dated 2019; confirm amounts; page modified 2019-04-15"
+    },
+    {
+      "id": "csc-maintenance-allowance",
+      "name": "Maintenance allowance for offenders in the community",
+      "type": "benefit",
+      "status": "active",
+      "agency": "CSC",
+      "url": "https://www.canada.ca/en/correctional-service/corporate/acts-regulations-policy/commissioners-directives/870.html",
+      "groups": [
+        "people leaving prison"
+      ],
+      "note": "Page dated 2007; confirm it is current; page modified 2007-06-30"
+    },
+    {
+      "id": "vac-disability-benefits",
+      "name": "Disability benefits (disability pension and pain and suffering compensation)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/disability-benefits",
+      "groups": [
+        "veterans",
+        "people with disabilities"
+      ],
+      "note": "page modified 2026-07-29"
+    },
+    {
+      "id": "vac-additional-pain-suffering",
+      "name": "Additional Pain and Suffering Compensation",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/compensation-illness-or-injury/additional-pain-and-suffering-compensation",
+      "groups": [
+        "veterans"
+      ],
+      "note": "page modified 2025-07-24"
+    },
+    {
+      "id": "vac-critical-injury-benefit",
+      "name": "Critical Injury Benefit",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/critical-injury-benefit",
+      "groups": [
+        "veterans"
+      ],
+      "note": "page modified 2026-07-29"
+    },
+    {
+      "id": "vac-exceptional-incapacity",
+      "name": "Exceptional Incapacity Allowance",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/compensation-illness-or-injury/exceptional-incapacity-allowance",
+      "groups": [
+        "veterans"
+      ],
+      "note": "page modified 2026-02-05"
+    },
+    {
+      "id": "vac-attendance-allowance",
+      "name": "Attendance Allowance",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/compensation-illness-or-injury/attendance-allowance",
+      "groups": [
+        "veterans"
+      ],
+      "note": "page modified 2026-02-05"
+    },
+    {
+      "id": "vac-clothing-allowance",
+      "name": "Clothing allowance",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/compensation-illness-or-injury/clothing-allowance",
+      "groups": [
+        "veterans"
+      ],
+      "note": "page modified 2026-07-29"
+    },
+    {
+      "id": "vac-caregiver-recognition",
+      "name": "Caregiver Recognition Benefit",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/families-and-caregivers/health-programs-and-services/caregiver-recognition-benefit",
+      "groups": [
+        "veterans",
+        "caregivers"
+      ],
+      "note": "page modified 2026-07-29"
+    },
+    {
+      "id": "vac-income-replacement",
+      "name": "Income Replacement Benefit",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/income-support/income-replacement-benefit",
+      "groups": [
+        "veterans",
+        "survivors and estates"
+      ],
+      "note": "page modified 2026-05-05"
+    },
+    {
+      "id": "vac-cf-income-support",
+      "name": "Canadian Forces Income Support",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/income-support/canadian-forces-income-support",
+      "groups": [
+        "veterans",
+        "survivors and estates"
+      ],
+      "note": "page modified 2026-10-20"
+    },
+    {
+      "id": "vac-war-veterans-allowance",
+      "name": "War Veterans Allowance",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/income-support/war-veterans-allowance",
+      "groups": [
+        "veterans",
+        "survivors and estates"
+      ],
+      "note": "page modified 2025-07-16"
+    },
+    {
+      "id": "vac-emergency-fund",
+      "name": "Veterans Emergency Fund",
+      "type": "grant",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/emergency-funds/veterans-emergency-fund",
+      "groups": [
+        "veterans",
+        "people without housing"
+      ],
+      "note": "page modified 2026-04-27"
+    },
+    {
+      "id": "vac-independence-program",
+      "name": "Veterans Independence Program",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/help-home/veterans-independence-program",
+      "groups": [
+        "veterans",
+        "survivors and estates"
+      ],
+      "note": "page modified 2026-07-29"
+    },
+    {
+      "id": "vac-long-term-care",
+      "name": "Long-term care support",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/housing-and-home-life/long-term-care",
+      "groups": [
+        "veterans",
+        "seniors"
+      ],
+      "note": "page modified 2026-07-29"
+    },
+    {
+      "id": "vac-education-training-benefit",
+      "name": "Education and Training Benefit",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/eng/education-and-jobs/back-to-school/education-training-benefit",
+      "groups": [
+        "veterans",
+        "students"
+      ],
+      "note": "page modified 2026-10-28"
+    },
+    {
+      "id": "vac-educational-assistance-children",
+      "name": "Educational assistance for children of deceased Veterans",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/families-and-caregivers/death-and-bereavement/educational-assistance-children",
+      "groups": [
+        "veterans",
+        "students",
+        "survivors and estates"
+      ],
+      "note": "page modified 2026-07-29"
+    },
+    {
+      "id": "vac-funeral-burial",
+      "name": "Funeral and burial assistance (Last Post Fund)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/financial-programs-and-services/death-and-bereavement/funeral-and-burial-assistance",
+      "groups": [
+        "veterans",
+        "survivors and estates"
+      ],
+      "note": "page modified 2026-07-29"
+    },
+    {
+      "id": "vac-treatment-benefits",
+      "name": "Treatment benefits (health care coverage)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/medical-costs/coverage-services-prescriptions-and-devices",
+      "groups": [
+        "veterans"
+      ],
+      "note": "page modified 2026-02-09"
+    },
+    {
+      "id": "vac-mental-health-benefits",
+      "name": "Mental Health Benefits",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/medical-costs/mental-health-benefits",
+      "groups": [
+        "veterans"
+      ],
+      "note": "page modified 2024-04-19"
+    },
+    {
+      "id": "vac-health-travel",
+      "name": "Health-related travel expenses",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/health-programs-and-services/mental-health-and-wellness/medical-costs/health-related-travel-expenses",
+      "groups": [
+        "veterans"
+      ],
+      "note": "page modified 2026-07-29"
+    },
+    {
+      "id": "vac-rehabilitation",
+      "name": "Rehabilitation services",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/en/health-programs-and-services/physical-health-and-wellness/rehabilitation-services",
+      "groups": [
+        "veterans"
+      ],
+      "note": "page modified 2026-07-29"
+    },
+    {
+      "id": "vac-career-transition",
+      "name": "Career Transition Services",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://www.veterans.gc.ca/eng/education-and-jobs/finding-a-job/career-transition-services",
+      "groups": [
+        "veterans",
+        "survivors and estates"
+      ],
+      "note": "page modified 2026-10-28"
+    },
+    {
+      "id": "vac-group-health-insurance",
+      "name": "Group health insurance (Public Service Health Care Plan) for Veterans and families",
+      "type": "benefit",
+      "status": "active",
+      "agency": "VAC",
+      "url": "https://veterans.gc.ca/en/families-and-caregivers/health-programs-and-services/group-health-insurance",
+      "groups": [
+        "veterans"
+      ],
+      "note": "page modified 2026-07-29"
+    },
+    {
+      "id": "caf-housing-differential",
+      "name": "Canadian Forces Housing Differential",
+      "type": "benefit",
+      "status": "active",
+      "agency": "DND",
+      "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/canadian-forces-housing-differential.html",
+      "groups": [
+        "veterans",
+        "renters"
+      ],
+      "note": "page modified 2026-05-28"
+    },
+    {
+      "id": "caf-death-benefits",
+      "name": "Military death benefits",
+      "type": "benefit",
+      "status": "active",
+      "agency": "DND",
+      "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/military-death-benefits.html",
+      "groups": [
+        "veterans",
+        "survivors and estates"
+      ],
+      "note": "page modified 2024-10-10"
+    },
+    {
+      "id": "agriinvest",
+      "name": "AgriInvest",
+      "type": "other",
+      "status": "unclear",
+      "agency": "AAFC",
+      "url": "https://agriculture.canada.ca/en/programs/agriinvest",
+      "groups": [
+        "farmers and fishers"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "agristability",
+      "name": "AgriStability",
+      "type": "other",
+      "status": "unclear",
+      "agency": "AAFC",
+      "url": "https://agriculture.canada.ca/en/programs/agristability",
+      "groups": [
+        "farmers and fishers"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "agriinsurance",
+      "name": "AgriInsurance",
+      "type": "other",
+      "status": "unclear",
+      "agency": "AAFC",
+      "url": "https://agriculture.canada.ca/en/programs/agriinsurance",
+      "groups": [
+        "farmers and fishers"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "agrirecovery",
+      "name": "AgriRecovery",
+      "type": "other",
+      "status": "unclear",
+      "agency": "AAFC",
+      "url": "https://agriculture.canada.ca/en/programs/agrirecovery",
+      "groups": [
+        "farmers and fishers"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "advance-payments-program",
+      "name": "Advance Payments Program",
+      "type": "other",
+      "status": "unclear",
+      "agency": "AAFC",
+      "url": "https://agriculture.canada.ca/en/programs/advance-payments",
+      "groups": [
+        "farmers and fishers"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "canadian-agricultural-loans-act",
+      "name": "Canadian Agricultural Loans Act Program",
+      "type": "other",
+      "status": "unclear",
+      "agency": "AAFC",
+      "url": "https://agriculture.canada.ca/en/programs/canadian-agricultural-loans-act",
+      "groups": [
+        "farmers and fishers"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "dairy-direct-payment",
+      "name": "Dairy Direct Payment Program",
+      "type": "grant",
+      "status": "unclear",
+      "agency": "AAFC",
+      "url": "https://agriculture.canada.ca/en/programs/dairy-direct-payment",
+      "groups": [
+        "farmers and fishers"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "farm-debt-mediation",
+      "name": "Farm Debt Mediation Service",
+      "type": "other",
+      "status": "unclear",
+      "agency": "AAFC",
+      "url": "https://agriculture.canada.ca/en/programs/farm-debt-mediation-service",
+      "groups": [
+        "farmers and fishers"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "livestock-tax-deferral",
+      "name": "Livestock Tax Deferral",
+      "type": "other",
+      "status": "unclear",
+      "agency": "AAFC / CRA",
+      "url": "https://agriculture.canada.ca/en/agricultural-production/weather/livestock-tax-deferral-provision",
+      "groups": [
+        "farmers and fishers"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "oyster-licence-retirement",
+      "name": "Oyster Licence Retirement Grant Program",
+      "type": "grant",
+      "status": "closed",
+      "agency": "DFO",
+      "url": "https://www.dfo-mpo.gc.ca/fisheries-peches/initiatives/oyster-licence-retirement-retrait-permis-huitres/index-eng.html",
+      "groups": [
+        "farmers and fishers"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "pacific-salmon-licence-retirement",
+      "name": "Pacific Salmon Commercial Licence Retirement Program",
+      "type": "grant",
+      "status": "unclear",
+      "agency": "DFO",
+      "url": "https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/comm-licence-retirement-retrait-permis/overview-apercu-page01-eng.html",
+      "groups": [
+        "farmers and fishers"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "build-canada-workers-benefit",
+      "name": "Build Canada Workers Benefit",
+      "type": "refundable-credit",
+      "status": "proposed",
+      "agency": "CRA",
+      "url": "https://budget.canada.ca/2026/report-rapport/tm-mf-en.html",
+      "groups": [
+        "low-income workers"
+      ],
+      "note": "Budget 2026 proposal to replace the CWB; page modified 2026-11-05"
+    },
+    {
+      "id": "refundable-canada-caregiver-credit",
+      "name": "Refundable Canada Caregiver Credit",
+      "type": "refundable-credit",
+      "status": "proposed",
+      "agency": "CRA",
+      "url": "https://budget.canada.ca/2026/report-rapport/tm-mf-en.html",
+      "groups": [
+        "caregivers"
+      ],
+      "note": "Budget 2026 proposal; page modified 2026-11-05"
+    },
+    {
+      "id": "cgeb-supplement-2027",
+      "name": "2027 Canada Groceries and Essentials Benefit Supplement",
+      "type": "benefit",
+      "status": "proposed",
+      "agency": "CRA",
+      "url": "https://budget.canada.ca/2026/report-rapport/tm-mf-en.html",
+      "groups": [
+        "low-income workers",
+        "seniors"
+      ],
+      "note": "Budget 2026 one-time supplement, early 2027; page modified 2026-11-05"
+    },
+    {
+      "id": "canada-creative-credit",
+      "name": "Canada Creative Credit",
+      "type": "other",
+      "status": "proposed",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/department-finance/news/2026/11/budget-2026-key-measures.html",
+      "groups": [
+        "gig and self-employed workers"
+      ],
+      "note": "Budget 2026; new tax relief for artists, details not set; page modified 2026-11-05"
+    },
+    {
+      "id": "canada-strong-pass",
+      "name": "Canada Strong Pass",
+      "type": "other",
+      "status": "upcoming",
+      "agency": "Canadian Heritage",
+      "url": "https://www.canada.ca/en/canadian-heritage/news/2026/05/canada-strong-pass-is-back-this-summer-to-help-canadians-save-on-vacation-plans.html",
+      "groups": [
+        "children",
+        "students"
+      ],
+      "note": "Summer 2026 season ended 2026-09-07; Budget 2026 proposes renewal for summer 2027; page modified 2026-05-21"
+    },
+    {
+      "id": "past-losses-treaty-annuity-grants",
+      "name": "Grants for Payments of Past Losses to Individuals",
+      "type": "other",
+      "status": "unclear",
+      "agency": "ISC",
+      "url": "https://www.sac-isc.gc.ca/eng/1698238788523/1698238823869",
+      "groups": [
+        "Indigenous peoples"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "caf-ill-injured-benefits",
+      "name": "Canadian Armed Forces benefits for the ill and injured",
+      "type": "benefit",
+      "status": "active",
+      "agency": "DND",
+      "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/benefits-ill-injured.html",
+      "groups": [
+        "veterans",
+        "people with disabilities"
+      ],
+      "note": "page modified 2024-10-10"
+    },
+    {
+      "id": "caf-education-reimbursement",
+      "name": "Education reimbursement in the Canadian Armed Forces",
+      "type": "benefit",
+      "status": "active",
+      "agency": "DND",
+      "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/education-training/reimbursements-allowances/education.html",
+      "groups": [
+        "veterans",
+        "students"
+      ],
+      "note": "page modified 2026-07-28"
+    },
+    {
+      "id": "sexual-misconduct-legal-assistance",
+      "name": "Independent Legal Assistance Program (military sexual misconduct)",
+      "type": "benefit",
+      "status": "active",
+      "agency": "DND",
+      "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/health-support/sexual-misconduct-response/legal-assistance-program.html",
+      "groups": [
+        "veterans"
+      ],
+      "note": "page modified 2026-06-24"
+    },
+    {
+      "id": "qualifying-business-transfer-deduction",
+      "name": "Capital gains deduction for qualifying business transfer",
+      "type": "deduction",
+      "status": "active",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25395-qualifying-business-transfer.html",
+      "groups": [
+        "gig and self-employed workers"
+      ],
+      "note": "page modified 2026-02-05"
+    },
+    {
+      "id": "young-canada-works",
+      "name": "Young Canada Works",
+      "type": "other",
+      "status": "active",
+      "agency": "Canadian Heritage",
+      "url": "https://www.canada.ca/en/canadian-heritage/services/funding/young-canada-works/students-graduates.html",
+      "groups": [
+        "students",
+        "youth leaving care"
+      ],
+      "note": "Paid jobs through employers; page modified 2026-09-24"
+    },
+    {
+      "id": "security-options-deduction",
+      "name": "Security options deductions",
+      "type": "deduction",
+      "status": "unclear",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-24900-security-options-deductions.html",
+      "groups": [
+        "low-income workers"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "minimum-tax-carryover",
+      "name": "Minimum tax carryover",
+      "type": "non-refundable-credit",
+      "status": "unclear",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-40427-minimum-tax-carryover.html",
+      "groups": [
+        "gig and self-employed workers"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "dividend-tax-credit",
+      "name": "Federal dividend tax credit",
+      "type": "non-refundable-credit",
+      "status": "unclear",
+      "agency": "CRA",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-40425-federal-dividend-tax-credit.html",
+      "groups": [
+        "seniors"
+      ],
+      "note": "not opened"
+    },
+    {
+      "id": "izev",
+      "name": "Incentives for Zero-Emission Vehicles (iZEV) Program",
+      "type": "rebate",
+      "status": "closed",
+      "agency": "Transport Canada",
+      "url": "https://www.canada.ca/en/services/transport/electric-vehicles/electric-vehicle-incentives.html",
+      "groups": [
+        "gig and self-employed workers"
+      ],
+      "note": "Listed as closed in the page source; replaced by EVAP; page modified 2026-12-15"
+    }
+  ],
+  "notForCatalogue": [
+    {
+      "name": "Enabling Accessibility Fund - Small Projects",
+      "url": "https://www.canada.ca/en/employment-social-development/services/funding/enabling-accessibility-fund-small-projects.html",
+      "reason": "pays organizations only; not opened"
+    },
+    {
+      "name": "First Nation On-Reserve Housing Program",
+      "url": "https://www.sac-isc.gc.ca/eng/1100100010752/1535115367287",
+      "reason": "funds First Nations, not individuals; seen on ISC funding list, page not opened"
+    },
+    {
+      "name": "Aboriginal Head Start on Reserve",
+      "url": "https://www.sac-isc.gc.ca/eng/1572379399301/1572379483050",
+      "reason": "community-delivered service; page not opened"
+    },
+    {
+      "name": "Family Violence Prevention Program",
+      "url": "https://www.sac-isc.gc.ca/eng/1100100035253/1533304683142",
+      "reason": "funds shelters and projects; page not opened"
+    },
+    {
+      "name": "Urban Programming for Indigenous Peoples",
+      "url": "https://www.sac-isc.gc.ca/eng/1471368138533/1536932634432",
+      "reason": "funds organizations; page not opened"
+    },
+    {
+      "name": "Workforce Retention and Retraining Program - Retraining Grant",
+      "url": "https://www.canada.ca/en/employment-social-development/services/funding/retraining-grant.html",
+      "reason": "employers apply"
+    },
+    {
+      "name": "AgriMarketing Program",
+      "url": "https://agriculture.canada.ca/en/programs/agrimarketing",
+      "reason": "industry funding; page not opened"
+    },
+    {
+      "name": "AgriInnovate Program",
+      "url": "https://agriculture.canada.ca/en/programs/agriinnovate",
+      "reason": "business projects; page not opened"
+    },
+    {
+      "name": "Veteran and Family Well-being Fund",
+      "url": "https://www.veterans.gc.ca/eng/family-caregiver/well-being-fund",
+      "reason": "funds organizations; page not opened"
+    },
+    {
+      "name": "Union Training and Innovation Program - Investments in Training Equipment",
+      "url": "https://www.canada.ca/en/employment-social-development/services/funding/investments-training-equipment.html",
+      "reason": "pays unions and organizations; page not opened"
+    }
+  ],
+  "blocked": [
+    "https://tc.canada.ca/en/road-transportation/innovative-technologies/electric-vehicles/electric-vehicle-affordability-program",
+    "https://natural-resources.canada.ca/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative"
+  ],
+  "groupsWithNothingNew": []
+}

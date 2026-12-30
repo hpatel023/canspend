@@ -32,7 +32,7 @@
             "all": [
               {
                 "input": "child.age",
-                "is": "lte",
+                "is": "lt",
                 "value": 25
               },
               {
@@ -89,7 +89,7 @@
       "count": "child.cppContributorParents"
     },
     "duration": {
-      "en": "Until 18, or up to 25 while a student",
+      "en": "Until 18, or until 25 while a student",
       "fr": "Jusqu’à 18 ans, ou jusqu’à 25 ans pendant les études"
     }
   },
@@ -250,6 +250,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

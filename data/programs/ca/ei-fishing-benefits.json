@@ -90,6 +90,10 @@
           }
         }
       ]
+    },
+    "duration": {
+      "en": "Up to 26 weeks",
+      "fr": "Jusqu’à 26 semaines"
     }
   },
   "incomeYearUsed": null,
@@ -259,6 +263,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

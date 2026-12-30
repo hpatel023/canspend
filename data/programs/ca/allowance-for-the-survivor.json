@@ -59,6 +59,11 @@
         "value": {
           "cents": 3127200
         }
+      },
+      {
+        "input": "person.livesInCanada",
+        "is": "eq",
+        "value": true
       }
     ]
   },
@@ -67,6 +72,7 @@
     "person.age",
     "person.incomeForOasBenefits",
     "person.isCitizenOrLegalResident",
+    "person.livesInCanada",
     "person.partnerDied",
     "person.sponsorshipAgreementActive",
     "person.yearsInCanadaSince18"
@@ -179,7 +185,10 @@
       "fr": "Service Canada (Emploi et Développement social Canada)"
     },
     "phone": "1-800-277-9914",
-    "processingTime": null,
+    "processingTime": {
+      "en": "Online: 14 days. By mail: 120 days.",
+      "fr": "En ligne : 14 jours. Par la poste : 120 jours."
+    },
     "ifRefused": {
       "en": "Ask Service Canada to reconsider within 90 days of receiving the decision letter.",
       "fr": "Demandez une révision à Service Canada dans les 90 jours suivant la réception de la lettre de décision."
@@ -254,6 +263,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

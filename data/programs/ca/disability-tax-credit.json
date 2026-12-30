@@ -146,7 +146,8 @@
   "reduces": [],
   "unlocks": [
     "child-disability-benefit",
-    "canada-disability-benefit"
+    "canada-disability-benefit",
+    "canada-workers-benefit"
   ],
   "sources": [
     {
@@ -209,6 +210,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

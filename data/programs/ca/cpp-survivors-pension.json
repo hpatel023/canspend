@@ -213,8 +213,16 @@
       "fields": [
         "claim"
       ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/international/qualify.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Contribution rule: one-third of the contributory period (at least 3 years), or 10 years",
+      "fields": [
+        "eligibility"
+      ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

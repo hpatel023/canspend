@@ -57,6 +57,42 @@
             ]
           }
         ]
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "person.age",
+                "is": "lt",
+                "value": 75
+              },
+              {
+                "input": "person.netWorldIncome",
+                "is": "lt",
+                "value": {
+                  "cents": 15206200
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.age",
+                "is": "gte",
+                "value": 75
+              },
+              {
+                "input": "person.netWorldIncome",
+                "is": "lt",
+                "value": {
+                  "cents": 15792300
+                }
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -64,6 +100,8 @@
     "person.age",
     "person.isCitizenOrLegalResident",
     "person.livesInCanada",
+    "person.netWorldIncome",
+    "person.oasMonthsDeferredAfter65",
     "person.yearsInCanadaSince18"
   ],
   "assessedOn": "person",
@@ -73,10 +111,125 @@
   },
   "definitions": [],
   "amount": {
-    "kind": "range",
+    "kind": "formula",
     "period": "month",
-    "minCents": 0,
-    "maxCents": 84211
+    "formula": {
+      "max": [
+        {
+          "cents": 0
+        },
+        {
+          "subtract": [
+            {
+              "add": [
+                {
+                  "min": [
+                    {
+                      "if": {
+                        "input": "person.age",
+                        "is": "gte",
+                        "value": 75
+                      },
+                      "then": {
+                        "cents": 84211
+                      },
+                      "else": {
+                        "cents": 76555
+                      }
+                    },
+                    {
+                      "times": {
+                        "times": {
+                          "if": {
+                            "input": "person.age",
+                            "is": "gte",
+                            "value": 75
+                          },
+                          "then": {
+                            "cents": 84211
+                          },
+                          "else": {
+                            "cents": 76555
+                          }
+                        },
+                        "rate": "0.025"
+                      },
+                      "count": "person.yearsInCanadaSince18"
+                    }
+                  ]
+                },
+                {
+                  "times": {
+                    "times": {
+                      "min": [
+                        {
+                          "if": {
+                            "input": "person.age",
+                            "is": "gte",
+                            "value": 75
+                          },
+                          "then": {
+                            "cents": 84211
+                          },
+                          "else": {
+                            "cents": 76555
+                          }
+                        },
+                        {
+                          "times": {
+                            "times": {
+                              "if": {
+                                "input": "person.age",
+                                "is": "gte",
+                                "value": 75
+                              },
+                              "then": {
+                                "cents": 84211
+                              },
+                              "else": {
+                                "cents": 76555
+                              }
+                            },
+                            "rate": "0.025"
+                          },
+                          "count": "person.yearsInCanadaSince18"
+                        }
+                      ]
+                    },
+                    "rate": "0.006"
+                  },
+                  "count": "person.oasMonthsDeferredAfter65"
+                }
+              ]
+            },
+            {
+              "times": {
+                "max": [
+                  {
+                    "cents": 0
+                  },
+                  {
+                    "subtract": [
+                      {
+                        "input": "person.netWorldIncome"
+                      },
+                      {
+                        "cents": 9345400
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rate": "0.0125"
+            }
+          ]
+        }
+      ]
+    },
+    "duration": {
+      "en": "For life",
+      "fr": "À vie"
+    }
   },
   "incomeYearUsed": "previous",
   "delivery": "application",
@@ -153,7 +306,10 @@
       "fr": "Service Canada (Emploi et Développement social Canada)"
     },
     "phone": "1-800-277-9914",
-    "processingTime": null,
+    "processingTime": {
+      "en": "Online: 14 days. By mail: 120 days.",
+      "fr": "En ligne : 14 jours. Par la poste : 120 jours."
+    },
     "ifRefused": {
       "en": "Ask Service Canada to reconsider within 90 days of receiving the decision letter.",
       "fr": "Demandez une révision à Service Canada dans les 90 jours suivant la réception de la lettre de décision."
@@ -228,8 +384,16 @@
       "fields": [
         "claim"
       ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/recovery-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Recovery tax: 15% a year (1.25% a month) of 2025 net world income over $93,454",
+      "fields": [
+        "amount"
+      ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

@@ -17,11 +17,189 @@
   "eligibility": {
     "all": [
       {
-        "input": "person.workingIncome",
-        "is": "gt",
-        "value": {
-          "cents": 0
-        }
+        "any": [
+          {
+            "all": [
+              {
+                "not": {
+                  "input": "person.province",
+                  "is": "in",
+                  "value": [
+                    "ab",
+                    "qc",
+                    "nu"
+                  ]
+                }
+              },
+              {
+                "any": [
+                  {
+                    "input": "family.workingIncome",
+                    "is": "gt",
+                    "value": {
+                      "cents": 300000
+                    }
+                  },
+                  {
+                    "all": [
+                      {
+                        "input": "person.hasDisabilityTaxCredit",
+                        "is": "eq",
+                        "value": true
+                      },
+                      {
+                        "input": "person.workingIncome",
+                        "is": "gt",
+                        "value": {
+                          "cents": 115000
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.province",
+                "is": "eq",
+                "value": "ab"
+              },
+              {
+                "any": [
+                  {
+                    "input": "family.workingIncome",
+                    "is": "gt",
+                    "value": {
+                      "cents": 276000
+                    }
+                  },
+                  {
+                    "all": [
+                      {
+                        "input": "person.hasDisabilityTaxCredit",
+                        "is": "eq",
+                        "value": true
+                      },
+                      {
+                        "input": "person.workingIncome",
+                        "is": "gt",
+                        "value": {
+                          "cents": 91000
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.province",
+                "is": "eq",
+                "value": "qc"
+              },
+              {
+                "any": [
+                  {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "input": "household.hasPartner",
+                            "is": "eq",
+                            "value": true
+                          },
+                          {
+                            "input": "family.workingIncome",
+                            "is": "gt",
+                            "value": {
+                              "cents": 360000
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "input": "household.hasPartner",
+                              "is": "eq",
+                              "value": true
+                            }
+                          },
+                          {
+                            "input": "person.workingIncome",
+                            "is": "gt",
+                            "value": {
+                              "cents": 240000
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "input": "person.hasDisabilityTaxCredit",
+                        "is": "eq",
+                        "value": true
+                      },
+                      {
+                        "input": "person.workingIncome",
+                        "is": "gt",
+                        "value": {
+                          "cents": 120000
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.province",
+                "is": "eq",
+                "value": "nu"
+              },
+              {
+                "any": [
+                  {
+                    "input": "family.workingIncome",
+                    "is": "gt",
+                    "value": {
+                      "cents": 600000
+                    }
+                  },
+                  {
+                    "all": [
+                      {
+                        "input": "person.hasDisabilityTaxCredit",
+                        "is": "eq",
+                        "value": true
+                      },
+                      {
+                        "input": "person.workingIncome",
+                        "is": "gt",
+                        "value": {
+                          "cents": 480000
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       {
         "input": "person.isResidentAllYear",
@@ -80,13 +258,16 @@
     ]
   },
   "inputsNeeded": [
+    "family.workingIncome",
     "household.hasPartner",
     "person.age",
     "person.fullTimeStudentOver13Weeks",
     "person.hasDependantUnder19",
+    "person.hasDisabilityTaxCredit",
     "person.inPrison90DaysOrMore",
     "person.isResidentAllYear",
     "person.livesWithOwnChild",
+    "person.province",
     "person.taxExemptForeignOfficial",
     "person.workingIncome"
   ],
@@ -100,7 +281,7 @@
     "kind": "range",
     "period": "year",
     "minCents": 0,
-    "maxCents": 449900
+    "maxCents": 764600
   },
   "incomeYearUsed": "current",
   "delivery": "automatic-after-filing",
@@ -147,8 +328,8 @@
     "phone": null,
     "processingTime": null,
     "ifRefused": {
-      "en": "You can file an objection with the Canada Revenue Agency.",
-      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+      "en": "File an objection with the Canada Revenue Agency. You have 90 days from the date of the notice, or one year after the filing deadline for that return, whichever is later.",
+      "fr": "Présentez une opposition à l’Agence du revenu du Canada. Vous avez 90 jours à partir de la date de l’avis, ou un an après la date limite de production de cette déclaration, selon la date la plus tardive."
     },
     "barriers": []
   },
@@ -193,6 +374,33 @@
       "supports": "Objections",
       "fields": [
         "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5005-s6.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Quebec: minimum working income, and the highest amounts in Canada ($5,943.38 for a couple without children plus $851.31 each)",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5009-s6.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Alberta: minimum working income and amounts",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5014-s6.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Nunavut: minimum working income and amounts",
+      "fields": [
+        "eligibility",
+        "amount"
       ]
     }
   ],

@@ -453,8 +453,8 @@
     "phone": "1-800-387-1193",
     "processingTime": null,
     "ifRefused": {
-      "en": "You can file an objection with the Canada Revenue Agency.",
-      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+      "en": "File an objection with the Canada Revenue Agency. You have 90 days from the date of the notice, or one year after the filing deadline for that return, whichever is later.",
+      "fr": "Présentez une opposition à l’Agence du revenu du Canada. Vous avez 90 jours à partir de la date de l’avis, ou un an après la date limite de production de cette déclaration, selon la date la plus tardive."
     },
     "barriers": [
       {
@@ -529,6 +529,6 @@
       ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }

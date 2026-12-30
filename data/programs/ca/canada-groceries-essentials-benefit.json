@@ -44,6 +44,20 @@
             "value": true
           }
         ]
+      },
+      {
+        "not": {
+          "input": "person.inPrison90DaysOrMore",
+          "is": "eq",
+          "value": true
+        }
+      },
+      {
+        "not": {
+          "input": "person.taxExemptForeignOfficial",
+          "is": "eq",
+          "value": true
+        }
       }
     ]
   },
@@ -54,8 +68,10 @@
     "household.hasPartner",
     "person.age",
     "person.hasOrHadPartner",
+    "person.inPrison90DaysOrMore",
     "person.isOrWasParentLivingWithChild",
-    "person.isResidentForTax"
+    "person.isResidentForTax",
+    "person.taxExemptForeignOfficial"
   ],
   "assessedOn": "family",
   "claimant": {
@@ -220,11 +236,11 @@
       "en": "CRA. Most people only file a tax return.",
       "fr": "L’ARC. La plupart des gens n’ont qu’à produire leur déclaration."
     },
-    "phone": null,
+    "phone": "1-800-387-1193",
     "processingTime": null,
     "ifRefused": {
-      "en": "You can file an objection with the Canada Revenue Agency.",
-      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+      "en": "File an objection with the Canada Revenue Agency. You have 90 days from the date of the notice, or one year after the filing deadline for that return, whichever is later.",
+      "fr": "Présentez une opposition à l’Agence du revenu du Canada. Vous avez 90 jours à partir de la date de l’avis, ou un an après la date limite de production de cette déclaration, selon la date la plus tardive."
     },
     "barriers": [
       {
@@ -286,8 +302,17 @@
       "fields": [
         "claim"
       ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/canada-groceries-essentials-benefit.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Exclusions for prison and foreign officials; phone number",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
     }
   ],
-  "verifiedOn": null,
-  "reviewStatus": "draft"
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
 }
