@@ -11,19 +11,23 @@ import { claimsFor } from '../lib/results.ts';
 import type { LogKind, Room as RoomRow, RoomPlan } from '../lib/saved.ts';
 import { amountText } from './benefits.tsx';
 import { useResults, useStore } from './store.tsx';
-import { Cents, DateField, Gate, MoneyField, Out, Scroll, Select, TextField } from './ui.tsx';
+import { Cents, DateField, Gate, MoneyField, Out, PageHead, Scroll, Select, TextField } from './ui.tsx';
+
+const PARTS = ['summary', 'log', 'check', 'room'] as const;
+type Part = (typeof PARTS)[number];
 
 export function Taxes() {
   const { t, locale } = useStore();
+  const [part, setPart] = useState<Part>('summary');
   return (
     <>
-      <h1>{t.taxes.title}</h1>
+      <PageHead page="taxes" />
       <p><Out href={LINKS.clinics[locale]}>{t.overview.fileLink}</Out> · <Out href={LINKS.software[locale]}>{t.taxes.filing}</Out></p>
       <Gate>
-        <Summary />
-        <Log />
-        <CheckPay />
-        <Room />
+        <div className="pick" role="group" aria-label={t.taxes.title}>
+          {PARTS.map((x) => <button key={x} type="button" aria-pressed={x === part} onClick={() => { setPart(x); }}>{t.taxes.parts[x]}</button>)}
+        </div>
+        {part === 'summary' ? <Summary /> : part === 'log' ? <Log /> : part === 'check' ? <CheckPay /> : <Room />}
       </Gate>
     </>
   );

@@ -1,7 +1,7 @@
 'use client';
 import { type Missing, QUESTIONS, householdQuestions, isSensitive } from '@charles/eligibility';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { adultNames, kidName, replace } from '../lib/people.ts';
 import type { Saved } from '../lib/saved.ts';
 import { useResults, useStore } from './store.tsx';
@@ -26,6 +26,13 @@ export function NextQuestion() {
   const results = useResults();
   const [skipped, setSkipped] = useState<string[]>([]);
   const [draft, setDraft] = useState<{ id: string; value: Value } | null>(null);
+  const [blank, setBlank] = useState(false);
+  const [moves, setMoves] = useState(0);
+  const heading = useRef<HTMLHeadingElement>(null);
+  // The answered question leaves the page, so take a keyboard or screen reader to the one that replaces it.
+  useEffect(() => {
+    if (moves > 0) heading.current?.focus();
+  }, [moves]);
   if (!results) return null;
   const open = householdQuestions(results.all).filter((q) => !skipped.includes(JSON.stringify(q.ask)));
   /** The adults whose agreement a sensitive question needs. */
@@ -36,7 +43,7 @@ export function NextQuestion() {
   };
   const next = open.find((q) => !mustAgree(q.ask));
   const consent = !open.some((q) => mustAgree(q.ask)) ? null : <p className="hint">{t.benefits.sensitiveAsk} <Link href={`/${locale}/settings`}>{t.benefits.sensitiveOpen}</Link></p>;
-  if (!next) return consent ?? <p>{t.benefits.allAnswered}</p>;
+  if (!next) return consent ?? <h3 ref={heading} tabIndex={-1}>{t.benefits.allAnswered}</h3>;
   const { ask, programs } = next;
   const id = JSON.stringify(ask);
   if (ask.need === 'income') return <p><Link className="button" href={`/${locale}/start`}>{t.benefits.incomeAsk}</Link></p>;
@@ -47,18 +54,47 @@ export function NextQuestion() {
   const direct = question.kind === 'yesno';
   const shown = programs.slice(0, 2).map((p) => facts?.programs.find((x) => x.id === p)?.name[locale] ?? p);
   const why = t.common.why(new Intl.ListFormat(`${locale}-CA`, { type: programs.length > 2 ? 'unit' : 'conjunction' }).format(shown), Math.max(0, programs.length - 2));
-  const answer = (value: Value): void => {
+  const move = (): void => {
     setDraft(null);
+    setBlank(false);
+    setMoves(moves + 1);
+  };
+  const answer = (value: Value): void => {
+    move();
     update((s) => writeAnswer(s, ask, value));
   };
+  const skip = (): void => {
+    move();
+    setSkipped([...skipped, id]);
+  };
   const value = draft?.id === id ? draft.value : readAnswer(saved, ask);
+  const text = whose ? `${whose}: ${question.text[locale]}` : question.text[locale];
   return (
-    <form className="ask" onSubmit={(e) => { e.preventDefault(); answer(value ?? (question.kind === 'choice' ? undefined : 0)); }}>
-      <Ask key={id} question={question} value={value} whose={whose} why={why} onAnswer={(v) => { if (direct && v === undefined) setSkipped([...skipped, id]); else if (direct) answer(v); else setDraft({ id, value: v }); }} />
-      <div className="actions">
-        {direct ? null : <button type="submit">{t.common.save}</button>}
-        <button type="button" className="quiet" onClick={() => { setDraft(null); setSkipped([...skipped, id]); }}>{t.benefits.skip}</button>
-      </div>
+    <form className="ask" onSubmit={(e) => { e.preventDefault(); if (value === undefined) setBlank(true); else answer(value); }}>
+      <p role="status" className="hidden">{moves > 0 ? t.common.nextReady(moves) : ''}</p>
+      {direct ? (
+        <>
+          <h3 ref={heading} tabIndex={-1}>{text}</h3>
+          <p className="hint">{why}</p>
+          {/* Buttons, not radio buttons: arrow keys must not save an answer. */}
+          <div className="answer">
+            <button type="button" className="second" onClick={() => { answer(true); }}>{t.common.yes}</button>
+            <button type="button" className="second" onClick={() => { answer(false); }}>{t.common.no}</button>
+            <button type="button" className="quiet" onClick={skip}>{t.common.notSure}</button>
+          </div>
+        </>
+      ) : (
+        <>
+          <h3 ref={heading} tabIndex={-1} className="hidden">{text}</h3>
+          <Ask key={id} question={question} value={value} whose={whose} why={why} onAnswer={(v) => { setBlank(false); setDraft({ id, value: v }); }} />
+          {blank ? <p role="alert" className="error">{t.common.needAnswer}</p> : null}
+          <div className="actions">
+            <button type="submit">{t.common.save}</button>
+            {question.kind === 'choice' ? null : <button type="button" className="second" onClick={() => { answer(0); }}>{question.kind === 'money' ? t.common.zero : t.common.none}</button>}
+            <button type="button" className="quiet" onClick={skip}>{t.benefits.skip}</button>
+          </div>
+        </>
+      )}
       {consent}
     </form>
   );

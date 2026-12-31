@@ -25,29 +25,59 @@ async function begin(page: Page, home: Home, locale: Locale = 'en'): Promise<voi
   await page.clock.setFixedTime(NOW);
   await page.goto(`/${locale}`);
   await page.getByRole('link', { name: t.start, exact: true }).click();
+  const f = t.flow;
   const next = page.getByRole('button', { name: t.common.next, exact: true });
+  const on = async (title: string): Promise<void> => { await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible(); };
+  await on(f.titles.place(null));
+  // Nothing is chosen for the visitor.
+  await next.click();
+  await expect(page.locator('form [role=alert]')).toHaveText(f.needPlace);
+  await page.getByLabel(t.pay.provinceTitle).selectOption('on');
+  await page.getByRole('radio').first().check();
+  await next.click();
+  await on(f.titles.you(null));
+  await page.getByLabel(o.birthDate).fill(home.adults[0]?.birth ?? '');
+  await next.click();
   await page.getByRole('radio', { name: t.relationships[home.relationship], exact: true }).check();
   if (home.relationship === 'couple') {
     await next.click();
     await expect(page.locator('form [role=alert]')).toHaveText(o.consentNeeded);
     await page.getByRole('checkbox', { name: o.consent }).check();
+    await next.click();
+    await on(f.titles.partner(null));
+    await page.getByLabel(o.birthDate).fill(home.adults[1]?.birth ?? '');
   }
   await next.click();
-  for (const [i, a] of home.adults.entries()) await page.getByLabel(o.birthDate).nth(i).fill(a.birth);
+  await on(f.titles.kids(null));
   for (const [i, birth] of (home.kids ?? []).entries()) {
-    await page.getByRole('button', { name: o.addChild }).click();
-    await page.getByLabel(o.birthDate).nth(home.adults.length + i).fill(birth);
+    if (i === 0) await page.getByRole('radio', { name: f.kidsYes, exact: true }).click();
+    else await page.getByRole('button', { name: o.addChild }).click();
+    await page.getByLabel(o.birthDate).nth(i).fill(birth);
   }
   await next.click();
   for (const [i, a] of home.adults.entries()) {
-    if (a.pay) {
-      await page.getByRole('button', { name: o.addJob }).click();
-      await page.getByLabel(o.pay).fill(a.pay);
-    }
+    const who = i === 0 ? null : f.yourPartner;
+    await on(f.titles.sources(who));
+    await page.getByRole('checkbox', { name: f.sources[a.pay ? 'job' : 'none'][0] }).check();
     await next.click();
-    await page.getByRole('button', { name: i + 1 === home.adults.length ? o.finish : t.common.next, exact: true }).click();
+    if (a.pay) {
+      await on(f.titles.amounts(who));
+      await page.getByLabel(o.pay).fill(a.pay);
+      await next.click();
+    }
+    await on(f.titles.filed(who));
+    await next.click();
   }
+  await on(f.titles.result(null));
+  await page.getByRole('link', { name: f.toPlan }).click();
   await expect(page.getByRole('heading', { level: 1, name: t.overview.title })).toBeVisible();
+}
+
+/** Opens a page of the plan from the bar, the way a phone user would. */
+async function open(page: Page, name: string, locale: Locale = 'en'): Promise<void> {
+  const link = page.getByRole('navigation', { name: MESSAGES[locale].nav.label }).getByRole('link', { name, exact: true });
+  if (!(await link.isVisible())) await page.getByRole('button', { name: MESSAGES[locale].common.more, exact: true }).click();
+  await link.click();
 }
 
 const amount = async (page: Page, total: string): Promise<number> => Number((await page.locator(`[data-total=${total}]`).innerText()).replaceAll(/[^\d.−-]/g, '').replace('−', '-'));
@@ -55,7 +85,7 @@ const amount = async (page: Page, total: string): Promise<number> => Number((awa
 for (const [name, home] of [['one person', SINGLE], ['a couple', COUPLE], ['a family', FAMILY]] as const) {
   test(`${name}: from the first question to a budget with a goal`, async ({ page }) => {
     await begin(page, home);
-    await page.getByRole('link', { name: 'Budget', exact: true }).click();
+    await open(page, 'Budget');
     await page.getByLabel('Rent or mortgage each month').fill('1500');
     await page.getByRole('button', { name: 'Start with a suggestion' }).click();
     expect(await amount(page, 'income')).toBeGreaterThan(2000);
@@ -79,7 +109,7 @@ for (const [name, home] of [['one person', SINGLE], ['a couple', COUPLE], ['a fa
 
 test('items can be added, renamed, hidden, deleted and brought back, and the totals follow', async ({ page }) => {
   await begin(page, SINGLE);
-  await page.getByRole('link', { name: 'Budget', exact: true }).click();
+  await open(page, 'Budget');
   const out = page.locator('[data-kind=expense]');
   await out.getByRole('button', { name: 'Add spending' }).click();
   await out.getByLabel('Name', { exact: true }).fill('Gym');
@@ -99,9 +129,10 @@ test('items can be added, renamed, hidden, deleted and brought back, and the tot
 
 test('a refused claim shows what to do next, and money received can go to a goal', async ({ page }) => {
   await begin(page, FAMILY);
-  await page.getByRole('link', { name: 'Benefits', exact: true }).click();
+  await open(page, 'Benefits');
+  await page.getByRole('button', { name: MESSAGES.en.benefits.views.tax[0] }).click();
   const card = page.locator('section[data-group] article').first();
-  await card.getByText('Details and how to claim').click();
+  await card.locator('summary').first().click();
   await card.getByLabel('Track this claim').selectOption('refused');
   await expect(card.getByText('You can ask for a review.')).toBeVisible();
   await card.getByLabel('Track this claim').selectOption('received');
@@ -120,7 +151,8 @@ test('dates can be saved to a calendar, without amounts', async ({ page }) => {
 
 test('contributing more than the room left gives a warning', async ({ page }) => {
   await begin(page, SINGLE);
-  await page.getByRole('link', { name: 'Tax time', exact: true }).click();
+  await open(page, 'Tax time');
+  await page.getByRole('button', { name: MESSAGES.en.taxes.parts.room, exact: true }).click();
   await page.getByRole('button', { name: MESSAGES.en.taxes.roomAdd }).click();
   await page.getByLabel(MESSAGES.en.taxes.roomLeft).fill('1000');
   await page.getByLabel(MESSAGES.en.taxes.added).fill('1500');
@@ -129,7 +161,7 @@ test('contributing more than the room left gives a warning', async ({ page }) =>
 
 test('a bank file is read in the browser and regular charges are found', async ({ page }) => {
   await begin(page, SINGLE);
-  await page.getByRole('link', { name: 'Bills', exact: true }).click();
+  await open(page, 'Bills');
   const sent: string[] = [];
   page.on('request', (r) => { if (r.method() !== 'GET') sent.push(r.url()); });
   const rows = ['2026-08-15', '2026-09-15', '2026-10-15', '2026-11-15', '2026-12-15'].map((d) => `${d},STREAMFLIX,-16.99`);
@@ -142,13 +174,15 @@ test('a bank file is read in the browser and regular charges are found', async (
 test('a submitted claim moves to its own list on the next visit', async ({ page }) => {
   await begin(page, FAMILY);
   await page.goto('/en/benefits');
+  await page.getByRole('button', { name: MESSAGES.en.benefits.views.tax[0] }).click();
   const card = page.locator('section[data-group] article').first();
   const id = await card.getAttribute('data-program') ?? '';
-  await card.getByText('Details and how to claim').click();
+  await card.locator('summary').first().click();
   await card.getByLabel('Track this claim').selectOption('submitted');
   // It stays in place while the date is typed.
   await card.getByLabel(MESSAGES.en.benefits.submittedOn).fill('2026-12-29');
   await page.reload();
+  await page.getByRole('button', { name: MESSAGES.en.benefits.views.have[0] }).click();
   await expect(page.locator(`section[data-group=claimed] article[data-program=${id}]`)).toBeVisible();
 });
 
@@ -156,19 +190,26 @@ test('a benefit amount shows its inputs and steps, and a reminder reaches the ca
   await begin(page, FAMILY);
   await page.goto('/en/benefits');
   const card = page.locator('article[data-program=canada-child-benefit]');
-  if (!await card.isVisible()) await page.locator('details[data-group]').filter({ has: card }).locator('summary').first().click();
-  await card.getByText('Details and how to claim').click();
-  await expect(card.getByText(MESSAGES.en.benefits.working)).toBeVisible();
+  for (const [name] of Object.values(MESSAGES.en.benefits.views)) {
+    const view = page.getByRole('button', { name });
+    if (await card.isVisible() || await view.isDisabled()) continue;
+    await view.click();
+  }
+  await card.locator('summary').first().click();
+  await card.getByText(MESSAGES.en.benefits.amountHow).click();
+  await expect(card.getByText(MESSAGES.en.benefits.working, { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: MESSAGES.en.benefits.views.tax[0] }).click();
   const claim = page.locator('section[data-group] article').first();
   const name = await claim.getByRole('heading', { level: 3 }).innerText();
-  await claim.getByText('Details and how to claim').click();
+  await claim.locator('summary').first().click();
   await claim.getByLabel('Track this claim').selectOption('submitted');
   await claim.getByLabel(MESSAGES.en.benefits.remindOn).fill('2027-02-10');
   await page.goto('/en/overview');
   await expect(page.getByText(MESSAGES.en.overview.checkOn(name))).toBeVisible();
   // Each adult can be seen alone.
   await page.getByRole('radio', { name: MESSAGES.en.common.secondPerson }).check();
-  await page.getByRole('button', { name: `Hide: ${MESSAGES.en.overview.ahead}` }).click();
+  await page.getByText(MESSAGES.en.overview.customize).click();
+  await page.getByRole('checkbox', { name: MESSAGES.en.overview.ahead }).uncheck();
   await expect(page.getByRole('heading', { name: MESSAGES.en.overview.ahead })).toHaveCount(0);
 });
 
@@ -247,19 +288,24 @@ test('an award deadline is tracked, warned about and shown on the overview', asy
 });
 
 test('choosing single by mistake does not delete the partner', async ({ page }) => {
+  const t = MESSAGES.en;
   await begin(page, COUPLE);
   await page.goto('/en/start');
-  await page.getByRole('radio', { name: 'Single', exact: true }).check();
-  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const next = page.getByRole('button', { name: t.common.next, exact: true });
+  await next.click();
   await page.getByLabel(/^First name or nickname/).fill('Sam');
-  await page.getByRole('button', { name: 'Back', exact: true }).click();
-  await page.getByRole('radio', { name: MESSAGES.en.relationships.couple }).check();
+  await next.click();
+  await page.getByRole('radio', { name: t.relationships.single, exact: true }).check();
+  await next.click();
+  await expect(page.getByRole('heading', { level: 1, name: t.flow.titles.kids(null) })).toBeVisible();
+  await page.getByRole('button', { name: t.common.back, exact: true }).click();
+  await page.getByRole('radio', { name: t.relationships.couple }).check();
   // Consent is asked again whenever a partner is added.
-  await page.getByRole('button', { name: 'Next', exact: true }).click();
-  await expect(page.locator('form [role=alert]')).toHaveText(MESSAGES.en.onboarding.consentNeeded);
-  await page.getByRole('checkbox', { name: MESSAGES.en.onboarding.consent }).check();
-  await page.getByRole('button', { name: 'Next', exact: true }).click();
-  await expect(page.getByLabel('Birth date').nth(1)).toHaveValue('1991-03-01');
+  await next.click();
+  await expect(page.locator('form [role=alert]')).toHaveText(t.onboarding.consentNeeded);
+  await page.getByRole('checkbox', { name: t.onboarding.consent }).check();
+  await next.click();
+  await expect(page.getByLabel('Birth date')).toHaveValue('1991-03-01');
 });
 
 test('numbers that cannot work give advice instead of an error page', async ({ page }) => {
@@ -278,7 +324,7 @@ test('numbers that cannot work give advice instead of an error page', async ({ p
 
 test('everything can be deleted', async ({ page }) => {
   await begin(page, SINGLE);
-  await page.getByRole('link', { name: 'Household', exact: true }).click();
+  await open(page, 'Household');
   await page.getByRole('button', { name: MESSAGES.en.settings.erase }).click();
   await page.getByRole('button', { name: MESSAGES.en.settings.eraseSure }).click();
   await expect(page.getByText(MESSAGES.en.settings.erased)).toBeVisible();
@@ -300,10 +346,13 @@ test('a damaged copy cannot lock someone out', async ({ page }) => {
 test('someone under 18 cannot open a household', async ({ page }) => {
   await page.clock.setFixedTime(NOW);
   await page.goto('/en/start');
+  await page.getByLabel(MESSAGES.en.pay.provinceTitle).selectOption('on');
+  await page.getByRole('radio').first().check();
   await page.getByRole('button', { name: 'Next', exact: true }).click();
   await page.getByLabel('Birth date').fill('2011-01-01');
   await page.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(page.locator('form [role=alert]')).toHaveText(MESSAGES.en.common.needAdult);
+  await expect(page.locator('form').getByRole('link', { name: MESSAGES.en.footer.ready })).toBeVisible();
 });
 
 test('the teen pages save and send nothing', async ({ page, context }) => {
@@ -340,12 +389,25 @@ for (const locale of ['en', 'fr'] as const) {
       const t = MESSAGES[locale];
       for (const tab of ['overview', 'pay', 'benefits', 'budget', 'bills', 'plans', 'taxes', 'settings'] as const) {
         await page.goto(`/${locale}/${tab}`);
-        await expect(page.locator('main h2, main h3').first()).toBeVisible();
+        await expect(page.locator('main :is(h2, h3):visible').first()).toBeVisible();
         if (tab === 'budget') await page.getByRole('button', { name: t.budget.start }).click();
         if (tab === 'plans') {
           for (const part of Object.values(t.plans.tabs)) {
             await page.getByRole('button', { name: part, exact: true }).click();
             await fits(page, `${tab} ${part}`);
+          }
+        } else if (tab === 'taxes') {
+          for (const part of Object.values(t.taxes.parts)) {
+            await page.getByRole('button', { name: part, exact: true }).click();
+            await fits(page, `${tab} ${part}`);
+          }
+        } else if (tab === 'benefits') {
+          for (const [name] of Object.values(t.benefits.views)) {
+            const view = page.getByRole('button', { name });
+            if (await view.isDisabled()) continue;
+            await view.click();
+            await page.locator('.benefit summary').first().click();
+            await fits(page, `${tab} ${name}`);
           }
         } else await fits(page, tab);
       }
@@ -377,9 +439,9 @@ test('the plan greets the person by name, says what it is based on, and ticks of
   });
   await page.reload();
   await expect(page.getByText(/^Good (morning|afternoon|evening), Maya\.$/)).toBeVisible();
-  await page.getByRole('link', { name: 'Budget', exact: true }).click();
+  await open(page, 'Budget');
   await page.getByRole('button', { name: 'Start with a suggestion' }).click();
-  await page.getByRole('link', { name: 'Overview', exact: true }).click();
+  await open(page, 'Overview');
   await expect(budget).toContainText(o.stepDone);
   await page.goto('/en');
   await expect(page.getByText(MESSAGES.en.home.back('Maya'))).toBeVisible();
@@ -398,8 +460,13 @@ for (const locale of ['en', 'fr'] as const) {
       await expect(page.getByText(t.samples.banner)).toBeVisible();
       await expect(page.locator('.suggest li')).toHaveCount(3);
       await fits(page, name);
+      // Every page of every sample opens.
+      for (const tab of ['pay', 'benefits', 'budget', 'bills', 'plans', 'taxes', 'settings'] as const) {
+        await page.goto(`/${locale}/${tab}`);
+        await expect(page.getByRole('heading', { level: 1, name: t[tab].title })).toBeVisible();
+      }
     }
-    await page.getByRole('link', { name: t.nav.budget, exact: true }).click();
+    await open(page, t.nav.budget, locale);
     await expect(page.locator('.costs li')).toHaveCount(5);
     await fits(page, 'sample budget');
     await page.goto(`/${locale}/settings`);
@@ -418,7 +485,7 @@ test('starting your own plan closes the sample', async ({ page }) => {
   await page.goto('/en');
   await page.getByRole('button', { name: new RegExp(t.samples.people.student[0]) }).click();
   await page.getByRole('link', { name: t.samples.own }).click();
-  await expect(page.getByRole('radio', { name: t.relationships.single, exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: t.flow.titles.place(null) })).toBeVisible();
   expect(await page.evaluate(() => [sessionStorage.length, localStorage.getItem('canspend')])).toEqual([0, null]);
 });
 
@@ -428,7 +495,10 @@ test('a suggestion opens that program in the claim plan', async ({ page }) => {
   const first = page.locator('.suggest li').first();
   const name = await first.getByRole('heading').innerText();
   await first.getByRole('link').click();
-  await expect(page.locator('article:target, article').filter({ hasText: name }).first()).toBeInViewport();
+  const row = page.locator('article').filter({ hasText: name }).first();
+  await expect(row).toBeInViewport();
+  // It opens on what to do.
+  await expect(row.getByText(MESSAGES.en.benefits.steps, { exact: true })).toBeVisible();
 });
 
 test('the phone menu opens every public page', async ({ page }) => {
@@ -438,4 +508,85 @@ test('the phone menu opens every public page', async ({ page }) => {
   await fits(page, 'open menu');
   await page.locator('.menu').getByRole('link', { name: MESSAGES.en.footer.programs }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'All programs' })).toBeVisible();
+});
+
+for (const locale of ['en', 'fr'] as const) {
+  test(`every optional question screen is accessible and fits a small phone (${locale})`, async ({ page }) => {
+    test.slow();
+    const t = MESSAGES[locale];
+    const f = t.flow;
+    await begin(page, FAMILY, locale);
+    await page.goto(`/${locale}/start`);
+    const next = page.locator('.flow > .bar button[type=submit]');
+    const seen: string[] = [];
+    for (let i = 0; i < 60 && page.url().includes('/start'); i += 1) {
+      const title = await page.getByRole('heading', { level: 1 }).innerText();
+      seen.push(title);
+      await fits(page, title);
+      // Open every part of life, and the private questions, once.
+      if (title === f.titles.life(null)) for (const [name] of Object.values(f.life.groups)) await page.getByRole('checkbox', { name }).check();
+      if (title === f.titles.private(null)) await page.getByRole('radio', { name: f.privateYes }).check();
+      await next.click();
+      if (i < 59) await expect(page.locator('.flow .step, main .hello').first()).not.toHaveText(new RegExp(`^${t.onboarding.step(i + 1, 0).replace(/0$/, '')}`));
+    }
+    await expect(page.getByRole('heading', { level: 1, name: t.overview.title })).toBeVisible();
+    for (const title of [f.titles.place(null), f.titles.amounts(null), f.titles.basics(null), f.titles.health(null), f.titles.receives(null), f.titles.notice(f.yourPartner), ...Object.values(f.life.groups).map(([name]) => name)]) expect(seen).toContain(title);
+  });
+}
+
+test('topics left unticked are settled, and parts of life never opened are skipped', async ({ page }) => {
+  const f = MESSAGES.en.flow;
+  await begin(page, SINGLE);
+  await page.goto('/en/start');
+  const next = page.locator('.flow > .bar button[type=submit]');
+  while (await page.getByRole('heading', { level: 1, name: f.titles.life(null) }).count() === 0) await next.click();
+  await page.getByRole('checkbox', { name: f.life.groups.school[0] }).check();
+  await next.click();
+  await page.getByRole('checkbox', { name: 'I have a student loan' }).check();
+  await next.click();
+  await expect(page.getByRole('heading', { level: 1, name: f.titles.private(null) })).toBeVisible();
+  const topics = await page.evaluate(() => (JSON.parse(localStorage.getItem('canspend') ?? '{}') as { people: { topics: Record<string, boolean> }[] }).people[0]?.topics);
+  expect(topics).toMatchObject({ loans: true, studies: false, home: false });
+  // Private topics were not shown, so nothing is assumed about them.
+  expect(topics).not.toHaveProperty('disability');
+});
+
+test('the tour is offered once, works with the keyboard and can be opened again', async ({ page }) => {
+  const w = MESSAGES.en.tour;
+  await begin(page, SINGLE);
+  await page.getByRole('button', { name: w.start }).click();
+  const dialog = page.getByRole('dialog', { name: w.label });
+  for (const [i, [, title]] of w.cards.entries()) {
+    await expect(dialog.getByRole('heading', { name: title })).toBeFocused();
+    if (i === 0) await fits(page, 'tour');
+    await dialog.getByRole('button', { name: i + 1 === w.cards.length ? w.finish : MESSAGES.en.common.next, exact: true }).click();
+  }
+  await expect(dialog).toBeHidden();
+  await page.reload();
+  await expect(page.getByRole('button', { name: w.open })).toBeVisible();
+  await expect(page.getByRole('button', { name: w.start })).toHaveCount(0);
+  await page.getByRole('button', { name: w.open }).click();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+});
+
+test('the next question moves on by button, and an empty amount is never saved as zero', async ({ page }) => {
+  const c = MESSAGES.en.common;
+  await begin(page, SINGLE);
+  const ask = page.locator('form.ask');
+  const yes = ask.getByRole('button', { name: c.yes, exact: true });
+  let typed = 0;
+  for (let i = 0; i < 12; i += 1) {
+    const before = await ask.getByRole('heading').innerText();
+    if (await yes.isVisible()) await ask.getByRole('button', { name: c.no, exact: true }).click();
+    else {
+      typed += 1;
+      await ask.getByRole('button', { name: c.save }).click();
+      await expect(ask.getByRole('alert')).toHaveText(c.needAnswer);
+      await ask.getByRole('button', { name: MESSAGES.en.benefits.skip }).click();
+    }
+    await expect(ask.getByRole('heading')).not.toHaveText(before);
+    await expect(ask.getByRole('heading')).toBeFocused();
+  }
+  expect(typed).toBeGreaterThan(0);
 });

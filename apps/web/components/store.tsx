@@ -6,7 +6,7 @@ import { type ReactNode, createContext, useCallback, useContext, useEffect, useM
 import { type Locale, MESSAGES } from '../lib/i18n.ts';
 import { BASE } from '../lib/product.ts';
 import { SAMPLE_KEY } from '../lib/sample.ts';
-import { EMPTY, KEY, type Saved, readSaved, toProfile } from '../lib/saved.ts';
+import { EMPTY, KEY, TOUR_KEY, type Saved, readSaved, toProfile } from '../lib/saved.ts';
 
 interface Facts {
   programs: Program[];
@@ -131,6 +131,7 @@ export function StoreProvider({ locale, children }: { locale: Locale; children: 
       setBefore(null);
       try {
         window.localStorage.removeItem(KEY);
+        window.localStorage.removeItem(TOUR_KEY);
       } catch {
         setNotKept(true);
       }

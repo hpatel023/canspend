@@ -1,13 +1,16 @@
 'use client';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type ReactNode, useState } from 'react';
 import { type Locale, MESSAGES } from '../lib/i18n.ts';
 import { BASE, PRODUCT_NAME } from '../lib/product.ts';
 import { Icon, Mark } from './icon.tsx';
 import { StoreProvider, useStore } from './store.tsx';
+import { Tour } from './tour.tsx';
 
-const TABS = ['overview', 'pay', 'benefits', 'budget', 'bills', 'plans', 'taxes', 'settings'] as const;
+/** The first four are always in reach on a phone. The rest open under More. */
+const TABS = ['overview', 'benefits', 'budget', 'taxes', 'pay', 'bills', 'plans', 'settings'] as const;
+const FIRST = 4;
 
 function Undo() {
   const { t, undoLabel, undo, dismiss, notKept } = useStore();
@@ -34,7 +37,7 @@ function SampleNote() {
   if (!sample) return null;
   return (
     <aside className="sample-note" aria-label={t.samples.banner}>
-      <p><strong>{t.samples.banner}</strong> {t.samples.bannerNote}</p>
+      <p><strong>{t.samples.banner}</strong> <span className="more-room">{t.samples.bannerNote}</span></p>
       <p className="actions">
         <Link className="button" href={`/${locale}/start`}>{t.samples.own}</Link>
         <button type="button" className="quiet" onClick={() => { leaveSample(); router.push(`/${locale}#samples`); }}>{t.samples.leave}</button>
@@ -45,31 +48,33 @@ function SampleNote() {
 
 export function Shell({ locale, children }: { locale: Locale; children: ReactNode }) {
   const t = MESSAGES[locale];
-  const path = usePathname();
-  const tabs = useRef<HTMLElement>(null);
-  // On a phone the tabs scroll sideways, so bring the current one into view.
-  useEffect(() => {
-    const link = tabs.current?.querySelector<HTMLElement>('[aria-current]');
-    if (link) tabs.current?.scrollTo({ left: link.offsetLeft - 48 });
-  }, [path]);
+  const path = usePathname().replace(/\/$/, '');
+  const [open, setOpen] = useState<string | null>(null);
+  // Choosing a page closes the rest of the menu.
+  const more = open === path;
+  const link = (tab: (typeof TABS)[number], extra: boolean) => {
+    const href = `/${locale}/${tab}`;
+    return <li key={tab} className={extra ? 'extra' : undefined}><Link href={href} aria-current={path === href ? 'page' : undefined}><Icon name={tab} />{t.nav[tab]}</Link></li>;
+  };
+  const underMore = TABS.slice(FIRST).some((tab) => path === `/${locale}/${tab}`);
+  // The first questions fill the page: nothing else to press until there are results.
+  const asking = path === `/${locale}/start`;
   return (
     <StoreProvider locale={locale}>
-      <div className="app">
-        <nav ref={tabs} className="tabs" aria-label={t.nav.label}>
-          <ul>
-            {TABS.map((tab) => {
-              const href = `/${locale}/${tab}`;
-              return (
-                <li key={tab}>
-                  <Link href={href} aria-current={path.replace(/\/$/, '') === href ? 'page' : undefined}><Icon name={tab} />{t.nav[tab]}</Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+      <div className={asking ? 'app asking' : 'app'}>
+        {asking ? null : (
+          <nav className={more ? 'tabs open' : 'tabs'} aria-label={t.nav.label}>
+            <ul>
+              {TABS.slice(0, FIRST).map((tab) => link(tab, false))}
+              <li className="more"><button type="button" aria-expanded={more} aria-current={underMore ? 'true' : undefined} onClick={() => { setOpen(more ? null : path); }}><Icon name="more" />{t.common.more}</button></li>
+              {TABS.slice(FIRST).map((tab) => link(tab, true))}
+            </ul>
+          </nav>
+        )}
         <main id="main">
-          <SampleNote />
+          {asking ? null : <SampleNote />}
           <Undo />
+          {asking ? null : <Tour offer={path === `/${locale}/overview`} />}
           {children}
         </main>
       </div>

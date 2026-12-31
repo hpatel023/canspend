@@ -100,6 +100,7 @@ describe('suggestions', () => {
     for (const locale of ['en', 'fr'] as const) {
       const sample = sampleHousehold(id, locale, TODAY);
       expect(readSaved(JSON.stringify(sample))).toEqual(sample);
+      expect(sample.people.flatMap((p) => p.pays).every((j) => Number.isInteger(j.cents))).toBe(true);
       const top = list(sample).slice(0, 3).map((a) => a.program.id);
       expect(new Set(top).size).toBe(3);
     }

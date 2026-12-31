@@ -57,12 +57,23 @@ export function groupOf(a: HouseholdAssessment): Group {
   return TAX.has(a.program.type) ? 'tax' : 'claim';
 }
 
+/** The claim plan in parts a person can take in one at a time. */
+export const VIEWS = [
+  { id: 'now', groups: ['gateway', 'claim'] },
+  { id: 'tax', groups: ['tax'] },
+  { id: 'check', groups: ['info'] },
+  { id: 'have', groups: ['claimed', 'receiving'] },
+  { id: 'plans', groups: ['plan'] },
+  { id: 'no', groups: ['no', 'hidden'] },
+] as const satisfies readonly { id: string; groups: readonly Group[] }[];
+export type ViewId = (typeof VIEWS)[number]['id'];
+
 /** Best first. A deadline moves a claim up within its group; value decides the rest. */
 export const inPlanOrder = (all: readonly HouseholdAssessment[]): HouseholdAssessment[] =>
   (rank(all) as HouseholdAssessment[]).map((a, i) => ({ a, i })).sort((x, y) => Number(y.a.program.deadline !== null) - Number(x.a.program.deadline !== null) || x.i - y.i).map(({ a }) => a);
 
 /** Credits that come with nearly every return of the right age or income. They stay in the claim plan but are not worth a suggestion. */
-const ROUTINE = new Set(['basic-personal-amount', 'ontario-basic-personal-amount', 'canada-employment-credit', 'ontario-tax-reduction', 'age-amount-credit', 'ontario-age-amount', 'top-up-tax-credit']);
+export const ROUTINE: ReadonlySet<string> = new Set(['basic-personal-amount', 'ontario-basic-personal-amount', 'canada-employment-credit', 'ontario-tax-reduction', 'age-amount-credit', 'ontario-age-amount', 'top-up-tax-credit']);
 
 /** The claims most worth making now, best first. Each program comes up once before any comes up again for someone else. */
 export function suggested(all: readonly HouseholdAssessment[], choices: HouseholdResult['choices'] | undefined, adults: number): HouseholdAssessment[] {
@@ -76,6 +87,13 @@ export function suggested(all: readonly HouseholdAssessment[], choices: Househol
   const seen = new Set<string>();
   const first = claims.filter((a) => !seen.has(a.program.id) && seen.add(a.program.id));
   return [...first, ...claims.filter((a) => !first.includes(a))];
+}
+
+/** Large, widely received programs. Only an order for the first look: whether one fits still comes from its rules. */
+const FAMILIAR = ['canada-child-benefit', 'old-age-security-pension', 'guaranteed-income-supplement', 'canada-workers-benefit', 'canada-groceries-essentials-benefit', 'canadian-dental-care-plan', 'cpp-retirement-pension', 'qpp-retirement-pension', 'ontario-child-benefit', 'quebec-family-allowance', 'ontario-sales-tax-credit', 'ontario-energy-and-property-tax-credit', 'canada-learning-bond', 'ontario-electricity-support-program', 'first-home-savings-account'];
+/** The best-known programs that a few more answers would settle, each listed once. */
+export function worthChecking(all: readonly HouseholdAssessment[]): HouseholdAssessment[] {
+  return FAMILIAR.flatMap((id) => all.find((a) => a.program.id === id && a.outcome === 'needs-info') ?? []);
 }
 
 /** What a step in the tracker says about the claim itself. Undefined: it says nothing, so any earlier answer stays. */

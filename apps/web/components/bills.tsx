@@ -8,14 +8,12 @@ import { longDate, money, shortDate } from '../lib/format.ts';
 import { adultNames, newId, patch } from '../lib/people.ts';
 import { isCouple } from '../lib/saved.ts';
 import { useStore } from './store.tsx';
-import { Cents, Check, DateField, Gate, MoneyField, NumberField, Out, Select, TextField } from './ui.tsx';
+import { Cents, Check, DateField, Gate, MoneyField, NumberField, Out, PageHead, Select, TextField } from './ui.tsx';
 
 export function Bills() {
-  const { t } = useStore();
   return (
     <>
-      <h1>{t.bills.title}</h1>
-      <p>{t.bills.intro}</p>
+      <PageHead page="bills" />
       <Gate needsData={false}><List /></Gate>
     </>
   );
@@ -45,7 +43,6 @@ function List() {
   };
   return (
     <>
-      <Import />
       {fresh.length > 0 ? (
         <section>
           <h2>{b.regular}</h2>
@@ -70,6 +67,7 @@ function List() {
         </ul>
         <AddBill />
       </section>
+      <Import />
       <Ways />
 
       {live.length > 0 ? (
@@ -128,7 +126,8 @@ function Import() {
   const [swapped, setSwapped] = useState(false);
   const lines = read?.ok ? (swapped ? swapSigns(read.transactions) : read.transactions) : [];
   return (
-    <section className="card">
+    <details className="card" open={read !== null || undefined}>
+      <summary><h2>{b.importTitle}</h2></summary>
       <label htmlFor={id}><strong>{b.file}</strong></label>
       <p className="hint" id={`${id}h`}>{b.fileNote}</p>
       <input id={id} type="file" accept=".csv,.ofx,.qfx,.txt" aria-describedby={`${id}h`} onChange={(e) => {
@@ -156,7 +155,7 @@ function Import() {
           </>
         ) : <p className="note warn">{b.problems[read.problem]}</p>}
       </div>
-    </section>
+    </details>
   );
 }
 

@@ -4,13 +4,12 @@ import { adultNames } from '../lib/people.ts';
 import { kept, paycheque, taxAlreadyTaken } from '../lib/results.ts';
 import { type Part, Split } from './split.tsx';
 import { useResults, useStore } from './store.tsx';
-import { Cents, Gate, Radios } from './ui.tsx';
+import { Cents, Gate, PageHead, Radios } from './ui.tsx';
 
 export function Pay() {
-  const { t } = useStore();
   return (
     <>
-      <h1>{t.pay.title}</h1>
+      <PageHead page="pay" />
       <Gate><Figures /></Gate>
     </>
   );
@@ -51,6 +50,8 @@ function Figures() {
     <>
       {names.length > 1 ? <Radios legend={t.common.view} value={view} options={[['all', t.common.everyone], ['0', names[0] ?? ''], ['1', names[1] ?? '']]} onChange={setView} /> : null}
       <section className="card">
+        <p className="hint">{p.keep}</p>
+        <p className="big lead"><Cents value={Math.round(keep / 12)} whole /> <small>{t.common.month}</small></p>
         <h2>{p.perYear}</h2>
         {parts ? <Split locale={locale} parts={parts} list={false} /> : null}
         <table className="sum">

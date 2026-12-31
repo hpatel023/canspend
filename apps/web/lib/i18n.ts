@@ -1,5 +1,8 @@
+import type { IconName } from '../components/icon.tsx';
 import type { StageId, StageTool } from './ages.ts';
+import type { LifeId, ScreenId, Source } from './flow.ts';
 import type { Award, ClaimStatus, LogKind } from './saved.ts';
+import type { ViewId } from './results.ts';
 import type { StepId } from './steps.ts';
 import type { Frequency, PaymentPlan } from '@charles/budget';
 import type { Custody, Outcome, Relationship } from '@charles/eligibility';
@@ -60,7 +63,12 @@ const en = {
   },
   nav: { label: 'Main', overview: 'Overview', pay: 'Pay', benefits: 'Benefits', budget: 'Budget', bills: 'Bills', plans: 'Plans', taxes: 'Tax time', settings: 'Household' },
   footer: { programs: 'All programs', ages: 'Money by age', ready: 'Get ready: ages 11 to 18', glossary: 'Plain-language glossary', how: 'How we work it out', privacy: 'Your privacy' },
+  about: {
+    pay: 'What is left of each paycheque and the year, and where the rest goes.', benefits: 'Programs checked against your answers, most useful first. Every amount is an estimate.', budget: 'What comes in, what goes out and what is left each month.', bills: 'Your regular charges, the next dates and what you could cut.',
+    plans: 'Pick something to plan. Try numbers and see what changes.', taxes: 'Everything to have ready before you file.', settings: 'Change your answers, keep a copy or delete everything.',
+  },
   common: {
+    more: 'More', nextReady: (n: number) => `Saved. Next question (${String(n + 1)}).`, needAnswer: 'Enter an answer, or choose another button.', zero: '$0 or none',
     up: 'Move up', hide: 'Hide', hiddenRows: (n: number) => `Hidden (${String(n)}). They still count.`, showAgain: 'Show again', why: (names: string, more: number) => `Why we ask: it helps check ${names}${more > 0 ? ` and ${String(more)} more` : ''}.`,
     broken: 'This page could not be shown', brokenNote: 'Your answers are still in this browser. Try again. If a restored copy caused this, delete everything and start over.', tryAgain: 'Try again', loading: 'Working it out…', failed: 'The program data did not load. Check your connection and reload the page.', notKept: 'This browser is not saving your answers. Private browsing or a full disk can cause this. Download a copy before you close the page.',
     yes: 'Yes', no: 'No', notSure: 'Not sure', next: 'Next', back: 'Back', save: 'Save', add: 'Add', edit: 'Edit', remove: 'Delete', undo: 'Undo', close: 'Close', done: 'Done', choose: 'Choose', name: 'Name', amount: 'Amount', howOften: 'How often', date: 'Date',
@@ -95,10 +103,51 @@ const en = {
     quick: (name: string) => `Quick questions: ${name}`, applies: (name: string) => `What applies to ${name}?`, appliesNote: 'Tick what applies. We skip the rest. You can change this later.', finish: 'See my results',
     ageFuture: 'Birth date',
   },
+  flow: {
+    chapters: ['You', 'Family', 'Money', 'Your life'], progress: 'Your progress',
+    yourPartner: 'your partner', needPlace: 'Choose your province or territory.', needChoice: 'Choose one answer to go on.', needSource: 'Choose at least one, or “No income right now”.',
+    titles: {
+      place: () => 'Where do you live?', you: () => 'About you', couple: () => 'Are you single or in a couple?', partner: () => 'About your partner', kids: () => 'Do you have children?',
+      sources: (who) => (who === null ? 'Where does your money come from?' : `Where does ${who}’s money come from?`), amounts: (who) => (who === null ? 'How much do you make?' : `How much does ${who} make?`),
+      filed: (who) => (who === null ? 'Are your tax returns up to date?' : `Are ${who}’s tax returns up to date?`), result: () => 'Here is what we found so far', basics: (who) => (who === null ? 'A few quick questions' : `A few quick questions about ${who}`),
+      life: (who) => (who === null ? 'What is going on in your life?' : `What is going on in ${who}’s life?`), topics: () => '', private: () => 'Health, status and other private topics', health: (who) => (who === null ? 'Your private topics' : `Private topics for ${who}`),
+      receives: (who) => (who === null ? 'What do you already receive?' : `What does ${who} already receive?`), notice: (who) => (who === null ? 'From your last tax notice' : `From ${who}’s last tax notice`),
+    } as Record<ScreenId, (who: string | null) => string>,
+    whyTitle: 'Why we ask',
+    why: {
+      place: 'Your province sets part of your tax and which programs you can apply for.', you: 'Age decides many programs: pensions, student aid, child benefits and more.', couple: 'Most benefits look at the income of both people in a couple.', partner: 'Your partner has their own taxes, and may have their own benefits.', kids: 'Child benefits depend on each child’s age and where they live.',
+      sources: 'This lets us show only the boxes you need on the next screen.', amounts: 'Your income sets your tax, your take-home pay and the size of most benefits.', filed: 'Most payments start only after you file, even if you had no income.', result: 'Everything after this is optional. Each answer checks more programs.', basics: 'Each of these opens or closes several programs at once.',
+      life: 'We use this to skip questions that have nothing to do with you.', topics: 'Each box you tick brings up programs for that situation.', private: 'Some of the largest benefits depend on these. You decide whether to answer.', health: 'These answers open programs for health, disability, caregiving, newcomers and more.', receives: 'So that we do not tell you to apply for something you already have.', notice: 'Benefits use the income on your tax notice, not a guess. Skip this if you do not have it with you.',
+    } as Record<ScreenId, string>,
+    safe: 'Your answers stay in this browser. They are not sent to us.', nameNote: 'We use it only to greet you.', partnerLives: (who: string) => `Does ${who} live in Canada and pay tax here?`, partnerNote: (who: string) => `Answer for ${who}. On this screen, “I” and “you” mean ${who}.`, notSureCouple: 'Not sure if you are common-law?',
+    kidsNote: 'Leave out adult children: they do their own taxes.', kidsYes: 'Yes', kidsNo: 'No',
+    pickAll: 'Choose all that apply.', sources: { job: ['A job', 'An employer pays you'], self: ['Self-employed or gig work', 'You work for yourself'], other: ['Pension, benefits or other', 'Pension, EI, support, rent, investments'], none: ['No income right now', 'That is fine. You may still get benefits'] } as Record<Source, [string, string]>,
+    otherProvince: 'I work in another province', secondJob: 'Add another job', kind: 'Type of income', filedText: (who: string | null) => (who === null ? 'Did you file your latest tax return?' : `Did ${who} file their latest tax return?`),
+    keep: 'You keep, each month', found: 'Likely claims so far', open: 'Big programs to check', checkFirst: 'Worth checking first', waiting: 'These programs need at least one of these answers:', moreNote: 'These are estimates. Answer a few more questions to find more and make the amounts clearer.', more: 'Find more money', toPlan: 'Go to my plan',
+    life: {
+      note: 'Choose the parts that fit. We ask only about those.', none: 'None of these',
+      groups: {
+        work: ['Work and business', 'Work costs, union dues, trades, teaching, driving, a small business, fishing'], family: ['Children and family', 'A new baby, child care, saving for school, military or RCMP service'], school: ['School and learning', 'Studying, student loans, learning French or English, national teams'],
+        home: ['Home and getting around', 'Buying, renovating, moving, living in the north, a car, farmland'], savings: ['Savings and retirement', 'Saving, investing, donating, pensions, selling property'], hard: ['A hard time', 'A lost job, a separation, a death, an accident, a flood, a crime'],
+      } as Record<LifeId, [string, string]>,
+    },
+    tick: 'Tick everything that fits. Leave the rest empty.', private: 'Do you want to answer private questions?', privateYes: 'Show me these questions. I can skip any.', privateNo: 'Not now',
+  },
+  tour: {
+    open: 'How to use this', offer: 'New here? See how it works in one minute.', start: 'Show me around', no: 'No thanks', label: 'A quick tour', at: (n: number, of: number) => `${String(n)} of ${String(of)}`, finish: 'Start using my plan',
+    cards: [
+      ['overview', 'Start with your overview', 'This page shows what you keep, what you may be missing and the next thing to do. If you do only one thing today, do the first step on the list.'],
+      ['benefits', 'Find money in Benefits', 'Every program we checked for you is here. “Likely eligible” means your answers fit the rules. “Need more information” means one more answer will settle it.'],
+      ['taxes', 'Claim it, step by step', 'Open a program to see the steps, the papers to gather and the official form. Tick off steps and record what happened. Some claims are made on your tax return: they are listed under Tax time.'],
+      ['budget', 'Give your money a job', 'Budget starts with a suggestion based on your pay, and you change what you like. Bills finds charges to cut. Plans covers debts, goals, a home and school.'],
+      ['lock', 'Your answers stay with you', 'They are kept in this browser only. Change them, save a copy or delete everything under Household. On a shared computer, delete them when you finish.'],
+    ] as [IconName, string, string][],
+  },
   outcome: { likely: 'Likely eligible', 'needs-info': 'Need more information', 'not-eligible': 'Not eligible', 'not-available': 'Not open now' } satisfies Record<Outcome, string>,
   confidence: { high: 'High confidence', medium: 'Medium confidence', low: 'Low confidence' },
   types: { benefit: 'Benefit', 'refundable-credit': 'Refundable tax credit', 'non-refundable-credit': 'Tax credit', deduction: 'Tax deduction', grant: 'Grant', rebate: 'Rebate', 'registered-plan': 'Savings plan', loan: 'Loan: must be repaid' },
   overview: {
+    customize: 'Customize this page', customizeNote: 'Which numbers do you want at the top?',
     hello: { morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening' }, helloName: (hello: string, name: string) => (name === '' ? `${hello}.` : `${hello}, ${name}.`),
     madeFor: (ages: string[], kids: number, province: string) => `This plan is built from your answers: ${ages.length > 1 ? `ages ${ages.join(' and ')}` : `age ${ages[0] ?? ''}`}${kids > 0 ? `, ${String(kids)} ${kids === 1 ? 'child' : 'children'}` : ''}, ${province}.`,
     steps: 'Your next steps', stepsDone: (n: number, of: number) => `${String(n)} of ${String(of)} done`, stepDone: 'Done', stepToDo: 'To do', stage: 'Your stage of life', stageLink: 'Programs to know about at your age',
@@ -125,6 +174,8 @@ const en = {
     'lift-credit': 'Ontario low-income workers credit', 'medical-provincial': 'Ontario medical credit', 'disability-child-provincial': 'Ontario disability amount for a child', 'ontario-child-care-credit': 'Ontario child care credit', 'foreign-tax-credit': 'Credit for tax paid to another country',
   } satisfies Record<Omission, string>,
   benefits: {
+    views: { now: ['Claim now', 'Money to ask for now. Start at the top.'], tax: ['On my tax return', 'Claim these when you file your tax return.'], check: ['To check', 'One or a few answers are missing.'], have: ['Have or asked for', 'What you receive, likely receive or already asked for.'], plans: ['Plans and loans', 'Savings plans and loans to know about. A loan must be paid back.'], no: ['Not now', 'The rules do not fit your answers right now.'] } as Record<ViewId, [string, string]>,
+    showMore: (n: number) => `Show more (${String(n)})`, routine: (n: number) => `Basic tax credits (${String(n)})`, routineNote: 'Nearly every tax return includes these. Tax software usually adds them for you.', toAnswer: (n: number) => (n === 1 ? '1 answer needed' : `${String(n)} answers needed`), varies: 'Amount varies', lowersTax: 'Lowers your tax',
     used: 'What we used', working: 'Steps', flat: 'This is a fixed amount set by the program.', rateOf: (rate: string, of: string) => `${rate} of ${of}`, bandsOf: (each: string, size: string, of: string) => `${each} for each full ${size} in ${of}`, halfOf: (of: string) => `Half of ${of}, for shared custody`, smallest: (list: string) => `The smallest of ${list}`, largest: (list: string) => `The largest of ${list}`, remindOn: 'Remind me to check on', remindNote: (time: string) => `Usual processing time: ${time}`, sensitiveAsk: 'Some questions are about health, disability, immigration status, being hurt by a crime or time in prison. Answering is your choice.', sensitiveOpen: 'Show these questions', returnLine: (n: number): string => (n === 1 ? 'Line' : 'Lines'),
     title: 'What you may be missing', intro: 'Federal, Ontario and Quebec programs, ordered by what to do first. Every amount is an estimate.', total: 'You may be missing', totalNote: 'Likely programs with a yearly amount that you do not receive yet. Loans, savings plans and tax credits are not in this total.', noTotal: 'We found no unclaimed yearly amount so far. More answers can change this.',
     quick: 'Answer to improve your results', skip: 'Skip this question', incomeAsk: 'Enter income to see more results', allAnswered: 'No more questions. Your results are as complete as we can make them.',
@@ -161,6 +212,7 @@ const en = {
     items: [['cheques', 'Uncashed CRA cheques', 'Sign in to My Account, or call CRA. Government cheques never expire.'], ['balances', 'Forgotten bank balances', 'After 10 years without use, a balance goes to the Bank of Canada. This page explains how to look for it.']] as ['cheques' | 'balances', string, string][],
   },
   bills: {
+    importTitle: 'Find bills from a bank file',
     splitBy: 'How many people share this cost?', splitNote: 'Totals count only your part.', shared: (n: number) => `Shared by ${String(n)}`, ways: 'Ways to save', waysNote: 'From your own bills, bank file and debts. No one pays to appear here.', saveRare: 'Cancel what you rarely use', saveFees: 'Bank fees in the last 12 months. Ask about a low-fee or no-fee account.', saveDebt: (name: string) => `Interest on ${name} over the next year. Paying extra lowers it.`, sendMonthly: 'Add this much each month to a goal', noOpenGoal: 'Add a goal without a date to send a saving to it.', sendIt: 'Add to the goal',
     title: 'Bills and subscriptions', intro: 'Import a bank file to find regular charges, or add them by hand.', file: 'Bank file (CSV or OFX)', fileNote: 'The file is read in your browser and is not sent anywhere. Only the transactions you keep are saved here.', found: (n: number) => `${String(n)} transactions read.`, skipped: (n: number) => `${String(n)} lines skipped.`, keep: 'Keep these transactions', discard: 'Discard',
     problems: { empty: 'This file is empty.', 'too-large': 'This file is too large. Export a shorter period.', 'not-recognized': 'We could not read this file. Export it from your bank as CSV or OFX.' },
@@ -207,6 +259,7 @@ const en = {
     aid: 'Student aid', aidNotes: ['You apply once, through your province or territory.', 'Grants are not repaid. Loans are, so we never count a loan as money gained.', 'Before you drop out or cut your courses, ask the aid office what happens to your grants.', 'If payments are too high after school, ask about repayment assistance. You must reapply every 6 months.'], aidLink: 'Student aid (canada.ca)', repayLink: 'Repaying a student loan (canada.ca)',
   },
   taxes: {
+    parts: { summary: 'What to claim', log: 'Expenses', check: 'Check a pay stub', room: 'Savings room' },
     roomAdd: 'Add a plan', roomWhose: 'Whose plan is it?', added: 'Added since that statement', roomAfter: 'Room left', schoolGrants: 'Education savings help for your children', schoolNote: 'Based on your answers. Each needs an RESP in the child’s name.',
     title: 'Tax time', summary: 'What to claim', summaryNote: 'Take this list to tax software, a free tax clinic or an accountant.', slips: 'Slips to expect', slipJob: 'T4 from each employer', slipEi: 'T4E for EI', slipOas: 'T4A(OAS) for Old Age Security', slipCpp: 'T4A(P) for CPP or QPP', slipPension: 'T4A for a pension', slipRrsp: 'T4RSP for RRSP withdrawals', slipRrif: 'T4RIF for RRIF withdrawals', slipInvest: 'T5 for interest and dividends', slipSchool: 'T2202 for tuition', slipSocial: 'T5007 for social assistance or workers’ compensation', lines: 'Lines on your return', lineNote: 'From your answers. Each partner files a separate return.',
     who: 'Who should claim', whoChild: 'Child care', whoCredits: 'Credits for children and relatives', whoMedical: 'Medical costs', whoDonations: 'Donations', whoPension: (amount: string, from: string) => `Share ${amount} of ${from}’s pension income (Form T1032).`,
@@ -320,7 +373,12 @@ const fr: typeof en = {
   },
   nav: { label: 'Principal', overview: 'Aperçu', pay: 'Paie', benefits: 'Prestations', budget: 'Budget', bills: 'Factures', plans: 'Projets', taxes: 'Impôts', settings: 'Ménage' },
   footer: { programs: 'Tous les programmes', ages: 'L’argent à chaque âge', ready: 'Se préparer : 11 à 18 ans', glossary: 'Glossaire en langage clair', how: 'Notre méthode', privacy: 'Votre vie privée' },
+  about: {
+    pay: 'Ce qui reste de chaque paie et de l’année, et où va le reste.', benefits: 'Les programmes vérifiés selon vos réponses, les plus utiles d’abord. Chaque montant est une estimation.', budget: 'Ce qui entre, ce qui sort et ce qui reste chaque mois.', bills: 'Vos frais réguliers, les prochaines dates et ce que vous pourriez réduire.',
+    plans: 'Choisissez un projet. Essayez des chiffres et voyez l’effet.', taxes: 'Tout ce qu’il faut avant de produire votre déclaration.', settings: 'Modifiez vos réponses, gardez une copie ou supprimez tout.',
+  },
   common: {
+    more: 'Plus', nextReady: (n) => `Enregistré. Question suivante (${String(n + 1)}).`, needAnswer: 'Entrez une réponse, ou choisissez un autre bouton.', zero: '0 $ ou aucun',
     up: 'Monter', hide: 'Masquer', hiddenRows: (n) => `Masqués (${String(n)}). Ils comptent toujours.`, showAgain: 'Afficher de nouveau', why: (names, more) => `Pourquoi cette question : elle aide à vérifier ${names}${more > 0 ? ` et ${String(more)} de plus` : ''}.`,
     broken: 'Impossible d’afficher cette page', brokenNote: 'Vos réponses sont toujours dans ce navigateur. Réessayez. Si une copie restaurée en est la cause, supprimez tout et recommencez.', tryAgain: 'Réessayer', loading: 'Calcul en cours…', failed: 'Les données des programmes n’ont pas été chargées. Vérifiez votre connexion et rechargez la page.', notKept: 'Ce navigateur n’enregistre pas vos réponses. La navigation privée ou un disque plein peut en être la cause. Téléchargez une copie avant de fermer la page.',
     yes: 'Oui', no: 'Non', notSure: 'Je ne sais pas', next: 'Suivant', back: 'Retour', save: 'Enregistrer', add: 'Ajouter', edit: 'Modifier', remove: 'Supprimer', undo: 'Annuler', close: 'Fermer', done: 'Terminé', choose: 'Choisir', name: 'Nom', amount: 'Montant', howOften: 'Fréquence', date: 'Date',
@@ -355,10 +413,51 @@ const fr: typeof en = {
     quick: (name) => `Questions rapides : ${name}`, applies: (name) => `Qu’est-ce qui s’applique à ${name}?`, appliesNote: 'Cochez ce qui s’applique. Nous sautons le reste. Vous pourrez changer vos choix plus tard.', finish: 'Voir mes résultats',
     ageFuture: 'Date de naissance',
   },
+  flow: {
+    chapters: ['Vous', 'Famille', 'Argent', 'Votre vie'], progress: 'Votre progression',
+    yourPartner: 'votre partenaire', needPlace: 'Choisissez votre province ou territoire.', needChoice: 'Choisissez une réponse pour continuer.', needSource: 'Choisissez au moins une réponse, ou « Aucun revenu en ce moment ».',
+    titles: {
+      place: () => 'Où habitez-vous?', you: () => 'À propos de vous', couple: () => 'Êtes-vous seul ou en couple?', partner: () => 'À propos de votre partenaire', kids: () => 'Avez-vous des enfants?',
+      sources: (who) => (who === null ? 'D’où vient votre argent?' : `D’où vient l’argent de ${who}?`), amounts: (who) => (who === null ? 'Combien gagnez-vous?' : `Combien gagne ${who}?`),
+      filed: (who) => (who === null ? 'Vos déclarations de revenus sont-elles à jour?' : `Les déclarations de ${who} sont-elles à jour?`), result: () => 'Voici ce que nous avons trouvé jusqu’ici', basics: (who) => (who === null ? 'Quelques questions rapides' : `Quelques questions rapides sur ${who}`),
+      life: (who) => (who === null ? 'Que se passe-t-il dans votre vie?' : `Que se passe-t-il dans la vie de ${who}?`), topics: () => '', private: () => 'Santé, statut et autres sujets privés', health: (who) => (who === null ? 'Vos sujets privés' : `Sujets privés de ${who}`),
+      receives: (who) => (who === null ? 'Que recevez-vous déjà?' : `Que reçoit déjà ${who}?`), notice: (who) => (who === null ? 'Votre dernier avis de cotisation' : `Le dernier avis de cotisation de ${who}`),
+    },
+    whyTitle: 'Pourquoi cette question',
+    why: {
+      place: 'Votre province fixe une partie de votre impôt et les programmes offerts.', you: 'L’âge détermine bien des programmes : pensions, aide aux études, prestations pour enfants et plus.', couple: 'La plupart des prestations tiennent compte du revenu des deux conjoints.', partner: 'Votre partenaire a ses propres impôts, et peut-être ses propres prestations.', kids: 'Les prestations pour enfants dépendent de l’âge de chaque enfant et de l’endroit où il vit.',
+      sources: 'Ainsi, l’écran suivant montre seulement les cases utiles.', amounts: 'Votre revenu détermine votre impôt, votre paie nette et le montant de la plupart des prestations.', filed: 'La plupart des versements commencent seulement après la déclaration, même sans revenu.', result: 'Tout ce qui suit est facultatif. Chaque réponse vérifie d’autres programmes.', basics: 'Chaque réponse ouvre ou ferme plusieurs programmes à la fois.',
+      life: 'Nous sautons ainsi les questions qui ne vous concernent pas.', topics: 'Chaque case cochée fait ressortir des programmes pour cette situation.', private: 'Certaines des prestations les plus élevées en dépendent. Vous décidez si vous répondez.', health: 'Ces réponses ouvrent des programmes sur la santé, le handicap, l’aide à un proche, l’immigration et plus.', receives: 'Pour ne pas vous suggérer une demande déjà faite.', notice: 'Les prestations utilisent le revenu de votre avis, pas une estimation. Passez cette étape si vous ne l’avez pas sous la main.',
+    },
+    safe: 'Vos réponses restent dans ce navigateur. Elles ne nous sont pas envoyées.', nameNote: 'Il sert seulement à vous saluer.', partnerLives: (who) => `Est-ce que ${who} habite au Canada et y paie ses impôts?`, partnerNote: (who) => `Répondez pour ${who}. Sur cet écran, « je » et « vous » désignent ${who}.`, notSureCouple: 'Pas certain d’être conjoints de fait?',
+    kidsNote: 'N’ajoutez pas vos enfants adultes : ils font leurs propres impôts.', kidsYes: 'Oui', kidsNo: 'Non',
+    pickAll: 'Choisissez tout ce qui s’applique.', sources: { job: ['Un emploi', 'Un employeur vous paie'], self: ['Travail à votre compte ou à la demande', 'Vous travaillez pour vous-même'], other: ['Pension, prestations ou autre', 'Pension, assurance-emploi, loyers, placements'], none: ['Aucun revenu en ce moment', 'C’est correct. Vous pouvez quand même avoir droit à des prestations'] },
+    otherProvince: 'Je travaille dans une autre province', secondJob: 'Ajouter un autre emploi', kind: 'Type de revenu', filedText: (who) => (who === null ? 'Avez-vous produit votre dernière déclaration de revenus?' : `Est-ce que ${who} a produit sa dernière déclaration de revenus?`),
+    keep: 'Il vous reste, par mois', found: 'Demandes probables jusqu’ici', open: 'Grands programmes à vérifier', checkFirst: 'À vérifier en premier', waiting: 'Ces programmes ont besoin d’au moins une de ces réponses :', moreNote: 'Ce sont des estimations. Répondez à quelques autres questions pour en trouver plus et préciser les montants.', more: 'Trouver plus d’argent', toPlan: 'Aller à mon plan',
+    life: {
+      note: 'Choisissez ce qui vous concerne. Nous ne poserons que ces questions.', none: 'Rien de tout cela',
+      groups: {
+        work: ['Travail et entreprise', 'Dépenses de travail, cotisations syndicales, métiers, enseignement, conduite, petite entreprise, pêche'], family: ['Enfants et famille', 'Un nouveau-né, la garde, l’épargne-études, le service militaire ou à la GRC'], school: ['Études et apprentissage', 'Études, prêts étudiants, apprendre le français ou l’anglais, équipes nationales'],
+        home: ['Logement et déplacements', 'Acheter, rénover, déménager, vivre dans le Nord, un véhicule, une terre agricole'], savings: ['Épargne et retraite', 'Épargne, placements, dons, pensions, vente d’un bien'], hard: ['Un moment difficile', 'Perte d’emploi, séparation, décès, accident, inondation, crime'],
+      },
+    },
+    tick: 'Cochez tout ce qui s’applique. Laissez le reste vide.', private: 'Voulez-vous répondre à des questions privées?', privateYes: 'Montrez-moi ces questions. Je peux en sauter.', privateNo: 'Pas maintenant',
+  },
+  tour: {
+    open: 'Mode d’emploi', offer: 'Première visite? Voyez le fonctionnement en une minute.', start: 'Faire la visite', no: 'Non merci', label: 'Une visite rapide', at: (n, of) => `${String(n)} de ${String(of)}`, finish: 'Utiliser mon plan',
+    cards: [
+      ['overview', 'Commencez par votre aperçu', 'Cette page montre ce qui vous reste, ce que vous manquez peut-être et la prochaine chose à faire. Si vous ne faites qu’une chose aujourd’hui, faites la première étape de la liste.'],
+      ['benefits', 'Trouvez de l’argent dans Prestations', 'Tous les programmes vérifiés pour vous sont ici. « Probablement admissible » veut dire que vos réponses respectent les règles. « Renseignements requis » veut dire qu’il manque une réponse.'],
+      ['taxes', 'Faites la demande, étape par étape', 'Ouvrez un programme pour voir les étapes, les papiers à réunir et le formulaire officiel. Cochez les étapes et notez la suite. Certaines demandes se font dans votre déclaration : elles sont sous Impôts.'],
+      ['budget', 'Donnez un rôle à votre argent', 'Le budget part d’une suggestion fondée sur votre paie, et vous changez ce que vous voulez. Factures repère les frais à réduire. Projets couvre les dettes, les objectifs, l’habitation et les études.'],
+      ['lock', 'Vos réponses restent avec vous', 'Elles sont gardées dans ce navigateur seulement. Modifiez-les, gardez une copie ou supprimez tout sous Ménage. Sur un ordinateur partagé, supprimez-les en partant.'],
+    ],
+  },
   outcome: { likely: 'Probablement admissible', 'needs-info': 'Renseignements requis', 'not-eligible': 'Non admissible', 'not-available': 'Fermé pour le moment' },
   confidence: { high: 'Confiance élevée', medium: 'Confiance moyenne', low: 'Confiance faible' },
   types: { benefit: 'Prestation', 'refundable-credit': 'Crédit d’impôt remboursable', 'non-refundable-credit': 'Crédit d’impôt', deduction: 'Déduction', grant: 'Subvention', rebate: 'Remise', 'registered-plan': 'Régime d’épargne', loan: 'Prêt : à rembourser' },
   overview: {
+    customize: 'Personnaliser cette page', customizeNote: 'Quels chiffres voulez-vous voir en haut?',
     hello: { morning: 'Bonjour', afternoon: 'Bon après-midi', evening: 'Bonsoir' }, helloName: (hello, name) => (name === '' ? `${hello}.` : `${hello}, ${name}.`),
     madeFor: (ages, kids, province) => `Ce plan est fait à partir de vos réponses : ${ages.join(' et ')} ans${kids > 0 ? `, ${String(kids)} ${kids === 1 ? 'enfant' : 'enfants'}` : ''}, ${province}.`,
     steps: 'Vos prochaines étapes', stepsDone: (n, of) => `${String(n)} sur ${String(of)} ${n < 2 ? 'terminée' : 'terminées'}`, stepDone: 'Terminé', stepToDo: 'À faire', stage: 'Votre étape de vie', stageLink: 'Programmes à connaître à votre âge',
@@ -385,6 +484,8 @@ const fr: typeof en = {
     'lift-credit': 'Crédit ontarien pour travailleurs à faible revenu', 'medical-provincial': 'Crédit médical de l’Ontario', 'disability-child-provincial': 'Montant ontarien pour un enfant handicapé', 'ontario-child-care-credit': 'Crédit ontarien pour la garde d’enfants', 'foreign-tax-credit': 'Crédit pour impôt payé à un autre pays',
   },
   benefits: {
+    views: { now: ['À demander', 'De l’argent à demander maintenant. Commencez par le premier.'], tax: ['Dans ma déclaration', 'À demander quand vous produisez votre déclaration de revenus.'], check: ['À vérifier', 'Il manque une ou quelques réponses.'], have: ['Reçus ou demandés', 'Ce que vous recevez, recevez probablement ou avez déjà demandé.'], plans: ['Régimes et prêts', 'Régimes d’épargne et prêts à connaître. Un prêt doit être remboursé.'], no: ['Pas maintenant', 'Les règles ne correspondent pas à vos réponses en ce moment.'] },
+    showMore: (n) => `Afficher plus (${String(n)})`, routine: (n) => `Crédits d’impôt de base (${String(n)})`, routineNote: 'Presque toutes les déclarations les comprennent. Les logiciels d’impôt les ajoutent habituellement pour vous.', toAnswer: (n) => (n === 1 ? '1 réponse manquante' : `${String(n)} réponses manquantes`), varies: 'Montant variable', lowersTax: 'Réduit votre impôt',
     used: 'Ce que nous avons utilisé', working: 'Étapes', flat: 'C’est un montant fixe établi par le programme.', rateOf: (rate, of) => `${rate} de ${of}`, bandsOf: (each, size, of) => `${each} par tranche complète de ${size} dans ${of}`, halfOf: (of) => `La moitié de ${of}, pour la garde partagée`, smallest: (list) => `Le plus petit de ${list}`, largest: (list) => `Le plus grand de ${list}`, remindOn: 'Me rappeler de vérifier le', remindNote: (time) => `Délai de traitement habituel : ${time}`, sensitiveAsk: 'Certaines questions portent sur la santé, un handicap, le statut d’immigration, un crime subi ou un séjour en prison. Vous êtes libre d’y répondre.', sensitiveOpen: 'Afficher ces questions', returnLine: (n) => (n === 1 ? 'Ligne' : 'Lignes'),
     title: 'Ce que vous pourriez manquer', intro: 'Programmes fédéraux, ontariens et québécois, dans l’ordre à suivre. Chaque montant est une estimation.', total: 'Vous manquez peut-être', totalNote: 'Programmes probables avec un montant annuel que vous ne recevez pas encore. Les prêts, régimes d’épargne et crédits d’impôt n’y sont pas.', noTotal: 'Aucun montant annuel non réclamé pour l’instant. D’autres réponses pourraient changer ce résultat.',
     quick: 'Répondez pour améliorer vos résultats', skip: 'Passer cette question', incomeAsk: 'Entrez vos revenus pour voir plus de résultats', allAnswered: 'Plus de questions. Vos résultats sont aussi complets que possible.',
@@ -421,6 +522,7 @@ const fr: typeof en = {
     items: [['cheques', 'Chèques de l’ARC non encaissés', 'Ouvrez une session dans Mon dossier ou appelez l’ARC. Les chèques du gouvernement n’expirent jamais.'], ['balances', 'Soldes bancaires oubliés', 'Après 10 ans sans utilisation, un solde est transféré à la Banque du Canada. Cette page explique comment le chercher.']] as ['cheques' | 'balances', string, string][],
   },
   bills: {
+    importTitle: 'Trouver des factures dans un fichier bancaire',
     splitBy: 'Combien de personnes partagent ce coût?', splitNote: 'Les totaux comptent seulement votre part.', shared: (n) => `Partagé entre ${String(n)}`, ways: 'Façons d’économiser', waysNote: 'À partir de vos factures, de votre fichier bancaire et de vos dettes. Personne ne paie pour figurer ici.', saveRare: 'Annulez ce que vous utilisez rarement', saveFees: 'Frais bancaires des 12 derniers mois. Informez-vous sur un compte à frais modiques ou sans frais.', saveDebt: (name) => `Intérêts sur ${name} pour la prochaine année. Payer plus les réduit.`, sendMonthly: 'Ajouter ce montant chaque mois à un objectif', noOpenGoal: 'Ajoutez un objectif sans date pour y verser une économie.', sendIt: 'Ajouter à l’objectif',
     title: 'Factures et abonnements', intro: 'Importez un fichier bancaire pour trouver les frais réguliers, ou ajoutez-les à la main.', file: 'Fichier bancaire (CSV ou OFX)', fileNote: 'Le fichier est lu dans votre navigateur et n’est envoyé nulle part. Seules les opérations que vous gardez sont enregistrées ici.', found: (n) => `${String(n)} opérations lues.`, skipped: (n) => `${String(n)} lignes ignorées.`, keep: 'Garder ces opérations', discard: 'Rejeter',
     problems: { empty: 'Ce fichier est vide.', 'too-large': 'Ce fichier est trop gros. Exportez une période plus courte.', 'not-recognized': 'Nous n’avons pas pu lire ce fichier. Exportez-le de votre banque en format CSV ou OFX.' },
@@ -467,6 +569,7 @@ const fr: typeof en = {
     aid: 'Aide aux études', aidNotes: ['Vous faites une seule demande, auprès de votre province ou territoire.', 'Les bourses ne se remboursent pas. Les prêts, oui : nous ne comptons jamais un prêt comme un gain.', 'Avant d’abandonner ou de réduire vos cours, demandez au bureau d’aide ce qui arrivera à vos bourses.', 'Si les paiements sont trop élevés après les études, informez-vous sur l’aide au remboursement. Il faut refaire la demande tous les 6 mois.'], aidLink: 'Aide aux étudiants (canada.ca)', repayLink: 'Rembourser un prêt étudiant (canada.ca)',
   },
   taxes: {
+    parts: { summary: 'Quoi demander', log: 'Dépenses', check: 'Vérifier une paie', room: 'Droits d’épargne' },
     roomAdd: 'Ajouter un régime', roomWhose: 'À qui est ce régime?', added: 'Ajouté depuis ce relevé', roomAfter: 'Droits restants', schoolGrants: 'Aide à l’épargne-études pour vos enfants', schoolNote: 'Selon vos réponses. Chaque aide exige un REEE au nom de l’enfant.',
     title: 'Impôts', summary: 'Quoi demander', summaryNote: 'Apportez cette liste à votre logiciel d’impôt, à un comptoir gratuit ou à un comptable.', slips: 'Feuillets à recevoir', slipJob: 'T4 de chaque employeur', slipEi: 'T4E pour l’assurance-emploi', slipOas: 'T4A(OAS) pour la Sécurité de la vieillesse', slipCpp: 'T4A(P) pour le RPC ou le RRQ', slipPension: 'T4A pour une pension', slipRrsp: 'T4RSP pour les retraits d’un REER', slipRrif: 'T4RIF pour les retraits d’un FERR', slipInvest: 'T5 pour les intérêts et dividendes', slipSchool: 'T2202 pour les frais de scolarité', slipSocial: 'T5007 pour l’aide sociale ou les accidents du travail', lines: 'Lignes de votre déclaration', lineNote: 'Selon vos réponses. Chaque conjoint produit sa propre déclaration.',
     who: 'Qui devrait faire la demande', whoChild: 'Frais de garde', whoCredits: 'Crédits pour enfants et proches', whoMedical: 'Frais médicaux', whoDonations: 'Dons', whoPension: (amount, from) => `Partagez ${amount} du revenu de pension de ${from} (formulaire T1032).`,

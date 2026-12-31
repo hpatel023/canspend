@@ -7,7 +7,7 @@ import { adultNames, kidName, replace } from '../lib/people.ts';
 import { readSaved, toProfile } from '../lib/saved.ts';
 import { type Asked, readAnswer, writeAnswer } from './questions.tsx';
 import { useStore } from './store.tsx';
-import { Ask, Check } from './ui.tsx';
+import { Ask, Check, PageHead } from './ui.tsx';
 
 const TOPIC_IDS = Object.keys(TOPICS) as TopicId[];
 
@@ -36,7 +36,7 @@ export function Settings() {
 
   return (
     <>
-      <h1>{s.title}</h1>
+      <PageHead page="settings" />
       {sample ? null : <p><Link className="button" href={`/${locale}/start`}>{s.edit}</Link></p>}
       {message ? <p role="status" className="note">{message}</p> : null}
       {saved.ready ? (
@@ -84,7 +84,7 @@ export function Settings() {
         <p className="note">{s.sharedDevice}</p>
         {sure
           ? <div className="actions"><button type="button" className="danger" onClick={() => { erase(); setSure(false); setMessage(s.erased); }}>{s.eraseSure}</button><button type="button" className="quiet" onClick={() => { setSure(false); }}>{t.common.back}</button></div>
-          : <button type="button" className="second" onClick={() => { setSure(true); }}>{s.erase}</button>}
+          : <button type="button" className="second risky" onClick={() => { setSure(true); }}>{s.erase}</button>}
       </section>}
     </>
   );

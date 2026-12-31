@@ -9,17 +9,16 @@ import { type Saved, isCouple } from '../lib/saved.ts';
 import { CheckIn } from './checkin.tsx';
 import { HiddenRows, RowTools } from './rows.tsx';
 import { useResults, useStore } from './store.tsx';
-import { Cents, DateField, Gate, MoneyField, NumberField, Radios, Scroll, Select, TextField } from './ui.tsx';
+import { Cents, DateField, Gate, MoneyField, NumberField, PageHead, Radios, Scroll, Select, TextField } from './ui.tsx';
 import { WhatIf } from './whatif.tsx';
 
 const SPENDING = ['housing', 'utilities', 'groceries', 'transport', 'phone-internet', 'insurance', 'health', 'children', 'debt', 'subscriptions', 'fitness', 'eating-out', 'fun', 'clothing', 'gifts', 'travel', 'pets', 'bank-fees', 'school', 'tax', 'other'];
 const EARNING = ['pay', 'benefits', 'other-income', 'other'];
 
 export function Budget() {
-  const { t } = useStore();
   return (
     <>
-      <h1>{t.budget.title}</h1>
+      <PageHead page="budget" />
       <Gate><Month /></Gate>
     </>
   );
@@ -39,17 +38,18 @@ function Month() {
   const most = costs[0]?.cents ?? 0;
   return (
     <>
+      {saved.items.length === 0 ? <Suggest /> : null}
       <section className="card month">
         <div>
+        <p className="hint">{s.leftCents < 0 ? b.short : b.left}</p>
+        <p className={s.leftCents < 0 ? 'big lead short-by' : 'big lead'}><span data-total="left"><Cents value={Math.abs(s.leftCents)} /></span> <small>{t.common.month}</small></p>
         <table className="sum">
           <tbody>
             <tr><th scope="row">{b.income}</th><td data-total="income"><Cents value={s.incomeCents} /></td></tr>
             <tr><th scope="row">{b.spending}</th><td data-total="expense"><Cents value={-s.expenseCents} /></td></tr>
             <tr><th scope="row">{b.goals}</th><td data-total="goals"><Cents value={-s.goalCents} /></td></tr>
           </tbody>
-          <tfoot><tr><th scope="row">{s.leftCents < 0 ? b.short : b.left}</th><td data-total="left"><Cents value={Math.abs(s.leftCents)} /></td></tr></tfoot>
         </table>
-        <p className="hint">{t.common.month}</p>
         {s.leftCents < 0 && s.goalCents > 0 ? <p className="note warn">{b.shortGoals}</p> : null}
         </div>
         {costs.length > 1 ? (
@@ -61,11 +61,10 @@ function Month() {
           </div>
         ) : null}
       </section>
-      {saved.items.length === 0 ? <Suggest /> : null}
-
-      {adults === 2 ? (
-        <section className="card">
-          <Radios legend={b.split} value={saved.split.by} options={[['equal', b.splits.equal], ['income', b.splits.income], ['custom', b.splits.custom]]} onChange={(by) => { update((x) => ({ ...x, split: by === 'custom' ? { by, firstShare: 50 } : { by } })); }} />
+      {adults === 2 && saved.items.length > 0 ? (
+        <details className="card">
+          <summary><h2>{b.split}</h2></summary>
+          <Radios legend={<span className="hidden">{b.split}</span>} value={saved.split.by} options={[['equal', b.splits.equal], ['income', b.splits.income], ['custom', b.splits.custom]]} onChange={(by) => { update((x) => ({ ...x, split: by === 'custom' ? { by, firstShare: 50 } : { by } })); }} />
           {saved.split.by === 'custom' ? <NumberField label={b.firstShare(names[0] ?? '')} value={saved.split.firstShare} onChange={(v) => { update((x) => ({ ...x, split: { by: 'custom', firstShare: Math.min(100, v ?? 0) } })); }} /> : null}
           <Scroll label={b.people}>
             <table>
@@ -73,18 +72,19 @@ function Month() {
               <tbody>{s.people.map((p, i) => <tr key={i}><th scope="row">{names[i]}</th><td><Cents value={p.incomeCents} whole /></td><td><Cents value={p.ownCents} whole /></td><td><Cents value={p.sharedCents} whole /></td><td><Cents value={p.goalCents} whole /></td><td><Cents value={p.leftCents} whole /></td></tr>)}</tbody>
             </table>
           </Scroll>
-        </section>
+        </details>
       ) : null}
 
-      <Items kind="income" title={b.income} />
-      <Items kind="expense" title={b.spending} />
+      <div className="two">
+        <div><Items kind="income" title={b.income} /><Goals /></div>
+        <Items kind="expense" title={b.spending} />
+      </div>
       {hidden.length > 0 ? (
         <details>
           <summary>{b.hidden} ({String(hidden.length)})</summary>
           <ul className="rows">{hidden.map((i) => <li key={i.id}>{i.name} <Cents value={monthly(i.cents, i.every)} /> <button type="button" className="quiet" onClick={() => { update((x) => ({ ...x, items: patch(x.items, i.id, { hidden: false }) }), t.common.changed); }}>{b.show}</button></li>)}</ul>
         </details>
       ) : null}
-      <Goals />
       {unclaimed && unclaimed.counted.length > 0 ? (
         <section className="note">
           <h2>{b.pending}</h2>

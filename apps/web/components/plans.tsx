@@ -6,23 +6,25 @@ import { longDate, money, percentText, rateFromPercent } from '../lib/format.ts'
 import { LINKS } from '../lib/links.ts';
 import { newId, patch } from '../lib/people.ts';
 import { type Property, netWorth, recordWorth } from '../lib/saved.ts';
+import { Icon } from './icon.tsx';
 import { HiddenRows, RowTools } from './rows.tsx';
 import { School } from './school.tsx';
 import { useResults, useStore } from './store.tsx';
-import { Cents, Check, Gate, MoneyField, NumberField, Out, Scroll, Select, TextField } from './ui.tsx';
+import { Cents, Check, Gate, MoneyField, NumberField, Out, PageHead, Scroll, Select, TextField } from './ui.tsx';
 
 const TABS = ['debt', 'home', 'money', 'worth', 'future', 'school', 'protect'] as const;
 type Tab = (typeof TABS)[number];
+const TAB_ICONS = { debt: 'bills', home: 'overview', money: 'star', worth: 'budget', future: 'sun', school: 'study', protect: 'shield' } as const;
 
 export function Plans() {
   const { t } = useStore();
   const [tab, setTab] = useState<Tab>('debt');
   return (
     <>
-      <h1>{t.plans.title}</h1>
+      <PageHead page="plans" />
       <Gate needsData={false}>
-        <div className="picker" role="group" aria-label={t.plans.title}>
-          {TABS.map((x) => <button key={x} type="button" className={x === tab ? undefined : 'second'} aria-pressed={x === tab} onClick={() => { setTab(x); }}>{t.plans.tabs[x]}</button>)}
+        <div className="tilebar" role="group" aria-label={t.plans.title}>
+          {TABS.map((x) => <button key={x} type="button" aria-pressed={x === tab} onClick={() => { setTab(x); }}><Icon name={TAB_ICONS[x]} />{t.plans.tabs[x]}</button>)}
         </div>
         {tab === 'debt' ? <Debts /> : tab === 'home' ? <Home /> : tab === 'money' ? <Windfall /> : tab === 'worth' ? <Worth /> : tab === 'future' ? <Future /> : tab === 'school' ? <School /> : <Protect />}
       </Gate>

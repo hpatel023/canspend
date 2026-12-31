@@ -223,6 +223,15 @@ The program list searches names, agencies and amounts, and filters by government
 
 Asked for by the owner on 2026-12-30: think of what else would make the site excellent, and build it. Each item is tested, committed and put online before the next.
 
+Redesign, asked for by the owner the same night (easier questions, sections, a tutorial, clearer pages). Reviewed from four points of view: product, design, a first-time visitor, and accessibility.
+
+- Questions: one idea on each screen, in four chapters (You, Family, Money, Your life). The first result comes after the money questions; everything later is optional. The province is no longer filled in for the visitor.
+- A topic counts as "does not apply" only if the person saw it and left it empty. Private topics that were not opened stay unanswered.
+- "Yes", "No" and "Not sure" save by button, because arrow keys on radio buttons saved answers by accident. An empty amount is no longer saved as zero.
+- A tour of five cards, offered once, with a button to see it again.
+- Benefits: one row for each program, in six parts. Well-known programs come first under "To check". That list only sets the order; the rules still decide.
+- Phone: a bar at the bottom with four pages and "More".
+
 1. [x] New look, samples and suggestions: put online.
 2. [x] Exact amounts for seniors. The Guaranteed Income Supplement and both Allowances now follow the official tables on open.canada.ca. A test compares every one of the 5,151 income bands. The tables change every quarter: next on April 1, 2027. They assume a full Old Age Security pension; someone with fewer than 40 years in Canada may get a different amount.
 3. [ ] "Something happened?": one page for life events (a baby, a lost job, a separation, a death, a move, a first home, illness, caring for someone, arriving in Canada, retiring), each with what to do first and the checked programs.

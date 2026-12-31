@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { type ReactNode, useMemo, useState } from 'react';
 import { type CalendarEvent, calendarFile, datesFor } from '../lib/calendar.ts';
 import { awardDates } from '../lib/school.ts';
-import { longDate, money, save } from '../lib/format.ts';
+import { longDate, money, save, shortDate } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { adultNames } from '../lib/people.ts';
 import { kept } from '../lib/results.ts';
@@ -15,7 +15,7 @@ import { Icon, type IconName } from './icon.tsx';
 import { NextQuestion } from './questions.tsx';
 import { Suggestions } from './suggestions.tsx';
 import { useResults, useStore } from './store.tsx';
-import { Cents, Gate, Out, Radios } from './ui.tsx';
+import { Cents, Check, Gate, Out, Radios } from './ui.tsx';
 
 const ICONS: Record<string, IconName | undefined> = { keep: 'pay', missing: 'benefits', go: 'budget', ahead: 'plans' };
 
@@ -23,8 +23,7 @@ export function Overview() {
   const { t } = useStore();
   return (
     <>
-      <h1>{t.overview.title}</h1>
-      <Gate><Hello /><Answers /></Gate>
+      <Gate title={t.overview.title}><Hello /><Answers /></Gate>
     </>
   );
 }
@@ -37,6 +36,7 @@ function Hello() {
   const adults = saved.people.slice(0, isCouple(saved) ? 2 : 1);
   return (
     <div className="hello">
+      <h1>{o.title}</h1>
       <p className="hi">{o.helloName(o.hello[hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'], saved.people[0]?.name.trim() ?? '')}</p>
       <p>{o.madeFor(adults.map((p) => String(ageOn(p.birthDate, today))), saved.kids.length, t.provinces[saved.province])}</p>
     </div>
@@ -45,41 +45,47 @@ function Hello() {
 
 /** What to do next, worked out from the answers so far. */
 function Steps({ all, questionsLeft }: { all: HouseholdAssessment[]; questionsLeft: number }) {
-  const { t, locale, saved, today } = useStore();
+  const { t, locale, saved } = useStore();
   const o = t.overview;
   const ranked = rank(all) as HouseholdAssessment[];
   const steps = nextSteps(saved, isCouple(saved) ? 2 : 1, ranked, questionsLeft);
   const first = topClaim(ranked);
   const done = steps.filter((s) => s.done).length;
-  const stage = stageFor(ageOn(saved.people[0]?.birthDate ?? today, today));
-  const [name, goal, advice] = t.ages.stages[stage];
   const pages = { answers: 'overview#question', file: 'taxes', claim: 'benefits', budget: 'budget', goal: 'budget', bills: 'bills' } as const;
   return (
-    <div className="plan">
-      <section className="card">
-        <h2>{o.steps}</h2>
-        <p className="hint">{o.stepsDone(done, steps.length)}</p>
-        <progress aria-label={o.steps} max={steps.length} value={done} />
-        <ol className="steps">
-          {steps.map((s) => (
-            <li key={s.id} className={s.done ? 'done' : undefined}>
-              <span className="tick">{s.done ? <Icon name="check" /> : null}</span>
-              <div>
-                <Link href={`/${locale}/${pages[s.id]}`}>{o.stepTexts[s.id][0]}</Link> <span className="hint">({s.done ? o.stepDone : o.stepToDo})</span>
-                {s.done ? null : <p className="hint">{s.id === 'claim' && first ? o.claimStart(first.program.name[locale]) : o.stepTexts[s.id][1]}</p>}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section className="card stage">
-        <p className="hint">{o.stage}</p>
-        <h2>{name}</h2>
-        <p>{goal}</p>
-        <ul>{advice.map((a) => <li key={a}>{a}</li>)}</ul>
-        <p><Link href={`/${locale}/ages#${stage}`}>{o.stageLink}</Link></p>
-      </section>
-    </div>
+    <section className="card">
+      <h2>{o.steps}</h2>
+      <p className="hint">{o.stepsDone(done, steps.length)}</p>
+      <progress aria-label={o.steps} max={steps.length} value={done} />
+      <ol className="steps">
+        {steps.map((s) => (
+          <li key={s.id} className={s.done ? 'done' : undefined}>
+            <span className="tick">{s.done ? <Icon name="check" /> : null}</span>
+            <div>
+              <Link href={`/${locale}/${pages[s.id]}`}>{o.stepTexts[s.id][0]}</Link> <span className="hint">({s.done ? o.stepDone : o.stepToDo})</span>
+              {s.done ? null : <p className="hint">{s.id === 'claim' && first ? o.claimStart(first.program.name[locale]) : o.stepTexts[s.id][1]}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/** What usually matters at this age. Closed at first, because it is background reading. */
+function Stage() {
+  const { t, locale, saved, today } = useStore();
+  const o = t.overview;
+  const stage = stageFor(ageOn(saved.people[0]?.birthDate ?? today, today));
+  const [name, goal, advice] = t.ages.stages[stage];
+  return (
+    <details className="card">
+      <summary><h2>{name}</h2></summary>
+      <p className="hint">{o.stage}</p>
+      <p>{goal}</p>
+      <ul>{advice.map((a) => <li key={a}>{a}</li>)}</ul>
+      <p><Link href={`/${locale}/ages#${stage}`}>{o.stageLink}</Link></p>
+    </details>
   );
 }
 
@@ -98,7 +104,6 @@ function Answers() {
   const total = householdTotal(adultView === null ? all : all.filter((a) => a.subject.adult === adultView));
   const budget = summarize(saved.items, saved.goals, adults, saved.split, today);
   const leftCents = adultView === null ? budget.leftCents : (budget.people[adultView]?.leftCents ?? 0);
-  const noAmount = total.leftOut.filter((l) => l.because === 'no-amount').length;
   const questions = householdQuestions(all);
   const [question] = questions;
   const unchecked = all.filter((a) => a.outcome === 'needs-info').length;
@@ -121,20 +126,26 @@ function Answers() {
     return { id: `${c.key.replaceAll(':', '-')}-${c.date}`, date: c.date, title: `${nameOf(c.id)}${adult !== undefined && names.length > 1 ? ` (${names[Number(adult)] ?? ''})` : ''}`, note: o.change[to] };
   });
   const checks = waiting.filter((w) => w.on > today).map(({ a, on }): CalendarEvent => ({ id: `check-${a.key.replaceAll(':', '-')}`, date: on, title: o.checkOn(a.program.name[locale]), note: o.checkOnNote }));
-  const events = [...official, ...changes, ...checks, ...awardDates(saved.awards, today)].sort((a, b) => a.date.localeCompare(b.date));
+  const awards = awardDates(saved.awards, today);
+  const events = [...official, ...changes, ...checks, ...awards].sort((a, b) => a.date.localeCompare(b.date));
+  // The next few dates, and always the ones this person added.
+  const own = new Set([...checks, ...awards].map((e) => e.id));
+  const soon = events.filter((e, i) => i < 4 || own.has(e.id));
+  const later = events.filter((e) => !soon.includes(e));
   const row = (e: CalendarEvent) => (
-    <li key={e.id}>
-      <strong>{longDate(e.date, locale)}</strong><br />{e.title}
-      {e.note ? <><br /><span className="hint">{e.note}</span></> : null}
-      {e.url ? <><br /><Out href={e.url}>{o.dateSource}</Out></> : null}
+    <li key={e.id} className="date">
+      <span className="day" aria-hidden="true">{shortDate(e.date, locale)}</span>
+      <div>
+        <strong>{e.title}</strong><br /><span className="hint">{longDate(e.date, locale)}{e.note ? `. ${e.note}` : ''}</span>
+        {e.url ? <><br /><Out href={e.url}>{o.dateSource}</Out></> : null}
+      </div>
     </li>
   );
 
-  const card = (id: string, title: string, body: ReactNode, className = 'card') => saved.hiddenSections.includes(id) ? null : (
+  const stat = (id: string, page: string, title: string, body: ReactNode, className = 'stat') => saved.hiddenSections.includes(id) ? null : (
     <section className={className} key={id}>
-      <h2>{ICONS[id] ? <Icon name={ICONS[id]} /> : null}{title}</h2>
+      <h2>{ICONS[id] ? <Icon name={ICONS[id]} /> : null}<Link href={`/${locale}/${page}`}>{title}</Link></h2>
       {body}
-      <button type="button" className="quiet" aria-label={`${t.common.hide}: ${title}`} onClick={() => { update((s) => ({ ...s, hiddenSections: [...s.hiddenSections, id] }), t.common.changed); }}>{t.common.hide}</button>
     </section>
   );
   const titles: [string, string][] = [['keep', o.keep], ['missing', o.missing], ['go', o.go], ['ahead', o.ahead]];
@@ -155,73 +166,47 @@ function Answers() {
           <p><Out href={LINKS.clinics[locale]}>{o.fileLink}</Out></p>
         </section>
       ) : null}
-      <Suggestions choices={situation.tax?.choices} all={adultView === null ? all : all.filter((a) => a.subject.adult === adultView)} />
-      <div className="four">
-        {card('keep', o.keep, (
+      <div className="numbers">
+        {stat('keep', 'pay', o.keep, tax ? <><p className="big"><Cents value={Math.round(tax.keep / 12)} whole /> <small>{t.common.month}</small></p><p className="hint">{o.keepNote(money(tax.gross, locale, true))}</p></> : null)}
+        {stat('missing', 'benefits', o.missing, total.maxCents > 0
+          ? <><p className="big">{total.minCents === total.maxCents ? null : <small>{o.upTo} </small>}<Cents value={total.maxCents} whole /></p><p className="hint">{o.inYear}</p></>
+          : <p>{total.onceMaxCents > 0 ? o.once(money(total.onceMaxCents, locale, true)) : unchecked > 0 ? o.missingCheck(unchecked) : o.missingNone}</p>, total.counted.length > 0 ? 'stat gold' : 'stat')}
+        {stat('go', 'budget', o.go, saved.items.length === 0 ? <p>{o.noBudget}</p> : <><p className="big"><Cents value={Math.abs(leftCents)} whole /></p><p className="hint">{leftCents < 0 ? o.over : o.left}</p></>)}
+        {stat('ahead', 'plans', o.ahead, goal ? (
           <>
-            {tax ? (
-              <>
-                <p className="big"><Cents value={Math.round(tax.keep / 12)} whole /> <small>{t.common.month}</small></p>
-                <p className="hint">{o.keepNote(money(tax.gross, locale, true))}</p>
-                {tax.complete ? null : <p className="note">{o.noProvince}</p>}
-              </>
-            ) : null}
-            <Link className="button second" href={`/${locale}/pay`}>{o.seePay}</Link>
+            <p className="big"><Cents value={goal.savedCents} whole /> <small>{o.ofGoal(money(goal.targetCents, locale, true))}</small></p>
+            <progress aria-label={goal.name} max={goal.targetCents} value={Math.min(goal.savedCents, goal.targetCents)} />
+            <p className="hint">{goal.name}{saved.goals.length > 1 ? ` · ${o.goals(saved.goals.length)}` : ''}</p>
           </>
-        ))}
-        {card('missing', o.missing, (
-          <>
-            {total.counted.length > 0 ? (
-              <>
-                {total.maxCents > 0 ? <><p className="big">{total.minCents === total.maxCents ? null : <small>{o.upTo} </small>}<Cents value={total.maxCents} whole /></p>
-                <p className="hint">{o.inYear}</p></> : null}
-              </>
-            ) : <p>{unchecked > 0 ? o.missingCheck(unchecked) : o.missingNone}</p>}
-            {total.onceMaxCents > 0 ? <p>{o.once(money(total.onceMaxCents, locale, true))}</p> : null}
-            {noAmount > 0 ? <p className="hint">{o.leftOut(noAmount)}</p> : null}
-            <Link className="button second" href={`/${locale}/benefits`}>{o.seeBenefits}</Link>
-          </>
-        ), total.counted.length > 0 ? 'card claim' : 'card')}
-        {card('go', o.go, (
-          <>
-            {saved.items.length === 0 ? <p>{o.noBudget}</p> : (
-              <>
-                <p className="big"><Cents value={Math.abs(leftCents)} whole /></p>
-                <p className="hint">{leftCents < 0 ? o.over : o.left}</p>
-              </>
-            )}
-            <Link className="button second" href={`/${locale}/budget`}>{o.seeBudget}</Link>
-          </>
-        ))}
-        {card('ahead', o.ahead, (
-          <>
-            {goal ? (
-              <>
-                <p className="big"><Cents value={goal.savedCents} whole /> <small>{o.ofGoal(money(goal.targetCents, locale, true))}</small></p>
-                <progress aria-label={goal.name} max={goal.targetCents} value={Math.min(goal.savedCents, goal.targetCents)} />
-                <p className="hint">{goal.name}{saved.goals.length > 1 ? ` · ${o.goals(saved.goals.length)}` : ''}</p>
-              </>
-            ) : <p>{saved.goals.length === 0 ? o.noGoals : o.goals(saved.goals.length)}</p>}
-            <Link className="button second" href={`/${locale}/plans`}>{o.seePlans}</Link>
-          </>
-        ))}
+        ) : <p>{saved.goals.length === 0 ? o.noGoals : o.goals(saved.goals.length)}</p>)}
       </div>
+      {tax && !tax.complete && !saved.hiddenSections.includes('keep') ? <p className="note">{o.noProvince}</p> : null}
       {question ? <section className="card" id="question"><h2>{o.nextQuestion}</h2><NextQuestion /></section> : null}
-      <Steps all={all} questionsLeft={questions.length} />
-      {saved.hiddenSections.length > 0 ? <details><summary>{o.sections} ({String(saved.hiddenSections.length)})</summary><ul className="rows">{titles.filter(([id]) => saved.hiddenSections.includes(id)).map(([id, title]) => <li key={id} className="line"><span>{title}</span><button type="button" className="quiet" onClick={() => { update((s) => ({ ...s, hiddenSections: s.hiddenSections.filter((x) => x !== id) })); }}>{t.common.showAgain}</button></li>)}</ul></details> : null}
-      <section>
-        <h2>{o.coming}</h2>
-        {events.length === 0 ? <p>{o.comingNone}</p> : (
-          <>
-            <ul className="rows">{events.slice(0, 6).map(row)}</ul>
-            {events.length > 6 ? <details><summary>{o.allDates} ({String(events.length)})</summary><ul className="rows">{events.slice(6).map(row)}</ul></details> : null}
-            <p><button type="button" className="second" onClick={() => { save('canspend.ics', 'text/calendar', calendarFile(events, today)); }}>{o.calendar}</button></p>
-            <p className="hint">{o.calendarNote}</p>
-          </>
-        )}
-        <p className="note">{o.report}</p>
-        <p className="hint">{o.notSupported} <Out href={LINKS.tax[locale]}>{o.officialHelp}</Out></p>
-      </section>
+      <Suggestions choices={situation.tax?.choices} all={adultView === null ? all : all.filter((a) => a.subject.adult === adultView)} />
+      <div className="plan">
+        <Steps all={all} questionsLeft={questions.length} />
+        <section className="card">
+          <h2>{o.coming}</h2>
+          {events.length === 0 ? <p>{o.comingNone}</p> : (
+            <>
+              <ul className="rows">{soon.map(row)}</ul>
+              {later.length > 0 ? <details><summary>{o.allDates} ({String(later.length)})</summary><ul className="rows">{later.map(row)}</ul></details> : null}
+              <p><button type="button" className="second" onClick={() => { save('canspend.ics', 'text/calendar', calendarFile(events, today)); }}>{o.calendar}</button></p>
+              <p className="hint">{o.calendarNote}</p>
+            </>
+          )}
+        </section>
+      </div>
+      <Stage />
+      <details className="card">
+        <summary><h2>{o.customize}</h2></summary>
+        <fieldset className="field">
+          <legend>{o.customizeNote}</legend>
+          <div className="choices row">{titles.map(([id, title]) => <Check key={id} label={title} checked={!saved.hiddenSections.includes(id)} onChange={(on) => { update((s) => ({ ...s, hiddenSections: on ? s.hiddenSections.filter((x) => x !== id) : [...s.hiddenSections, id] })); }} />)}</div>
+        </fieldset>
+      </details>
+      <p className="note">{o.report}</p>
+      <p className="hint">{o.notSupported} <Out href={LINKS.tax[locale]}>{o.officialHelp}</Out></p>
     </>
   );
 }

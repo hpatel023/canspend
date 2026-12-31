@@ -19,7 +19,7 @@ export function sampleHousehold(id: SampleId, locale: Locale, today: string): Sa
   /** Someone who said no to every topic except those listed. */
   const person = (name: string, age: number, pay: number, net: number, on: TopicId[], answers: Answers, more: Partial<Person> = {}): Person => ({
     ...newPerson(), name, birthDate: born(age), incomeDone: true, sensitive: true,
-    pays: pay > 0 ? [{ id: 'job', cents: $(pay / 12), every: 'monthly', province: 'on' }] : [],
+    pays: pay > 0 ? [{ id: 'job', cents: Math.round($(pay) / 12), every: 'monthly', province: 'on' }] : [],
     net: { [String(year - 2)]: $(net), [String(year - 1)]: $(net) },
     topics: { ...Object.fromEntries(Object.keys(TOPICS).filter((t) => t !== 'core').map((t) => [t, false])), ...Object.fromEntries(on.map((t) => [t, true])) },
     answers: { 'person.residency': 'all-year', 'person.immigrationStatus': 'citizen', 'person.filedLatestReturn': true, 'person.livedInOwnedHomeLast4Years': false, 'person.workIncomeOnNotice': $(pay), 'person.oasOnNotice': 0, ...answers },

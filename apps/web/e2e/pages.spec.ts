@@ -37,19 +37,28 @@ test('the whole path from the first question to a claim works from plain files',
   await page.goto(`${BASE}/en/`);
   await page.getByRole('link', { name: t.start, exact: true }).first().click();
   const next = page.getByRole('button', { name: t.common.next, exact: true });
-  await page.getByRole('radio', { name: t.relationships.single, exact: true }).check();
+  await page.getByLabel(t.pay.provinceTitle).selectOption('on');
+  await page.getByRole('radio').first().check();
   await next.click();
   await page.getByLabel(t.onboarding.birthDate).fill('1994-05-10');
   await next.click();
-  await page.getByRole('button', { name: t.onboarding.addJob }).click();
+  await page.getByRole('radio', { name: t.relationships.single, exact: true }).check();
+  await next.click();
+  await next.click();
+  await page.getByRole('checkbox', { name: t.flow.sources.job[0] }).check();
+  await next.click();
   await page.getByLabel(t.onboarding.pay).fill('1900');
   await next.click();
-  await page.getByRole('button', { name: t.onboarding.finish }).click();
+  await next.click();
+  await page.getByRole('link', { name: t.flow.toPlan }).click();
   await expect(page.getByRole('heading', { level: 1, name: t.overview.title })).toBeVisible();
   for (const tab of ['pay', 'benefits', 'budget', 'bills', 'plans', 'taxes', 'settings'] as const) {
     const link = page.getByRole('navigation', { name: t.nav.label }).getByRole('link', { name: t.nav[tab], exact: true });
+    if (!(await link.isVisible())) await page.getByRole('button', { name: t.common.more, exact: true }).click();
     await link.click();
-    await expect(link).toHaveAttribute('aria-current', 'page');
+    await expect(page).toHaveURL(`${BASE}/en/${tab}/`);
+    // On a phone the menu closes after a choice, so the link may be out of sight.
+    await expect(page.getByRole('navigation', { name: t.nav.label, includeHidden: true }).getByRole('link', { name: t.nav[tab], exact: true, includeHidden: true })).toHaveAttribute('aria-current', 'page');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.reload();
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
