@@ -1,82 +1,64 @@
-import type { TaxYear } from '@charles/data-schema';
+import type { KeyDate, TaxYear } from '@charles/data-schema';
 import { Table } from '@charles/tax-engine';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
-import { Initials, hueAt } from '../../components/art.tsx';
+import { hueAt } from '../../components/art.tsx';
+import { type Coming, ComingDates } from '../../components/coming-dates.tsx';
 import { Icon } from '../../components/icon.tsx';
 import { Samples } from '../../components/samples.tsx';
 import { TryPay } from '../../components/try-pay.tsx';
 import { Welcome } from '../../components/welcome.tsx';
 import { STAGES, stageName } from '../../lib/ages.ts';
 import { EVENTS } from '../../lib/events.ts';
-import { longDate, money } from '../../lib/format.ts';
+import { longDate, money, percent } from '../../lib/format.ts';
 import { MESSAGES } from '../../lib/i18n.ts';
-import { samplePreview } from '../../lib/preview.ts';
 import { readData, shownPrograms } from '../../lib/programs.ts';
 import { localeOf } from '../../lib/titled.ts';
 import { payCurve, samplePay } from '../../lib/try-pay.ts';
 
 const LINKS = ['pay', 'start', 'budget', 'plans'] as const;
 const FACT_ICONS = ['search', 'map', 'shield', 'heart'] as const;
+/** The payroll figures a visitor is most likely to look for, in the order they read. */
+const PAYROLL = ['ympe', 'cpp-exemption', 'cpp-base-rate', 'cpp-first-rate', 'ei-max', 'ei-rate'] as const;
+const TYPES = ['benefit', 'grant', 'deduction', 'non-refundable-credit', 'refundable-credit', 'rebate', 'registered-plan', 'loan'] as const;
 
 export default async function Home(props: { params: Promise<{ locale: string }> }) {
   const locale = await localeOf(props);
   const t = MESSAGES[locale];
   const h = t.home;
+  const b = h.board;
   const today = new Date().toISOString().slice(0, 10);
   const year = Number(today.slice(0, 4));
-  const [programs, federal, ontario, sample] = await Promise.all([shownPrograms(), readData(`tax/${String(year)}/ca.json`), readData(`tax/${String(year)}/on.json`), samplePreview(locale, today)]);
-  const first = samplePay(5_500_000, year, new Table(federal as TaxYear), new Table(ontario as TaxYear));
-  const curve = payCurve(year, new Table(federal as TaxYear), new Table(ontario as TaxYear));
+  const [programs, federalData, ontarioData, datesData] = await Promise.all([shownPrograms(), readData(`tax/${String(year)}/ca.json`), readData(`tax/${String(year)}/on.json`), readData('dates.json')]);
+  const federal = federalData as TaxYear;
+  const ontario = ontarioData as TaxYear;
+  const first = samplePay(5_500_000, year, new Table(federal), new Table(ontario));
+  const curve = payCurve(year, new Table(federal), new Table(ontario));
   const count = (where: string): number => programs.filter((p) => p.jurisdiction === where).length;
   const checked = longDate(programs.map((p) => p.verifiedOn ?? '').sort().at(-1) ?? today, locale);
   const $ = (cents: number): string => money(cents, locale, true);
-  /** A picture of the sample household's plan. Every figure in it comes from the same engine as a visitor's own plan. */
-  const shot = (body: ReactNode): ReactNode => (sample ? (
-    <figure className="shot">
-      <figcaption><Initials letters={['S', 'A']} /> {sample.names} <span className="chip">{h.sampleTag}</span></figcaption>
-      {body}
-    </figure>
-  ) : null);
-  const shots: ReactNode[] = sample ? [
-    <TryPay key="pay" locale={locale} first={first} curve={curve} />,
-    shot(
-      <ol className="claims">
-        {sample.claims.map((c, i) => (
-          <li key={c.id}>
-            <p><strong>{c.name}</strong> <span className="amt num">{c.amount}</span></p>
-            {i === 0 && c.step ? <p className="hint"><b>{h.firstStep}:</b> {c.step}</p> : null}
-          </li>
-        ))}
-      </ol>,
-    ),
-    shot(
-      <>
-        <p className="line"><span>{h.comesIn}</span> <strong className="num">{$(sample.incomeCents)}</strong></p>
-        <ul className="bars">
-          {sample.costs.map((c) => <li key={c.name}><span>{c.name}</span> <span className="num">{$(c.cents)}</span><i style={{ width: `${String(Math.min(100, Math.round((c.cents / Math.max(1, sample.incomeCents)) * 100)))}%` }} /></li>)}
-        </ul>
-        <p className="line total"><span>{h.leftEach}</span> <strong className="num">{$(sample.leftCents)}</strong></p>
-      </>,
-    ),
-    shot(
-      <>
-        {sample.goal ? (
-          <div className="goal">
-            <p className="line"><strong>{sample.goal.name}</strong> <span className="num">{h.eachMonth($(sample.goal.monthlyCents))}</span></p>
-            <progress aria-label={sample.goal.name} max={sample.goal.targetCents} value={sample.goal.savedCents} />
-            <p className="hint num">{h.goalSaved($(sample.goal.savedCents), $(sample.goal.targetCents))}</p>
-          </div>
-        ) : null}
-        {sample.rarely ? (
-          <div className="flag">
-            <p className="line"><strong>{sample.rarely.name}</strong> <span className="num">{h.eachMonth($(sample.rarely.cents))}</span></p>
-            <p className="hint">{h.rarely}</p>
-          </div>
-        ) : null}
-      </>,
-    ),
-  ] : [<TryPay key="pay" locale={locale} first={first} curve={curve} />];
+  /** Every figure below is read from the same files the calculations use. Nothing is typed into this page. */
+  const shown = (value: TaxYear['credits'][number]['value']): string => ('cents' in value ? $(value.cents) : 'rate' in value ? percent(value.rate, locale) : 'count' in value ? String(value.count) : longDate(value.date, locale));
+  const brackets = (table: TaxYear, basic: string) => {
+    const amount = table.credits.find((c) => c.id === basic);
+    return (
+      <table className="rates">
+        <thead><tr><th scope="col">{b.income}</th><th scope="col">{b.rate}</th></tr></thead>
+        <tbody>
+          {table.brackets.map((row, i) => {
+            const next = table.brackets[i + 1];
+            return <tr key={row.fromCents}><th scope="row">{next ? (i === 0 ? b.upTo($(next.fromCents)) : b.between($(row.fromCents), $(next.fromCents))) : b.over($(row.fromCents))}</th><td className="num">{percent(row.rate, locale)}</td></tr>;
+          })}
+        </tbody>
+        {amount ? <tfoot><tr><th scope="row">{amount.label[locale]}</th><td className="num">{shown(amount.value)}</td></tr></tfoot> : null}
+      </table>
+    );
+  };
+  const payroll = PAYROLL.flatMap((id) => federal.contributions.filter((c) => c.id === id));
+  // Dates that apply across Canada and that the agency has confirmed.
+  const coming: Coming[] = (datesData as KeyDate[]).filter((d) => d.confirmed && d.provinces === null).map((d) => ({ id: d.id, name: d.name[locale], dates: d.dates }));
+  const kinds = TYPES.map((type) => ({ type, n: programs.filter((p) => p.type === type).length })).filter((k) => k.n > 0);
+  const most = Math.max(1, ...kinds.map((k) => k.n));
+  const reason = federal.provisionalReason?.[locale];
   return (
     <main id="main" className="home">
       <div className="hero">
@@ -88,42 +70,52 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
           <p className="actions"><Link className="button" href={`/${locale}/start`}>{t.start}</Link> <a className="button second" href="#samples">{t.samples.see}</a></p>
           <ul className="assure">{h.assure.map((line) => <li key={line}><Icon name="check" />{line}</li>)}</ul>
         </div>
-        {sample ? (
-          <div className="collage">
-          <figure className="preview">
-            <figcaption><Initials letters={['S', 'A', 'M', 'L']} /> <strong>{sample.names}</strong> <span>{h.sampleNote}</span> <span className="chip">{h.sampleTag}</span></figcaption>
-            {sample.missingCents > 0 ? (
-              <div className="headline">
-                <p>{h.mayMiss}</p>
-                <p className="huge"><small>{t.overview.upTo}</small> <span className="num">{$(sample.missingCents)}</span> <small>{h.aYear}</small></p>
-              </div>
-            ) : null}
-            <ul className="got">
-              {sample.claims.map((c) => <li key={c.id}><Icon name="check" /><span>{c.name}</span> <strong className="num">{c.amount}</strong></li>)}
-            </ul>
-            <dl className="pair">
-              <div><dt>{h.comesIn}</dt><dd className="num">{$(sample.incomeCents)}</dd></div>
-              <div><dt>{h.leftEach}</dt><dd className="num">{$(sample.leftCents)}</dd></div>
-            </dl>
-            <p className="stamp"><Icon name="shield" />{h.checkedOn(checked)}</p>
-          </figure>
-          </div>
-        ) : null}
+        <TryPay locale={locale} first={first} curve={curve} />
       </div>
       <dl className="facts">
-        {h.facts(count('ca'), count('on') + count('qc'), checked).map(([value, label], i) => <div key={label} data-hue={hueAt(i)}><Icon name={FACT_ICONS[i] ?? 'check'} /><dt>{label}</dt><dd className="num">{value}</dd></div>)}
+        {h.facts(count('ca'), count('on') + count('qc'), checked).map(([value, label], i) => <div key={label}><Icon name={FACT_ICONS[i] ?? 'check'} /><dt>{label}</dt><dd className="num">{value}</dd></div>)}
       </dl>
+      <section className="band warm">
+        <h2>{b.title(year)}</h2>
+        <p>{b.note}</p>
+        <div className="board">
+          <div className="panel">
+            <h3>{b.federal}</h3>
+            {brackets(federal, 'basic-personal-max')}
+          </div>
+          <div className="panel">
+            <h3>{b.ontario}</h3>
+            {brackets(ontario, 'basic-personal')}
+          </div>
+          <div className="panel">
+            <h3>{b.payroll}</h3>
+            <table className="rates">
+              <thead><tr><th scope="col">{b.item}</th><th scope="col">{b.amount}</th></tr></thead>
+              <tbody>{payroll.map((c) => <tr key={c.id}><th scope="row">{c.label[locale]}</th><td className="num">{shown(c.value)}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <div className="panel wide">
+            <h3>{b.dates}</h3>
+            <ComingDates locale={locale} items={coming} built={today} />
+          </div>
+          <div className="panel wide">
+            <h3>{b.kinds}</h3>
+            <ul className="bars">
+              {kinds.map((k) => <li key={k.type}><span>{t.types[k.type]}</span> <span className="num">{k.n}</span><i style={{ width: `${String(Math.round((k.n / most) * 100))}%` }} /></li>)}
+            </ul>
+            <p className="more"><Link className="go" href={`/${locale}/programs`}>{b.allPrograms}<Icon name="arrow" /></Link></p>
+          </div>
+        </div>
+        <p className="hint">{b.source(checked)}{reason ? ` ${reason}` : ''}</p>
+      </section>
       <div className="features">
         <h2 className="topline">{t.questionsTitle}</h2>
         {t.questions.map((question, i) => (
-          <section key={question} className="feature" data-hue={hueAt(i)}>
-            <div className="say">
-              <p className="nth" aria-hidden="true">{`0${String(i + 1)}`}</p>
-              <h3>{question}</h3>
-              <p>{t.answers[i]}</p>
-              <p><Link className="go" href={`/${locale}/${LINKS[i] ?? 'start'}`}>{h.featureLinks[i]}<Icon name="arrow" /></Link></p>
-            </div>
-            <div className="show">{shots[i]}</div>
+          <section key={question} className="feature">
+            <p className="nth" aria-hidden="true">{`0${String(i + 1)}`}</p>
+            <h3>{question}</h3>
+            <p>{t.answers[i]}</p>
+            <p className="more"><Link className="go" href={`/${locale}/${LINKS[i] ?? 'start'}`}>{h.featureLinks[i]}<Icon name="arrow" /></Link></p>
           </section>
         ))}
       </div>

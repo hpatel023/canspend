@@ -2,10 +2,7 @@
 import { useRouter } from 'next/navigation';
 import { type Locale, MESSAGES } from '../lib/i18n.ts';
 import { SAMPLES, SAMPLE_KEY, type SampleId, sampleHousehold } from '../lib/sample.ts';
-import { Initials, hueAt } from './art.tsx';
 import { localDate } from './store.tsx';
-
-const LETTERS: Record<SampleId, readonly string[]> = { student: ['M'], family: ['S', 'A', 'M', 'L'], retired: ['R', 'J'] };
 
 /** Opens a full plan for made-up people, so that a visitor can look around before typing anything. */
 export function Samples({ locale }: { locale: Locale }) {
@@ -19,11 +16,10 @@ export function Samples({ locale }: { locale: Locale }) {
   };
   return (
     <ul className="samples">
-      {SAMPLES.map((id, i) => {
+      {SAMPLES.map((id) => {
         const [name, text] = s.people[id];
         return (
-          <li key={id} data-hue={hueAt(i + 1)}>
-            <Initials letters={LETTERS[id]} />
+          <li key={id}>
             <h3>{name}</h3>
             <p>{text}</p>
             <button type="button" className="second" aria-label={`${s.open}: ${name}`} onClick={() => { open(id); }}>{s.open}</button>

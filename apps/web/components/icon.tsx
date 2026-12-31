@@ -1,3 +1,4 @@
+import { BASE, PRODUCT_NAME } from '../lib/product.ts';
 /** Simple line icons, drawn here so that no icon font or outside file is needed. Always beside a text label. */
 const PATHS = {
   overview: 'M3 11 12 4l9 7M5.5 9.5V20h13V9.5M10 20v-6h4v6',
@@ -41,12 +42,15 @@ export function Icon({ name }: { name: IconName }) {
 }
 
 /** The product mark, the same as the app icon. */
-export function Mark() {
+/** The owner's logo: the leaf and the name. One file for a light page and one for a dark page; the styles show the right one. */
+export function Logo() {
+  /* eslint-disable @next/next/no-img-element -- the site is plain files, so there is no image service to resize it */
   return (
-    <svg className="mark-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
-      <rect width="512" height="512" rx="112" fill="#0b57d0" />
-      <path d="M340 184a112 112 0 1 0 0 144" fill="none" stroke="#fff" strokeWidth="46" strokeLinecap="round" />
-      <circle cx="348" cy="256" r="30" fill="#ffc14d" />
-    </svg>
+    <span className="logo">
+      <img className="logo-light" src={`${BASE}/brand/logo.png`} alt="" width={477} height={132} />
+      <img className="logo-dark" src={`${BASE}/brand/logo-dark.png`} alt="" width={477} height={132} />
+      <span className="hidden">{PRODUCT_NAME}</span>
+    </span>
   );
+  /* eslint-enable @next/next/no-img-element */
 }

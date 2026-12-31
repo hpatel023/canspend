@@ -9,6 +9,8 @@ export function money(cents: number, locale: Locale, whole = false): string {
 }
 export const longDate = (date: string, locale: Locale): string => new Intl.DateTimeFormat(tag(locale), { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 /** A short amount for the side of a chart, such as $50K. */
+/** A rate such as 0.0505 as 5.05%. For display only: nothing is calculated from the result. */
+export const percent = (rate: string, locale: Locale): string => new Intl.NumberFormat(tag(locale), { style: 'percent', maximumFractionDigits: 2 }).format(Number(rate));
 export const shortMoney = (cents: number, locale: Locale): string => new Intl.NumberFormat(tag(locale), { style: 'currency', currency: 'CAD', currencyDisplay: 'narrowSymbol', notation: 'compact', maximumFractionDigits: 1 }).format(cents / 100);
 export const monthYear = (date: string, locale: Locale): string => new Intl.DateTimeFormat(tag(locale), { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 export const shortDate = (date: string, locale: Locale): string => new Intl.DateTimeFormat(tag(locale), { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));

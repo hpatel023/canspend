@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { Mark } from '../../components/icon.tsx';
+import { Logo } from '../../components/icon.tsx';
 import { DisplaySettings } from '../../components/display.tsx';
 import { Header } from '../../components/shell.tsx';
 import { DISPLAY_SCRIPT } from '../../lib/display.ts';
@@ -18,7 +18,7 @@ interface Props {
 }
 
 export const dynamicParams = false;
-export const viewport: Viewport = { colorScheme: 'light dark', themeColor: '#061a40' };
+export const viewport: Viewport = { colorScheme: 'light dark', themeColor: '#ffffff' };
 
 export function generateStaticParams(): { locale: string }[] {
   return LOCALES.map((locale) => ({ locale }));
@@ -27,7 +27,7 @@ export function generateStaticParams(): { locale: string }[] {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return { title: { default: PRODUCT_NAME, template: `%s | ${PRODUCT_NAME}` }, description: MESSAGES[locale].description, manifest: `${BASE}/${locale}/manifest.webmanifest`, icons: { icon: `${BASE}/icon.svg`, apple: `${BASE}/icon-180.png` },
+  return { title: { default: PRODUCT_NAME, template: `%s | ${PRODUCT_NAME}` }, description: MESSAGES[locale].description, manifest: `${BASE}/${locale}/manifest.webmanifest`, icons: { icon: `${BASE}/icon-32.png`, apple: `${BASE}/icon-180.png` },
     // Previews must not appear in search results. Remove for public program pages (Phase 11).
     robots: { index: false, follow: false } };
 }
@@ -47,7 +47,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <footer>
           <div className="foot">
             <div className="foot-brand">
-              <p className="name"><Mark />{PRODUCT_NAME}</p>
+              <p className="name"><Logo /></p>
               <p>{t.menu.tagline}</p>
               <p><Link className="button" href={`/${locale}/start`}>{t.home.last}</Link></p>
             </div>

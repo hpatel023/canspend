@@ -7,8 +7,3 @@ export const hueAt = (i: number): Hue => HUES[i % HUES.length] ?? 'sky';
 export function Initial({ name, n }: { name: string; n: number }) {
   return <span className="who" data-hue={hueAt(n)} aria-hidden="true">{(name.trim()[0] ?? '?').toUpperCase()}</span>;
 }
-
-/** A row of initials for the made-up people of a sample household. */
-export function Initials({ letters }: { letters: readonly string[] }) {
-  return <span className="faces" aria-hidden="true">{letters.map((letter, i) => <Initial key={String(i)} name={letter} n={i} />)}</span>;
-}

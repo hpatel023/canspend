@@ -11,7 +11,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
   if (!isLocale(locale)) return new Response(null, { status: 404 });
   return new Response(JSON.stringify({
     id: `${BASE}/`, name: PRODUCT_NAME, short_name: PRODUCT_NAME, description: MESSAGES[locale].description, lang: `${locale}-CA`,
-    start_url: `${BASE}/${locale}/overview`, scope: `${BASE}/`, display: 'standalone', background_color: '#f3f5f9', theme_color: '#061a40',
+    start_url: `${BASE}/${locale}/overview`, scope: `${BASE}/`, display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff',
     icons: [
       { src: `${BASE}/icon-192.png`, sizes: '192x192', type: 'image/png' },
       { src: `${BASE}/icon-512.png`, sizes: '512x512', type: 'image/png' },

@@ -1,4 +1,4 @@
-# CanSpend (working name)
+# CANSave
 
 Canadian budgeting and benefits site. The full spec is `docs/SPEC.md`; status and decisions are in `docs/PROGRESS.md`.
 

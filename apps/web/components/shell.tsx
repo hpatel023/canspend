@@ -4,9 +4,9 @@ import { usePathname, useRouter } from 'next/navigation';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { type Locale, MESSAGES } from '../lib/i18n.ts';
 import { NAV, titleOf } from '../lib/nav.ts';
-import { BASE, PRODUCT_NAME } from '../lib/product.ts';
+import { BASE } from '../lib/product.ts';
 import { type Hue, hueAt } from './art.tsx';
-import { Icon, Mark } from './icon.tsx';
+import { Icon, Logo } from './icon.tsx';
 import { StoreProvider, useStore } from './store.tsx';
 import { Tour } from './tour.tsx';
 
@@ -135,7 +135,7 @@ export function Header({ locale }: { locale: Locale }) {
   );
   return (
     <header ref={bar}>
-      <Link className="name" href={`/${locale}`}><Mark />{PRODUCT_NAME}</Link>
+      <Link className="name" href={`/${locale}`}><Logo /></Link>
       <nav className="site" aria-label={t.home.menu}>
         {NAV.map((group) => (
           <details key={group.id} name="site" className={group.pages.some((p) => path === at(p.id)) ? 'here' : undefined} onToggle={(e) => { if (e.currentTarget.open) shut(e.currentTarget); }}>

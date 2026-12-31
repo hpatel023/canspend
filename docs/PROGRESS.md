@@ -19,7 +19,7 @@ On 2026-12-30 the owner asked the lead engineer to make all decisions. Spending,
 
 | Decision | Choice | Reason |
 |---|---|---|
-| Product name | "CanSpend" (working name, suggested by the owner) | Stored only in `apps/web/lib/product.ts`. One web search on 2026-12-30 found no app with this name; that is not a trademark or domain check |
+| Product name | "CANSave", chosen by the owner on 2026-12-31 with their logo (red maple leaf with a piggy bank). It replaces the working name CanSpend | Stored only in `apps/web/lib/product.ts`; the logo files are in `apps/web/public/brand`. The GitHub repository and the site's address still say `canspend`, and so do the names under which answers are saved in the browser: changing those would break links and lose saved answers |
 | Monthly hosting budget | $0 until Phase 5, then about US$45 to $55 | Vercel Pro $20 and Supabase Pro $25, plus about $10 for a second database project. Prices read 2026-12-30. Needs owner approval before any purchase |
 | Free or paid | Free through the beta; decide before launch | |
 | Free forever if a paid plan is added | Tax results, benefit matching and all claim steps | These serve the product's main goal |
@@ -29,7 +29,7 @@ On 2026-12-30 the owner asked the lead engineer to make all decisions. Spending,
 | Languages | `/en` and `/fr` pages with a typed text file, no library | A missing translation fails the typecheck |
 | Where answers are kept | Only in the visitor's browser, until accounts exist | It works today at no cost, and there is nothing on a server to leak. The limits: one device, and clearing the browser deletes everything, so a copy can be downloaded |
 | Which programs the preview shows | `verified` and `published` records | Before launch, change `shownPrograms` in `apps/web/lib/programs.ts` to `published` only |
-| Look | Online banking, after the picture the owner sent on 2026-12-31: a solid blue bar across the top with the menus in white, the plan's pages as a row of tabs under it, white panels with a thin edge on a light grey page, square corners, the Open Sans typeface (served with the site's own files) and one blue for anything to press. No drawings or cartoon faces: people are shown as initials, and the pictures are the household's own numbers as bars, lines and tables. Public pages stay white. | The owner rejected six looks: green, plain navy, serif, a navy app with a side rail, a bright pastel design with drawings ("looks too AI… should mainly be a white website"), then sent a bank's online banking screen as the example. Structure follows that screen; no bank's name, logo or colours are copied. |
+| Look | A bank's site in the colours of the owner's logo: white header with the CANSave logo and a thin red line above it, the plan's pages as a row of tabs with a red mark under the current one, white panels with a thin edge on a light grey page, square corners, Open Sans. The logo's red is used for the one main button on a screen and small brand marks; everything else that can be pressed is near-black. Other colour is kept for data and warnings. The front page shows no made-up household: its panels are the take-home calculator and real figures read from the data files (tax brackets, CPP and EI figures, coming payment dates, programs by type). The demo plans remain, named by situation and not by invented people. | The owner rejected six looks, then on 2026-12-31 sent a bank's online banking screen and their logo and asked for "sleek and sophisticated", less "AI slop", and to "get rid of the billy bob data". Red is not used for links, progress or selected states so that it never reads as an error; the delete button is outlined instead of filled. |
 | Menu | Three groups everywhere: Find money, Your plan, Learn. A menu for each on a computer, one sheet on a phone, and the same three columns in the footer. The list is in `apps/web/lib/nav.ts` | A flat row of links gave no sense of what the site holds. The menus work without scripts |
 | Home page | A picture of a real plan beside each claim the page makes. The figures are worked out for the sample family by the same engine when the site is built (`apps/web/lib/preview.ts`) | Banks show the product, not a description of it. Nothing is typed in by hand, so the pictures cannot drift from the rules |
 | Personal plan | The overview greets the person, says which answers it uses, and lists next steps and advice for their age | The owner asked for something that feels individual. Fixed rules in `apps/web/lib/steps.ts` choose the steps |
@@ -263,7 +263,7 @@ Redesign, asked for by the owner the same night (easier questions, sections, a t
 
 ## Open questions
 
-- Before launch, check the name "CanSpend" for trademarks and an available domain.
+- Before launch, check the name "CANSave" for trademarks and an available domain, and confirm the owner holds the rights to the logo.
 - Supabase marks passkeys as experimental. Recheck in Phase 5, or use another sign-in tool.
 - Automatic failover on Vercel can move functions outside Canada. Confirm it can be turned off.
 - When the 2026 T1 and ON428 are published (early 2027), replace the provisional 2026 rates and rerun the form checks.

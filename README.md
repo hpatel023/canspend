@@ -1,4 +1,4 @@
-# CanSpend
+# CANSave
 
 A free Canadian budgeting and benefits website, in English and French. It shows what you keep after tax, which benefits and credits you are likely eligible for, and how to claim each one.
 

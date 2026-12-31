@@ -36,7 +36,7 @@ This is the list of everything the owner has asked for, what state each thing is
 | 14 | Tutorial on how to use the site | Done |
 | 15 | Works from middle school to retirement | Partly done |
 | 16 | Extra features thought up overnight | Done |
-| 17 | Look: mainly white, professional, not "AI-looking" | Done to the owner's example; waiting for their verdict |
+| 17 | Look: sleek, professional, in the CANSave colours | Done to the brief; waiting for the owner's verdict |
 | 18 | Graphs, pictures and visuals | Partly done |
 | 19 | Clear structure and easy navigation | Done |
 | 20 | Site works well and all checks pass | Partly done |
@@ -56,7 +56,7 @@ Count: 11 done, 12 partly done, 3 not started, 1 blocked, 2 waiting on owner.
 
 ## 1. Build the whole product in the spec
 
-**Asked:** 2026-12-30. Build the Canadian budgeting and benefits platform in the spec, working name CanSpend.
+**Asked:** 2026-12-30. Build the Canadian budgeting and benefits platform in the spec, first called CanSpend, renamed CANSave by the owner on 2026-12-31.
 **Status:** Partly done, about 60% of the whole spec.
 **Where:** The live site. The plan pages are Overview, Pay, Budget, Bills, Plans, Benefits, Taxes, Papers and Settings. Public pages are Home, Programs, Money by age, Something happened, How it works, Glossary, Search and Privacy.
 **Left:** Accounts (task 27), launch work (task 28), Quebec (task 5), other provinces' benefits (task 7), the owner's checks (task 29).
@@ -179,12 +179,12 @@ Count: 11 done, 12 partly done, 3 not started, 1 blocked, 2 waiting on owner.
 **Where:** "Something happened?" pages for ten life events; one list of papers; search across the whole site; "Report a mistake"; light, dark and larger text; a short check on program pages that stores nothing; "What if?"; a monthly check-in; exact seniors' amounts.
 **Left:** More ideas are welcome. None are waiting.
 
-## 17. Look: mainly white, professional, not "AI-looking"
+## 17. Look: sleek, professional, in the CANSave colours
 
-**Asked:** Six times. The owner turned down green, plain navy, a serif look, a navy app with a side menu, and on 2026-12-31 the bright illustrated look ("looks too AI… should mainly be a white website"). The same day they sent a picture of a bank's online banking screen as the example.
-**Status:** Done to the example; waiting for the owner's verdict.
-**Where:** Every page. A solid blue bar across the top, the plan's pages as a row of tabs under it, white panels with thin edges on a light grey page, square corners, a plain typeface (Open Sans), initials instead of cartoon faces, no drawings. Styles are in `apps/web/app/globals.css`.
-**Left:** The owner's opinion. More screenshots of what still looks wrong would help.
+**Asked:** Seven times. The owner turned down green, plain navy, a serif look, a navy app with a side menu, a bright illustrated look ("looks too AI"), and a blue bank look ("i don't like it at all"). On 2026-12-31 they sent their logo and a bank's online banking screen and asked for "sleek and sophisticated", "less like AI slop", the name CANSave, and to "get rid of the billy bob data".
+**Status:** Done to the brief; waiting for the owner's verdict.
+**Where:** Every page. White header with the CANSave logo, red main buttons, near-black for everything else, white panels on light grey, square corners. The front page no longer shows a made-up household: it has the take-home calculator and panels of real figures (tax brackets, CPP and EI, coming payment dates, programs by type). Styles are in `apps/web/app/globals.css`; the logo is in `apps/web/public/brand`.
+**Left:** The owner's opinion. The demo plans still exist (the owner asked for them earlier) but are named by situation, such as "Family of four".
 
 ## 18. Graphs, pictures and visuals
 
@@ -276,5 +276,5 @@ Count: 11 done, 12 partly done, 3 not started, 1 blocked, 2 waiting on owner.
 7. **Hosting and accounts.** Approve the monthly cost, or stay on the free preview.
 8. **Revenu Québec documents.** Download the files listed in `docs/manual-checks.md`.
 9. **Pages that did not open.** 38 federal pages and 13 Canada Revenue Agency files need a person to look at them (`docs/manual-checks.md`).
-10. **The name.** "CanSpend" has not had a trademark or domain check.
+10. **The name.** "CANSave" has not had a trademark or domain check. The site address and the GitHub repository still say "canspend".
 11. **Screenshots.** Pictures of what the owner dislikes, or of sites they like, would speed up task 17.
