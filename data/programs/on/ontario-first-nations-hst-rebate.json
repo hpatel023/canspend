@@ -1,0 +1,112 @@
+{
+  "id": "ontario-first-nations-hst-rebate",
+  "name": {
+    "en": "Ontario First Nations HST rebate",
+    "fr": "Remise de la TVH de l’Ontario pour les Premières Nations"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Finance",
+    "fr": "Ministère des Finances de l’Ontario"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hasIndianStatusCard",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasIndianStatusCard",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each First Nations person with a status card, for their own purchases",
+    "fr": "Chaque membre des Premières Nations ayant une carte de statut, pour ses propres achats"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You do not pay the 8% Ontario part of the HST on most goods, take-out meals, phone, internet and repairs bought off a reserve.",
+      "fr": "Vous ne payez pas la partie ontarienne de 8 % de la TVH sur la plupart des biens, repas à emporter, services de téléphone et d’Internet et réparations achetés hors réserve."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Show your status card when you pay. The store can take the 8% off right away.",
+        "fr": "Présentez votre carte de statut au moment de payer. Le magasin peut déduire les 8 % tout de suite."
+      },
+      {
+        "en": "If the store did not, or you bought online, send the application and Receipt Listing Form to the Ministry of Finance, with up to 100 receipts. Goods delivered to an address on a reserve do not count here.",
+        "fr": "Sinon, ou pour un achat en ligne, envoyez la demande et la liste des reçus au ministère des Finances, avec au plus 100 reçus. Les biens livrés à une adresse dans une réserve ne comptent pas ici."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/document/harmonized-sales-tax-hst/hst-ontario-first-nations-rebate",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Status card or temporary confirmation",
+          "fr": "Carte de statut ou confirmation temporaire"
+        },
+        "whereToGet": {
+          "en": "Indigenous Services Canada",
+          "fr": "Services aux Autochtones Canada"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "The store, or the Ministry of Finance",
+      "fr": "Le magasin ou le ministère des Finances"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Write to commodity.tax@ontario.ca.",
+      "fr": "Écrivez à commodity.tax@ontario.ca."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Four years after you paid the tax",
+    "fr": "Quatre ans après le paiement de la taxe"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/document/harmonized-sales-tax-hst/hst-ontario-first-nations-rebate",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, what counts, how to claim and the four-year limit",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

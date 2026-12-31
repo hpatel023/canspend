@@ -50,6 +50,8 @@ export const WORKED_OUT: Readonly<Record<string, Words | undefined>> = {
   'person.eligibleDependantRelationship': { en: 'Who the person you support is to you', fr: 'Lien avec la personne à votre charge' },
   'person.employmentIncome': { en: 'Income from a job', fr: 'Revenu d’emploi' },
   'person.federalTaxBeforeThisCredit': { en: 'Federal tax before this credit', fr: 'Impôt fédéral avant ce crédit' },
+  'person.ontarioTaxBeforeThisCredit': { en: 'Ontario tax before this credit', fr: 'Impôt de l’Ontario avant ce crédit' },
+  'person.ontarioTaxReduction': { en: 'Your Ontario tax reduction', fr: 'Votre réduction de l’impôt de l’Ontario' },
   'person.hasDependantUnder19': { en: 'You have a child under 19', fr: 'Vous avez un enfant de moins de 19 ans' },
   'person.hasOrHadPartner': { en: 'You have or had a spouse or partner', fr: 'Vous avez ou avez eu un conjoint' },
   'person.hasPartner': { en: 'You have a spouse or partner', fr: 'Vous avez un conjoint' },

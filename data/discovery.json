@@ -1,0 +1,14 @@
+[
+  { "url": "https://www.canada.ca/en/services/benefits/finder.html", "jurisdiction": "ca", "covers": "Federal benefits list" },
+  { "url": "https://www.canada.ca/en/services/benefits/calendar.html", "jurisdiction": "ca", "covers": "Federal payments with dates" },
+  { "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans.html", "jurisdiction": "ca", "covers": "Student grants and loans" },
+  { "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/benefits-ill-injured.html", "jurisdiction": "ca", "covers": "Benefits for ill and injured military members" },
+  { "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html", "jurisdiction": "on", "covers": "Ontario payments that CRA sends" },
+  { "url": "https://www.ontario.ca/page/manage-energy-costs-your-home", "jurisdiction": "on", "covers": "Help with energy bills" },
+  { "url": "https://www.ontario.ca/page/housing-in-ontario", "jurisdiction": "on", "covers": "Housing help" },
+  { "url": "https://www.ontario.ca/page/financial-supports-apprentices-and-sponsors", "jurisdiction": "on", "covers": "Money for apprentices" },
+  { "url": "https://www.ontario.ca/page/support-youth-child-welfare-system", "jurisdiction": "on", "covers": "Youth leaving care" },
+  { "url": "https://www.ontario.ca/page/what-ohip-covers", "jurisdiction": "on", "covers": "Health coverage" },
+  { "url": "https://www.ontario.ca/page/ministry-labour-immigration-training-skills-development", "jurisdiction": "on", "covers": "Work and training programs" },
+  { "url": "https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits", "jurisdiction": "on", "covers": "Extra health benefits with ODSP" }
+]

@@ -185,6 +185,7 @@ interface Transfer {
 interface Credits {
   federalTax: number;
   provincialTax: number | null;
+  ontarioReductionBase: number | null;
   lines: Line[];
   tuitionLeft: number;
   /** Tuition used from the partner. */
@@ -293,6 +294,7 @@ export class HouseholdCalculator {
         refund: payable === null ? null : backToYou - payable,
         cppAndEi: facts.cppPaid + facts.eiPaid - facts.eiOverpaid,
         tuitionLeft: credit.tuitionLeft - taken,
+        ontarioReductionBase: credit.ontarioReductionBase,
         lines: [
           { line: '15000', cents: income.total },
           { line: '21000', cents: income.splitOut },
@@ -499,7 +501,7 @@ export class HouseholdCalculator {
       provincial: { offered: 0, tuition: 0, needed: 0 },
     };
     const tuitionLeft = (adult.tuition ?? 0) + (adult.tuitionCarriedForward ?? 0) - tuition;
-    if (!on) return { credits: { federalTax, provincialTax: null, lines, tuitionLeft, tuitionTaken }, transfer };
+    if (!on) return { credits: { federalTax, provincialTax: null, ontarioReductionBase: null, lines, tuitionLeft, tuitionTaken }, transfer };
 
     // Form ON428, part B.
     const onAge = add('58080', reducedByIncome(on));
@@ -547,7 +549,7 @@ export class HouseholdCalculator {
     const health = add('ontario-health-premium', ontarioHealthPremium(on, Exact.of(income.taxable)).round());
     const provincialTax = line84 - lift + health;
     lines.push({ line: '42800', cents: provincialTax });
-    return { credits: { federalTax, provincialTax, lines, tuitionLeft, tuitionTaken }, transfer };
+    return { credits: { federalTax, provincialTax, ontarioReductionBase: 2 * personal, lines, tuitionLeft, tuitionTaken }, transfer };
   }
 
   /** Canada workers benefit (Schedule 6) and the refundable medical expense supplement (line 45200). */

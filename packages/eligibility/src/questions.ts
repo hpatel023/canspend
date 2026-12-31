@@ -48,7 +48,8 @@ export const TOPICS = {
   support: w('I am separated or divorced', 'Je suis séparé ou divorcé'),
   north: w('I live in a northern or remote place', 'J’habite une région nordique ou éloignée'),
   fishing: w('I fish for a living', 'Je vis de la pêche'),
-  car: w('I am buying or leasing an electric vehicle', 'J’achète ou je loue un véhicule électrique'),
+  car: w('I am buying or leasing an electric vehicle, or giving or getting a used one in the family', 'J’achète ou je loue un véhicule électrique, ou un véhicule d’occasion est donné dans ma famille'),
+  land: w('I farm, or own farmland, a forest, a wetland or a heritage building', 'Je suis agriculteur, ou je possède une terre agricole, une forêt, un milieu humide ou un bâtiment patrimonial'),
   assistance: w('I need help to pay for food or housing, or I receive social assistance or workers’ compensation', 'J’ai besoin d’aide pour payer la nourriture ou le logement, ou je reçois de l’aide sociale ou des indemnités pour accident du travail'),
   newcomer: w('I am a refugee, or I trained for my job outside Canada', 'Je suis réfugié, ou j’ai été formé à l’étranger'),
   indigenous: w('I am First Nations, Inuit or Métis', 'Je suis membre des Premières Nations, Inuit ou Métis'),
@@ -117,6 +118,7 @@ yes('person.childArrivingByAdoptionOrSurrogacy', 'Is a child joining your family
 yes('person.choosesExtendedParentalBenefits', 'Would you take the longer parental leave, with lower weekly payments?', 'Prendriez-vous le congé parental prolongé, avec des versements hebdomadaires moins élevés?');
 yes('person.adoptionFinalizedThisYear', 'Did an adoption become final this year?', 'Une adoption a-t-elle été finalisée cette année?');
 yes('person.adoptedChildUnder18', 'Was the adopted child under 18?', 'L’enfant adopté avait-il moins de 18 ans?');
+money('family.fertilityCostsInCanada', 'How much did you pay for fertility treatment, egg or sperm freezing, or surrogacy in Canada? Leave out what insurance paid.', 'Combien avez-vous payé au Canada pour un traitement de fertilité, la congélation d’ovules ou de sperme, ou une mère porteuse? Ne comptez pas ce que l’assurance a payé.');
 money('person.eligibleAdoptionExpenses', 'How much did the adoption cost you in total?', 'Combien l’adoption vous a-t-elle coûté au total?');
 
 topic = 'children';
@@ -418,6 +420,13 @@ yes('person.usedFirstTimeBuyerGstRebateBefore', 'Have you or your partner had th
 yes('person.owesHomeBuyersPlanBalance', 'Do you still owe money to your RRSP from an earlier Home Buyers’ Plan?', 'Devez-vous encore de l’argent à votre REER pour un Régime d’accession à la propriété antérieur?');
 yes('household.hasCmhcInsuredMortgage', 'Did you pay for CMHC mortgage insurance?', 'Avez-vous payé une assurance prêt hypothécaire de la SCHL?');
 yes('household.energyEfficientNewOrRenovatedHome', 'Is it a new energy-efficient home, or did you make energy renovations after you bought it?', 'Est-ce une habitation neuve écoénergétique, ou avez-vous fait des rénovations écoénergétiques après l’achat?');
+yes('household.boughtHomeInLast18Months', 'Did you buy a home, new or resale, in the last 18 months?', 'Avez-vous acheté une habitation, neuve ou existante, au cours des 18 derniers mois?');
+yes('person.everOwnedHomeAnywhere', 'Have you ever owned a home, or part of one, anywhere in the world?', 'Avez-vous déjà été propriétaire d’une habitation, même en partie, où que ce soit dans le monde?');
+yes('person.partnerOwnedHomeWhileTogether', 'Has your partner owned a home while you were together?', 'Votre conjoint a-t-il été propriétaire d’une habitation pendant votre union?');
+yes('person.willLiveInHomeWithin9Months', 'Did you, or will you, move in within nine months of buying?', 'Avez-vous emménagé, ou emménagerez-vous, dans les neuf mois suivant l’achat?');
+yes('household.newHomeContractApril2026ToMarch2027', 'Did you sign with the builder, or start building, between April 1, 2026 and March 31, 2027?', 'Avez-vous signé avec le constructeur, ou commencé la construction, entre le 1er avril 2026 et le 31 mars 2027?');
+yes('household.paidNonResidentSpeculationTax', 'Did you pay Ontario’s Non-Resident Speculation Tax when you bought your home?', 'Avez-vous payé l’impôt sur la spéculation pour les non-résidents de l’Ontario à l’achat de votre habitation?');
+yes('person.becamePermanentResidentWithin4YearsOfPurchase', 'Did you become a permanent resident within four years of that purchase?', 'Êtes-vous devenu résident permanent dans les quatre ans suivant cet achat?');
 
 topic = 'renovation';
 money('person.homeAccessibilityExpenses', 'How much are you spending to make a home safer or easier to use?', 'Combien dépensez-vous pour rendre une habitation plus sûre ou plus accessible?');
@@ -428,6 +437,7 @@ yes('household.secondaryUnitCompletedThisYear', 'Was that unit finished this yea
 yes('household.secondaryUnitForPersonAged65OrAdultWithDisabilityCredit', 'Is the unit for someone 65 or older, or an adult with the Disability Tax Credit?', 'Ce logement est-il pour une personne de 65 ans ou plus, ou un adulte ayant droit au crédit d’impôt pour personnes handicapées?');
 yes('person.isQualifyingPersonOrAdultRelative', 'Are you that person, or their adult relative who owns or lives in the home?', 'Êtes-vous cette personne, ou un proche adulte qui possède ou habite l’habitation?');
 yes('household.multigenerationalCreditClaimedBeforeForSamePerson', 'Has this credit been claimed for that person before?', 'Ce crédit a-t-il déjà été demandé pour cette personne?');
+yes('household.ownedHomeAdaptedToAvoidCareHome', 'Do you own a home that was built or changed so that a person 65 or older, or with a disability, can live there and not in a care home?', 'Possédez-vous une habitation construite ou modifiée pour qu’une personne de 65 ans ou plus, ou handicapée, y vive plutôt que dans un établissement de soins?');
 yes('household.wantsEnergyRetrofit', 'Do you want better insulation, a heat pump or other energy work at home?', 'Voulez-vous une meilleure isolation, une thermopompe ou d’autres travaux écoénergétiques chez vous?');
 
 topic = 'moving';
@@ -446,6 +456,8 @@ yes('person.hasRrspSavings', 'Do you have money in an RRSP?', 'Avez-vous de l’
 yes('couple.memberInFullTimeQualifyingProgram', 'Are you or your partner in full-time studies, or about to start?', 'Vous ou votre conjoint étudiez-vous à temps plein, ou commencez-vous bientôt?');
 money('person.investmentCarryingChargesPaid', 'How much did you pay in investment fees or interest, outside registered plans?', 'Combien avez-vous payé en frais de placement ou en intérêts, hors régimes enregistrés?');
 money('person.eligibleDonations', 'How much did you and your partner give to registered charities?', 'Combien vous et votre conjoint avez-vous donné à des organismes de bienfaisance enregistrés?');
+money('person.ontarioPoliticalContributions', 'How much did you give this year to Ontario parties, riding associations or candidates? Leave out federal and city politics.', 'Combien avez-vous donné cette année à des partis, associations de circonscription ou candidats de l’Ontario? Ne comptez pas la politique fédérale ni municipale.');
+money('person.ontarioFlowThroughExpenses', 'How much in Ontario mining exploration expenses is on your T101 or T5013 slips?', 'Quel montant de frais d’exploration minière en Ontario figure sur vos feuillets T101 ou T5013?');
 money('person.federalPoliticalContributions', 'How much did you give to federal parties or candidates?', 'Combien avez-vous donné à des partis ou candidats fédéraux?');
 yes('person.canJoinPooledPensionPlan', 'Does your employer offer a pooled registered pension plan, or can you join one as a self-employed person?', 'Votre employeur offre-t-il un régime de pension agréé collectif, ou pouvez-vous y adhérer comme travailleur indépendant?');
 
@@ -460,10 +472,12 @@ money('person.deductibleSpousalSupportPaid', 'How much support do you pay in a y
 yes('person.supportUnderCourtOrderOrWrittenAgreement', 'Is it under a court order or written agreement?', 'Est-ce en vertu d’une ordonnance ou d’un accord écrit?');
 yes('person.paysChildSupportForEligibleDependant', 'Do you pay child support for a child who lives with you?', 'Versez-vous une pension pour un enfant qui vit avec vous?');
 yes('household.someoneElseClaimsEligibleDependant', 'Does someone else claim the eligible dependant amount for your child or household?', 'Quelqu’un d’autre demande-t-il le montant pour une personne à charge admissible pour votre enfant ou votre ménage?');
+yes('household.homeTransferredBetweenPartnersOnSeparation', 'Is a home moving from one of you to the other under a separation agreement or court order?', 'Une habitation passe-t-elle de l’un à l’autre en vertu d’un accord de séparation ou d’une ordonnance?');
 
 topic = 'north';
 yes('person.livesInPrescribedNorthernOrIntermediateZone', 'Is your community on CRA’s list of northern or intermediate zones?', 'Votre localité figure-t-elle dans la liste des zones nordiques ou intermédiaires de l’ARC?');
 count('person.monthsInPrescribedZone', 'For how many months in a row have you lived there?', 'Depuis combien de mois consécutifs y habitez-vous?');
+yes('household.paysProvincialLandTax', 'Is your home outside any city or town, so that you pay Provincial Land Tax to Ontario?', 'Votre résidence est-elle hors de toute municipalité, de sorte que vous payez l’impôt foncier provincial à l’Ontario?');
 
 topic = 'fishing';
 yes('person.isSelfEmployedFisher', 'Are you a self-employed fisher?', 'Êtes-vous un pêcheur à votre compte?');
@@ -476,6 +490,15 @@ yes('household.buyingOrLeasingElectricVehicle', 'Are you buying or leasing an el
 yes('household.electricVehicleMadeInCanada', 'Is it made in Canada?', 'Est-il fabriqué au Canada?');
 yes('household.electricVehicleFromFreeTradeCountry', 'If not, is it made in a country that has a free-trade agreement with Canada? The dealer can tell you.', 'Sinon, est-il fabriqué dans un pays qui a un accord de libre-échange avec le Canada? Le concessionnaire peut vous le dire.');
 yes('household.electricVehiclePriceAtMost50000', 'Is the final price $50,000 or less?', 'Le prix final est-il de 50 000 $ ou moins?');
+yes('household.usedVehicleGiftInFamily', 'Is a used vehicle being given, not sold, between close family members?', 'Un véhicule d’occasion est-il donné, et non vendu, entre proches parents?');
+
+topic = 'land';
+money('person.farmProductsDonatedToFoodPrograms', 'If you or your partner farm, what was the value of the food you gave to food banks or school meal programs?', 'Si vous ou votre conjoint êtes agriculteurs, quelle était la valeur des aliments donnés à des banques alimentaires ou à des programmes de repas scolaires?');
+yes('household.ownsFarmlandUsedByRegisteredFarm', 'Do you own farmland used by a farm business that has a Farm Business Registration number?', 'Possédez-vous une terre agricole utilisée par une entreprise agricole qui a un numéro d’inscription?');
+yes('household.farmlandTransferredInFamily', 'Is farmland moving between family members?', 'Une terre agricole est-elle transférée entre membres de la famille?');
+yes('household.ownsForestOfAtLeast4Hectares', 'Do you own at least 4 hectares (9.88 acres) of forest on one property?', 'Possédez-vous au moins 4 hectares (9,88 acres) de forêt sur une même propriété?');
+yes('household.ownsProvinciallySignificantNaturalLand', 'Has Ontario identified part of your land as a significant wetland, natural area or habitat?', 'L’Ontario a-t-il désigné une partie de votre terrain comme milieu humide, zone naturelle ou habitat d’importance?');
+yes('household.ownsDesignatedHeritageProperty', 'Do you own a building with a heritage designation?', 'Possédez-vous un bâtiment désigné à valeur patrimoniale?');
 
 topic = 'assistance';
 yes('person.cannotPayForFoodOrHousing', 'Do you have trouble paying for food or housing now?', 'Avez-vous actuellement de la difficulté à payer la nourriture ou le logement?');
@@ -496,6 +519,7 @@ topic = 'indigenous';
 money('household.reserveEnergyCostLastYear', 'If your main home is on a reserve, how much did you pay for energy, such as heat and electricity, last year? Enter 0 if it is not.', 'Si votre résidence principale est dans une réserve, combien avez-vous payé d’énergie, comme le chauffage et l’électricité, l’an dernier? Inscrivez 0 si elle n’y est pas.');
 yes('person.isIndigenousAndWantsJobTraining', 'Are you First Nations, Inuit or Métis, and do you want job training or help to find work?', 'Êtes-vous membre des Premières Nations, Inuit ou Métis, et voulez-vous une formation ou de l’aide pour trouver un emploi?');
 yes('person.isRegisteredUnderIndianAct', 'Are you registered, or entitled to be registered, under the Indian Act?', 'Êtes-vous inscrit, ou avez-vous le droit de l’être, selon la Loi sur les Indiens?');
+yes('person.hasIndianStatusCard', 'Do you have a Certificate of Indian Status card, or a temporary confirmation?', 'Avez-vous un certificat de statut d’Indien ou une confirmation temporaire?');
 yes('person.hasIncomeSituatedOnReserve', 'Do you have income from work, a business or property on a reserve?', 'Avez-vous un revenu de travail, d’entreprise ou de biens dans une réserve?');
 yes('person.placedInFederalBoardingHome', 'As a child, did the federal government place you in a private home so that you could go to school? You can skip this.', 'Dans votre enfance, le gouvernement fédéral vous a-t-il placé dans un foyer privé pour que vous alliez à l’école? Vous pouvez passer cette question.');
 
@@ -510,6 +534,7 @@ yes('person.hasTaxableCapitalGains', 'Did you sell investments or property at a 
 yes('person.hasUnusedCapitalLosses', 'Do you have capital losses from past years that you have not used? They are on your notice of assessment.', 'Avez-vous des pertes en capital d’années passées que vous n’avez pas utilisées? Elles figurent sur votre avis de cotisation.');
 yes('person.hadBusinessInvestmentLoss', 'Did you lose money this year on shares of, or a loan to, a small Canadian company?', 'Avez-vous perdu de l’argent cette année sur des actions d’une petite société canadienne, ou sur un prêt à celle-ci?');
 yes('person.soldQualifiedBusinessOrFarmProperty', 'Did you sell shares of your small business, or farm or fishing property?', 'Avez-vous vendu des actions de votre petite entreprise, ou un bien agricole ou de pêche?');
+money('person.unusedOntarioTuitionCredits', 'How much in unused Ontario tuition and education amounts does your notice of assessment show? They date from 2017 or before.', 'Quel montant inutilisé de frais de scolarité et d’études de l’Ontario figure sur votre avis de cotisation? Il date de 2017 ou avant.');
 money('person.labourSponsoredFundCost', 'How much did you pay for shares of a labour-sponsored fund?', 'Combien avez-vous payé pour des actions d’un fonds de travailleurs?');
 yes('person.hasInvestmentTaxCredit', 'Do you have an investment tax credit, for example from a slip, an apprentice you employ or mining shares?', 'Avez-vous un crédit d’impôt à l’investissement, par exemple sur un feuillet, pour un apprenti à votre emploi ou des actions minières?');
 yes('person.hasMinimumTaxCarryover', 'Does your notice of assessment show a minimum tax carryover?', 'Votre avis de cotisation indique-t-il un report d’impôt minimum?');
@@ -552,7 +577,7 @@ export function topicState(question: Question, topics: Partial<Record<TopicId, b
 
 /** Topics and questions about health, disability, prison and immigration. They are asked only after a separate yes. */
 export const SENSITIVE_TOPICS: ReadonlySet<TopicId> = new Set<TopicId>(['leave', 'disability', 'health', 'caregiver', 'assistance', 'newcomer', 'indigenous', 'custody']);
-const SENSITIVE_INPUTS = new Set(['child.hasSevereDisabilityWithExtraCosts', 'person.immigrationStatus', 'person.sponsorshipAgreementActive', 'child.hasDisabilityTaxCredit',
+const SENSITIVE_INPUTS = new Set(['child.hasSevereDisabilityWithExtraCosts', 'family.fertilityCostsInCanada', 'person.becamePermanentResidentWithin4YearsOfPurchase', 'household.ownedHomeAdaptedToAvoidCareHome', 'person.immigrationStatus', 'person.sponsorshipAgreementActive', 'child.hasDisabilityTaxCredit',
   'person.experiencedMilitarySexualMisconduct', 'person.childDiedOrMissingFromCrime', 'person.crimeWithinLast3Years', 'person.legallyResponsibleForThatChild', 'person.earned5000BeforeIncident', 'person.offWorkOrAtMostHalfTimeSinceIncident']);
 export const isSensitive = (q: Question): boolean => SENSITIVE_TOPICS.has(q.topic) || SENSITIVE_INPUTS.has(q.input);
 

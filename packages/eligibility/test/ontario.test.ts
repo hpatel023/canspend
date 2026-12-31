@@ -66,3 +66,53 @@ describe('provincial programs stay in their province', () => {
     expect(open('on')).toContain('ontario-drug-benefit');
   });
 });
+
+describe('Ontario credits and rebates against figures the government publishes', () => {
+  const on: Answers = { 'person.province': 'on', 'person.isResidentForTax': true, 'person.ontarioTaxBeforeThisCredit': dollars(100_000) };
+
+  it('political credit: the most is $1,698.08, and each rate applies to its own part', () => {
+    const of = (gift: number): number => amount('ontario-political-contribution-tax-credit', { ...on, 'person.ontarioPoliticalContributions': dollars(gift) });
+    expect(of(400)).toBe(300);
+    expect(of(509.42)).toBeCloseTo(382.07, 1);
+    expect(of(3863.33)).toBeCloseTo(1698.08, 1);
+    expect(of(9000)).toBe(1698.08);
+  });
+  it('fertility credit: the three examples on ontario.ca', () => {
+    const of = (costs: number): number => amount('ontario-fertility-treatment-tax-credit', { ...on, 'family.fertilityCostsInCanada': dollars(costs) });
+    expect([of(8000), of(24000), of(10000)]).toEqual([2000, 5000, 2500]);
+  });
+  it('flow-through share credit: the $50 and $150 examples on ontario.ca', () => {
+    const of = (costs: number): number => amount('ontario-focused-flow-through-share-tax-credit', { ...on, 'person.ontarioFlowThroughExpenses': dollars(costs) });
+    expect([of(1000), of(3000)]).toEqual([50, 150]);
+  });
+  it('age, spouse and pension amounts: full, reduced and ended where Ontario says', () => {
+    const age = (income: number): number => amount('ontario-age-amount', { ...on, 'person.ageAtYearEnd': 70, 'person.netIncome': dollars(income) });
+    expect([age(47_210), age(89_489)]).toEqual([320.27, 0.01]);
+    const spouse = (income: number): number => amount('ontario-spouse-or-partner-amount', { ...on, 'person.supportedPartnerDuringYear': true, 'partner.netIncome': dollars(income) });
+    expect([spouse(0), spouse(1103), spouse(12_131)]).toEqual([556.96, 556.96, 0.05]);
+    expect(amount('ontario-pension-income-amount', { ...on, 'person.eligiblePensionIncome': dollars(9000) })).toBe(90.7);
+  });
+  it('donation credit: 5.05% of the first $200 and 11.16% of the rest', () => {
+    expect(amount('ontario-charitable-donation-credit', { ...on, 'person.eligibleDonations': dollars(1200), 'person.netIncome': dollars(60_000) })).toBe(121.7);
+  });
+  it('new housing rebate: $24,000 from $400,000 up', () => {
+    const of = (price: number): number => amount('ontario-new-housing-rebate', { ...on, 'household.boughtOrBuiltNewHome': true, 'household.newHomeIsPrimaryResidence': true, 'household.newHomePrice': dollars(price) });
+    expect([of(300_000), of(400_000), of(900_000)]).toEqual([18_000, 24_000, 24_000]);
+  });
+});
+
+describe('an Ontario credit is never worth more than the Ontario tax it can remove', () => {
+  const person = (pay: number): Profile => ({
+    province: 'on', relationship: 'single', children: [],
+    adults: [{ birthDate: '1955-05-05', income: { income: { pension: dollars(pay) } }, answers: { 'person.eligiblePensionIncome': dollars(pay) } }],
+  }) as unknown as Profile;
+  const worth = (pay: number, id: string): number => {
+    const found = assessHousehold(PROGRAMS, situationOn(person(pay), TODAY, TABLES)).find((a) => a.program.id === id);
+    return found?.value.kind === 'exact' ? found.value.cents : -1;
+  };
+  it('is zero when the Ontario tax reduction already removes the tax, and full at a higher income', () => {
+    expect(worth(18_000, 'ontario-pension-income-amount')).toBe(0);
+    expect(worth(45_000, 'ontario-pension-income-amount')).toBe(9070);
+    expect(worth(45_000, 'ontario-age-amount')).toBe(32_027);
+  });
+});

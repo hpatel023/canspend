@@ -1,0 +1,121 @@
+{
+  "id": "managed-forest-tax-incentive",
+  "name": {
+    "en": "Managed Forest Tax Incentive Program",
+    "fr": "Programme d’encouragement fiscal pour les forêts aménagées"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Natural Resources",
+    "fr": "Ministère des Richesses naturelles de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.ownsForestOfAtLeast4Hectares",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.ownsForestOfAtLeast4Hectares",
+    "person.immigrationStatus",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The owner of the forest",
+    "fr": "Le propriétaire de la forêt"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Your forest is taxed at 25% of the residential rate for 10 years. You pay an approver to prepare the plan.",
+      "fr": "Votre forêt est imposée à 25 % du taux résidentiel pendant 10 ans. Vous payez un approbateur pour préparer le plan."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Hire a Managed Forest Plan Approver. Compare prices from a few.",
+        "fr": "Engagez un approbateur de plans de forêt aménagée. Comparez quelques prix."
+      },
+      {
+        "en": "The approver sends the plan and your application to the ministry.",
+        "fr": "L’approbateur envoie le plan et votre demande au ministère."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/managed-forest-tax-incentive-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Latest property assessment notice",
+          "fr": "Dernier avis d’évaluation foncière"
+        },
+        "whereToGet": {
+          "en": "MPAC",
+          "fr": "La SEFM"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "The ministry, through your plan approver",
+      "fr": "Le ministère, par votre approbateur"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Write to MFTIP@ontario.ca.",
+      "fr": "Écrivez à MFTIP@ontario.ca."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "June 30, for the next tax year",
+    "fr": "30 juin, pour l’année d’imposition suivante"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/managed-forest-tax-incentive-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Land that qualifies, the 25% rate, steps and the June 30 date",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

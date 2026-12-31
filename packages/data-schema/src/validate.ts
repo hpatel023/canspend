@@ -1,6 +1,6 @@
 import type { z } from 'zod';
 import { OfficialHosts, isOfficial, matchesHost } from './common.ts';
-import { Excluded, KeyDates, Merchants } from './lists.ts';
+import { Discovery, Excluded, KeyDates, Merchants } from './lists.ts';
 import { Program } from './program.ts';
 import { TaxYear } from './tax.ts';
 
@@ -43,6 +43,7 @@ export function validateData(files: readonly DataFile[], today: string): string[
   const merchants = required('merchants.json', Merchants) ?? [];
 
   const dates = required('dates.json', KeyDates) ?? [];
+  const discovery = required('discovery.json', Discovery) ?? [];
 
   const checkDate = (path: string, date: string): void => {
     if (date > today) report(path, `date ${date} is in the future`);
@@ -74,9 +75,12 @@ export function validateData(files: readonly DataFile[], today: string): string[
   }
   checkUnique('excluded.json', excluded.map((e) => e.id));
 
+  for (const d of discovery) checkOfficial('discovery.json', d.url);
+  checkUnique('discovery.json', discovery.map((d) => d.url));
+
   const programs = new Map<string, { path: string; program: Program }>();
   for (const file of files) {
-    if (['official-hosts.json', 'excluded.json', 'merchants.json', 'dates.json'].includes(file.path)) continue;
+    if (['official-hosts.json', 'excluded.json', 'merchants.json', 'dates.json', 'discovery.json'].includes(file.path)) continue;
     const [kind, folder, name, ...rest] = file.path.split('/');
     if (rest.length > 0 || !folder || !name?.endsWith('.json') || (kind !== 'tax' && kind !== 'programs')) {
       report(file.path, 'is not in a recognized place');

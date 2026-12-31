@@ -324,7 +324,7 @@ for (const locale of ['en', 'fr'] as const) {
     });
   }
   test(`every public page is accessible and fits a small phone (${locale})`, async ({ page }) => {
-    for (const path of ['programs', 'programs/canada-child-benefit', 'programs/disability-tax-credit', 'ready', 'glossary', 'how', 'privacy']) {
+    for (const path of ['programs', 'programs/canada-child-benefit', 'programs/disability-tax-credit', 'ages', 'ready', 'glossary', 'how', 'privacy']) {
       await page.goto(`/${locale}/${path}`);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await fits(page, path);

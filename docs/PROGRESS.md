@@ -6,7 +6,7 @@
 |---|---|
 | 1. Foundation | Built locally; waiting on owner accounts for CI and the preview deployment |
 | 2. Tax engine | Federal and Ontario built. Quebec waiting on owner checks (`docs/manual-checks.md`) |
-| 3. Benefits research | Federal: 177 programs recorded in eight batches, 173 verified. Nothing is published. 38 federal programs wait on pages that did not open. Ontario is next |
+| 3. Benefits research | Federal: 177 programs recorded in eight batches, 173 verified. Nothing is published. 38 federal programs wait on pages that did not open. Ontario: 53 programs recorded in two batches, all verified; more to come |
 | 4. Eligibility engine | Built for federal programs; spec review done and its bugs fixed |
 | 5. Design and onboarding | Built in the browser. Accounts wait for the owner's hosting decision |
 | 6 to 9, 11. Budget, bills, plans, tax time, results | First version built in the browser; spec review done, its bugs fixed and missing features built |
@@ -29,7 +29,11 @@ On 2026-12-30 the owner asked the lead engineer to make all decisions. Spending,
 | Where answers are kept | Only in the visitor's browser, until accounts exist | It works today at no cost, and there is nothing on a server to leak. The limits: one device, and clearing the browser deletes everything, so a copy can be downloaded |
 | Which programs the preview shows | `verified` and `published` records | Before launch, change `shownPrograms` in `apps/web/lib/programs.ts` to `published` only |
 | Look | Cool grey-white background, dark green text, spruce accent, system font. Marigold marks only money there to claim | Calm and readable, loads no font files, follows the light or dark setting |
-| Teen page | Forgets everything when it closes | Safest choice for ages 13 to 17 |
+| Teen page | Forgets everything when it closes | Safest choice for ages 11 to 18 |
+| Teen page ages | 11 to 18; the spec says 13 to 17 | The owner asked for a site that works from middle school to retirement. The page collects nothing, so younger readers add no privacy risk |
+| Money by age | A public guide for eight stages of life, from middle school to hard times | It gives each age a starting point. It lists only verified programs, and a test enforces that |
+| Ontario credits that only reduce tax | Never shown as worth more than the Ontario tax left to reduce | Otherwise someone with low income would be promised money they cannot get |
+| Finding new programs | The weekly reading compares 12 official lists (`data/discovery.json`) with the catalogue and exclusions | A person decides whether each new link is a program. Nothing is added by itself |
 | Extra package | `packages/data-schema` | Scripts, engines and the site share one definition of the data |
 | Runtime | Node 26 LTS, TypeScript 6 | typescript-eslint does not support TypeScript 7 yet |
 | Tax years | 2025 (final forms, used to prove the annual calculation), 2026 and 2027 (provisional) | The 2026 forms are not out until early 2027 |
@@ -107,8 +111,12 @@ Not asked for yet, so not included: political contributions, other Ontario refun
 
 - Batch 1 (18 verified): sales tax, energy and property tax, and Northern energy credits; child benefit; senior homeowners' grant; GAINS; four drug programs; Ontario Works; ODSP; two child benefits for families on assistance or with a child who has a severe disability; four Ontario tax credits. Records are in `data/programs/on/`. Tests compare the amounts with figures and examples that CRA and Ontario publish. All 39 links loaded on 2026-12-30.
 - The blind check matched every amount. It corrected: GAINS stops at $4,416 and $8,832 of private income, not above them; people with a CPP disability benefit need not prove disability again for ODSP; the Transition Child Benefit has published maximums ($230 on Ontario Works, $207 on ODSP); time limits for appeals; line numbers.
+- Batch 2 (35 verified): 14 credits on Form ON428, 4 refundable or donation credits, 8 home-buying and land transfer programs, 6 property tax programs, the family vehicle gift, and 2 First Nations tax programs. The blind check matched every amount. It led to fixes: a form line number with no source was removed, and bankruptcy limits, building dates, the four-year First Nations claim limit and transfers without payment were added.
+- Batch 2 limits: the family farm land transfer conditions are on pages not read yet, so the record says to ask a lawyer. Ontario's first-time buyer rebate between $1 million and $1.5 million rests on "mirrors the federal rebate". The partial amounts between $1.5 million and $1.85 million have no published formula.
+- 34 Ontario programs were added to `data/excluded.json` with reasons.
 - Sources disagree or are silent on: the yearly amount below which the Trillium Benefit is paid at once (CRA's guide says $360, its program pages say $500; the record uses $500); whether income exactly at the Seniors Co-Payment limit qualifies, and for which year; Trillium drug income (the page says "after tax" but points to line 23600, which is before tax).
-- Discovery: `docs/research/ontario-by-form.json` and `ontario-by-agency.json` (292 leads, 21 blocked sites) are done. The search by person is running. Next: combine them, then batch 2.
+- Discovery: `docs/research/ontario-by-form.json` and `ontario-by-agency.json` (292 leads, 21 blocked sites) are done. The search by person was stopped on 2026-12-30 after an antivirus alert and is not finished. New downloads wait for the owner's virus scan.
+- Security: on 2026-12-30 Avast quarantined a page that the search by person downloaded from ecegrants.on.ca (`HTML:Script-inf [Susp]`, a suspicious script in the page). The page was saved by curl, never opened in a browser, and is not used in this project. Do not visit, link to or record ecegrants.on.ca unless the owner clears it. All downloads and that search were stopped. From now on: read only government sites, keep only the text of a page, and never save its scripts to disk.
 - Every Ontario record has the rule "lives in Ontario", and a test proves that nobody in another province sees one.
 - Site rules: ontario.ca asks for one second between requests, and canada.ca closes CRA's form files to automated readers. `npm run watch` now obeys each site's `robots.txt`. Earlier work had read some of those CRA files; `docs/manual-checks.md` lists them for the owner to confirm.
 - Known limits: GAINS shows its rule and $92 maximum, not a personal amount. Ontario Works and ODSP show the single-person maximum; family amounts are in policy directives 6.1 to 6.4.

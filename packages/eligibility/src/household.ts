@@ -164,6 +164,7 @@ export interface Situation {
   date: string;
   tax: HouseholdResult | null;
   federal: Table;
+  ontario: Table | null;
   household: Household | null;
   /** Set once the first pass has found who is likely to get the Guaranteed Income Supplement. */
   gis?: boolean[];
@@ -172,7 +173,7 @@ export function situationOn(entered: Profile, date: string, tables: Tables): Sit
   const profile = reopened(entered, date);
   const { federal, ontario } = tablesFor(tables, date);
   const household = taxHousehold(profile, date);
-  return { profile, date, federal, household, tax: household && calculateYear(household, federal, ontario) };
+  return { profile, date, federal, ontario, household, tax: household && calculateYear(household, federal, ontario) };
 }
 
 /** The tax year a program looks at. Payments from January to June use the return from two years before. */
@@ -196,6 +197,20 @@ const CREDIT_LINES: Record<string, string[] | undefined> = {
   'canada-caregiver-credit': ['30425', '30450', '30500'], 'canada-employment-credit': ['31260'], 'home-buyers-amount': ['31270'], 'pension-income-credit': ['31400'],
   'disability-tax-credit': ['31600', '31800'], 'student-loan-interest-credit': ['31900'], 'tuition-tax-credit': ['32300'], 'medical-expense-tax-credit': ['33200'],
 };
+const ONTARIO_CREDIT_LINES: Record<string, string[] | undefined> = {
+  'ontario-age-amount': ['58080'], 'ontario-spouse-or-partner-amount': ['58120'], 'ontario-eligible-dependant-amount': ['58160'], 'ontario-caregiver-amount': ['58185'],
+  'ontario-pension-income-amount': ['58360'], 'ontario-disability-amount': ['58440', '58480'], 'ontario-medical-expense-credit': ['58769'],
+};
+
+/** Ontario tax that would be owed without this credit, before surtax. The Ontario tax reduction already covers low amounts. */
+function ontarioTaxBefore(s: Situation, result: HouseholdResult['adults'][number], program: Program, ownIfNotOnForm: number): number {
+  if (result.ontarioReductionBase === null || !s.ontario) return 0;
+  const line = (name: string): number => result.lines.find((l) => l.line === name)?.cents ?? 0;
+  const lines = ONTARIO_CREDIT_LINES[program.id];
+  const own = lines ? Exact.of(sum(lines.map(line))).times(s.ontario.lowestRate).round() : program.id === 'ontario-basic-personal-amount' ? Exact.of(s.ontario.cents('basic-personal')).times(s.ontario.lowestRate).round() : ownIfNotOnForm;
+  const before = Math.max(0, s.ontario.bracketTax(result.taxableIncome) - line('61520') - (line('61500') - own));
+  return before - Math.min(before, Math.max(0, result.ontarioReductionBase - before));
+}
 
 function taxAnswers(s: Situation, i: number, program: Program): Answers {
   const result = s.tax?.adults[i];
@@ -205,12 +220,19 @@ function taxAnswers(s: Situation, i: number, program: Program): Answers {
   const lines = CREDIT_LINES[program.id];
   const own = program.id === 'charitable-donation-credit' ? line('34900') : lines ? Exact.of(sum(lines.map(line))).times(s.federal.lowestRate).round() : 0;
   const partner = s.tax?.adults[1 - i];
+  const adult = s.profile.adults[i];
+  const gifts = line('34900') > 0 && adult ? amount(said('person.eligibleDonations', adult)) : 0;
+  const ontarioOwn = !s.ontario ? 0 : program.id === 'ontario-charitable-donation-credit'
+    ? Exact.of(Math.min(gifts, 20_000)).times(s.ontario.lowestRate).round() + Exact.of(Math.max(0, gifts - 20_000)).times(s.ontario.rate('donation-rate')).round()
+    : program.id === 'ontario-student-loan-interest-credit' ? Exact.of(line('31900')).times(s.ontario.lowestRate).round() : 0;
   const amounts = Exact.of(line('35000') - line('34900') - line('34990')).over(s.federal.lowestRate).round();
   return {
     'person.taxableIncome': result.taxableIncome,
     'person.nonRefundableCreditAmounts': amounts,
     'person.basicPersonalAmount': line('30000'),
     'person.federalTaxBeforeThisCredit': Math.max(0, gross - (line('35000') - own)),
+    'person.ontarioTaxBeforeThisCredit': ontarioTaxBefore(s, result, program, ontarioOwn),
+    'person.ontarioTaxReduction': line('ontario-tax-reduction'),
     'person.allowedMedicalAndDisabilitySupportExpenses': line('33200') + amount(s.profile.adults[i] && said('person.unreimbursedDisabilitySupportExpenses', s.profile.adults[i])),
     'partner.hasUnusedTransferableCredits': partner !== undefined && line('32600') > 0,
   };

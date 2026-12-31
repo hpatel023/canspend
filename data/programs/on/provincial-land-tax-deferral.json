@@ -1,0 +1,140 @@
+{
+  "id": "provincial-land-tax-deferral",
+  "name": {
+    "en": "Provincial Land Tax deferral",
+    "fr": "Report de l’impôt foncier provincial"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Finance",
+    "fr": "Ministère des Finances de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.paysProvincialLandTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "person.age",
+                "is": "gte",
+                "value": 65
+              },
+              {
+                "input": "person.receivesGuaranteedIncomeSupplement",
+                "is": "eq",
+                "value": true
+              }
+            ]
+          },
+          {
+            "input": "person.receivesOntarioWorksOrOdsp",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "You must have owned and lived in the home for at least a year. For the disability route you must receive ODSP, not Ontario Works.",
+          "fr": "Vous devez posséder et habiter la résidence depuis au moins un an. Pour la voie du handicap, vous devez recevoir le POSPH, et non Ontario au travail."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.paysProvincialLandTax",
+    "person.age",
+    "person.province",
+    "person.receivesGuaranteedIncomeSupplement",
+    "person.receivesOntarioWorksOrOdsp"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The owner. Co-owners who are not spouses must each qualify.",
+    "fr": "Le propriétaire. Les copropriétaires qui ne sont pas conjoints doivent chacun être admissibles."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You can put off this year’s increase in the tax. You pay it back when you sell or no longer qualify.",
+      "fr": "Vous pouvez reporter la hausse de l’impôt de cette année. Vous la remboursez à la vente ou lorsque vous n’êtes plus admissible."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Mail the signed application each year to the Provincial Land Tax office in Thunder Bay.",
+        "fr": "Postez chaque année la demande signée au bureau de l’impôt foncier provincial à Thunder Bay."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/document/provincial-land-tax/provincial-land-tax-deferral-program-low-income-seniors-and-low-income",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Proof of age and GIS, or proof of ODSP",
+          "fr": "Preuve d’âge et de SRG, ou preuve de POSPH"
+        },
+        "whereToGet": {
+          "en": "Service Canada or your ODSP office",
+          "fr": "Service Canada ou votre bureau du POSPH"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Provincial Land Tax Office, PO Box 58, Thunder Bay ON P7C 0A5",
+      "fr": "Bureau de l’impôt foncier provincial, C.P. 58, Thunder Bay (Ontario) P7C 0A5"
+    },
+    "phone": "1-866-400-2122",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call 1-866-400-2122.",
+      "fr": "Appelez au 1-866-400-2122."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "February 28 of the year after the tax year",
+    "fr": "28 février de l’année suivant l’année d’imposition"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/document/provincial-land-tax/provincial-land-tax-deferral-program-low-income-seniors-and-low-income",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, what is deferred, documents and the February 28 date",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

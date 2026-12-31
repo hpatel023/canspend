@@ -1,0 +1,108 @@
+{
+  "id": "land-transfer-tax-exemption-spouses",
+  "name": {
+    "en": "Land transfer tax exemption between spouses",
+    "fr": "Exonération des droits de cession immobilière entre conjoints"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Finance",
+    "fr": "Ministère des Finances de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.homeTransferredBetweenPartnersOnSeparation",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.homeTransferredBetweenPartnersOnSeparation",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Spouses or former spouses. Common-law partners need three years together or a child.",
+    "fr": "Les conjoints ou ex-conjoints. Les conjoints de fait doivent avoir vécu trois ans ensemble ou avoir un enfant."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You pay no land transfer tax on the home that moves to you.",
+      "fr": "Vous ne payez aucun droit de cession immobilière sur l’habitation qui vous est transférée."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your lawyer to claim the exemption when the transfer is registered.",
+        "fr": "Demandez à votre avocat de demander l’exonération à l’enregistrement du transfert."
+      },
+      {
+        "en": "There may also be no tax if the home is a gift with no mortgage, or if you only take over the mortgage.",
+        "fr": "Il peut aussi n’y avoir aucun droit si l’habitation est donnée sans hypothèque, ou si vous ne faites que reprendre l’hypothèque."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/document/land-transfer-tax/transfers-land-between-spouses",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Separation agreement or court order",
+          "fr": "Accord de séparation ou ordonnance"
+        },
+        "whereToGet": {
+          "en": "Your lawyer or the court",
+          "fr": "Votre avocat ou le tribunal"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "The land registry, through your lawyer",
+      "fr": "Le bureau d’enregistrement immobilier, par votre avocat"
+    },
+    "phone": "1-866-668-8297",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call the Ministry of Finance at 1-866-668-8297.",
+      "fr": "Appelez le ministère des Finances au 1-866-668-8297."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/document/land-transfer-tax/transfers-land-between-spouses",
+      "checkedOn": "2026-12-30",
+      "supports": "The three situations, who counts as a spouse and how to claim",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

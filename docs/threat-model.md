@@ -16,7 +16,7 @@ A static bilingual site, public tax and program data files, and build tooling. T
 | Site to browser (`/data/*.json`) | Public program and tax facts. The same files for everyone, so the request says nothing about the person | Built from validated records; drafts are left out |
 | Browser to an official page | Only that a link was followed | New tab with `noopener noreferrer`; no answers in the address |
 | Data files to website | Public facts | Schema validation, official-source allowlist, review before merge |
-| Official pages to `watch/` (weekly) | Public page text | Official-site allowlist checked before and after redirects, size and time limits, text compared but never run, never written to `data/`; the reading job has no write access or secrets |
+| Official pages to `watch/` (weekly) | Public page text | Official-site allowlist checked before and after redirects, size and time limits, scripts removed in memory and only text and link addresses saved (never the page itself), text compared but never run, new links listed for a person and never opened, never written to `data/`; the reading job has no write access or secrets |
 | Developer to repo to host | Code | CI checks, secret scan, dependency scan, pinned actions |
 
 ## What must be protected later

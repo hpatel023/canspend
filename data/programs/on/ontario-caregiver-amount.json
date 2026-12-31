@@ -1,0 +1,211 @@
+{
+  "id": "ontario-caregiver-amount",
+  "name": {
+    "en": "Ontario caregiver amount",
+    "fr": "Montant pour aidant naturel de l’Ontario"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.supportsPersonWithInfirmity",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.relationshipToPersonSupported",
+        "is": "in",
+        "value": [
+          "child",
+          "grandchild",
+          "parent",
+          "grandparent",
+          "sibling",
+          "aunt-uncle",
+          "niece-nephew"
+        ]
+      },
+      {
+        "input": "person.ageOfPersonSupported",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.netIncomeOfPersonSupported",
+        "is": "lt",
+        "value": {
+          "cents": 2706600
+        }
+      },
+      {
+        "input": "person.personSupportedLivedInCanadaThisYear",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.ageOfPersonSupported",
+    "person.isResidentForTax",
+    "person.netIncomeOfPersonSupported",
+    "person.personSupportedLivedInCanadaThisYear",
+    "person.province",
+    "person.relationshipToPersonSupported",
+    "person.supportsPersonWithInfirmity"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who gives support. For some dependants the claim can be shared.",
+    "fr": "La personne qui apporte le soutien. Pour certaines personnes à charge, la demande peut être partagée."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 30916,
+    "duration": {
+      "en": "For each adult relative you support. It falls when their net income is above $20,944.",
+      "fr": "Pour chaque proche adulte que vous soutenez. Il diminue lorsque son revenu net dépasse 20 944 $."
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "The relative must depend on you because of an impairment. A spouse or partner does not count for this one.",
+        "fr": "Le proche doit dépendre de vous en raison d’une déficience. L’époux ou conjoint ne compte pas pour ce montant."
+      },
+      {
+        "en": "Claim it on line 58185 of Form ON428.",
+        "fr": "Demandez-le à la ligne 58185 du formulaire ON428."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://budget.ontario.ca/2026/fallstatement/provisions.html",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous la demandez dans votre déclaration de revenus. Elle n’est pas accordée sans demande."
+    },
+    "forms": [
+      {
+        "number": "5006-C",
+        "title": {
+          "en": "ON428, Ontario Tax",
+          "fr": "ON428, Impôt de l’Ontario"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-c.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can usually ask CRA to change returns for the 10 previous calendar years.",
+    "fr": "Vous pouvez habituellement demander à l’ARC de modifier les déclarations des 10 années civiles précédentes."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://budget.ontario.ca/2026/fallstatement/provisions.html",
+      "checkedOn": "2026-12-30",
+      "supports": "5.05% of $6,122 for each adult relative, less their net income above $20,944; ends at $27,066",
+      "fields": [
+        "status",
+        "amount",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Conditions and lines on the return",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-30",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

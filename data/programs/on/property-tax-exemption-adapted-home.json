@@ -1,0 +1,97 @@
+{
+  "id": "property-tax-exemption-adapted-home",
+  "name": {
+    "en": "Property tax exemption for a home adapted for a senior or person with a disability",
+    "fr": "Exonération d’impôt foncier pour une habitation adaptée à une personne âgée ou handicapée"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Municipal Property Assessment Corporation (MPAC)",
+    "fr": "Société d’évaluation foncière des municipalités (SEFM)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.ownedHomeAdaptedToAvoidCareHome",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.ownedHomeAdaptedToAvoidCareHome",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The owner of the home. It cannot have more than three units.",
+    "fr": "Le propriétaire de l’habitation, qui compte au plus trois logements."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You pay no property tax on the value that the changes added. For a custom-built home it is 10% of the assessed value.",
+      "fr": "Vous ne payez pas d’impôt foncier sur la valeur ajoutée par les travaux. Pour une maison construite sur mesure, c’est 10 % de la valeur imposable."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Contact MPAC and explain why the changes were needed. MPAC inspects the home and sends you an affidavit.",
+        "fr": "Communiquez avec la SEFM et expliquez pourquoi les travaux étaient nécessaires. Elle inspecte l’habitation et vous envoie un affidavit."
+      },
+      {
+        "en": "Answer the letter that comes every two years, or the exemption ends.",
+        "fr": "Répondez à la lettre envoyée tous les deux ans, sinon l’exonération prend fin."
+      }
+    ],
+    "applyUrl": "https://www.mpac.ca/en/MakingChangesUpdates/ExemptionSeniorsandPersonsDisability",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Municipal Property Assessment Corporation (MPAC)",
+      "fr": "Société d’évaluation foncière des municipalités (SEFM)"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask MPAC to explain its decision.",
+      "fr": "Demandez à la SEFM d’expliquer sa décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.mpac.ca/en/MakingChangesUpdates/ExemptionSeniorsandPersonsDisability",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, what is exempt and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

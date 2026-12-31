@@ -1,0 +1,130 @@
+{
+  "id": "non-resident-speculation-tax-rebate",
+  "name": {
+    "en": "Non-Resident Speculation Tax rebate for new permanent residents",
+    "fr": "Remise de l’impôt sur la spéculation pour les non-résidents (nouveaux résidents permanents)"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Finance",
+    "fr": "Ministère des Finances de l’Ontario"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.paidNonResidentSpeculationTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.becamePermanentResidentWithin4YearsOfPurchase",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must have moved in within 60 days of the sale and lived there since, and own the home alone or with your spouse only.",
+          "fr": "Vous devez avoir emménagé dans les 60 jours suivant la vente et y habiter depuis, et être propriétaire seul ou avec votre conjoint seulement."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.paidNonResidentSpeculationTax",
+    "person.becamePermanentResidentWithin4YearsOfPurchase",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The buyer who became a permanent resident",
+    "fr": "L’acheteur devenu résident permanent"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You get back all of the Non-Resident Speculation Tax that you paid.",
+      "fr": "Vous récupérez la totalité de l’impôt sur la spéculation payé."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply to the Ministry of Finance as soon as you become a permanent resident. Count the days from that date, not from when your card arrives.",
+        "fr": "Faites la demande au ministère des Finances dès que vous devenez résident permanent. Comptez les jours à partir de cette date, et non de la réception de votre carte."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/document/non-resident-speculation-tax/non-resident-speculation-tax-rebates-and-refunds",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Purchase agreement and registered deed",
+          "fr": "Contrat d’achat et acte enregistré"
+        },
+        "whereToGet": {
+          "en": "Your lawyer",
+          "fr": "Votre avocat"
+        }
+      },
+      {
+        "item": {
+          "en": "Proof of permanent residence",
+          "fr": "Preuve de résidence permanente"
+        },
+        "whereToGet": {
+          "en": "Immigration, Refugees and Citizenship Canada",
+          "fr": "Immigration, Réfugiés et Citoyenneté Canada"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Ontario Ministry of Finance",
+      "fr": "Ministère des Finances de l’Ontario"
+    },
+    "phone": "1-866-668-8297",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call the Ministry of Finance at 1-866-668-8297.",
+      "fr": "Appelez le ministère des Finances au 1-866-668-8297."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Within 180 days of becoming a permanent resident",
+    "fr": "Dans les 180 jours suivant l’obtention de la résidence permanente"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/document/non-resident-speculation-tax/non-resident-speculation-tax-rebates-and-refunds",
+      "checkedOn": "2026-12-30",
+      "supports": "Conditions, full rebate and the 180-day limit",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

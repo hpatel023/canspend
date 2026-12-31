@@ -1,0 +1,99 @@
+{
+  "id": "land-transfer-tax-exemption-family-farm",
+  "name": {
+    "en": "Land transfer tax exemption for family farms",
+    "fr": "Exonération des droits de cession immobilière pour les fermes familiales"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Finance",
+    "fr": "Ministère des Finances de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.farmlandTransferredInFamily",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "There are many conditions, before and after the transfer. Ask a lawyer.",
+          "fr": "Les conditions sont nombreuses, avant et après le transfert. Consultez un avocat."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.farmlandTransferredInFamily",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The family member who receives the land",
+    "fr": "Le membre de la famille qui reçoit la terre"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You pay no land transfer tax if the transfer meets the conditions.",
+      "fr": "Vous ne payez aucun droit de cession immobilière si le transfert respecte les conditions."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your lawyer to check the conditions before the transfer is registered.",
+        "fr": "Demandez à votre avocat de vérifier les conditions avant l’enregistrement du transfert."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/document/land-transfer-tax/exemption-certain-transfers-farmed-land",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The land registry, through your lawyer",
+      "fr": "Le bureau d’enregistrement immobilier, par votre avocat"
+    },
+    "phone": "1-866-668-8297",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call the Ministry of Finance at 1-866-668-8297.",
+      "fr": "Appelez le ministère des Finances au 1-866-668-8297."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/document/land-transfer-tax/exemption-certain-transfers-farmed-land",
+      "checkedOn": "2026-12-30",
+      "supports": "Which family transfers can be exempt",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,168 @@
+{
+  "id": "ontario-first-time-homebuyer-land-transfer-tax-refund",
+  "name": {
+    "en": "Land transfer tax refund for first-time homebuyers",
+    "fr": "Remboursement des droits de cession immobilière aux acheteurs d’un premier logement"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Finance",
+    "fr": "Ministère des Finances de l’Ontario"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "input": "household.boughtHomeInLast18Months",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.everOwnedHomeAnywhere",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "any": [
+          {
+            "input": "household.hasPartner",
+            "is": "eq",
+            "value": false
+          },
+          {
+            "input": "person.partnerOwnedHomeWhileTogether",
+            "is": "eq",
+            "value": false
+          }
+        ]
+      },
+      {
+        "input": "person.willLiveInHomeWithin9Months",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.boughtHomeInLast18Months",
+    "household.hasPartner",
+    "person.age",
+    "person.everOwnedHomeAnywhere",
+    "person.immigrationStatus",
+    "person.partnerOwnedHomeWhileTogether",
+    "person.province",
+    "person.willLiveInHomeWithin9Months"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each first-time buyer, for their share of the home",
+    "fr": "Chaque acheteur d’un premier logement, pour sa part de l’habitation"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 400000,
+    "duration": {
+      "en": "The refund covers all the tax on a home of up to $368,000. Above that price you get $4,000. It is less if another buyer has owned a home.",
+      "fr": "Il couvre tous les droits pour une habitation d’au plus 368 000 $. Au-delà de ce prix, vous recevez 4 000 $. Il est moindre si un autre acheteur a déjà été propriétaire."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your lawyer to claim it when the sale is registered. You then pay less tax on closing day.",
+        "fr": "Demandez à votre avocat de le demander à l’enregistrement de la vente. Vous payez alors moins de droits à la clôture."
+      },
+      {
+        "en": "If that was missed, apply on the Ministry of Finance website. You do not need an account.",
+        "fr": "Sinon, faites la demande sur le site du ministère des Finances. Aucun compte n’est requis."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/document/land-transfer-tax/land-transfer-tax-refunds-first-time-homebuyers",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Purchase agreement and registered deed",
+          "fr": "Contrat d’achat et acte enregistré"
+        },
+        "whereToGet": {
+          "en": "Your lawyer",
+          "fr": "Votre avocat"
+        }
+      },
+      {
+        "item": {
+          "en": "Proof that you moved in, such as a phone or credit card bill",
+          "fr": "Preuve d’emménagement, comme une facture de téléphone ou un relevé de carte"
+        },
+        "whereToGet": {
+          "en": "Your own records",
+          "fr": "Vos dossiers"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Your lawyer, when the sale is registered, or the Ministry of Finance online",
+      "fr": "Votre avocat, à l’enregistrement de la vente, ou le ministère des Finances en ligne"
+    },
+    "phone": "1-866-668-8297",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call the Ministry of Finance at 1-866-668-8297.",
+      "fr": "Appelez le ministère des Finances au 1-866-668-8297."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "18 months after the sale is registered",
+    "fr": "18 mois après l’enregistrement de la vente"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/document/land-transfer-tax/land-transfer-tax-refunds-first-time-homebuyers",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, $4,000 maximum, how to apply and the 18-month limit",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

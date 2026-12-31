@@ -1,0 +1,101 @@
+{
+  "id": "conservation-land-tax-incentive",
+  "name": {
+    "en": "Conservation Land Tax Incentive Program",
+    "fr": "Programme d’encouragement fiscal pour les terres protégées"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Natural Resources",
+    "fr": "Ministère des Richesses naturelles de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.ownsProvinciallySignificantNaturalLand",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.ownsProvinciallySignificantNaturalLand",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The owner of the land",
+    "fr": "Le propriétaire du terrain"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You pay no property tax on the protected part of your land. It must be at least half an acre.",
+      "fr": "Vous ne payez pas d’impôt foncier sur la partie protégée de votre terrain. Elle doit mesurer au moins une demi-acre."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Watch for the application in the mail each spring. If none came, call 1-800-268-8959.",
+        "fr": "Surveillez la demande envoyée par la poste chaque printemps. Si vous ne l’avez pas reçue, appelez au 1-800-268-8959."
+      },
+      {
+        "en": "Mail it back every year.",
+        "fr": "Retournez-la chaque année."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/conservation-land-tax-incentive-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The ministry, by mail",
+      "fr": "Le ministère, par la poste"
+    },
+    "phone": "1-800-268-8959",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call 1-800-268-8959.",
+      "fr": "Appelez au 1-800-268-8959."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "July 31, for the next tax year",
+    "fr": "31 juillet, pour l’année d’imposition suivante"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/conservation-land-tax-incentive-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Land that qualifies, 100% exemption, steps and the July 31 date",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

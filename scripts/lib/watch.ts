@@ -1,10 +1,11 @@
 import { createHash } from 'node:crypto';
-import type { KeyDate, Program, TaxYear } from '@charles/data-schema';
+import type { Excluded, KeyDate, Program, TaxYear } from '@charles/data-schema';
+
+const mainPart = (html: string): string => /<main\b[\s\S]*?<\/main>/i.exec(html)?.[0] ?? html;
 
 /** The part of a page a reader sees, one line per block. Page dates are dropped: they change without the facts changing. */
 export function meaningfulText(html: string): string {
-  const main = /<main\b[\s\S]*?<\/main>/i.exec(html)?.[0] ?? html;
-  return main
+  return mainPart(html)
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<(script|style|nav|noscript|template)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<\/?(p|div|li|ul|ol|h[1-6]|tr|td|th|table|br|dt|dd|section|summary|details|pre)\b[^>]*>/gi, '\n')
@@ -22,6 +23,51 @@ export function meaningfulText(html: string): string {
     .filter((line) => line !== '' && !/^(date modified:?|page details)?\s*(\d{4}-\d{2}-\d{2})?$/i.test(line))
     .join('\n');
 }
+
+export interface PageLink {
+  name: string;
+  url: string;
+}
+
+/** Two addresses for the same page: ignores the section, query, letter case, "www." and a trailing slash. */
+const sameAddress = (url: string): string => url.replace(/[?#].*$/, '').replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '').toLowerCase();
+const sameName = (name: string): string => name.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/** Links in the main part of a page, once each. The page is untrusted, so names are cut short and only web addresses are kept. */
+export function pageLinks(html: string, base: string): PageLink[] {
+  const found = new Map<string, PageLink>();
+  const main = mainPart(html).replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style|nav|noscript|template)\b[\s\S]*?<\/\1>/gi, ' ');
+  for (const [, quoted, body] of main.matchAll(/<a\b[^>]*?\bhref\s*=\s*("[^"]*"|'[^']*')[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const name = meaningfulText(body ?? '').replace(/\s+/g, ' ').slice(0, 160);
+    const href = (quoted ?? '').slice(1, -1).trim().replace(/&amp;/g, '&');
+    if (name === '' || !URL.canParse(href, base)) continue;
+    const url = new URL(href, base);
+    url.hash = '';
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') continue;
+    const key = sameAddress(url.href);
+    if (key !== sameAddress(base) && !found.has(key)) found.set(key, { name, url: url.href });
+  }
+  return [...found.values()];
+}
+
+/** Links that no catalogue record or exclusion covers, by address or by name. A person decides whether each one is a program. */
+export function unknownLinks(links: readonly PageLink[], programs: readonly Program[], excluded: Excluded): PageLink[] {
+  const addresses = new Set<string>();
+  const names = new Set<string>();
+  for (const p of programs) {
+    for (const s of p.sources) addresses.add(sameAddress(s.url));
+    if (p.claim) for (const u of [p.claim.applyUrl, ...p.claim.forms.map((f) => f.pageUrl)]) addresses.add(sameAddress(u));
+    for (const n of [p.name.en, p.name.fr]) names.add(sameName(n));
+  }
+  for (const e of excluded) {
+    addresses.add(sameAddress(e.url));
+    names.add(sameName(e.name));
+  }
+  return links.filter((l) => !addresses.has(sameAddress(l.url)) && !names.has(sameName(l.name)));
+}
+
+/** Links on a list page as text, so that a new or removed link shows as a changed line. */
+export const linkLines = (links: readonly PageLink[]): string => links.map((l) => `${l.name} | ${l.url}`).sort().join('\n');
 
 export const pageKey = (url: string): string => createHash('sha256').update(url).digest('hex').slice(0, 16);
 
@@ -121,7 +167,7 @@ export function pagesToWatch(programs: readonly Program[], taxYears: readonly Ta
   return [...pages.values()].sort((a, b) => a.url.localeCompare(b.url, 'en'));
 }
 
-export type Fetched = { kind: 'page'; text: string } | { kind: 'gone'; status: number } | { kind: 'not-checked'; reason: string };
+export type Fetched = { kind: 'page'; text: string; links: PageLink[] } | { kind: 'gone'; status: number } | { kind: 'not-checked'; reason: string };
 
 export interface PageState {
   /** The last day the page was read successfully. */

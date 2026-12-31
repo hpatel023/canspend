@@ -130,6 +130,8 @@ export interface AdultResult {
   /** Income kept after tax, contributions and required deductions at source. */
   cppAndEi: number;
   tuitionLeft: number;
+  /** Twice the Ontario tax reduction amounts, less tax, is the reduction. Null outside Ontario. */
+  ontarioReductionBase: number | null;
   lines: Line[];
 }
 

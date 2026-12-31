@@ -1,0 +1,205 @@
+{
+  "id": "ontario-first-time-home-buyers-hst-rebate",
+  "name": {
+    "en": "Ontario first-time home buyers’ HST rebate",
+    "fr": "Remboursement de la TVH de l’Ontario pour acheteurs d’une première habitation"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.boughtOrBuiltNewHome",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.newHomeIsPrimaryResidence",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "input": "person.livedInOwnedHomeLast4Years",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.usedFirstTimeBuyerGstRebateBefore",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "household.newHomeAgreementWithinRebateDates",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.newHomePrice",
+        "is": "lt",
+        "value": {
+          "cents": 150000000
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.boughtOrBuiltNewHome",
+    "household.newHomeAgreementWithinRebateDates",
+    "household.newHomeIsPrimaryResidence",
+    "household.newHomePrice",
+    "person.age",
+    "person.immigrationStatus",
+    "person.livedInOwnedHomeLast4Years",
+    "person.province",
+    "person.usedFirstTimeBuyerGstRebateBefore"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The buyer or owner-builder. The home can also be for a relative.",
+    "fr": "L’acheteur ou le propriétaire-constructeur. L’habitation peut aussi être pour un proche."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 8000000,
+    "duration": {
+      "en": "The 8% Ontario part of the HST, up to $80,000, on a home of up to $1 million. It follows the federal rebate, which gets smaller from there to $1.5 million. All Ontario rebates together cannot pass $80,000.",
+      "fr": "La partie ontarienne de 8 % de la TVH, jusqu’à 80 000 $, pour une habitation d’au plus 1 million de dollars. Il suit le remboursement fédéral, qui diminue de là jusqu’à 1,5 million. Tous les remboursements de l’Ontario réunis ne peuvent pas dépasser 80 000 $."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your builder first. Many builders take the rebate off the price and send the forms with you.",
+        "fr": "Demandez d’abord à votre constructeur. Souvent, il déduit le remboursement du prix et envoie les formulaires avec vous."
+      },
+      {
+        "en": "If the builder did not, mail Forms GST190 and RC7190-ON to CRA. For a home you built, use GST191 and RC7191-ON.",
+        "fr": "Sinon, postez les formulaires GST190 et RC7190-ON à l’ARC. Pour une maison que vous avez construite, utilisez GST191 et RC7191-ON."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "GST190",
+        "title": {
+          "en": "GST/HST New Housing Rebate Application for Houses Purchased from a Builder",
+          "fr": "Demande de remboursement de la TPS/TVH pour habitations neuves – maisons achetées d’un constructeur"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/gst190.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "RC7190-ON",
+        "title": {
+          "en": "GST190 Ontario Rebate Schedule",
+          "fr": "Annexe du remboursement provincial de l’Ontario pour le GST190"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc7190-on.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Purchase agreement and registered deed",
+          "fr": "Contrat d’achat et acte enregistré"
+        },
+        "whereToGet": {
+          "en": "Your lawyer",
+          "fr": "Votre avocat"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, by mail or through your builder",
+      "fr": "L’ARC, par la poste ou par votre constructeur"
+    },
+    "phone": "1-800-959-5525",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call CRA at 1-800-959-5525. If you still disagree, you can object in writing.",
+      "fr": "Appelez l’ARC au 1-800-959-5525. Si vous êtes toujours en désaccord, vous pouvez présenter une opposition écrite."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Usually two years after you take ownership or possession",
+    "fr": "Habituellement deux ans après la prise de propriété ou de possession"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Up to $80,000; same conditions as the federal rebate",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://budget.ontario.ca/2026/fallstatement/chapter-1b-costs.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Contract dates from March 20, 2025 and before 2031; applications are open",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

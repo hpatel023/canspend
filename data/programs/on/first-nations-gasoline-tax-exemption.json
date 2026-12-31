@@ -1,0 +1,108 @@
+{
+  "id": "first-nations-gasoline-tax-exemption",
+  "name": {
+    "en": "Tax-free gasoline for First Nations people",
+    "fr": "Essence exonérée de taxe pour les membres des Premières Nations"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Finance",
+    "fr": "Ministère des Finances de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hasIndianStatusCard",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasIndianStatusCard",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each First Nations person, for gasoline they use themselves",
+    "fr": "Chaque membre des Premières Nations, pour l’essence qu’il utilise"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You do not pay Ontario’s tax of 9 cents a litre at authorized stations on a reserve.",
+      "fr": "Vous ne payez pas la taxe ontarienne de 9 cents le litre aux stations autorisées dans une réserve."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Show your status card at an authorized station on a reserve.",
+        "fr": "Présentez votre carte de statut à une station autorisée dans une réserve."
+      },
+      {
+        "en": "If you were charged the tax, keep the receipt and ask the Ministry of Finance for a refund.",
+        "fr": "Si la taxe vous a été facturée, gardez le reçu et demandez un remboursement au ministère des Finances."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/document/gasoline-tax/first-nations-purchases-tax-exempt-gas",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Status card or temporary confirmation",
+          "fr": "Carte de statut ou confirmation temporaire"
+        },
+        "whereToGet": {
+          "en": "Indigenous Services Canada",
+          "fr": "Services aux Autochtones Canada"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "The gas station, or the Ministry of Finance",
+      "fr": "La station-service ou le ministère des Finances"
+    },
+    "phone": "1-866-668-8297",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call the Ministry of Finance at 1-866-668-8297.",
+      "fr": "Appelez le ministère des Finances au 1-866-668-8297."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/document/gasoline-tax/first-nations-purchases-tax-exempt-gas",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, the 9-cent tax and how to buy or claim",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

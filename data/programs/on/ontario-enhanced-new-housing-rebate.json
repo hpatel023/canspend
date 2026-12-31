@@ -1,0 +1,189 @@
+{
+  "id": "ontario-enhanced-new-housing-rebate",
+  "name": {
+    "en": "Ontario enhanced new housing rebate",
+    "fr": "Remboursement bonifié de l’Ontario pour habitations neuves"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.boughtOrBuiltNewHome",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.newHomeIsPrimaryResidence",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.newHomeContractApril2026ToMarch2027",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.newHomePrice",
+        "is": "lt",
+        "value": {
+          "cents": 185000000
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.boughtOrBuiltNewHome",
+    "household.newHomeContractApril2026ToMarch2027",
+    "household.newHomeIsPrimaryResidence",
+    "household.newHomePrice",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The buyer or owner-builder. The home can also be for a relative.",
+    "fr": "L’acheteur ou le propriétaire-constructeur. L’habitation peut aussi être pour un proche."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 8000000,
+    "duration": {
+      "en": "The whole 8% Ontario part of the HST, up to $80,000, on a home of up to $1.5 million. Less from there to $1.85 million. This total includes the regular Ontario rebate and the first-time buyers’ rebate.",
+      "fr": "Toute la partie ontarienne de 8 % de la TVH, jusqu’à 80 000 $, pour une habitation d’au plus 1,5 million de dollars. Moins, de là jusqu’à 1,85 million. Ce total comprend le remboursement ordinaire de l’Ontario et celui des acheteurs d’une première habitation."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Check the building dates. Work must start by the end of 2028 and finish by the end of 2031. A home you build yourself must be finished by the end of 2029.",
+        "fr": "Vérifiez les dates de construction. Les travaux doivent commencer avant la fin de 2028 et se terminer avant la fin de 2031. Une maison que vous construisez vous-même doit être terminée avant la fin de 2029."
+      },
+      {
+        "en": "Ask your builder first. Many builders take the rebate off the price and send the forms with you.",
+        "fr": "Demandez d’abord à votre constructeur. Souvent, il déduit le remboursement du prix et envoie les formulaires avec vous."
+      },
+      {
+        "en": "If the builder did not, mail Forms GST190 and RC7190-ON to CRA. For a home you built, use GST191 and RC7191-ON.",
+        "fr": "Sinon, postez les formulaires GST190 et RC7190-ON à l’ARC. Pour une maison que vous avez construite, utilisez GST191 et RC7191-ON."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/housing-rebates/ontario-enhanced-new-housing/who-can-apply.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "GST190",
+        "title": {
+          "en": "GST/HST New Housing Rebate Application for Houses Purchased from a Builder",
+          "fr": "Demande de remboursement de la TPS/TVH pour habitations neuves – maisons achetées d’un constructeur"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/gst190.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "RC7190-ON",
+        "title": {
+          "en": "GST190 Ontario Rebate Schedule",
+          "fr": "Annexe du remboursement provincial de l’Ontario pour le GST190"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc7190-on.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Purchase agreement and registered deed",
+          "fr": "Contrat d’achat et acte enregistré"
+        },
+        "whereToGet": {
+          "en": "Your lawyer",
+          "fr": "Votre avocat"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, by mail or through your builder",
+      "fr": "L’ARC, par la poste ou par votre constructeur"
+    },
+    "phone": "1-800-959-5525",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call CRA at 1-800-959-5525. If you still disagree, you can object in writing.",
+      "fr": "Appelez l’ARC au 1-800-959-5525. Si vous êtes toujours en désaccord, vous pouvez présenter une opposition écrite."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Usually two years after you take ownership or possession",
+    "fr": "Habituellement deux ans après la prise de propriété ou de possession"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/housing-rebates/ontario-enhanced-new-housing/who-can-apply.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Contract dates, price limits and main-home rule",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/housing-rebates/ontario-enhanced-new-housing/what-rebate.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Amount for each price range and how the rebates combine",
+      "fields": [
+        "amount",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/housing-rebates/ontario-enhanced-new-housing/how-apply/home-purchased-from-builder.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Forms, who applies and the two-year limit",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

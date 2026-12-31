@@ -1,0 +1,108 @@
+{
+  "id": "family-vehicle-gift-tax-exemption",
+  "name": {
+    "en": "No sales tax on a used vehicle given in the family",
+    "fr": "Aucune taxe de vente sur un véhicule d’occasion donné dans la famille"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "ServiceOntario",
+    "fr": "ServiceOntario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.usedVehicleGiftInFamily",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.usedVehicleGiftInFamily",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who gets the vehicle from a spouse, parent, child, grandparent, grandchild, sibling or in-law",
+    "fr": "La personne qui reçoit le véhicule d’un conjoint, parent, enfant, grand-parent, petit-enfant, frère, sœur ou beau-parent"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You pay no retail sales tax on the vehicle. You still pay the registration fees.",
+      "fr": "Vous ne payez aucune taxe de vente au détail sur le véhicule. Vous payez tout de même les droits d’immatriculation."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out the Sworn Statement for a Family Gift. A Commissioner of Oaths must witness it and may charge a fee.",
+        "fr": "Remplissez la déclaration sous serment pour don familial. Un commissaire aux serments doit la recevoir et peut demander des frais."
+      },
+      {
+        "en": "Go to a ServiceOntario centre in person. The same vehicle can be given this way once in 12 months.",
+        "fr": "Rendez-vous en personne à un centre ServiceOntario. Un même véhicule peut être donné ainsi une fois par période de 12 mois."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/transfer-ownership-vehicle-family-member",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Vehicle permit, insurance and safety certificate. Spouses do not need the certificate.",
+          "fr": "Certificat d’immatriculation, assurance et certificat de sécurité. Les conjoints n’ont pas besoin de ce dernier."
+        },
+        "whereToGet": {
+          "en": "The giver, your insurer and a garage",
+          "fr": "Le donateur, votre assureur et un garage"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "A ServiceOntario centre",
+      "fr": "Un centre ServiceOntario"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask ServiceOntario to explain.",
+      "fr": "Demandez des explications à ServiceOntario."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/transfer-ownership-vehicle-family-member",
+      "checkedOn": "2026-12-30",
+      "supports": "Eligible family members, documents and the 12-month rule",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -32,6 +32,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "achievement-incentive-for-apprentice-sponsors",
+    "name": "Achievement Incentive for apprentice sponsors",
+    "jurisdiction": "on",
+    "reason": "Paid to employers.",
+    "url": "https://www.ontario.ca/page/financial-supports-apprentices-and-sponsors",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "add-lines-14400-to-14600",
     "name": "Add lines 14400 to 14600",
     "jurisdiction": "ca",
@@ -592,6 +600,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "classroom-supplies-funding-for-elementary-teachers",
+    "name": "Classroom supplies funding for elementary teachers",
+    "jurisdiction": "on",
+    "reason": "$750 a year for classroom supplies, not income or help for a household.",
+    "url": "https://www.ontario.ca/page/funding-elementary-classroom-supplies",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "commissions",
     "name": "Commissions",
     "jurisdiction": "ca",
@@ -936,6 +952,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "ev-chargeon",
+    "name": "EV ChargeON",
+    "jurisdiction": "on",
+    "reason": "For organizations and communities.",
+    "url": "https://www.ontario.ca/page/ev-chargeon-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "exempt-foreign-income-tax-treaty-including-u-s-social-security",
     "name": "Exempt foreign income (tax treaty, including U.S. Social Security)",
     "jurisdiction": "ca",
@@ -1016,6 +1040,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "ferry-services",
+    "name": "Ferry services",
+    "jurisdiction": "on",
+    "reason": "Transport service page with no benefit or discount found.",
+    "url": "https://www.ontario.ca/page/ferry-services",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "fhsa-contributions-and-transfers-schedule-15",
     "name": "FHSA contributions and transfers (Schedule 15)",
     "jurisdiction": "ca",
@@ -1093,6 +1125,14 @@
     "jurisdiction": "ca",
     "reason": "Information or a service. No money is paid to the person.",
     "url": "https://www.rcaanc-cirnac.gc.ca/eng/1671807890017/1671807916721",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "grassroots-growth-program",
+    "name": "Grassroots Growth Program",
+    "jurisdiction": "on",
+    "reason": "Funding for sector organizations.",
+    "url": "https://www.ontario.ca/page/grassroots-growth-program",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1208,6 +1248,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "ice-storm-recovery-assistance",
+    "name": "Ice storm recovery assistance",
+    "jurisdiction": "on",
+    "reason": "Ended; for businesses and similar groups.",
+    "url": "https://www.ontario.ca/page/apply-ice-storm-recovery-assistance",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "idrc-research-awards-for-students",
     "name": "IDRC research awards for students",
     "jurisdiction": "ca",
@@ -1280,6 +1328,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "interpreters-for-victims-of-violence",
+    "name": "Interpreters for victims of violence",
+    "jurisdiction": "on",
+    "reason": "Booked by community agencies, not by the person.",
+    "url": "https://www.ontario.ca/page/interpreters-domestic-violence-sexual-violence-and-human-trafficking-victims",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "junior-canadian-rangers",
     "name": "Junior Canadian Rangers",
     "jurisdiction": "ca",
@@ -1288,11 +1344,27 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "labour-attraction-and-retention-targeted-intake",
+    "name": "Labour Attraction and Retention targeted intake",
+    "jurisdiction": "on",
+    "reason": "For communities and organizations; closed.",
+    "url": "https://www.ontario.ca/page/labour-attraction-and-retention-targeted-intake-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "language-classes-for-new-immigrants",
     "name": "Language Classes for New Immigrants",
     "jurisdiction": "ca",
     "reason": "Information or a service. No money is paid to the person.",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/new-life-canada/improve-english-french/classes.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "law-student-jobs",
+    "name": "Law student jobs",
+    "jurisdiction": "on",
+    "reason": "Regular recruitment, not a benefit.",
+    "url": "https://www.ontario.ca/page/law-student-programs",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1317,6 +1389,14 @@
     "jurisdiction": "ca",
     "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
     "url": "https://agriculture.canada.ca/en/agricultural-production/weather/livestock-tax-deferral-provision",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "loan-guarantee-programs-for-farmers",
+    "name": "Loan guarantee programs for farmers",
+    "jurisdiction": "on",
+    "reason": "For farm businesses.",
+    "url": "https://www.ontario.ca/page/loan-guarantee-programs-farmers",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1504,6 +1584,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "northern-energy-advantage-program",
+    "name": "Northern Energy Advantage Program",
+    "jurisdiction": "on",
+    "reason": "For large industrial firms.",
+    "url": "https://www.ontario.ca/page/northern-energy-advantage-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "northern-residents-calculation-form-t2222",
     "name": "Northern residents calculation (Form T2222)",
     "jurisdiction": "ca",
@@ -1536,11 +1624,123 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "ontario-amounts-transferred-from-a-spouse-or-partner",
+    "name": "Ontario amounts transferred from a spouse or partner",
+    "jurisdiction": "on",
+    "reason": "Moves unused Ontario credits between partners; each credit has its own record.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-co-operative-education-tax-credit",
+    "name": "Ontario Co-operative Education Tax Credit",
+    "jurisdiction": "on",
+    "reason": "For employers and self-employed people who hire students, not households.",
+    "url": "https://www.ontario.ca/page/co-operative-education-tax-credit",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-credits-for-cpp-and-ei-contributions",
+    "name": "Ontario credits for CPP and EI contributions",
+    "jurisdiction": "on",
+    "reason": "Automatic on the return, with nothing to apply for; the tax estimate already includes them.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "ontario-enhanced-new-housing-hst-rebate-cra-administered",
     "name": "Ontario enhanced new housing HST rebate (CRA-administered)",
     "jurisdiction": "ca",
     "reason": "Run by each province. It is recorded with the province.",
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/housing-rebates/ontario-enhanced-new-housing.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-health-premium",
+    "name": "Ontario Health Premium",
+    "jurisdiction": "on",
+    "reason": "A tax, not a benefit.",
+    "url": "https://www.ontario.ca/page/health-premium",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-job-grant",
+    "name": "Ontario Job Grant",
+    "jurisdiction": "on",
+    "reason": "Paid to employers.",
+    "url": "https://www.ontario.ca/page/ontario-job-grant",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-jobs-training-tax-credit",
+    "name": "Ontario Jobs Training Tax Credit",
+    "jurisdiction": "on",
+    "reason": "Ended.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2023/ontario/5006-pc.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-minimum-tax-carryover",
+    "name": "Ontario minimum tax carryover",
+    "jurisdiction": "on",
+    "reason": "Tax software applies it; recorded with the federal minimum tax carryover.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4018/chapter-1.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-new-residential-rental-property-rebates",
+    "name": "Ontario new residential rental property rebates",
+    "jurisdiction": "on",
+    "reason": "For landlords, not for a home to live in.",
+    "url": "https://budget.ontario.ca/2026/fallstatement/annex.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-opportunities-fund",
+    "name": "Ontario Opportunities Fund",
+    "jurisdiction": "on",
+    "reason": "A voluntary donation of a tax refund, not a benefit.",
+    "url": "https://www.ontario.ca/page/ontario-opportunities-fund",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-seniors-home-safety-tax-credit",
+    "name": "Ontario Seniors’ Home Safety Tax Credit",
+    "jurisdiction": "on",
+    "reason": "Ended after the 2022 tax year.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2023/ontario/5006-pc.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-staycation-tax-credit",
+    "name": "Ontario Staycation Tax Credit",
+    "jurisdiction": "on",
+    "reason": "Ended after the 2022 tax year.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2023/ontario/5006-pc.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-taxpayer-rebate",
+    "name": "Ontario taxpayer rebate",
+    "jurisdiction": "on",
+    "reason": "Ended. One payment was sent in 2025.",
+    "url": "https://www.ontario.ca/page/ontario-taxpayer-rebate",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-transfer-payment-opportunities",
+    "name": "Ontario transfer payment opportunities",
+    "jurisdiction": "on",
+    "reason": "Funding for organizations.",
+    "url": "https://www.ontario.ca/page/available-funding-opportunities-ontario-government",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-wildlife-damage-compensation-program",
+    "name": "Ontario Wildlife Damage Compensation Program",
+    "jurisdiction": "on",
+    "reason": "For farm businesses.",
+    "url": "https://www.ontario.ca/page/ontario-wildlife-damage-compensation-program-information-livestock-and-poultry-owners",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1568,6 +1768,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "out-of-country-ohip-covered-services-page-for-physicians",
+    "name": "Out-of-country OHIP covered services page for physicians",
+    "jurisdiction": "on",
+    "reason": "For health professionals.",
+    "url": "https://www.ontario.ca/page/out-country-ohip-covered-services-physicians",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "overseas-employment-tax-credit",
     "name": "Overseas employment tax credit",
     "jurisdiction": "ca",
@@ -1589,6 +1797,14 @@
     "jurisdiction": "ca",
     "reason": "Information or a service. No money is paid to the person.",
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45600-part-2-trust-tax-credit.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "partner-assault-response-program",
+    "name": "Partner Assault Response Program",
+    "jurisdiction": "on",
+    "reason": "Court-directed program for offenders.",
+    "url": "https://www.ontario.ca/page/partner-assault-response-program",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1629,6 +1845,14 @@
     "jurisdiction": "ca",
     "reason": "Pays organizations or businesses, not households.",
     "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "provincial-foreign-tax-credit",
+    "name": "Provincial foreign tax credit",
+    "jurisdiction": "on",
+    "reason": "Recorded with the federal foreign tax credit; tax software works out both.",
+    "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1784,6 +2008,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "research-and-development-internships-and-fellowships-for-youth",
+    "name": "Research and development internships and fellowships for youth",
+    "jurisdiction": "on",
+    "reason": "Archived page.",
+    "url": "https://www.ontario.ca/page/research-and-development-internships-and-fellowships-youth",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "reserve-dental-care-plan",
     "name": "Reserve Dental Care Plan",
     "jurisdiction": "ca",
@@ -1877,6 +2109,14 @@
     "jurisdiction": "ca",
     "reason": "Information or a service. No money is paid to the person.",
     "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/health-support/sexual-misconduct-response/resources-search-tool.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "skills-development-fund-training-stream",
+    "name": "Skills Development Fund Training Stream",
+    "jurisdiction": "on",
+    "reason": "Paid to organizations; intake closed.",
+    "url": "https://www.ontario.ca/page/skills-development-fund-training-stream",
     "checkedOn": "2026-12-30"
   },
   {
@@ -2037,6 +2277,14 @@
     "jurisdiction": "ca",
     "reason": "Not open yet, or free admission rather than money. Check again in spring 2027.",
     "url": "https://www.canada.ca/en/employment-social-development/news/2026/11/backgrounder--team-canada-strong.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "temporary-retention-incentive-for-nurses",
+    "name": "Temporary Retention Incentive for Nurses",
+    "jurisdiction": "on",
+    "reason": "Ended.",
+    "url": "https://www.ontario.ca/page/temporary-retention-incentive-nurses-program",
     "checkedOn": "2026-12-30"
   },
   {
@@ -2312,6 +2560,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "veterinary-assistance-program",
+    "name": "Veterinary Assistance Program",
+    "jurisdiction": "on",
+    "reason": "For livestock farm businesses.",
+    "url": "https://www.ontario.ca/page/veterinary-assistance-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "victims-services-directory-vsd",
     "name": "Victims Services Directory (VSD)",
     "jurisdiction": "ca",
@@ -2336,6 +2592,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "womens-economic-leadership-and-legacy-well-fund",
+    "name": "Women's Economic Leadership and Legacy Well Fund",
+    "jurisdiction": "on",
+    "reason": "Project funding for organizations.",
+    "url": "https://www.ontario.ca/page/womens-economic-leadership-and-legacy-well-fund",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "work-temporarily-as-a-caregiver",
     "name": "Work temporarily as a caregiver",
     "jurisdiction": "ca",
@@ -2349,6 +2613,14 @@
     "jurisdiction": "ca",
     "reason": "Pays organizations or businesses, not households.",
     "url": "https://www.canada.ca/en/employment-social-development/services/funding/retraining-grant.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "workplace-insurance-for-unpaid-student-placements",
+    "name": "Workplace insurance for unpaid student placements",
+    "jurisdiction": "on",
+    "reason": "Guidelines for schools and placement employers.",
+    "url": "https://www.ontario.ca/page/workplace-insurance-postsecondary-students-unpaid-work-placements",
     "checkedOn": "2026-12-30"
   },
   {

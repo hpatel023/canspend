@@ -37,7 +37,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         {children}
         <footer>
           <ul>
-            {(['programs', 'ready', 'glossary', 'how', 'privacy'] as const).map((page) => <li key={page}><Link href={`/${locale}/${page}`}>{t.footer[page]}</Link></li>)}
+            {(['programs', 'ages', 'ready', 'glossary', 'how', 'privacy'] as const).map((page) => <li key={page}><Link href={`/${locale}/${page}`}>{t.footer[page]}</Link></li>)}
           </ul>
           <p><strong>{t.notAdvice}</strong></p>
           <p>{t.independent}</p>

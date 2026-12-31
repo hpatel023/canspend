@@ -1,0 +1,99 @@
+{
+  "id": "heritage-property-tax-relief",
+  "name": {
+    "en": "Heritage property tax relief",
+    "fr": "Allègement de l’impôt foncier pour les biens patrimoniaux"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Your municipality",
+    "fr": "Votre municipalité"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.ownsDesignatedHeritageProperty",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Your city or town must have this program, and you need a conservation agreement for the building.",
+          "fr": "Votre municipalité doit offrir ce programme, et le bâtiment doit faire l’objet d’une entente de conservation."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.ownsDesignatedHeritageProperty",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The owner of the building",
+    "fr": "Le propriétaire du bâtiment"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "10% to 40% less property tax. Each city or town sets the rate.",
+      "fr": "De 10 % à 40 % d’impôt foncier en moins. Chaque municipalité fixe le taux."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your city or town whether it has this program and how to apply.",
+        "fr": "Demandez à votre municipalité si elle offre ce programme et comment faire la demande."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/heritage-property-tax-relief",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your city or town",
+      "fr": "Votre municipalité"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your city or town to explain.",
+      "fr": "Demandez des explications à votre municipalité."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/heritage-property-tax-relief",
+      "checkedOn": "2026-12-30",
+      "supports": "Which buildings qualify and the 10% to 40% range",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

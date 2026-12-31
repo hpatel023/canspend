@@ -4,6 +4,10 @@ import { Bilingual, HttpsUrl, IsoDate, Jurisdiction, Slug, Text } from './common
 export const Excluded = z.array(
   z.strictObject({ id: Slug, name: Text, jurisdiction: Jurisdiction, reason: Text, url: HttpsUrl, checkedOn: IsoDate }),
 );
+export type Excluded = z.infer<typeof Excluded>;
+
+/** Official pages that list programs. The weekly reading looks on them for programs the catalogue does not have. */
+export const Discovery = z.array(z.strictObject({ url: HttpsUrl, jurisdiction: Jurisdiction, covers: Text }));
 
 /** Cancellation pages belong to the company, so they are not limited to government sites. */
 export const Merchants = z.array(z.strictObject({ id: Slug, name: Text, /** Lower-case words found in the name of a charge. */ match: z.array(Text.lowercase()).min(1), cancelUrl: HttpsUrl, checkedOn: IsoDate }));

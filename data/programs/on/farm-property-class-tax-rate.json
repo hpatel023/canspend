@@ -1,0 +1,102 @@
+{
+  "id": "farm-property-class-tax-rate",
+  "name": {
+    "en": "Farm property class tax rate",
+    "fr": "Taux d’imposition foncière pour les biens agricoles"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Agricorp, for the Ministry of Agriculture, Food and Agribusiness",
+    "fr": "Agricorp, pour le ministère de l’Agriculture, de l’Alimentation et de l’Agroentreprise"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.ownsFarmlandUsedByRegisteredFarm",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.ownsFarmlandUsedByRegisteredFarm",
+    "person.immigrationStatus",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The owner of the farmland",
+    "fr": "Le propriétaire de la terre agricole"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Your farmland is taxed at no more than 25% of the residential rate. The house and its land pay the full rate.",
+      "fr": "Votre terre agricole est imposée à au plus 25 % du taux résidentiel. La maison et son terrain paient le plein taux."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "If you just bought the land or its ownership changed, contact Agricorp to apply again.",
+        "fr": "Si vous venez d’acheter la terre ou si le propriétaire a changé, communiquez avec Agricorp pour refaire la demande."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/farm-property-class-tax-rate-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Agricorp, for the Ministry of Agriculture, Food and Agribusiness",
+      "fr": "Agricorp, pour le ministère de l’Agriculture, de l’Alimentation et de l’Agroentreprise"
+    },
+    "phone": "1-888-247-4999",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call Agricorp at 1-888-247-4999.",
+      "fr": "Appelez Agricorp au 1-888-247-4999."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/farm-property-class-tax-rate-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, the 25% limit and how to sign up",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

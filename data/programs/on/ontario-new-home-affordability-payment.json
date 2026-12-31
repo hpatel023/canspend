@@ -1,0 +1,178 @@
+{
+  "id": "ontario-new-home-affordability-payment",
+  "name": {
+    "en": "Ontario New Home Affordability Payment",
+    "fr": "Paiement de l’Ontario pour l’abordabilité des logements neufs"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Finance",
+    "fr": "Ministère des Finances de l’Ontario"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.boughtOrBuiltNewHome",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.newHomeIsPrimaryResidence",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.newHomeContractApril2026ToMarch2027",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.newHomePrice",
+        "is": "lt",
+        "value": {
+          "cents": 185000000
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.boughtOrBuiltNewHome",
+    "household.newHomeContractApril2026ToMarch2027",
+    "household.newHomeIsPrimaryResidence",
+    "household.newHomePrice",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The buyer or owner-builder. The home can also be for a relative.",
+    "fr": "L’acheteur ou le propriétaire-constructeur. L’habitation peut aussi être pour un proche."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 5000000,
+    "duration": {
+      "en": "Up to the 5% federal part of the HST, less any federal rebate that you can claim. Payments should start in early 2027.",
+      "fr": "Jusqu’à la partie fédérale de 5 % de la TVH, moins tout remboursement fédéral auquel vous avez droit. Les paiements devraient commencer au début de 2027."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "There is no separate form. Apply for the enhanced new housing rebate first.",
+        "fr": "Il n’y a pas de formulaire distinct. Demandez d’abord le remboursement bonifié pour habitations neuves."
+      },
+      {
+        "en": "On that form, agree that CRA may share your details with Ontario. Otherwise the payment can be late.",
+        "fr": "Dans ce formulaire, acceptez que l’ARC transmette vos renseignements à l’Ontario. Sinon, le paiement peut être retardé."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/ontario-new-home-affordability-payment",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "GST190",
+        "title": {
+          "en": "GST/HST New Housing Rebate Application for Houses Purchased from a Builder",
+          "fr": "Demande de remboursement de la TPS/TVH pour habitations neuves – maisons achetées d’un constructeur"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/gst190.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "RC7190-ON",
+        "title": {
+          "en": "GST190 Ontario Rebate Schedule",
+          "fr": "Annexe du remboursement provincial de l’Ontario pour le GST190"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc7190-on.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Purchase agreement and registered deed",
+          "fr": "Contrat d’achat et acte enregistré"
+        },
+        "whereToGet": {
+          "en": "Your lawyer",
+          "fr": "Votre avocat"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, by mail or through your builder",
+      "fr": "L’ARC, par la poste ou par votre constructeur"
+    },
+    "phone": "1-800-959-5525",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call CRA at 1-800-959-5525. If you still disagree, you can object in writing.",
+      "fr": "Appelez l’ARC au 1-800-959-5525. Si vous êtes toujours en désaccord, vous pouvez présenter une opposition écrite."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Usually two years after you take ownership or possession",
+    "fr": "Habituellement deux ans après la prise de propriété ou de possession"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/ontario-new-home-affordability-payment",
+      "checkedOn": "2026-12-30",
+      "supports": "Amounts, who gets it, consent and first payments",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/housing-rebates/ontario-enhanced-new-housing/how-apply/home-purchased-from-builder.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Forms, who applies and the two-year limit",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

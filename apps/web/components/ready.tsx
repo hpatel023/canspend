@@ -1,9 +1,10 @@
 'use client';
 import { useId, useState } from 'react';
+import { project } from '@charles/budget';
 import { centsText, money, typedCents } from '../lib/format.ts';
 import { type Locale, MESSAGES, type Messages } from '../lib/i18n.ts';
 
-/** For ages 13 to 18. Everything typed stays in this component: it is not saved, sent or shared with the rest of the site. */
+/** For ages 11 to 18. Everything typed stays in this component: it is not saved, sent or shared with the rest of the site. */
 export function Ready({ locale }: { locale: Locale }) {
   const t = MESSAGES[locale].ready;
   const [round, setRound] = useState(0);
@@ -48,6 +49,8 @@ function Whole({ label, value, max, onChange }: { label: string; value: number; 
 
 function Tools({ t, locale }: { t: T; locale: Locale }) {
   const [save, setSave] = useState({ price: 0, have: 0, week: 0 });
+  const [grow, setGrow] = useState({ week: 0, years: 10, rate: 4 });
+  const last = grow.week > 0 && grow.years > 0 ? project({ nowCents: 0, monthlyCents: Math.round((grow.week * 52) / 12), years: grow.years, growthLow: String(grow.rate / 100), growthHigh: String(grow.rate / 100), inflation: '0' }).at(-1) : undefined;
   const [term, setTerm] = useState({ money: 0, bills: 0, weeks: 15 });
   const [done, setDone] = useState<string[]>([]);
   const left = save.price - save.have;
@@ -59,6 +62,14 @@ function Tools({ t, locale }: { t: T; locale: Locale }) {
         <Amount label={t.have} value={save.have} onChange={(have) => { setSave({ ...save, have }); }} />
         <Amount label={t.week} value={save.week} onChange={(week) => { setSave({ ...save, week }); }} />
         {save.price > 0 && (left <= 0 || save.week > 0) ? <p role="status" className="note">{t.weeks(left <= 0 ? 0 : Math.ceil(left / save.week))}</p> : null}
+      </section>
+      <section className="card">
+        <h2>{t.grow}</h2>
+        <p className="hint">{t.growNote}</p>
+        <Amount label={t.growWeek} value={grow.week} onChange={(week) => { setGrow({ ...grow, week }); }} />
+        <Whole label={t.growYears} value={grow.years} max={60} onChange={(years) => { setGrow({ ...grow, years }); }} />
+        <Whole label={t.growRate} value={grow.rate} max={15} onChange={(rate) => { setGrow({ ...grow, rate }); }} />
+        {last ? <p role="status" className="note">{t.growResult(money(last.lowCents, locale), money(last.paidInCents, locale))}</p> : null}
       </section>
       <section>
         <h2>{t.school}</h2>

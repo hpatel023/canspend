@@ -68,6 +68,7 @@ const file = (path: string, value: unknown): DataFile => ({ path, text: typeof v
 const base = [
   file('official-hosts.json', { government: ['canada.ca'], named: [] }),
   file('excluded.json', []),
+  file('discovery.json', []),
   file('merchants.json', []),
   file('dates.json', []),
 ];
@@ -162,5 +163,5 @@ describe('programs', () => {
 
 it('reports broken JSON and missing lists', () => {
   expect(check(file('tax/2026/ca.json', '{')).join()).toContain('not valid JSON');
-  expect(validateData([], TODAY)).toHaveLength(4);
+  expect(validateData([], TODAY)).toHaveLength(5);
 });

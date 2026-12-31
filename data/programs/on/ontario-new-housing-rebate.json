@@ -1,0 +1,182 @@
+{
+  "id": "ontario-new-housing-rebate",
+  "name": {
+    "en": "Ontario new housing rebate",
+    "fr": "Remboursement de l’Ontario pour habitations neuves"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.boughtOrBuiltNewHome",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.newHomeIsPrimaryResidence",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.boughtOrBuiltNewHome",
+    "household.newHomeIsPrimaryResidence",
+    "household.newHomePrice",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The buyer or owner-builder. The home can also be for a relative.",
+    "fr": "L’acheteur ou le propriétaire-constructeur. L’habitation peut aussi être pour un proche."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "once",
+    "formula": {
+      "min": [
+        {
+          "cents": 2400000
+        },
+        {
+          "times": {
+            "min": [
+              {
+                "cents": 40000000
+              },
+              {
+                "input": "household.newHomePrice"
+              }
+            ]
+          },
+          "rate": "0.06"
+        }
+      ]
+    },
+    "duration": {
+      "en": "Every price is eligible. It ends for contracts signed after March 31, 2027.",
+      "fr": "Tous les prix sont admissibles. Il prend fin pour les contrats signés après le 31 mars 2027."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your builder first. Many builders take the rebate off the price and send the forms with you.",
+        "fr": "Demandez d’abord à votre constructeur. Souvent, il déduit le remboursement du prix et envoie les formulaires avec vous."
+      },
+      {
+        "en": "If the builder did not, mail Forms GST190 and RC7190-ON to CRA. For a home you built, use GST191 and RC7191-ON.",
+        "fr": "Sinon, postez les formulaires GST190 et RC7190-ON à l’ARC. Pour une maison que vous avez construite, utilisez GST191 et RC7191-ON."
+      }
+    ],
+    "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/new-housing-rebate.html",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "GST190",
+        "title": {
+          "en": "GST/HST New Housing Rebate Application for Houses Purchased from a Builder",
+          "fr": "Demande de remboursement de la TPS/TVH pour habitations neuves – maisons achetées d’un constructeur"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/gst190.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "RC7190-ON",
+        "title": {
+          "en": "GST190 Ontario Rebate Schedule",
+          "fr": "Annexe du remboursement provincial de l’Ontario pour le GST190"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc7190-on.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Purchase agreement and registered deed",
+          "fr": "Contrat d’achat et acte enregistré"
+        },
+        "whereToGet": {
+          "en": "Your lawyer",
+          "fr": "Votre avocat"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, by mail or through your builder",
+      "fr": "L’ARC, par la poste ou par votre constructeur"
+    },
+    "phone": "1-800-959-5525",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call CRA at 1-800-959-5525. If you still disagree, you can object in writing.",
+      "fr": "Appelez l’ARC au 1-800-959-5525. Si vous êtes toujours en désaccord, vous pouvez présenter une opposition écrite."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Usually two years after you take ownership or possession",
+    "fr": "Habituellement deux ans après la prise de propriété ou de possession"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/new-housing-rebate.html",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can apply; Ontario’s rebate has no price limit",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://budget.ontario.ca/2026/fallstatement/annex.html",
+      "checkedOn": "2026-12-30",
+      "supports": "75% of the 8% Ontario part on the first $400,000, up to $24,000, and the end date",
+      "fields": [
+        "amount",
+        "status"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}
