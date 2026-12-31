@@ -10,7 +10,7 @@
 | 4. Eligibility engine | Built for federal programs; spec review done and its bugs fixed |
 | 5. Design and onboarding | Built in the browser. Accounts wait for the owner's hosting decision |
 | 6 to 9, 11. Budget, bills, plans, tax time, results | First version built in the browser; spec review done, its bugs fixed and missing features built |
-| 10. Kids and students | Teen page and School planner built. Awards and deadline tracker built. Still to do: tuition transfer comparison, provincial aid, handover at 18, sample families |
+| 10. Kids and students | Teen page and School planner built. Awards and deadline tracker, tuition comparison and Ontario aid built; six sample families tested. Still to do: other provinces' aid, handover at 18 (needs accounts), CEGEP sample family (needs Quebec) |
 | 12 to 14 | Not started, except the page watcher of Phase 13 |
 
 ## Decisions
@@ -166,7 +166,7 @@ Browser tests need spare CPU. On a busy computer use `npx playwright test --work
 
 ### School planner (Phase 10, 2026-12-30)
 
-Under Plans, School: savings for each child with a range, a warning before the age-15 grant rule closes (rule read on canada.ca), comparison of school choices, weekly money until the end of the school year, and official aid and repayment links. Monthly repayment leaves out interest until the lender's rates are recorded. The awards tracker holds awards, school applications, aid forms and housing dates. It sorts by date, warns 14 days before, warns about fees to apply, counts only awards that were won, and adds coming dates to the overview and calendar file. It stays in the browser like the rest.
+Under Plans, School: savings for each child with a range, a warning before the age-15 grant rule closes (rule read on canada.ca), comparison of school choices, weekly money until the end of the school year, and official aid and repayment links. Monthly repayment leaves out interest until the lender's rates are recorded. The awards tracker holds awards, school applications, aid forms and housing dates. It sorts by date, warns 14 days before, warns about fees to apply, counts only awards that were won, and adds coming dates to the overview and calendar file. It stays in the browser like the rest. The tuition comparison uses the tax engine and the official $5,000 limit; a test checks it against a full return for a couple. It does not say whether fees kept for later can still be transferred: that rule is not confirmed yet, so it links to the sources.
 
 The program list searches names, agencies and amounts, and filters by government and by what applies to the visitor.
 

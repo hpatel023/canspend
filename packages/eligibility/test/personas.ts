@@ -427,4 +427,48 @@ export const PERSONAS: Persona[] = [
     likely: ['charitable-donation-credit', 'investment-carrying-charges-deduction', 'moving-expense-deduction', 'rrsp-deduction'],
     not: ['political-contribution-credit'],
   },
+  // Families from the student and age guides (Phase 10), with Ontario programs.
+  {
+    who: 'parents of a newborn in Ontario on one low income',
+    profile: home([adult('1995-03-03', 28000, { net: 28000, on: ['children'] }), adult('1996-04-03', 0, { net: 0 })], { children: [child('2026-10-10')] }),
+    likely: ['canada-child-benefit', 'ontario-child-benefit', 'healthy-smiles-ontario'],
+    not: ['ontario-seniors-dental-care-program', 'ontario-student-assistance-program', 'summer-company'],
+    amounts: { 'ontario-child-benefit': $(1669.2) }, // 1,760 - 8% of (28,000 - 26,865)
+  },
+  {
+    who: 'grade 12 student who wants to run a summer business',
+    profile: home([adult('2008-06-15', 3000, { net: 3000, on: ['studies', 'business'], answers: { 'person.studentStatus': 'none', 'person.isHighSchoolStudent': true, 'person.startingOrGrowingSmallBusiness': true } })]),
+    likely: [],
+    not: ['ontario-student-assistance-program', 'starter-company-plus', 'ontario-seniors-dental-care-program'],
+    needsInfo: ['summer-company'],
+  },
+  {
+    who: 'Ontario apprentice who finished level 1',
+    profile: home([adult('2003-02-02', 35000, { net: 34000, on: ['trades'], answers: { 'person.isRegisteredOntarioApprentice': true, 'person.ontarioApprentice12MonthsWithLevel1': true, 'person.inTechnicalTraining': true, 'person.certifiedInNonRedSealTradeWithin180Days': false } })]),
+    likely: ['ontario-apprentice-tools-grant', 'apprentice-development-benefit'],
+    not: ['apprenticeship-completion-bonus', 'starter-company-plus'],
+    amounts: { 'ontario-apprentice-tools-grant': [$(400), $(1000)] },
+  },
+  {
+    who: 'Ontario college student with a disability',
+    profile: home([adult('2005-02-02', 6000, { net: 6000, on: ['studies', 'disability'], answers: {
+      'person.studentStatus': 'full-time', 'person.isHighSchoolStudent': false, 'person.inDesignatedProgram': true, 'person.restrictedFromStudentAid': false, 'person.needsEducationServicesOrEquipment': true, 'person.hasDisabilityRecognizedForStudentAid': true,
+    } })]),
+    likely: ['ontario-student-assistance-program'],
+    not: ['apprentice-development-benefit', 'starter-company-plus'],
+    needsInfo: ['bursary-for-students-with-disabilities'],
+  },
+  {
+    who: 'graduate at a non-profit who starts to repay student loans',
+    profile: home([adult('2002-02-02', 30000, { net: 20000, on: ['loans'], answers: { 'person.hasGovernmentStudentLoan': true, 'person.leftFullTimeStudiesWithin6Months': true, 'person.works30HoursForOwnNewBusinessOrNonProfit': true, 'person.unableToRepayStudentLoan': false, 'person.isOntarioMedicalResident': false } })]),
+    likely: [],
+    not: ['ontario-severe-permanent-disability-benefit', 'resident-loan-interest-relief-program', 'ontario-student-assistance-program'],
+    needsInfo: ['osap-grace-period-extension'],
+  },
+  {
+    who: 'Ontario widow of 78 with a low income and no dental plan',
+    profile: home([adult('1948-02-02', 0, { net: 21000, on: ['retirement', 'health', 'disability'], income: { income: { oas: $(9000), gis: $(5000), cppBenefits: $(7000) } }, answers: { ...RETIRED, 'person.hasOntarioHealthCard': true, 'person.hasAccessToPrivateDentalInsurance': false, 'person.receivesOntarioWorksOrOdsp': false, 'person.hasLimitedMobilityOrVeryLowVision': true } })], { relationship: 'widowed' }),
+    likely: ['ontario-seniors-dental-care-program', 'ontario-accessible-parking-permit', 'ontario-drug-benefit'],
+    not: ['ontario-child-benefit', 'summer-company', 'ontario-student-assistance-program'],
+  },
 ];

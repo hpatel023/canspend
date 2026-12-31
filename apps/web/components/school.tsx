@@ -1,6 +1,8 @@
 'use client';
 import { type Flow, addDays, growth, levelPayment, project, studentWeeks } from '@charles/budget';
 import { ageOn } from '@charles/eligibility';
+import { tuitionPlan } from '@charles/tax-engine';
+import Link from 'next/link';
 import { useState } from 'react';
 import { longDate, money } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
@@ -22,6 +24,7 @@ export function School() {
       <Choices />
       <Awards />
       <Weekly />
+      <Tuition />
       <h2>{x.aid}</h2>
       <ul>{x.aidNotes.map((n) => <li key={n}>{n}</li>)}</ul>
       <p><Out href={LINKS.studentAid[locale]}>{x.aidLink}</Out><br /><Out href={LINKS.repay[locale]}>{x.repayLink}</Out></p>
@@ -88,6 +91,40 @@ function Choices() {
       })}</ul>
       <button type="button" className="second" onClick={() => { update((s) => ({ ...s, schools: [...s.schools, { id: newId(), name: t.ready.option(s.schools.length + 1), tuitionCents: 0, housingCents: 0, foodCents: 0, booksCents: 0, travelCents: 0, grantsCents: 0, earnedCents: 0, years: 4 }] })); }}>{x.addChoice}</button>
       <p className="hint">{t.ready.loanNote} {x.paymentNote}</p>
+    </>
+  );
+}
+
+/** Send unused tuition to a supporter now, or keep it. Nothing typed here is saved. */
+function Tuition() {
+  const { t, locale, facts, today } = useStore();
+  const x = t.school.tuition;
+  const [v, setV] = useState({ fees: 0, student: 0, supporter: 0 });
+  const table = facts?.tables[today.slice(0, 4)]?.federal;
+  if (!table) return null;
+  const worker = (pay: number) => ({ birthDate: `${String(Number(today.slice(0, 4)) - 30)}-01-01`, jobs: [{ province: 'on' as const, pay }] });
+  const plan = v.fees > 10_000 ? tuitionPlan(worker(v.student), v.fees, worker(v.supporter), table) : null;
+  return (
+    <>
+      <h2>{x.title}</h2>
+      <p>{x.note}</p>
+      <div className="grid">
+        <MoneyField label={x.fees} value={v.fees} onChange={(fees) => { setV({ ...v, fees }); }} />
+        <MoneyField label={x.student} value={v.student} onChange={(student) => { setV({ ...v, student }); }} />
+        <MoneyField label={x.supporter} value={v.supporter} onChange={(supporter) => { setV({ ...v, supporter }); }} />
+      </div>
+      {plan ? (
+        <div role="status" className="note">
+          <table className="sum"><tbody>
+            <tr><th scope="row">{x.used}</th><td><Cents value={plan.usedCents} whole /></td></tr>
+            <tr><th scope="row">{x.send}</th><td><Cents value={plan.sendCents} whole /></td></tr>
+            <tr><th scope="row">{x.saves}</th><td><Cents value={plan.sendSavesCents} whole /></td></tr>
+            <tr><th scope="row">{x.keep}</th><td><Cents value={plan.keptSavesCents} whole /></td></tr>
+          </tbody></table>
+          <p>{plan.keptCents === 0 ? x.none : plan.sendCents === 0 ? x.wait : x.choice}</p>
+        </div>
+      ) : null}
+      <p className="hint">{x.limits} <Link href={`/${locale}/programs/tuition-tax-credit`}>{x.link}</Link></p>
     </>
   );
 }

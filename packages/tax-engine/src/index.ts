@@ -4,3 +4,4 @@ export { Exact } from './exact.ts';
 export * from './household.ts';
 export { type PayInput, type PayResult, type Step, calculatePay } from './payroll.ts';
 export { Table } from './table.ts';
+export { type TuitionPlan, tuitionPlan } from './tuition.ts';

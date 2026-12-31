@@ -215,6 +215,18 @@ test('the school planner warns before age 15 and before money runs out', async (
   expect(results.violations).toEqual([]);
 });
 
+test('the tuition comparison shows what sending or keeping the credit saves', async ({ page }) => {
+  await begin(page, SINGLE);
+  await page.goto('/en/plans');
+  await page.getByRole('button', { name: MESSAGES.en.plans.tabs.school, exact: true }).click();
+  const x = MESSAGES.en.school.tuition;
+  await page.getByLabel(x.fees).fill('7000');
+  await page.getByLabel(x.supporter).fill('60000');
+  await expect(page.getByRole('row', { name: x.saves })).toContainText('$700');
+  await expect(page.getByRole('row', { name: x.keep })).toContainText('$980');
+  await expect(page.getByText(x.choice)).toBeVisible();
+});
+
 test('an award deadline is tracked, warned about and shown on the overview', async ({ page }) => {
   await begin(page, SINGLE);
   await page.goto('/en/plans');
