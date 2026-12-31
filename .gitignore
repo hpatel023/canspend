@@ -14,3 +14,6 @@ secrets/
 *.key
 .DS_Store
 .claude/settings.local.json
+
+# Raw research lists: kept on the owner computer, not needed to run or check the site
+docs/research/

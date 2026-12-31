@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule: { interval: weekly }
     groups: { minor-and-patch: { update-types: [minor, patch] } }
+    # TypeScript stays on 6 until typescript-eslint supports 7. Trying 7 makes every update run fail.
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }

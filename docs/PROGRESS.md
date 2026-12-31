@@ -210,9 +210,11 @@ The program list searches names, agencies and amounts, and filters by government
 - Ma place au soleil rests on a page last updated in February 2024.
 - Still missing for Quebec: everything on the refused sites, including the solidarity credit, work premium, parental insurance, prescription drug insurance and housing programs, and the Quebec income tax engine. Quebec is not complete until the owner's downloads are read.
 
+**Online, 2026-12-30.** The owner created https://github.com/hpatel023/canspend and approved publishing. The site is at https://hpatel023.github.io/canspend/. Uploads use GitHub's official command line tool in `~/.local/gh`, signed in by the owner. The raw search lists in `docs/research/` stay on the owner's computer and are no longer uploaded. Secret scanning, push protection and vulnerability alerts are on.
+
 ## Owner tasks
 
-1. Create a GitHub repository for the code and turn on GitHub Pages with "GitHub Actions" as the source. The free plan needs a public repository for Pages. Also allow Actions to open pull requests, for the weekly page reading.
+1. Done: the repository and GitHub Pages are set up. Still open: allow Actions to open pull requests, for the weekly page reading.
 2. Later, when accounts are built: create a Vercel account and confirm its terms allow this project.
 3. Download the Revenu Québec documents listed in `docs/manual-checks.md`.
 4. Before Phase 5: get written confirmation from Supabase that backups stay in Canada, and from Vercel about where logs and cached data are stored.
