@@ -466,6 +466,27 @@ test('the next person on a shared device can start over from the front page', as
   await expect(page.getByRole('button', { name: h.reset })).toHaveCount(0);
 });
 
+test('the next person can also start over from the greeting on the plan, and a demo plan does not offer it', async ({ page }) => {
+  const h = MESSAGES.en.home;
+  await begin(page, SINGLE);
+  await page.goto('/en/overview');
+  const hello = page.locator('main .hello');
+  await hello.getByRole('button', { name: h.reset }).click();
+  await hello.getByRole('button', { name: h.resetNo }).click();
+  expect(await page.evaluate(() => localStorage.getItem('canspend'))).not.toBeNull();
+  await hello.getByRole('button', { name: h.reset }).click();
+  await fits(page, 'start over on the plan');
+  await hello.getByRole('button', { name: h.resetYes }).click();
+  await expect(page.locator('main .hello')).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('canspend'))).toBeNull();
+  await page.reload();
+  await expect(page.locator('main .hello')).toHaveCount(0);
+  await page.goto('/en#samples');
+  await page.getByRole('button', { name: new RegExp(`^${MESSAGES.en.samples.open}: `) }).first().click();
+  await expect(page.locator('main .hello')).toBeVisible();
+  await expect(page.locator('main .hello').getByRole('button', { name: h.reset })).toHaveCount(0);
+});
+
 for (const locale of ['en', 'fr'] as const) {
   test(`a sample household opens a full plan and never touches the visitor's own (${locale})`, async ({ page }) => {
     const t = MESSAGES[locale];

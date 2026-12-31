@@ -33,8 +33,10 @@ export function Overview() {
 
 /** A greeting, and what the plan is based on, so it is clear that it is this household's own. */
 function Hello() {
-  const { t, saved, today } = useStore();
+  const { t, saved, today, sample, erase } = useStore();
   const o = t.overview;
+  const h = t.home;
+  const [sure, setSure] = useState(false);
   const hour = new Date().getHours();
   const adults = saved.people.slice(0, isCouple(saved) ? 2 : 1);
   return (
@@ -43,6 +45,9 @@ function Hello() {
         <h1>{o.title}</h1>
         <p className="hi">{o.helloName(o.hello[hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'], saved.people[0]?.name.trim() ?? '')}</p>
         <p className="made"><span className="faces" aria-hidden="true">{adults.map((p, i) => <Initial key={p.name + String(i)} name={p.name} n={i} />)}{saved.kids.map((k, i) => <Initial key={`k${String(i)}`} name={k.name} n={i + 2} />)}</span>{o.madeFor(adults.map((p) => String(ageOn(p.birthDate, today))), saved.kids.length, t.provinces[saved.province])}</p>
+        {sample ? null : sure
+          ? <p className="notyou"><span>{h.resetSure}</span> <button type="button" className="quiet" onClick={erase}>{h.resetYes}</button> <button type="button" className="quiet" onClick={() => { setSure(false); }}>{h.resetNo}</button></p>
+          : <p className="notyou"><button type="button" className="quiet" onClick={() => { setSure(true); }}>{h.reset}</button></p>}
       </div>
     </div>
   );

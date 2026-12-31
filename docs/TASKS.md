@@ -182,7 +182,7 @@ Count: 11 done, 12 partly done, 3 not started, 1 blocked, 2 waiting on owner.
 
 ## 17. Look: sleek, professional, in the CANSave colours
 
-**Asked:** Seven times. The owner turned down green, plain navy, a serif look, a navy app with a side menu, a bright illustrated look ("looks too AI"), and a blue bank look ("i don't like it at all"). On 2026-12-31 they sent their logo and a bank's online banking screen and asked for "sleek and sophisticated", "less like AI slop", the name CANSave, and to "get rid of the billy bob data".
+**Asked:** Seven times. The owner turned down green, plain navy, a serif look, a navy app with a side menu, a bright illustrated look ("looks too AI"), and a blue bank look ("i don't like it at all"). On 2026-12-31 they sent their logo and a bank's online banking screen and asked for "sleek and sophisticated", "less like AI slop", the name CANSave, and to "get rid of the test data".
 **Status:** Done to the brief; waiting for the owner's verdict.
 **Where:** Every page. White header with the CANSave logo, red main buttons, near-black for everything else, white panels on light grey, square corners. The front page no longer shows a made-up household: it has the take-home calculator and panels of real figures (tax brackets, CPP and EI, coming payment dates, programs by type). Styles are in `apps/web/app/globals.css`; the logo is in `apps/web/public/brand`.
 **Left:** The owner's opinion. The demo plans still exist (the owner asked for them earlier) but are named by situation, such as "Family of four".
@@ -194,11 +194,11 @@ Count: 11 done, 12 partly done, 3 not started, 1 blocked, 2 waiting on owner.
 **Where:** The sun or moon button at the top right of every page, and "Switch to night mode" in the phone menu. Text size and "same as device" are under Display at the foot of every page.
 **Left:** Nothing.
 
-## 17b. Remove "Welcome back, Billy Bob" and let the next person start over
+## 17b. Remove the owner's test name from the greeting and let the next person start over
 
-**Asked:** 2026-12-31 ("how do i reset it so that other people can use it", then "Welcome back, Billy Bob. can you get rid of the billy bob").
+**Asked:** 2026-12-31 ("how do i reset it so that other people can use it", then asked twice to remove the test name shown in the greeting, on the front page and on the plan).
 **Status:** Done.
-**Where:** "Billy Bob" is the name the owner typed into their own test plan; it is saved only in their browser and no other visitor sees it. The front page now has "Not you? Start over" beside the greeting, which deletes everything saved in that browser after one confirmation (`apps/web/components/welcome.tsx`).
+**Where:** The name shown was one the owner typed into their own test plan; it is saved only in their browser and no other visitor sees it. "Not you? Start over" is beside the greeting on the front page and under the greeting on the plan's overview; it deletes everything saved in that browser after one confirmation (`apps/web/components/welcome.tsx`, `apps/web/components/overview.tsx`). The name is no longer written anywhere in the project's notes.
 **Left:** The owner presses it once on their own computer. Nothing else.
 
 ## 17c. Province picker on the front-page calculator
