@@ -9,8 +9,7 @@ import { DISPLAY_SCRIPT } from '../../lib/display.ts';
 import { NAV, titleOf } from '../../lib/nav.ts';
 import { LOCALES, MESSAGES, isLocale } from '../../lib/i18n.ts';
 import { BASE, PRODUCT_NAME } from '../../lib/product.ts';
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource-variable/manrope/wght.css';
 import '../globals.css';
 
 interface Props {
@@ -19,7 +18,7 @@ interface Props {
 }
 
 export const dynamicParams = false;
-export const viewport: Viewport = { colorScheme: 'light dark', themeColor: '#141c42' };
+export const viewport: Viewport = { colorScheme: 'light dark', themeColor: '#061a40' };
 
 export function generateStaticParams(): { locale: string }[] {
   return LOCALES.map((locale) => ({ locale }));

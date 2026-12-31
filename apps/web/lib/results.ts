@@ -20,6 +20,16 @@ export function kept(result: HouseholdResult, adult: number | null): { gross: nu
   return { gross, keep, complete: list.every((a) => a.provincialTax !== null) };
 }
 
+/** Where a year's income goes, for one bar. Null when the bar would not add up: no provincial tax yet, or a benefit to repay. */
+export function payParts(result: HouseholdResult, adult: number | null): { keep: number; federal: number; provincial: number; cpp: number } | null {
+  const list = adult === null ? result.adults : result.adults.filter((_, i) => i === adult);
+  const add = (of: (a: HouseholdResult['adults'][number]) => number): number => list.reduce((t, a) => t + of(a), 0);
+  const { keep, complete } = kept(result, adult);
+  if (!complete || add((a) => a.benefitRepayment) !== 0) return null;
+  // Credits paid as cash are part of what is kept, so the bar covers income and credits together.
+  return { keep, federal: add((a) => a.federalTax), provincial: add((a) => a.provincialTax ?? 0), cpp: add((a) => a.cppAndEi) };
+}
+
 /** What one adult's money looks like in a budget. Tax that no employer takes is a cost of its own, so nothing is counted twice. */
 export function budgetMoney(person: Person, result: HouseholdResult['adults'][number], tables: Tables, date: string): { jobs: { cents: number; every: Frequency }[]; otherYearly: number; taxYearly: number } {
   let taken = 0;

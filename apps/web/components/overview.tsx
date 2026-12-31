@@ -8,11 +8,12 @@ import { awardDates } from '../lib/school.ts';
 import { longDate, money, save, shortDate } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { adultNames } from '../lib/people.ts';
-import { kept } from '../lib/results.ts';
+import { kept, payParts } from '../lib/results.ts';
 import { isCouple } from '../lib/saved.ts';
 import { nextSteps, stageFor, topClaim } from '../lib/steps.ts';
 import { Icon, type IconName } from './icon.tsx';
 import { NextQuestion } from './questions.tsx';
+import { Split } from './split.tsx';
 import { Suggestions } from './suggestions.tsx';
 import { useResults, useStore } from './store.tsx';
 import { Cents, Check, Gate, Out, Radios } from './ui.tsx';
@@ -104,6 +105,11 @@ function Answers() {
   const total = householdTotal(adultView === null ? all : all.filter((a) => a.subject.adult === adultView));
   const budget = summarize(saved.items, saved.goals, adults, saved.split, today);
   const leftCents = adultView === null ? budget.leftCents : (budget.people[adultView]?.leftCents ?? 0);
+  const parts = situation.tax ? payParts(situation.tax, adultView) : null;
+  // A month's money as one bar: what is spent, what goes to goals and what is left. Only for the whole household, where the three add up to what comes in.
+  const month = adultView === null && budget.incomeCents > 0 && budget.leftCents >= 0
+    ? [{ id: 'federal', label: t.budget.spending, cents: budget.expenseCents }, { id: 'provincial', label: t.budget.goals, cents: budget.goalCents }, { id: 'keep', label: t.budget.left, cents: budget.leftCents }] as const
+    : null;
   const questions = householdQuestions(all);
   const [question] = questions;
   const unchecked = all.filter((a) => a.outcome === 'needs-info').length;
@@ -143,7 +149,7 @@ function Answers() {
   );
 
   const stat = (id: string, page: string, title: string, body: ReactNode, className = 'stat') => saved.hiddenSections.includes(id) ? null : (
-    <section className={className} key={id}>
+    <section className={`${className} at-${id}`} key={id}>
       <h2>{ICONS[id] ? <Icon name={ICONS[id]} /> : null}<Link href={`/${locale}/${page}`}>{title}</Link></h2>
       {body}
     </section>
@@ -154,7 +160,7 @@ function Answers() {
 
   return (
     <>
-      {names.length > 1 ? <Radios legend={t.common.view} value={view} options={[['all', t.common.everyone], ['0', names[0] ?? ''], ['1', names[1] ?? '']]} onChange={setView} /> : null}
+      {names.length > 1 ? <Radios switcher legend={t.common.view} value={view} options={[['all', t.common.everyone], ['0', names[0] ?? ''], ['1', names[1] ?? '']]} onChange={setView} /> : null}
       {due.length > 0 ? <section className="note"><h2>{o.due}</h2><ul>{due.map(({ a }) => <li key={a.key}><Link href={`/${locale}/benefits`}>{a.program.name[locale]}</Link></li>)}</ul></section> : null}
       {changedThisYear ? <p className="note">{o.statusChanged}</p> : null}
       {unfiledYears.length > 0 && !unfiled ? <p className="note">{o.olderReturns(unfiledYears.join(', '))} <Out href={LINKS.clinics[locale]}>{o.fileLink}</Out></p> : null}
@@ -167,11 +173,17 @@ function Answers() {
         </section>
       ) : null}
       <div className="numbers">
-        {stat('keep', 'pay', o.keep, tax ? <><p className="big"><Cents value={Math.round(tax.keep / 12)} whole /> <small>{t.common.month}</small></p><p className="hint">{o.keepNote(money(tax.gross, locale, true))}</p></> : null)}
         {stat('missing', 'benefits', o.missing, total.maxCents > 0
           ? <><p className="big">{total.minCents === total.maxCents ? null : <small>{o.upTo} </small>}<Cents value={total.maxCents} whole /></p><p className="hint">{o.inYear}</p></>
           : <p>{total.onceMaxCents > 0 ? o.once(money(total.onceMaxCents, locale, true)) : unchecked > 0 ? o.missingCheck(unchecked) : o.missingNone}</p>, total.counted.length > 0 ? 'stat gold' : 'stat')}
-        {stat('go', 'budget', o.go, saved.items.length === 0 ? <p>{o.noBudget}</p> : <><p className="big"><Cents value={Math.abs(leftCents)} whole /></p><p className="hint">{leftCents < 0 ? o.over : o.left}</p></>)}
+        {stat('keep', 'pay', o.keep, tax ? (
+          <>
+            <p className="big"><Cents value={Math.round(tax.keep / 12)} whole /> <small>{t.common.month}</small></p>
+            <p className="hint">{o.keepNote(money(tax.gross, locale, true))}</p>
+            {parts ? <Split locale={locale} parts={[{ id: 'keep', label: t.pay.keep, cents: parts.keep }, { id: 'federal', label: t.pay.federal, cents: parts.federal }, { id: 'provincial', label: t.pay.provincial, cents: parts.provincial }, { id: 'cpp', label: t.pay.cpp, cents: parts.cpp }]} /> : null}
+          </>
+        ) : null)}
+        {stat('go', 'budget', o.go, saved.items.length === 0 ? <p>{o.noBudget}</p> : <><p className="big"><Cents value={Math.abs(leftCents)} whole /></p><p className="hint">{leftCents < 0 ? o.over : o.left}</p>{month ? <Split locale={locale} parts={month} /> : null}</>)}
         {stat('ahead', 'plans', o.ahead, goal ? (
           <>
             <p className="big"><Cents value={goal.savedCents} whole /> <small>{o.ofGoal(money(goal.targetCents, locale, true))}</small></p>

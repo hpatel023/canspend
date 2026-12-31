@@ -48,7 +48,7 @@ function Figures() {
 
   return (
     <>
-      {names.length > 1 ? <Radios legend={t.common.view} value={view} options={[['all', t.common.everyone], ['0', names[0] ?? ''], ['1', names[1] ?? '']]} onChange={setView} /> : null}
+      {names.length > 1 ? <Radios switcher legend={t.common.view} value={view} options={[['all', t.common.everyone], ['0', names[0] ?? ''], ['1', names[1] ?? '']]} onChange={setView} /> : null}
       <section className="card">
         <p className="hint">{p.keep}</p>
         <p className="big lead"><Cents value={Math.round(keep / 12)} whole /> <small>{t.common.month}</small></p>

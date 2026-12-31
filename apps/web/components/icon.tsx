@@ -44,7 +44,7 @@ export function Icon({ name }: { name: IconName }) {
 export function Mark() {
   return (
     <svg className="mark-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
-      <rect width="512" height="512" rx="112" fill="#2647c8" />
+      <rect width="512" height="512" rx="112" fill="#0b57d0" />
       <path d="M340 184a112 112 0 1 0 0 144" fill="none" stroke="#fff" strokeWidth="46" strokeLinecap="round" />
       <circle cx="348" cy="256" r="30" fill="#ffc14d" />
     </svg>

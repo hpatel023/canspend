@@ -22,7 +22,7 @@ export function withPolicy(built: string): string {
 
 const page = (name: string, body: string, script = ''): string => `<!DOCTYPE html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${name}</title>
-<style>:root{color-scheme:light dark}body{margin:20vh auto;max-width:30rem;padding:0 1rem;font:1.125rem/1.55 system-ui,sans-serif;background:light-dark(#f5f6fb,#0e1322);color:light-dark(#161c33,#e8ebf6)}a{color:light-dark(#2647c8,#9db2ff);display:inline-block;padding:.5rem 1rem .5rem 0}</style>
+<style>html{color-scheme:dark;background:#0c1233}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.5rem;box-sizing:border-box;font:1.125rem/1.55 system-ui,sans-serif;background:linear-gradient(135deg,#0c1233 15%,#1d2b7d);color:#dfe4fb}main{max-width:32rem}h1{margin:0 0 1rem;font:400 3rem/1 Georgia,'Times New Roman',serif;color:#fff}p{margin:0 0 .75rem}a{display:inline-block;margin:.25rem .5rem .25rem 0;padding:.5rem 1.125rem;border:1px solid #cdd6ff;border-radius:999px;color:#fff;font-weight:600;text-decoration:none}a:hover,a:focus-visible{background:#fff;color:#1b2a86}a:focus-visible{outline:3px solid #ffc14d;outline-offset:2px}</style>
 </head><body><main><h1>${name}</h1>${body}</main>${script}</body></html>`;
 
 /** The first page: goes to the browser's language, with links for anyone without scripts. */

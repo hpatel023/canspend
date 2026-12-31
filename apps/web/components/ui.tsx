@@ -115,10 +115,10 @@ export function Select<T extends string>({ label, hint, value, options, onChange
     </div>
   );
 }
-export function Radios<T extends string>({ legend, hint, value, options, onChange }: { legend: ReactNode; hint?: string | undefined; value: T | undefined; options: readonly (readonly [T, string])[]; onChange: (value: T) => void }) {
+export function Radios<T extends string>({ legend, hint, value, options, onChange, switcher = false }: { legend: ReactNode; hint?: string | undefined; value: T | undefined; options: readonly (readonly [T, string])[]; onChange: (value: T) => void; /** A short row that switches what the page shows, not an answer to a question. */ switcher?: boolean }) {
   const name = useId();
   return (
-    <fieldset className="field" aria-describedby={hint ? `${name}h` : undefined}>
+    <fieldset className={switcher ? 'field switcher' : 'field'} aria-describedby={hint ? `${name}h` : undefined}>
       <legend>{legend}</legend>
       {hint ? <span className="hint" id={`${name}h`}>{hint}</span> : null}
       <div className={options.length <= 3 && options.every(([, text]) => text.length < 28) ? 'choices row' : 'choices'}>
