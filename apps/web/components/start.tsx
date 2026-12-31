@@ -25,7 +25,7 @@ const RELATIONSHIPS = ['single', 'couple', 'separated', 'divorced', 'widowed'] a
 const CUSTODY = ['full', 'shared', 'less'] as const;
 
 export function Start() {
-  const { t, locale, saved, update, loaded, today, facts } = useStore();
+  const { t, locale, saved, sample, leaveSample, update, loaded, today, facts } = useStore();
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [problem, setProblem] = useState<string | null>(null);
@@ -45,7 +45,12 @@ export function Start() {
     if (step > 0) heading.current?.focus();
   }, [step]);
 
-  if (!loaded) return <p role="status" className="wait">{t.common.loading}</p>;
+  // These questions are for the visitor's own plan, so a sample closes first.
+  useEffect(() => {
+    if (sample) leaveSample();
+  }, [sample, leaveSample]);
+
+  if (!loaded || sample) return <p role="status" className="wait">{t.common.loading}</p>;
 
   const set = (change: Partial<Saved>): void => { update((s) => ({ ...s, ...change })); };
   // Keeps both people's answers, so choosing "single" by mistake deletes nothing.

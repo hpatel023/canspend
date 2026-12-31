@@ -166,7 +166,7 @@ export function Gate({ children, needsData = true }: { children: ReactNode; need
     return (
       <div className="card">
         <p>{t.common.needStart}</p>
-        <Link className="button" href={`/${locale}/start`}>{t.common.goStart}</Link>
+        <p className="actions"><Link className="button" href={`/${locale}/start`}>{t.common.goStart}</Link> <Link className="button second" href={`/${locale}#samples`}>{t.samples.see}</Link></p>
       </div>
     );
   }

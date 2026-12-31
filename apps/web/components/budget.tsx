@@ -34,9 +34,13 @@ function Month() {
   const results = useResults();
   const unclaimed = results ? householdTotal(results.all) : null;
   const hidden = saved.items.filter((i) => i.hidden);
+  const costs = SPENDING.map((id) => ({ id, cents: saved.items.filter((i) => i.kind === 'expense' && !i.hidden && i.category === id).reduce((n, i) => n + monthly(i.cents, i.every), 0) }))
+    .filter((c) => c.cents > 0).sort((x, y) => y.cents - x.cents).slice(0, 5);
+  const most = costs[0]?.cents ?? 0;
   return (
     <>
-      <section className="card">
+      <section className="card month">
+        <div>
         <table className="sum">
           <tbody>
             <tr><th scope="row">{b.income}</th><td data-total="income"><Cents value={s.incomeCents} /></td></tr>
@@ -47,6 +51,15 @@ function Month() {
         </table>
         <p className="hint">{t.common.month}</p>
         {s.leftCents < 0 && s.goalCents > 0 ? <p className="note warn">{b.shortGoals}</p> : null}
+        </div>
+        {costs.length > 1 ? (
+          <div>
+            <h2>{b.biggest}</h2>
+            <ul className="costs">
+              {costs.map((c) => <li key={c.id}><span>{b.categories[c.id]}</span><Cents value={c.cents} whole /><span className="bar" style={{ width: `${String(Math.round((c.cents / most) * 100))}%` }} /></li>)}
+            </ul>
+          </div>
+        ) : null}
       </section>
       {saved.items.length === 0 ? <Suggest /> : null}
 

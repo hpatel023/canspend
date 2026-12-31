@@ -386,3 +386,56 @@ test('the plan greets the person by name, says what it is based on, and ticks of
   await page.getByRole('link', { name: MESSAGES.en.home.open }).click();
   await expect(page.getByRole('heading', { level: 1, name: o.title })).toBeVisible();
 });
+
+for (const locale of ['en', 'fr'] as const) {
+  test(`a sample household opens a full plan and never touches the visitor's own (${locale})`, async ({ page }) => {
+    const t = MESSAGES[locale];
+    await begin(page, SINGLE, locale);
+    const own = await page.evaluate(() => localStorage.getItem('canspend'));
+    for (const [name] of Object.values(t.samples.people)) {
+      await page.goto(`/${locale}#samples`);
+      await page.getByRole('button', { name: `${t.samples.open}: ${name}` }).click();
+      await expect(page.getByText(t.samples.banner)).toBeVisible();
+      await expect(page.locator('.suggest li')).toHaveCount(3);
+      await fits(page, name);
+    }
+    await page.getByRole('link', { name: t.nav.budget, exact: true }).click();
+    await expect(page.locator('.costs li')).toHaveCount(5);
+    await fits(page, 'sample budget');
+    await page.goto(`/${locale}/settings`);
+    await expect(page.getByText(t.samples.banner)).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('canspend'))).toBe(own);
+    await page.getByRole('button', { name: t.samples.leave }).click();
+    await page.goto(`/${locale}/overview`);
+    await expect(page.getByRole('heading', { level: 1, name: t.overview.title })).toBeVisible();
+    await expect(page.getByText(t.samples.banner)).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem('canspend'))).toBe(own);
+  });
+}
+
+test('starting your own plan closes the sample', async ({ page }) => {
+  const t = MESSAGES.en;
+  await page.goto('/en');
+  await page.getByRole('button', { name: new RegExp(t.samples.people.student[0]) }).click();
+  await page.getByRole('link', { name: t.samples.own }).click();
+  await expect(page.getByRole('radio', { name: t.relationships.single, exact: true })).toBeVisible();
+  expect(await page.evaluate(() => [sessionStorage.length, localStorage.getItem('canspend')])).toEqual([0, null]);
+});
+
+test('a suggestion opens that program in the claim plan', async ({ page }) => {
+  await page.goto('/en');
+  await page.getByRole('button', { name: new RegExp(MESSAGES.en.samples.people.family[0]) }).click();
+  const first = page.locator('.suggest li').first();
+  const name = await first.getByRole('heading').innerText();
+  await first.getByRole('link').click();
+  await expect(page.locator('article:target, article').filter({ hasText: name }).first()).toBeInViewport();
+});
+
+test('the phone menu opens every public page', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/en');
+  await page.locator('.menu summary').click();
+  await fits(page, 'open menu');
+  await page.locator('.menu').getByRole('link', { name: MESSAGES.en.footer.programs }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'All programs' })).toBeVisible();
+});

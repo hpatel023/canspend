@@ -11,10 +11,13 @@ import { adultNames } from '../lib/people.ts';
 import { kept } from '../lib/results.ts';
 import { isCouple } from '../lib/saved.ts';
 import { nextSteps, stageFor, topClaim } from '../lib/steps.ts';
-import { Icon } from './icon.tsx';
+import { Icon, type IconName } from './icon.tsx';
 import { NextQuestion } from './questions.tsx';
+import { Suggestions } from './suggestions.tsx';
 import { useResults, useStore } from './store.tsx';
 import { Cents, Gate, Out, Radios } from './ui.tsx';
+
+const ICONS: Record<string, IconName | undefined> = { keep: 'pay', missing: 'benefits', go: 'budget', ahead: 'plans' };
 
 export function Overview() {
   const { t } = useStore();
@@ -129,12 +132,13 @@ function Answers() {
 
   const card = (id: string, title: string, body: ReactNode, className = 'card') => saved.hiddenSections.includes(id) ? null : (
     <section className={className} key={id}>
-      <h2>{title}</h2>
+      <h2>{ICONS[id] ? <Icon name={ICONS[id]} /> : null}{title}</h2>
       {body}
       <button type="button" className="quiet" aria-label={`${t.common.hide}: ${title}`} onClick={() => { update((s) => ({ ...s, hiddenSections: [...s.hiddenSections, id] }), t.common.changed); }}>{t.common.hide}</button>
     </section>
   );
   const titles: [string, string][] = [['keep', o.keep], ['missing', o.missing], ['go', o.go], ['ahead', o.ahead]];
+  const goal = saved.goals.find((g) => g.targetCents > 0);
   const due = waiting.filter((w) => w.on <= today);
 
   return (
@@ -151,6 +155,7 @@ function Answers() {
           <p><Out href={LINKS.clinics[locale]}>{o.fileLink}</Out></p>
         </section>
       ) : null}
+      <Suggestions choices={situation.tax?.choices} all={adultView === null ? all : all.filter((a) => a.subject.adult === adultView)} />
       <div className="four">
         {card('keep', o.keep, (
           <>
@@ -190,7 +195,13 @@ function Answers() {
         ))}
         {card('ahead', o.ahead, (
           <>
-            <p>{saved.goals.length === 0 ? o.noGoals : o.goals(saved.goals.length)}</p>
+            {goal ? (
+              <>
+                <p className="big"><Cents value={goal.savedCents} whole /> <small>{o.ofGoal(money(goal.targetCents, locale, true))}</small></p>
+                <progress aria-label={goal.name} max={goal.targetCents} value={Math.min(goal.savedCents, goal.targetCents)} />
+                <p className="hint">{goal.name}{saved.goals.length > 1 ? ` · ${o.goals(saved.goals.length)}` : ''}</p>
+              </>
+            ) : <p>{saved.goals.length === 0 ? o.noGoals : o.goals(saved.goals.length)}</p>}
             <Link className="button second" href={`/${locale}/plans`}>{o.seePlans}</Link>
           </>
         ))}

@@ -1,12 +1,12 @@
 'use client';
-import { type Claim, type HouseholdAssessment, type Period, QUESTIONS, amountsOutdated, householdTotal, rank } from '@charles/eligibility';
+import { type Claim, type HouseholdAssessment, type Period, QUESTIONS, amountsOutdated, householdTotal } from '@charles/eligibility';
 import Link from 'next/link';
 import { type ReactNode, useState } from 'react';
 import { amountNotes, describe, wordsFor } from '../lib/describe.ts';
 import { longDate, money } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { adultNames, kidName, patch, without } from '../lib/people.ts';
-import { type Group, claimFrom, groupOf } from '../lib/results.ts';
+import { type Group, claimFrom, groupOf, inPlanOrder } from '../lib/results.ts';
 import type { ClaimStatus, Tracked } from '../lib/saved.ts';
 import { ClaimRecord } from './claim.tsx';
 import { NextQuestion } from './questions.tsx';
@@ -39,8 +39,7 @@ function Plan() {
   if (!results) return null;
   const b = t.benefits;
   const total = householdTotal(results.all);
-  // A deadline moves a claim up within its group; value decides the rest.
-  const sorted = (rank(results.all) as HouseholdAssessment[]).map((a, i) => ({ a, i })).sort((x, y) => Number(y.a.program.deadline !== null) - Number(x.a.program.deadline !== null) || x.i - y.i).map(({ a }) => a);
+  const sorted = inPlanOrder(results.all);
   const received = Object.values(saved.tracked).reduce((n, x) => n + (x.receivedCents ?? 0), 0);
   return (
     <>
@@ -116,7 +115,7 @@ function Card({ a, group, onTrack }: { a: HouseholdAssessment; group: Group; onT
   ));
   const active = group === 'gateway' || group === 'claim' || group === 'claimed' || group === 'tax' || group === 'plan';
   return (
-    <article className="card" data-program={p.id} aria-label={who ? `${p.name[locale]}, ${who}` : p.name[locale]}>
+    <article className="card" id={a.key} data-program={p.id} aria-label={who ? `${p.name[locale]}, ${who}` : p.name[locale]}>
       <h3>{p.name[locale]}</h3>
       <p className="tags"><span className={`tag ${a.outcome}`}>{t.outcome[a.outcome]}</span> <span className="tag">{t.types[p.type]}</span>{who ? <> <span className="tag">{b.forWhom} {who}</span></> : null}</p>
       {a.outcome === 'not-eligible' || a.outcome === 'not-available' ? null : (

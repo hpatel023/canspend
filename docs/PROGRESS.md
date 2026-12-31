@@ -212,6 +212,27 @@ The program list searches names, agencies and amounts, and filters by government
 
 **Online, 2026-12-30.** The owner created https://github.com/hpatel023/canspend and approved publishing. The site is at https://hpatel023.github.io/canspend/. Uploads use GitHub's official command line tool in `~/.local/gh`, signed in by the owner. The raw search lists in `docs/research/` stay on the owner's computer and are no longer uploaded. Secret scanning, push protection and vulnerability alerts are on.
 
+**New look, 2026-12-30.** At the owner's request the green design was replaced with navy and royal blue; gold marks money to claim. Decisions:
+
+- Three sample households open a full plan without typing anything. They are kept apart from the visitor's own plan and are checked by the same rules.
+- The overview starts with "Apply for these first": three different programs from the person's own answers. Credits that come with nearly every return are left out, and loans come after money that is not paid back.
+- The budget shows the five biggest costs, and the overview shows progress on the first goal.
+- The home page explains how it works and answers common questions. Phones have a menu.
+
+## Overnight plan
+
+Asked for by the owner on 2026-12-30: think of what else would make the site excellent, and build it. Each item is tested, committed and put online before the next.
+
+1. [x] New look, samples and suggestions: put online.
+2. [ ] Closer amounts for seniors. The Guaranteed Income Supplement and Allowance show only a maximum, which is far too high for a couple with a pension. Use the official income tables if they can be read; otherwise keep these maximums out of the headline total.
+3. [ ] "Something happened?": one page for life events (a baby, a lost job, a separation, a death, a move, a first home, illness, caring for someone, arriving in Canada, retiring), each with what to do first and the checked programs.
+4. [ ] One list of papers: every document needed for the household's likely claims, each listed once, to tick off and print.
+5. [ ] Search the whole site: programs, words and pages in one box.
+6. [ ] "Report a mistake" on every program page.
+7. [ ] Display settings: light, dark or automatic, and larger text.
+8. [ ] A short check on each public program page that stores nothing (spec, Phase 11).
+9. [ ] A separate reviewer reads the finished site against the spec, and the findings are fixed.
+
 ## Owner tasks
 
 1. Done: the repository and GitHub Pages are set up. Still open: allow Actions to open pull requests, for the weekly page reading.

@@ -1,5 +1,5 @@
 import { type Frequency, FREQUENCIES } from '@charles/budget';
-import type { Claim, HouseholdAssessment, Tables } from '@charles/eligibility';
+import { type Claim, type HouseholdAssessment, type Tables, rank } from '@charles/eligibility';
 import { type HouseholdResult, type PayResult, calculatePay } from '@charles/tax-engine';
 import type { ClaimStatus, Person } from './saved.ts';
 
@@ -55,6 +55,27 @@ export function groupOf(a: HouseholdAssessment): Group {
   if (a.program.unlocks.length > 0) return 'gateway';
   if (PLANS.has(a.program.type)) return 'plan';
   return TAX.has(a.program.type) ? 'tax' : 'claim';
+}
+
+/** Best first. A deadline moves a claim up within its group; value decides the rest. */
+export const inPlanOrder = (all: readonly HouseholdAssessment[]): HouseholdAssessment[] =>
+  (rank(all) as HouseholdAssessment[]).map((a, i) => ({ a, i })).sort((x, y) => Number(y.a.program.deadline !== null) - Number(x.a.program.deadline !== null) || x.i - y.i).map(({ a }) => a);
+
+/** Credits that come with nearly every return of the right age or income. They stay in the claim plan but are not worth a suggestion. */
+const ROUTINE = new Set(['basic-personal-amount', 'ontario-basic-personal-amount', 'canada-employment-credit', 'ontario-tax-reduction', 'age-amount-credit', 'ontario-age-amount', 'top-up-tax-credit']);
+
+/** The claims most worth making now, best first. Each program comes up once before any comes up again for someone else. */
+export function suggested(all: readonly HouseholdAssessment[], choices: HouseholdResult['choices'] | undefined, adults: number): HouseholdAssessment[] {
+  const useful = inPlanOrder(all).filter((a) => {
+    const by = CLAIMED_BY[a.program.id];
+    return !ROUTINE.has(a.program.id) && (adults < 2 || by === undefined || choices === undefined || a.program.assessedOn !== 'person' || a.subject.adult === choices[by]);
+  });
+  const ordered = (['gateway', 'claim', 'tax'] as const).flatMap((g) => useful.filter((a) => groupOf(a) === g));
+  // Money that must be paid back comes after money that does not.
+  const claims = [...ordered.filter((a) => a.program.type !== 'loan'), ...ordered.filter((a) => a.program.type === 'loan')];
+  const seen = new Set<string>();
+  const first = claims.filter((a) => !seen.has(a.program.id) && seen.add(a.program.id));
+  return [...first, ...claims.filter((a) => !first.includes(a))];
 }
 
 /** What a step in the tracker says about the claim itself. Undefined: it says nothing, so any earlier answer stays. */

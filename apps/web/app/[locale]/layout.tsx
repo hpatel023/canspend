@@ -14,7 +14,7 @@ interface Props {
 }
 
 export const dynamicParams = false;
-export const viewport: Viewport = { colorScheme: 'light dark', themeColor: '#0b5a44' };
+export const viewport: Viewport = { colorScheme: 'light dark', themeColor: '#141c42' };
 
 export function generateStaticParams(): { locale: string }[] {
   return LOCALES.map((locale) => ({ locale }));

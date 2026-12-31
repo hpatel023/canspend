@@ -12,7 +12,7 @@ import { Ask, Check } from './ui.tsx';
 const TOPIC_IDS = Object.keys(TOPICS) as TopicId[];
 
 export function Settings() {
-  const { t, locale, saved, loaded, update, erase, today } = useStore();
+  const { t, locale, saved, sample, loaded, update, erase, today } = useStore();
   const s = t.settings;
   const id = useId();
   const [sure, setSure] = useState(false);
@@ -37,7 +37,7 @@ export function Settings() {
   return (
     <>
       <h1>{s.title}</h1>
-      <p><Link className="button" href={`/${locale}/start`}>{s.edit}</Link></p>
+      {sample ? null : <p><Link className="button" href={`/${locale}/start`}>{s.edit}</Link></p>}
       {message ? <p role="status" className="note">{message}</p> : null}
       {saved.ready ? (
         <section>
@@ -60,7 +60,7 @@ export function Settings() {
           })}
         </section>
       ) : null}
-      <section>
+      {sample ? null : <section>
         <h2>{s.copy}</h2>
         <p>{s.copyNote}</p>
         <button type="button" className="second" onClick={() => { save(`canspend-${today}.json`, 'application/json', JSON.stringify(saved, null, 2)); }}>{s.copy}</button>
@@ -77,15 +77,15 @@ export function Settings() {
             });
           }} />
         </div>
-      </section>
-      <section>
+      </section>}
+      {sample ? null : <section>
         <h2>{s.erase}</h2>
         <p>{s.eraseNote}</p>
         <p className="note">{s.sharedDevice}</p>
         {sure
           ? <div className="actions"><button type="button" className="danger" onClick={() => { erase(); setSure(false); setMessage(s.erased); }}>{s.eraseSure}</button><button type="button" className="quiet" onClick={() => { setSure(false); }}>{t.common.back}</button></div>
           : <button type="button" className="second" onClick={() => { setSure(true); }}>{s.erase}</button>}
-      </section>
+      </section>}
     </>
   );
 }

@@ -20,7 +20,7 @@ export function withPolicy(html: string): string {
 
 const page = (name: string, body: string, script = ''): string => `<!DOCTYPE html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${name}</title>
-<style>:root{color-scheme:light dark}body{margin:20vh auto;max-width:30rem;padding:0 1rem;font:1.125rem/1.55 system-ui,sans-serif;background:light-dark(#f3f6f5,#101816);color:light-dark(#14251f,#e6efeb)}a{color:light-dark(#0b5a44,#7fd4b6);display:inline-block;padding:.5rem 1rem .5rem 0}</style>
+<style>:root{color-scheme:light dark}body{margin:20vh auto;max-width:30rem;padding:0 1rem;font:1.125rem/1.55 system-ui,sans-serif;background:light-dark(#f5f6fb,#0e1322);color:light-dark(#161c33,#e8ebf6)}a{color:light-dark(#2647c8,#9db2ff);display:inline-block;padding:.5rem 1rem .5rem 0}</style>
 </head><body><main><h1>${name}</h1>${body}</main>${script}</body></html>`;
 
 /** The first page: goes to the browser's language, with links for anyone without scripts. */

@@ -11,6 +11,9 @@ const PATHS = {
   check: 'M5 12.5 10 17.5 19 7',
   shield: 'M12 3.5 19 6v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 12l2 2 4-4',
   search: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M15.5 15.5 20.5 20.5',
+  study: 'M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.5V16c3 2.5 8 2.5 11 0v-4.5M21.5 9.5V15',
+  sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7',
+  menu: 'M4 7h16M4 12h16M4 17h16',
   arrow: 'M5 12h14M13 6l6 6-6 6',
 } as const;
 export type IconName = keyof typeof PATHS;
@@ -27,9 +30,9 @@ export function Icon({ name }: { name: IconName }) {
 export function Mark() {
   return (
     <svg className="mark-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
-      <rect width="512" height="512" rx="112" fill="#0b5a44" />
+      <rect width="512" height="512" rx="112" fill="#2647c8" />
       <path d="M340 184a112 112 0 1 0 0 144" fill="none" stroke="#fff" strokeWidth="46" strokeLinecap="round" />
-      <circle cx="348" cy="256" r="30" fill="#e3ac3b" />
+      <circle cx="348" cy="256" r="30" fill="#ffc14d" />
     </svg>
   );
 }

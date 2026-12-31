@@ -9,9 +9,11 @@ export interface Step {
   done: boolean;
 }
 
-/** The first claim worth making, in the claim plan's order. */
-export const topClaim = (ranked: readonly HouseholdAssessment[]): HouseholdAssessment | undefined =>
-  ranked.find((a) => groupOf(a) === 'gateway') ?? ranked.find((a) => groupOf(a) === 'claim');
+/** The first claim worth making, in the claim plan's order. A loan comes last, because it must be paid back. */
+export const topClaim = (ranked: readonly HouseholdAssessment[]): HouseholdAssessment | undefined => {
+  const free = ranked.filter((a) => a.program.type !== 'loan');
+  return free.find((a) => groupOf(a) === 'gateway') ?? free.find((a) => groupOf(a) === 'claim') ?? ranked.find((a) => groupOf(a) === 'gateway');
+};
 
 /** A short list of what this household should do next, from its own answers. Filing comes before claims because most payments depend on it. */
 export function nextSteps(saved: Saved, adults: number, ranked: readonly HouseholdAssessment[], questionsLeft: number): Step[] {

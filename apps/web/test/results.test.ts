@@ -1,7 +1,8 @@
 import { type HouseholdAssessment, type Tables, assessHousehold, situationOn } from '@charles/eligibility';
 import { describe, expect, test } from 'vitest';
 import { percentText, rateFromPercent } from '../lib/format.ts';
-import { budgetMoney, claimFrom, claimsFor, groupOf, receivedBenefits, taxAlreadyTaken } from '../lib/results.ts';
+import { budgetMoney, claimFrom, claimsFor, groupOf, receivedBenefits, suggested, taxAlreadyTaken } from '../lib/results.ts';
+import { SAMPLES, sampleHousehold } from '../lib/sample.ts';
 import { EMPTY, type Person, type Saved, newPerson, readSaved, toProfile } from '../lib/saved.ts';
 import { programs, tables } from './data.ts';
 
@@ -88,4 +89,32 @@ test('rates are read and shown without losing digits, up to payday-loan levels',
   }
   expect(percentText('0')).toBe('');
   expect(['', 'abc', '1000', '-5', '5.12345'].map(rateFromPercent)).toEqual([null, null, null, null, null]);
+});
+
+describe('suggestions', () => {
+  const list = (s: Saved) => {
+    const { tax, all } = look(s);
+    return suggested(all, tax.choices, s.people.length);
+  };
+  test.each(SAMPLES)('the %s sample reads back whole and gets three different suggestions', (id) => {
+    for (const locale of ['en', 'fr'] as const) {
+      const sample = sampleHousehold(id, locale, TODAY);
+      expect(readSaved(JSON.stringify(sample))).toEqual(sample);
+      const top = list(sample).slice(0, 3).map((a) => a.program.id);
+      expect(new Set(top).size).toBe(3);
+    }
+  });
+  test('credits that everyone gets are left out, and only likely programs are in', () => {
+    for (const id of SAMPLES) {
+      const found = list(sampleHousehold(id, 'en', TODAY));
+      expect(found.map((a) => a.program.id)).not.toContain('basic-personal-amount');
+      expect(found.every((a) => a.outcome === 'likely' && !a.receiving)).toBe(true);
+    }
+  });
+  test('a grant comes before a loan', () => {
+    const ids = list(sampleHousehold('student', 'en', TODAY)).map((a) => a.program.id);
+    expect(ids).toContain('canada-student-loans');
+    expect(ids.indexOf('canada-student-grant-full-time')).toBeGreaterThanOrEqual(0);
+    expect(ids.indexOf('canada-student-grant-full-time')).toBeLessThan(ids.indexOf('canada-student-loans'));
+  });
 });

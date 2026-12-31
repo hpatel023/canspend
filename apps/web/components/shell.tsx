@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { type ReactNode, useEffect, useRef } from 'react';
 import { type Locale, MESSAGES } from '../lib/i18n.ts';
 import { BASE, PRODUCT_NAME } from '../lib/product.ts';
@@ -24,6 +24,22 @@ function Undo() {
         )}
       </div>
     </>
+  );
+}
+
+/** Says that the people on screen are made up, and how to leave. */
+function SampleNote() {
+  const { t, locale, sample, leaveSample } = useStore();
+  const router = useRouter();
+  if (!sample) return null;
+  return (
+    <aside className="sample-note" aria-label={t.samples.banner}>
+      <p><strong>{t.samples.banner}</strong> {t.samples.bannerNote}</p>
+      <p className="actions">
+        <Link className="button" href={`/${locale}/start`}>{t.samples.own}</Link>
+        <button type="button" className="quiet" onClick={() => { leaveSample(); router.push(`/${locale}#samples`); }}>{t.samples.leave}</button>
+      </p>
+    </aside>
   );
 }
 
@@ -52,6 +68,7 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
           </ul>
         </nav>
         <main id="main">
+          <SampleNote />
           <Undo />
           {children}
         </main>
@@ -70,7 +87,9 @@ export function LanguageLink({ locale }: { locale: Locale }) {
     </a>
   );
 }
+
 const PAGES = ['programs', 'ages', 'how'] as const;
+const MENU = [...PAGES, 'ready', 'glossary', 'privacy'] as const;
 export function Header({ locale }: { locale: Locale }) {
   const t = MESSAGES[locale];
   const path = usePathname().replace(/\/$/, '');
@@ -82,6 +101,10 @@ export function Header({ locale }: { locale: Locale }) {
       </nav>
       <LanguageLink locale={locale} />
       <Link className="button" href={`/${locale}/overview`}>{t.home.plan}</Link>
+      <details className="menu" key={path}>
+        <summary><Icon name="menu" /><span className="hidden">{t.home.menuOpen}</span></summary>
+        <nav aria-label={t.home.menu}><ul>{MENU.map((page) => <li key={page}><Link href={`/${locale}/${page}`} aria-current={path === `/${locale}/${page}` ? 'page' : undefined}>{t.footer[page]}</Link></li>)}</ul></nav>
+      </details>
     </header>
   );
 }
