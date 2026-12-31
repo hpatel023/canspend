@@ -217,7 +217,7 @@ test('sensitive questions appear only after agreeing', async ({ page }) => {
   await begin(page, SINGLE);
   await page.goto('/en/settings');
   const status = page.getByText('What is your status in Canada?');
-  await page.getByText('About you', { exact: true }).click();
+  await page.getByText(MESSAGES.en.settings.show, { exact: true }).click();
   await expect(status).toHaveCount(0);
   await page.getByRole('checkbox', { name: MESSAGES.en.onboarding.sensitiveAgree('You') }).check();
   await expect(status).toBeVisible();
@@ -387,7 +387,7 @@ for (const locale of ['en', 'fr'] as const) {
       await page.emulateMedia({ colorScheme });
       await begin(page, FAMILY, locale);
       const t = MESSAGES[locale];
-      for (const tab of ['overview', 'pay', 'benefits', 'budget', 'bills', 'plans', 'taxes', 'settings'] as const) {
+      for (const tab of ['overview', 'pay', 'benefits', 'budget', 'bills', 'plans', 'taxes', 'settings', 'papers'] as const) {
         await page.goto(`/${locale}/${tab}`);
         await expect(page.locator('main :is(h2, h3):visible').first()).toBeVisible();
         if (tab === 'budget') await page.getByRole('button', { name: t.budget.start }).click();
@@ -416,7 +416,7 @@ for (const locale of ['en', 'fr'] as const) {
       expect(problems).toEqual([]);
     });
   }
-  for (const path of ['programs', 'programs/canada-child-benefit', 'programs/disability-tax-credit', 'ages', 'ready', 'glossary', 'how', 'privacy']) {
+  for (const path of ['programs', 'programs/canada-child-benefit', 'programs/disability-tax-credit', 'search', 'events', 'events/baby', 'events/split', 'ages', 'ready', 'glossary', 'how', 'privacy']) {
     test(`the public page ${path} is accessible and fits a small phone (${locale})`, async ({ page }) => {
       await page.goto(`/${locale}/${path}`);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -461,11 +461,19 @@ for (const locale of ['en', 'fr'] as const) {
       await expect(page.locator('.suggest li')).toHaveCount(3);
       await fits(page, name);
       // Every page of every sample opens.
-      for (const tab of ['pay', 'benefits', 'budget', 'bills', 'plans', 'taxes', 'settings'] as const) {
+      for (const tab of ['pay', 'benefits', 'budget', 'bills', 'plans', 'taxes', 'settings', 'papers'] as const) {
         await page.goto(`/${locale}/${tab}`);
         await expect(page.getByRole('heading', { level: 1, name: t[tab].title })).toBeVisible();
       }
     }
+    // Each paper is listed once, and a tick is kept.
+    await page.goto(`/${locale}/papers`);
+    await expect(page.locator('.paper').first()).toBeVisible();
+    const names = await page.locator('.paper strong').allTextContents();
+    expect(names.length).toBeGreaterThan(0);
+    expect(new Set(names).size).toBe(names.length);
+    await page.getByRole('checkbox').first().check();
+    await expect(page.getByText(t.papers.count(1, names.length))).toBeVisible();
     await open(page, t.nav.budget, locale);
     await expect(page.locator('.costs li')).toHaveCount(5);
     await fits(page, 'sample budget');
@@ -589,4 +597,72 @@ test('the next question moves on by button, and an empty amount is never saved a
     await expect(ask.getByRole('heading')).toBeFocused();
   }
   expect(typed).toBeGreaterThan(0);
+});
+
+for (const locale of ['en', 'fr'] as const) {
+  test(`search finds programs, events and words from everyday words (${locale})`, async ({ page }) => {
+    const t = MESSAGES[locale];
+    await page.goto(`/${locale}/search`);
+    for (const example of t.search.examples) {
+      await page.getByRole('searchbox').fill('');
+      await page.getByRole('button', { name: example, exact: true }).click();
+      await expect(page.locator('.results li').first()).toBeVisible();
+    }
+    // The best-known program for a new baby is near the top.
+    await page.getByRole('searchbox').fill(t.search.examples[2] ?? '');
+    await expect(page.locator('.results li').nth(1).getByRole('link')).toHaveAttribute('href', /canada-child-benefit/);
+    await fits(page, 'search results');
+    await page.locator('.results a').first().click();
+    await expect(page).not.toHaveURL(/search/);
+  });
+}
+
+test('display choices last, are applied before the page is drawn, and go with "Delete everything"', async ({ page }) => {
+  const t = MESSAGES.en;
+  await page.goto('/en/how');
+  await page.getByText(t.display.title).click();
+  await page.getByRole('radio', { name: t.display.themes.dark }).check();
+  await page.getByRole('radio', { name: t.display.sizes.larger }).check();
+  // The largest text still fits a small phone.
+  for (const path of ['', '/programs/canada-child-benefit', '/events/baby', '/start', '/search']) {
+    await page.goto(`/en${path}`);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('html')).toHaveCSS('font-size', '20px');
+    await fits(page, `larger text ${path}`);
+  }
+  await page.goto('/en/settings');
+  await page.getByRole('button', { name: t.settings.erase }).click();
+  await page.getByRole('button', { name: t.settings.eraseSure }).click();
+  await expect(page.locator('html')).toHaveCSS('font-size', '16px');
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+});
+
+test('a mistake is reported in public, with nothing about the visitor', async ({ page }) => {
+  await page.goto('/en/programs/canada-child-benefit');
+  await page.getByText(MESSAGES.en.report.title).click();
+  await expect(page.getByText(MESSAGES.en.report.note)).toBeVisible();
+  const href = await page.getByRole('link', { name: MESSAGES.en.report.open }).getAttribute('href');
+  expect(href).toContain('https://github.com/');
+  expect(new URL(href ?? '').searchParams.get('title')).toContain('canada-child-benefit');
+});
+
+test('a short check on a program page settles on a result and stores nothing', async ({ page, context }) => {
+  const t = MESSAGES.en;
+  const s = t.shortCheck;
+  await page.goto('/en/programs/wage-earner-protection-program');
+  await page.getByRole('button', { name: s.start }).click();
+  const check = page.locator('.short-check');
+  // "No" to the first question settles it at once.
+  await expect(check.locator('h3')).toBeFocused();
+  await check.getByRole('button', { name: t.common.no, exact: true }).click();
+  await expect(check.getByRole('heading', { name: s.results.no[0] })).toBeFocused();
+  await fits(page, 'short check result');
+  // "Not sure" to everything lists what is missing.
+  await check.getByRole('button', { name: s.again }).click();
+  for (let i = 0; i < 9 && await check.getByRole('button', { name: t.common.notSure }).isVisible(); i++) await check.getByRole('button', { name: t.common.notSure }).click();
+  await expect(check.getByRole('heading', { name: s.results.unsure[0] })).toBeVisible();
+  await check.getByRole('button', { name: t.common.back }).click();
+  await expect(check.getByRole('button', { name: t.common.notSure })).toBeVisible();
+  expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+  expect(await context.cookies()).toEqual([]);
 });

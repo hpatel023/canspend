@@ -13,12 +13,15 @@ export function governmentOf(jurisdiction: string): Government {
   return found;
 }
 
-const plain = (text: string): string => text.normalize('NFD').replaceAll(/\p{M}/gu, '').replaceAll('’', "'").toLowerCase();
+/** The words of a text, without accents, capitals or punctuation. */
+export const plainWords = (text: string): string[] => text.normalize('NFD').replaceAll(/\p{M}/gu, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+/** True when every word wanted begins a word of the text, so "ei" does not find "their". */
+export const startsWords = (words: readonly string[], text: string): boolean => { const all = plainWords(text); return words.every((w) => all.some((x) => x.startsWith(w))); };
 
 /** Every word must match the name, agency, amount or person who claims. Matches in the name come first. */
 export function findPrograms(programs: readonly Listed[], want: { text: string; from: Listed['from'] | 'all'; topic: TopicId | 'all' }): Listed[] {
-  const words = plain(want.text).split(/\s+/).filter(Boolean);
-  const has = (text: string): boolean => { const all = plain(text); return words.every((w) => all.includes(w)); };
+  const words = plainWords(want.text);
+  const has = (text: string): boolean => startsWords(words, text);
   const found = programs.filter((p) => (want.from === 'all' || p.from === want.from) && (want.topic === 'all' || p.topics.includes(want.topic)) && has(`${p.name} ${p.type} ${p.also}`));
   return words.length === 0 ? found : [...found.filter((p) => has(p.name)), ...found.filter((p) => !has(p.name))];
 }

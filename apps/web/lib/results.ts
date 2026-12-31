@@ -90,7 +90,7 @@ export function suggested(all: readonly HouseholdAssessment[], choices: Househol
 }
 
 /** Large, widely received programs. Only an order for the first look: whether one fits still comes from its rules. */
-const FAMILIAR = ['canada-child-benefit', 'old-age-security-pension', 'guaranteed-income-supplement', 'canada-workers-benefit', 'canada-groceries-essentials-benefit', 'canadian-dental-care-plan', 'cpp-retirement-pension', 'qpp-retirement-pension', 'ontario-child-benefit', 'quebec-family-allowance', 'ontario-sales-tax-credit', 'ontario-energy-and-property-tax-credit', 'canada-learning-bond', 'ontario-electricity-support-program', 'first-home-savings-account'];
+export const FAMILIAR: readonly string[] = ['canada-child-benefit', 'old-age-security-pension', 'guaranteed-income-supplement', 'canada-workers-benefit', 'canada-groceries-essentials-benefit', 'canadian-dental-care-plan', 'cpp-retirement-pension', 'qpp-retirement-pension', 'ontario-child-benefit', 'quebec-family-allowance', 'ontario-sales-tax-credit', 'ontario-energy-and-property-tax-credit', 'canada-learning-bond', 'ontario-electricity-support-program', 'first-home-savings-account'];
 /** The best-known programs that a few more answers would settle, each listed once. */
 export function worthChecking(all: readonly HouseholdAssessment[]): HouseholdAssessment[] {
   return FAMILIAR.flatMap((id) => all.find((a) => a.program.id === id && a.outcome === 'needs-info') ?? []);

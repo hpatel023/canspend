@@ -94,8 +94,8 @@ export function LanguageLink({ locale }: { locale: Locale }) {
   );
 }
 
-const PAGES = ['programs', 'ages', 'how'] as const;
-const MENU = [...PAGES, 'ready', 'glossary', 'privacy'] as const;
+const PAGES = ['programs', 'events', 'ages', 'how'] as const;
+const MENU = ['search', ...PAGES, 'ready', 'glossary', 'privacy'] as const;
 export function Header({ locale }: { locale: Locale }) {
   const t = MESSAGES[locale];
   const path = usePathname().replace(/\/$/, '');
@@ -105,6 +105,7 @@ export function Header({ locale }: { locale: Locale }) {
       <nav className="site" aria-label={t.home.menu}>
         <ul>{PAGES.map((page) => <li key={page}><Link href={`/${locale}/${page}`} aria-current={path === `/${locale}/${page}` ? 'page' : undefined}>{t.footer[page]}</Link></li>)}</ul>
       </nav>
+      <Link className="find" href={`/${locale}/search`}><Icon name="search" /><span className="hidden">{t.footer.search}</span></Link>
       <LanguageLink locale={locale} />
       <Link className="button" href={`/${locale}/overview`}>{t.home.plan}</Link>
       <details className="menu" key={path}>

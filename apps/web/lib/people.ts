@@ -4,7 +4,7 @@ import { type Saved, isCouple } from './saved.ts';
 /** A name for each adult: what the user typed, or a neutral word. */
 export function adultNames(s: Saved, t: Messages): string[] {
   const used = s.people.slice(0, isCouple(s) ? 2 : 1);
-  return used.map((p, i) => p.name.trim() || (used.length === 1 ? t.common.you : i === 0 ? t.common.firstPerson : t.common.secondPerson));
+  return used.map((p, i) => p.name.trim() || (i === 0 ? t.common.you : t.common.secondPerson));
 }
 export const kidName = (s: Saved, i: number, t: Messages): string => s.kids[i]?.name.trim() || `${t.common.child} ${String(i + 1)}`;
 

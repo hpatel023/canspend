@@ -29,7 +29,7 @@ On 2026-12-30 the owner asked the lead engineer to make all decisions. Spending,
 | Languages | `/en` and `/fr` pages with a typed text file, no library | A missing translation fails the typecheck |
 | Where answers are kept | Only in the visitor's browser, until accounts exist | It works today at no cost, and there is nothing on a server to leak. The limits: one device, and clearing the browser deletes everything, so a copy can be downloaded |
 | Which programs the preview shows | `verified` and `published` records | Before launch, change `shownPrograms` in `apps/web/lib/programs.ts` to `published` only |
-| Look | Cool grey-white background, dark green text, spruce accent, system font. Marigold marks only money there to claim | Calm and readable, loads no font files, follows the light or dark setting. A deep green band marks the home page and the personal greeting; pay is shown as one bar in four colours checked for colour blindness |
+| Look | Cool paper background, midnight navy, royal blue for anything to press, system font. Gold marks only money there to claim | The owner turned down the first, green design on 2026-12-30. Loads no font files. Follows the device's light or dark setting, or the choice under Display. Pay is shown as one bar in four colours checked for colour blindness |
 | Personal plan | The overview greets the person, says which answers it uses, and lists next steps and advice for their age | The owner asked for something that feels individual. Fixed rules in `apps/web/lib/steps.ts` choose the steps |
 | Teen page | Forgets everything when it closes | Safest choice for ages 11 to 18 |
 | Teen page ages | 11 to 18; the spec says 13 to 17 | The owner asked for a site that works from middle school to retirement. The page collects nothing, so younger readers add no privacy risk |
@@ -234,12 +234,12 @@ Redesign, asked for by the owner the same night (easier questions, sections, a t
 
 1. [x] New look, samples and suggestions: put online.
 2. [x] Exact amounts for seniors. The Guaranteed Income Supplement and both Allowances now follow the official tables on open.canada.ca. A test compares every one of the 5,151 income bands. The tables change every quarter: next on April 1, 2027. They assume a full Old Age Security pension; someone with fewer than 40 years in Canada may get a different amount.
-3. [ ] "Something happened?": one page for life events (a baby, a lost job, a separation, a death, a move, a first home, illness, caring for someone, arriving in Canada, retiring), each with what to do first and the checked programs.
-4. [ ] One list of papers: every document needed for the household's likely claims, each listed once, to tick off and print.
-5. [ ] Search the whole site: programs, words and pages in one box.
-6. [ ] "Report a mistake" on every program page.
-7. [ ] Display settings: light, dark or automatic, and larger text.
-8. [ ] A short check on each public program page that stores nothing (spec, Phase 11).
+3. [x] "Something happened?" (`/events`): a page for each life event (a baby, a lost job, a separation, a death, a move, a first home, illness, caring for someone, arriving in Canada, retiring), each with what to do first and the checked programs.
+4. [x] One list of papers (`/papers`): every document needed for the household's likely claims, each listed once, to tick off and print.
+5. [x] Search the whole site (`/search`): life events, programs, words and pages in one box. It knows short names such as CCB and everyday words such as "dentist".
+6. [x] "Report a mistake" on every program page: opens a public GitHub issue, with a warning first.
+7. [x] Display settings at the foot of every page: light, dark or automatic, and larger text.
+8. [x] A short check on public program pages that stores nothing (spec, Phase 11). It is offered where up to nine plain questions settle the rules. Programs that depend on the whole household, such as the Canada Child Benefit, link to the full questions instead.
 9. [ ] A separate reviewer reads the finished site against the spec, and the findings are fixed.
 
 ## Owner tasks

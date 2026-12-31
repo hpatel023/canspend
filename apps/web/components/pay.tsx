@@ -98,9 +98,8 @@ function Figures() {
         return (
           <section className="card" key={i}>
             <h2>{p.refund}{names.length > 1 ? `: ${names[i] ?? ''}` : ''}</h2>
-            <p>{refund >= 0 ? p.refundLikely : p.owing}</p>
-            <p className="big"><Cents value={Math.abs(refund)} whole /></p>
-            {refund < 0 ? <p>{p.setAside}: <strong><Cents value={Math.ceil(-refund / 12)} whole /></strong></p> : null}
+            {Math.abs(refund) < 1000 ? <p>{p.even}</p> : <><p>{refund >= 0 ? p.refundLikely : p.owing}</p><p className="big"><Cents value={Math.abs(refund)} whole /></p></>}
+            {refund <= -1000 ? <p>{p.setAside}: <strong><Cents value={Math.ceil(-refund / 12)} whole /></strong></p> : null}
             <p className="hint">{p.refundNote}</p>
           </section>
         );

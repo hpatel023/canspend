@@ -57,7 +57,7 @@ export function Tour({ offer }: { offer: boolean }) {
         <p>{text}</p>
         <div className="actions">
           {at > 0 ? <button type="button" className="second" onClick={() => { go(at - 1); }}>{t.common.back}</button> : null}
-          <button type="button" onClick={() => { if (last) dialog.current?.close(); else go(at + 1); }}>{last ? w.finish : t.common.next}</button>
+          <button type="button" onClick={() => { if (last) { done(); dialog.current?.close(); } else go(at + 1); }}>{last ? w.finish : t.common.next}</button>
           {last ? null : <button type="button" className="quiet" onClick={() => { dialog.current?.close(); }}>{w.no}</button>}
         </div>
       </dialog>

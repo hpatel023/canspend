@@ -6,6 +6,7 @@ import { type ReactNode, createContext, useCallback, useContext, useEffect, useM
 import { type Locale, MESSAGES } from '../lib/i18n.ts';
 import { BASE } from '../lib/product.ts';
 import { SAMPLE_KEY } from '../lib/sample.ts';
+import { DISPLAY_KEY } from '../lib/display.ts';
 import { EMPTY, KEY, TOUR_KEY, type Saved, readSaved, toProfile } from '../lib/saved.ts';
 
 interface Facts {
@@ -132,6 +133,9 @@ export function StoreProvider({ locale, children }: { locale: Locale; children: 
       try {
         window.localStorage.removeItem(KEY);
         window.localStorage.removeItem(TOUR_KEY);
+        window.localStorage.removeItem(DISPLAY_KEY);
+        delete document.documentElement.dataset.theme;
+        delete document.documentElement.dataset.size;
       } catch {
         setNotKept(true);
       }

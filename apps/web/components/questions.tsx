@@ -50,7 +50,7 @@ export function NextQuestion() {
   const question = QUESTIONS.find((q) => q.input === ask.input);
   if (!question) return null;
   const names = adultNames(saved, t);
-  const whose = ask.child !== undefined ? kidName(saved, ask.child, t) : ask.adult !== undefined && names.length > 1 ? names[ask.adult] : undefined;
+  const whose = ask.child !== undefined ? kidName(saved, ask.child, t) : ask.adult !== undefined && names.length > 1 && names[ask.adult] !== t.common.you ? names[ask.adult] : undefined;
   const direct = question.kind === 'yesno';
   const shown = programs.slice(0, 2).map((p) => facts?.programs.find((x) => x.id === p)?.name[locale] ?? p);
   const why = t.common.why(new Intl.ListFormat(`${locale}-CA`, { type: programs.length > 2 ? 'unit' : 'conjunction' }).format(shown), Math.max(0, programs.length - 2));

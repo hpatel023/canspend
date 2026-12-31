@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { Mark } from '../../components/icon.tsx';
+import { DisplaySettings } from '../../components/display.tsx';
 import { Header } from '../../components/shell.tsx';
+import { DISPLAY_SCRIPT } from '../../lib/display.ts';
 import { LOCALES, MESSAGES, isLocale } from '../../lib/i18n.ts';
 import { BASE, PRODUCT_NAME } from '../../lib/product.ts';
 import '../globals.css';
@@ -33,7 +35,9 @@ export default async function LocaleLayout({ children, params }: Props) {
   if (!isLocale(locale)) notFound();
   const t = MESSAGES[locale];
   return (
-    <html lang={`${locale}-CA`}>
+    // The script below sets the display choices on this element before React starts.
+    <html lang={`${locale}-CA`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: DISPLAY_SCRIPT }} /></head>
       <body>
         <a className="skip" href="#main">{t.skip}</a>
         <Header locale={locale} />
@@ -41,8 +45,9 @@ export default async function LocaleLayout({ children, params }: Props) {
         <footer>
           <p className="name"><Mark />{PRODUCT_NAME}</p>
           <ul>
-            {(['programs', 'ages', 'ready', 'glossary', 'how', 'privacy'] as const).map((page) => <li key={page}><Link href={`/${locale}/${page}`}>{t.footer[page]}</Link></li>)}
+            {(['search', 'programs', 'events', 'ages', 'ready', 'glossary', 'how', 'privacy'] as const).map((page) => <li key={page}><Link href={`/${locale}/${page}`}>{t.footer[page]}</Link></li>)}
           </ul>
+          <DisplaySettings locale={locale} />
           <p><strong>{t.notAdvice}</strong></p>
           <p>{t.independent}</p>
         </footer>

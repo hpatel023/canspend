@@ -90,6 +90,7 @@ function Plan() {
         {counts.map((v) => <button key={v.id} type="button" aria-pressed={v.id === view.id} disabled={v.count === 0} onClick={() => { setChosen(v.id); setLimit(PAGE); }}>{b.views[v.id][0]} <span className="count">{String(v.count)}</span></button>)}
       </div>
       <p className="hint">{b.views[view.id][1]}</p>
+      {view.id === 'now' || view.id === 'tax' ? <p><Link className="button second" href={`/${locale}/papers`}><Icon name="papers" />{t.papers.open}</Link></p> : null}
       {view.groups.map((group) => {
         const all = inGroup(group);
         const basic = all.filter((a) => group === 'tax' && ROUTINE.has(a.program.id));

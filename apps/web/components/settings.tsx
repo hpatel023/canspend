@@ -2,14 +2,15 @@
 import { QUESTIONS, TOPICS, type TopicId, isSensitive, topicState, topicsOn } from '@charles/eligibility';
 import Link from 'next/link';
 import { useId, useState } from 'react';
+import { LIFE, PRIVATE_TOPICS } from '../lib/flow.ts';
 import { save } from '../lib/format.ts';
 import { adultNames, kidName, replace } from '../lib/people.ts';
 import { readSaved, toProfile } from '../lib/saved.ts';
+import { Icon, type IconName } from './icon.tsx';
 import { type Asked, readAnswer, writeAnswer } from './questions.tsx';
 import { useStore } from './store.tsx';
 import { Ask, Check, PageHead } from './ui.tsx';
 
-const TOPIC_IDS = Object.keys(TOPICS) as TopicId[];
 
 export function Settings() {
   const { t, locale, saved, sample, loaded, update, erase, today } = useStore();
@@ -34,6 +35,13 @@ export function Settings() {
       return names.flatMap((name, adult) => (agreed(adult) && topicState(q, topics(adult)) !== false ? [{ ask: { ...base, adult }, whose: names.length > 1 ? name : undefined }] : []));
     });
 
+  // The same parts of life as in the first questions.
+  const parts: { id: string; icon: IconName; title: string; topics: readonly TopicId[] }[] = [
+    { id: 'core', icon: 'settings', title: TOPICS.core[locale], topics: ['core'] },
+    ...LIFE.map((g) => ({ id: g.id, icon: g.icon, title: t.flow.life.groups[g.id][0], topics: g.topics })),
+    { id: 'private', icon: 'shield', title: s.privatePart, topics: PRIVATE_TOPICS },
+  ];
+
   return (
     <>
       <PageHead page="settings" />
@@ -46,18 +54,30 @@ export function Settings() {
           <h3>{t.onboarding.sensitiveTitle}</h3>
           <p className="hint">{t.onboarding.sensitiveNote}</p>
           {names.map((name, i) => <Check key={i} label={t.onboarding.sensitiveAgree(name)} checked={saved.people[i]?.sensitive ?? false} onChange={(sensitive) => { update((x) => ({ ...x, people: replace(x.people, i, { sensitive }) })); }} />)}
-          {TOPIC_IDS.map((topic) => {
-            const list = rows(topic);
-            return list.length === 0 ? null : (
-              <details key={topic}>
-                <summary>{TOPICS[topic][locale]}</summary>
-                {list.map(({ ask, whose }) => {
-                  const question = QUESTIONS.find((q) => q.input === ask.input);
-                  return question ? <Ask key={JSON.stringify(ask)} question={question} whose={whose} value={readAnswer(saved, ask)} onAnswer={(v) => { update((x) => writeAnswer(x, ask, v)); }} /> : null;
-                })}
-              </details>
-            );
-          })}
+          <div className="parts">
+            {parts.map(({ id: part, icon, title, topics: ids }) => {
+              const lists = ids.map((topic) => ({ topic, list: rows(topic) })).filter((x) => x.list.length > 0);
+              if (lists.length === 0) return null;
+              const asks = lists.flatMap((x) => x.list);
+              const done = asks.filter(({ ask }) => readAnswer(saved, ask) !== undefined).length;
+              return (
+                <section key={part} className="card">
+                  <h3><Icon name={icon} />{title}</h3>
+                  <p className="hint">{s.answered(done, asks.length)}</p>
+                  <progress aria-label={title} max={asks.length} value={done} />
+                  {lists.map(({ topic, list }) => (
+                    <details key={topic}>
+                      <summary>{topic === 'core' ? s.show : TOPICS[topic][locale]}</summary>
+                      {list.map(({ ask, whose }) => {
+                        const question = QUESTIONS.find((q) => q.input === ask.input);
+                        return question ? <Ask key={JSON.stringify(ask)} question={question} whose={whose} value={readAnswer(saved, ask)} onAnswer={(v) => { update((x) => writeAnswer(x, ask, v)); }} /> : null;
+                      })}
+                    </details>
+                  ))}
+                </section>
+              );
+            })}
+          </div>
         </section>
       ) : null}
       {sample ? null : <section>

@@ -14,7 +14,7 @@ export function Cents({ value, whole = false }: { value: number; whole?: boolean
 }
 
 /** The top of each page of the plan: a drawing, the name and one line on what it is for. */
-export function PageHead({ page }: { page: 'pay' | 'benefits' | 'budget' | 'bills' | 'plans' | 'taxes' | 'settings' }) {
+export function PageHead({ page }: { page: 'pay' | 'benefits' | 'budget' | 'bills' | 'plans' | 'taxes' | 'settings' | 'papers' }) {
   const { t } = useStore();
   return (
     <div className="pagehead">

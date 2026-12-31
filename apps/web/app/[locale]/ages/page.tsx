@@ -25,7 +25,7 @@ export default async function Page(props: { params: Promise<{ locale: string }> 
             <h2>{name}</h2>
             <p>{goal}</p>
             <ul>{steps.map((step) => <li key={step}>{step}</li>)}</ul>
-            <p className="actions">{s.tools.map((tool) => <Link key={tool} className="button" href={`/${locale}/${tool}`}>{t.ages.tools[tool]}</Link>)}</p>
+            <p className="actions">{s.tools.map((tool, i) => <Link key={tool} className={i === 0 ? 'button' : 'button second'} href={`/${locale}/${tool}`}>{t.ages.tools[tool]}</Link>)}</p>
             <details>
               <summary>{t.ages.programs}</summary>
               <ul className="rows">

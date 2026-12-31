@@ -2,10 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ClaimRecord } from '../../../../components/claim.tsx';
+import { ShortCheck } from '../../../../components/short-check.tsx';
 import { type Line, amountNotes, outline, publicAmount } from '../../../../lib/describe.ts';
 import { longDate } from '../../../../lib/format.ts';
 import { MESSAGES, type Messages } from '../../../../lib/i18n.ts';
+import { PRODUCT_NAME, REPOSITORY } from '../../../../lib/product.ts';
 import { shownPrograms } from '../../../../lib/programs.ts';
+import { shortCheck } from '../../../../lib/short-check.ts';
 import { localeOf } from '../../../../lib/titled.ts';
 
 interface Props {
@@ -39,6 +42,8 @@ export default async function Page(props: Props) {
   const program = programs.find((p) => p.id === id);
   if (!program) notFound();
   const t = MESSAGES[locale];
+  const report = `${REPOSITORY}/issues/new?${new URLSearchParams({ title: `${PRODUCT_NAME}: ${program.name[locale]} (${program.id})`, body: t.report.body }).toString()}`;
+  const questions = shortCheck(program);
   const unlocks = programs.filter((p) => program.unlocks.includes(p.id));
   return (
     <main id="main">
@@ -50,16 +55,22 @@ export default async function Page(props: Props) {
           <h2>{t.programs.amount}</h2>
           <p>{publicAmount(program, locale, t)}</p>
           {amountNotes(program, locale, t).map((n) => <p key={n} className="hint">{n}</p>)}
-          <p><Link className="button" href={`/${locale}/start`}>{t.programs.check}</Link></p>
+          <p><Link className={questions ? 'button second' : 'button'} href={`/${locale}/start`}>{t.programs.check}</Link></p>
           {program.verifiedOn ? <p className="hint">{t.benefits.verified} {longDate(program.verifiedOn, locale)}</p> : null}
         </aside>
         <div>
+          {questions ? <ShortCheck locale={locale} rule={program.eligibility} questions={questions} /> : null}
           <h2>{t.programs.rules}</h2>
           <Rules line={outline(program.eligibility, locale, t)} t={t.programs} />
           {unlocks.length > 0 ? <><h2>{t.benefits.unlocks}</h2><ul>{unlocks.map((p) => <li key={p.id}><Link href={`/${locale}/programs/${p.id}`}>{p.name[locale]}</Link></li>)}</ul></> : null}
-          <h2>{t.benefits.steps}</h2>
+          <h2>{t.benefits.claimIt}</h2>
           <ClaimRecord program={program} locale={locale} heading="h3" />
           <p className="note">{t.benefits.scam}</p>
+          <details>
+            <summary>{t.report.title}</summary>
+            <p>{t.report.note}</p>
+            <p><a href={report} target="_blank" rel="noopener noreferrer">{t.report.open} <span className="hint">({t.common.newTab})</span></a></p>
+          </details>
         </div>
       </div>
     </main>

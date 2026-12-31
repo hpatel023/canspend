@@ -34,7 +34,7 @@ export const TOPICS = {
   loans: w('I have a student loan', 'J’ai un prêt étudiant'),
   trades: w('I work in the trades or as an apprentice', 'Je travaille dans un métier ou comme apprenti'),
   work: w('I pay my own costs for work, or pay union or professional dues', 'Je paie moi-même des dépenses de travail, ou des cotisations syndicales ou professionnelles'),
-  jobs: w('I am a teacher, support worker, driver, member of the clergy or emergency volunteer', 'Je suis enseignant, préposé, chauffeur, membre du clergé ou volontaire d’urgence'),
+  jobs: w('I am a teacher, support worker, driver, member of the clergy, emergency volunteer or national team athlete', 'Je suis enseignant, préposé, chauffeur, membre du clergé, volontaire d’urgence ou athlète d’une équipe nationale'),
   disability: w('I have a disability or a lasting health condition', 'J’ai un handicap ou un problème de santé durable'),
   health: w('I pay for medical costs, or have no dental insurance', 'Je paie des frais médicaux, ou je n’ai pas d’assurance dentaire'),
   caregiver: w('I support a relative because of their health', 'Je soutiens un proche en raison de sa santé'),
@@ -55,7 +55,7 @@ export const TOPICS = {
   assistance: w('I need help to pay for food or housing, or I receive social assistance or workers’ compensation', 'J’ai besoin d’aide pour payer la nourriture ou le logement, ou je reçois de l’aide sociale ou des indemnités pour accident du travail'),
   newcomer: w('I am a refugee, or I trained for my job outside Canada', 'Je suis réfugié, ou j’ai été formé à l’étranger'),
   indigenous: w('I am First Nations, Inuit or Métis', 'Je suis membre des Premières Nations, Inuit ou Métis'),
-  arts: w('I compete on a national team, or want to learn French or English', 'Je suis athlète d’une équipe nationale, ou je veux apprendre le français ou l’anglais'),
+  arts: w('I want to learn French or English', 'Je veux apprendre le français ou l’anglais'),
   losses: w('I sold a home, business or investment, or have special tax matters', 'J’ai vendu une habitation, une entreprise ou un placement, ou j’ai une situation fiscale particulière'),
   custody: w('I was in prison, or I have special tax status', 'J’ai été en prison, ou j’ai un statut fiscal particulier'),
 } as const;
@@ -76,7 +76,7 @@ add('person.immigrationStatus', 'choice', 'What is your status in Canada?', 'Que
   ['registered-indian', 'Registered under the Indian Act, not a citizen', 'Inscrit en vertu de la Loi sur les Indiens, sans citoyenneté'], ['temporary-resident-under-18-months', 'Temporary resident for less than 18 months', 'Résident temporaire depuis moins de 18 mois'], ['temporary-resident-18-months', 'Temporary resident for 18 months or more, with a valid permit', 'Résident temporaire depuis 18 mois ou plus, avec un permis valide'], ['other', 'Something else', 'Autre']]);
 yes('person.filedLatestReturn', 'Did you file your latest tax return?', 'Avez-vous produit votre dernière déclaration de revenus?');
 yes('child.hasDisabilityTaxCredit', 'Has CRA approved this child for the Disability Tax Credit?', 'L’ARC a-t-elle approuvé le crédit d’impôt pour personnes handicapées pour cet enfant?');
-yes('person.livedInOwnedHomeLast4Years', 'In this year or the last four, did you live in a home that you or your partner owned?', 'Cette année ou au cours des quatre dernières, avez-vous habité un logement dont vous ou votre conjoint étiez propriétaire?');
+yes('person.livedInOwnedHomeLast4Years', 'This year or in the last 4 years, did you live in a home that you or your partner owned?', 'Cette année ou au cours des quatre dernières, avez-vous habité un logement dont vous ou votre conjoint étiez propriétaire?');
 yes('person.hasOntarioHealthCard', 'Do you have an Ontario health card?', 'Avez-vous une carte Santé de l’Ontario?');
 money('household.rentPaidLastYear', 'How much rent did your household pay last year for your main home?', 'Combien votre ménage a-t-il payé de loyer l’an dernier pour votre résidence principale?');
 money('household.propertyTaxPaidLastYear', 'How much property tax did you pay last year on your main home? Enter 0 if you rent.', 'Combien avez-vous payé d’impôt foncier l’an dernier pour votre résidence principale? Inscrivez 0 si vous êtes locataire.');
@@ -91,11 +91,11 @@ yes('child.hasAutismDiagnosis', 'Does this child have a written autism diagnosis
 topic = 'jobloss';
 yes('person.lostInsurableJobThroughNoFault', 'Did you lose your job for a reason that was not your fault, such as a layoff?', 'Avez-vous perdu votre emploi sans en être responsable, par exemple lors d’une mise à pied?');
 yes('person.withoutWorkAndPay7Days', 'Have you been without work and pay for at least 7 days in a row?', 'Avez-vous été sans travail ni paie pendant au moins 7 jours de suite?');
-yes('person.availableAndLookingForWork', 'Are you ready to work and looking for a job?', 'Êtes-vous prêt à travailler et à la recherche d’un emploi?');
-yes('person.insurableHoursMeetRegionalMinimum', 'Do you have enough insured hours for your region? Service Canada lists the number.', 'Avez-vous assez d’heures assurables pour votre région? Service Canada en publie le nombre.');
+yes('person.availableAndLookingForWork', 'Are you looking for a job, and could you start work now?', 'Cherchez-vous un emploi, et pourriez-vous commencer à travailler maintenant?');
+yes('person.insurableHoursMeetRegionalMinimum', 'Did you work enough insured hours to get EI in your region? Service Canada lists the number.', 'Avez-vous travaillé assez d’heures assurables pour avoir droit à l’assurance-emploi dans votre région? Service Canada en publie le nombre.');
 yes('person.inLabourDispute', 'Are you off work because of a strike or lockout?', 'Êtes-vous sans travail à cause d’une grève ou d’un lock-out?');
 yes('person.employmentEnded', 'Has your job with the employer who owes you money ended?', 'Votre emploi chez l’employeur qui vous doit de l’argent a-t-il pris fin?');
-yes('person.formerEmployerInsolvent', 'Is that employer bankrupt or in receivership?', 'Cet employeur est-il en faillite ou sous séquestre?');
+yes('person.formerEmployerInsolvent', 'Is that employer bankrupt, or has a receiver taken it over?', 'Cet employeur est-il en faillite, ou un séquestre en a-t-il pris le contrôle?');
 money('person.unpaidWagesFromInsolventEmployer', 'How much in pay, vacation or severance does a bankrupt employer owe you?', 'Combien un employeur en faillite vous doit-il en salaire, vacances ou indemnités?');
 count('person.employerInsolvencyYear', 'In what year did that employer go bankrupt?', 'En quelle année cet employeur a-t-il fait faillite?');
 yes('person.controlledOrManagedInsolventEmployer', 'Did you own, control or manage that employer?', 'Étiez-vous propriétaire, dirigeant ou gestionnaire de cet employeur?');
@@ -248,6 +248,7 @@ yes('person.isSearchAndRescueVolunteer', 'Are you a search and rescue volunteer?
 count('person.eligibleVolunteerEmergencyHours', 'How many hours of that volunteering will you do this year?', 'Combien d’heures de ce bénévolat ferez-vous cette année?');
 yes('person.claimsEmergencyVolunteerIncomeExemption', 'Will you claim the $1,000 tax exemption on pay for emergency volunteering instead?', 'Demanderez-vous plutôt l’exemption d’impôt de 1 000 $ sur la rémunération de volontaire d’urgence?');
 yes('person.paidForEmergencyVolunteering', 'Do you get paid for emergency volunteering?', 'Êtes-vous payé pour votre bénévolat d’urgence?');
+yes('person.isNationalTeamAthlete', 'Do you compete or train with a national team?', 'Faites-vous partie d’une équipe nationale ou vous entraînez-vous avec elle?');
 
 topic = 'disability';
 yes('person.impairmentRestrictsDailyLifeOver1Year', 'Does a health condition or disability, expected to last a year or more, greatly limit your ability to work, care for yourself or take part in community life?', 'Un problème de santé ou un handicap qui devrait durer un an ou plus limite-t-il beaucoup votre capacité de travailler, de prendre soin de vous ou de participer à la vie communautaire?');
@@ -274,13 +275,18 @@ yes('person.hasPermanentMobilityImpairment', 'Do you have a permanent mobility i
 yes('person.hasMobilityAssistanceDog', 'Do you have, or are you getting, a trained dog that helps you move around?', 'Avez-vous, ou aurez-vous bientôt, un chien entraîné qui vous aide à vous déplacer?');
 yes('person.needsDailyIncontinenceSupplies', 'Do you need incontinence or tracheostomy supplies every day?', 'Avez-vous besoin chaque jour de fournitures pour l’incontinence ou une trachéotomie?');
 yes('person.needsOxygenAtHome', 'Do you need oxygen treatment at home?', 'Avez-vous besoin d’oxygène à la maison?');
-yes('person.cannotSafelyUsePublicTransport', 'Does it stop you from using public transit safely?', 'Vous empêche-t-elle d’utiliser le transport en commun en toute sécurité?');
+yes('person.cannotSafelyUsePublicTransport', 'Does a permanent mobility impairment stop you from using public transit safely?', 'Une déficience permanente de la mobilité vous empêche-t-elle d’utiliser le transport en commun en toute sécurité?');
 count('person.gasolineLitresTaxedLast2Years', 'About how many litres of gasoline did you buy in the last 2 years?', 'Environ combien de litres d’essence avez-vous achetés au cours des 2 dernières années?');
 yes('person.rolledRetirementSavingsToRdsp', 'Did you move money you received from an RRSP, RRIF or pension into a disability savings plan?', 'Avez-vous transféré dans un REEI une somme reçue d’un REER, d’un FERR ou d’une pension?');
 yes('household.paidGstOnAdaptedVehicle', 'Did you buy a vehicle with a wheelchair lift or special driving controls, or have one adapted, in the last 4 years?', 'Avez-vous acheté un véhicule muni d’un dispositif pour fauteuil roulant ou de commandes adaptées, ou en avez-vous fait adapter un, au cours des 4 dernières années?');
 yes('person.needsDeviceForPhysicalDisability', 'Do you need equipment or supplies for a physical disability that lasts six months or more? Examples are a hearing aid, wheelchair, insulin pump or oxygen.', 'Avez-vous besoin d’équipement ou de fournitures pour un handicap physique qui dure six mois ou plus? Par exemple, un appareil auditif, un fauteuil roulant, une pompe à insuline ou de l’oxygène.');
 yes('person.hasDevelopmentalDisability', 'Do you have a developmental disability?', 'Avez-vous une déficience intellectuelle?');
 yes('person.hasLimitedMobilityOrVeryLowVision', 'Does a health condition, even a temporary one, make it very hard for you to walk, or do you have very low vision?', 'Un problème de santé, même temporaire, rend-il la marche très difficile pour vous, ou avez-vous une vision très faible?');
+yes('person.receivesCppDisabilityBenefit', 'Do you receive a CPP disability benefit?', 'Recevez-vous une prestation d’invalidité du RPC?');
+yes('person.conditionStableAndWantsToWork', 'If you receive a CPP disability benefit, is your condition stable, and do you want help going back to work?', 'Si vous recevez une prestation d’invalidité du RPC, votre état est-il stable, et voulez-vous de l’aide pour retourner au travail?');
+yes('person.hasSeriousPermanentVaccineInjury', 'Do you have a serious and permanent injury that may come from a vaccine?', 'Avez-vous des séquelles graves et permanentes qui pourraient provenir d’un vaccin?');
+yes('person.vaccinatedInCanadaOutsideQuebecSinceDec2020', 'If a vaccine injured you, did you get it in Canada, outside Quebec, on or after December 8, 2020?', 'Si un vaccin vous a causé des séquelles, l’avez-vous reçu au Canada, hors du Québec, le 8 décembre 2020 ou après?');
+yes('person.vaccineClaimWithin3Years', 'Is it less than 3 years since the vaccine, or since the injury became clear?', 'Y a-t-il moins de 3 ans que vous avez reçu le vaccin, ou que les séquelles sont devenues apparentes?');
 
 topic = 'health';
 yes('person.paidOrBilledForAmbulance', 'Were you charged for an ambulance?', 'Vous a-t-on facturé un transport en ambulance?');
@@ -306,11 +312,6 @@ yes('person.personSupportedLivesWithYou', 'Does that person live with you in you
 yes('person.personSupportedLivedInCanadaThisYear', 'Did that person live in Canada this year?', 'Cette personne a-t-elle habité au Canada cette année?');
 yes('person.paysChildSupportForPersonSupported', 'Do you pay child support for that person?', 'Versez-vous une pension alimentaire pour cette personne?');
 yes('partner.dependsOnPersonDueToInfirmity', 'Does your partner depend on you because of an impairment?', 'Votre conjoint dépend-il de vous en raison d’une déficience?');
-yes('person.receivesCppDisabilityBenefit', 'Do you receive a CPP disability benefit?', 'Recevez-vous une prestation d’invalidité du RPC?');
-yes('person.conditionStableAndWantsToWork', 'If so, is your condition stable, and do you want help to return to work?', 'Si oui, votre état est-il stable, et voulez-vous de l’aide pour retourner au travail?');
-yes('person.hasSeriousPermanentVaccineInjury', 'Do you have a serious and permanent injury that may come from a vaccine?', 'Avez-vous des séquelles graves et permanentes qui pourraient provenir d’un vaccin?');
-yes('person.vaccinatedInCanadaOutsideQuebecSinceDec2020', 'If so, did you get the vaccine in Canada, outside Quebec, on or after December 8, 2020?', 'Si oui, avez-vous reçu le vaccin au Canada, hors du Québec, le 8 décembre 2020 ou après?');
-yes('person.vaccineClaimWithin3Years', 'Is it less than 3 years since the vaccine, or since the injury became clear?', 'Y a-t-il moins de 3 ans que vous avez reçu le vaccin, ou que les séquelles sont devenues apparentes?');
 yes('person.caresForChildInNeedOfProtection', 'Do you care for a child from your family or community because a children’s aid society says the child needs protection?', 'Prenez-vous soin d’un enfant de votre famille ou de votre communauté parce qu’une société d’aide à l’enfance juge qu’il a besoin de protection?');
 yes('person.temporarilyCaresForSomeoneElsesChild', 'Are you caring for someone else’s child for a while?', 'Prenez-vous soin de l’enfant d’une autre personne pendant un certain temps?');
 
@@ -322,11 +323,11 @@ yes('person.livedInCanada10YearsAndOntarioLastYear', 'Have you lived in Canada f
 money('person.publicTransitFaresPaidInYear', 'How much do you pay in a year for city buses, subways, streetcars or GO Transit?', 'Combien payez-vous par année pour l’autobus, le métro, le tramway ou GO Transit?');
 yes('person.alwaysLivedInCanada', 'Have you lived in Canada since you were 18?', 'Habitez-vous au Canada depuis l’âge de 18 ans?');
 count('person.yearsInCanadaSince18', 'How many years have you lived in Canada since age 18?', 'Combien d’années avez-vous habité au Canada depuis l’âge de 18 ans?');
-yes('person.sponsorshipAgreementActive', 'Are you a sponsored immigrant whose sponsorship is still in effect?', 'Êtes-vous un immigrant parrainé dont le parrainage est encore en vigueur?');
+yes('person.sponsorshipAgreementActive', 'Did someone sponsor you to come to Canada, and is that sponsorship still active?', 'Une personne vous a-t-elle parrainé pour venir au Canada, et ce parrainage est-il encore en vigueur?');
 yes('person.receivesOldAgeSecurity', 'Do you receive the Old Age Security pension?', 'Recevez-vous la pension de la Sécurité de la vieillesse?');
 yes('person.receivesGuaranteedIncomeSupplement', 'Do you receive the Guaranteed Income Supplement?', 'Recevez-vous le Supplément de revenu garanti?');
 money('person.oasOnNotice', 'How much OAS, GIS or Allowance is in the net income on your notice of assessment? Add lines 11300 and 14600.', 'Combien de SV, de SRG ou d’Allocation y a-t-il dans le revenu net de votre avis de cotisation? Additionnez les lignes 11300 et 14600.');
-money('person.workIncomeOnNotice', 'How much work income is in it? Add your pay and self-employment income, before tax.', 'Combien de revenu de travail contient-il? Additionnez votre salaire et votre revenu de travail indépendant, avant impôt.');
+money('person.workIncomeOnNotice', 'How much work income is in that net income? Add your pay and self-employment income, before tax.', 'Combien de revenu de travail ce revenu net contient-il? Additionnez votre salaire et votre revenu de travail indépendant, avant impôt.');
 yes('person.receivesAllowance', 'Do you receive the Allowance (ages 60 to 64)?', 'Recevez-vous l’Allocation (de 60 à 64 ans)?');
 count('person.oasMonthsDeferredAfter65', 'How many months after 65 did you start Old Age Security, or will you wait?', 'Combien de mois après 65 ans avez-vous commencé la Sécurité de la vieillesse, ou attendrez-vous?');
 yes('person.hasValidCppContribution', 'Have you ever paid into the Canada Pension Plan?', 'Avez-vous déjà cotisé au Régime de pensions du Canada?');
@@ -335,8 +336,8 @@ count('person.monthsReceivingCppRetirementPension', 'For how many months have yo
 yes('person.contributesToCppWhileReceivingPension', 'Do you still work and pay into the CPP while receiving it?', 'Travaillez-vous et cotisez-vous encore au RPC tout en la recevant?');
 yes('person.worksWhileReceivingQppPension', 'Do you work in Quebec while receiving a retirement pension from the QPP or CPP?', 'Travaillez-vous au Québec tout en recevant une rente de retraite du RRQ ou du RPC?');
 money('person.cppMonthlyEstimateAt65', 'What does your CPP statement say you would get each month at 65?', 'Selon votre relevé du RPC, combien recevriez-vous par mois à 65 ans?');
-count('person.cppStartMonthsBefore65', 'How many months before 65 would you start the CPP? Enter 0 if not early.', 'Combien de mois avant 65 ans commenceriez-vous le RPC? Inscrivez 0 si ce n’est pas plus tôt.');
-count('person.cppStartMonthsAfter65', 'How many months after 65 would you start the CPP? Enter 0 if not later.', 'Combien de mois après 65 ans commenceriez-vous le RPC? Inscrivez 0 si ce n’est pas plus tard.');
+count('person.cppStartMonthsBefore65', 'If you start the CPP early, how many months before you turn 65? Enter 0 if not early.', 'Si vous commencez le RPC plus tôt, combien de mois avant vos 65 ans? Inscrivez 0 si ce n’est pas plus tôt.');
+count('person.cppStartMonthsAfter65', 'If you start the CPP late, how many months after you turn 65? Enter 0 if not late.', 'Si vous commencez le RPC plus tard, combien de mois après vos 65 ans? Inscrivez 0 si ce n’est pas plus tard.');
 yes('person.hasEligiblePensionIncome', 'Do you receive a workplace pension, or RRIF income at 65 or older?', 'Recevez-vous une pension d’employeur, ou un revenu de FERR à 65 ans ou plus?');
 money('person.eligiblePensionIncome', 'How much of that pension or RRIF income do you get in a year?', 'Combien recevez-vous par année de cette pension ou de ce FERR?');
 
@@ -601,10 +602,9 @@ yes('person.hasIndianStatusCard', 'Do you have a Certificate of Indian Status ca
 yes('person.hasIncomeSituatedOnReserve', 'Do you have income from work, a business or property on a reserve?', 'Avez-vous un revenu de travail, d’entreprise ou de biens dans une réserve?');
 yes('person.placedInFederalBoardingHome', 'As a child, did the federal government place you in a private home so that you could go to school? You can skip this.', 'Dans votre enfance, le gouvernement fédéral vous a-t-il placé dans un foyer privé pour que vous alliez à l’école? Vous pouvez passer cette question.');
 yes('person.reclaimingTraditionalIndigenousName', 'Do you want to take back a traditional Indigenous name?', 'Voulez-vous reprendre un nom autochtone traditionnel?');
-yes('person.isGettingMarriedInOntario', 'Are you getting married in Ontario soon?', 'Allez-vous bientôt vous marier en Ontario?');
+yes('person.isGettingMarriedInOntario', 'Are you getting married in Ontario soon? The licence fee can be waived if you are both registered under the Indian Act and live on a reserve or Crown land.', 'Allez-vous bientôt vous marier en Ontario? Les frais de licence peuvent être annulés si vous êtes tous deux inscrits selon la Loi sur les Indiens et habitez dans une réserve ou sur une terre de la Couronne.');
 
 topic = 'arts';
-yes('person.isNationalTeamAthlete', 'Do you compete or train with a national team?', 'Faites-vous partie d’une équipe nationale ou vous entraînez-vous avec elle?');
 yes('person.wantsLanguageImmersion', 'Do you want to join a short French or English immersion program?', 'Voulez-vous participer à un court programme d’immersion en français ou en anglais?');
 yes('person.wantsFrenchCourseInQuebec', 'Do you want to take a French course in Quebec?', 'Voulez-vous suivre un cours de français au Québec?');
 yes('person.wasStudentThisOrLastSchoolYear', 'Were you a student for at least one term this school year or last?', 'Avez-vous été étudiant pendant au moins une session cette année scolaire ou la précédente?');

@@ -6,6 +6,7 @@ import { Samples } from '../../components/samples.tsx';
 import { TryPay } from '../../components/try-pay.tsx';
 import { Welcome } from '../../components/welcome.tsx';
 import { STAGES } from '../../lib/ages.ts';
+import { EVENTS } from '../../lib/events.ts';
 import { longDate } from '../../lib/format.ts';
 import { MESSAGES } from '../../lib/i18n.ts';
 import { readData, shownPrograms } from '../../lib/programs.ts';
@@ -52,6 +53,11 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         <h2>{t.samples.title}</h2>
         <p>{t.samples.note}</p>
         <Samples locale={locale} />
+      </section>
+      <section>
+        <h2>{t.events.title}</h2>
+        <p>{t.events.homeNote}</p>
+        <ul className="picks">{EVENTS.map((x) => <li key={x.id}><Link href={`/${locale}/events/${x.id}`}><Icon name={x.icon} />{t.events.list[x.id][0]}</Link></li>)}</ul>
       </section>
       <section>
         <h2>{h.agesTitle}</h2>

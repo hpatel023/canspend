@@ -141,6 +141,8 @@ export interface Saved {
   schoolYear: { end: string; haveCents: number; billsCents: number; weekCents: number; money: SchoolMoney[] };
   /** Overview sections the user hid. */
   hiddenSections: string[];
+  /** Papers ticked off as gathered. Only their names. */
+  papers: string[];
   log: LogEntry[];
   bankCents: number;
   /** The day of the last monthly check-in. Empty: none yet. */
@@ -156,7 +158,7 @@ export const KEY = 'canspend';
 export const TOUR_KEY = 'canspend-tour';
 export const EMPTY: Saved = {
   version: 1, province: 'on', relationship: 'single', relationshipSince: '', partnerAgreed: false, people: [newPerson()], kids: [], answers: {}, ready: false, claims: {}, tracked: {}, items: [], goals: [], split: { by: 'equal' },
-  transactions: [], corrections: {}, subscriptions: [], debts: [], things: [], worth: [], properties: [], room: [], schools: [], awards: [], schoolYear: { end: '', haveCents: 0, billsCents: 0, weekCents: 0, money: [] }, hiddenSections: [], log: [], bankCents: 0, checkedIn: '',
+  transactions: [], corrections: {}, subscriptions: [], debts: [], things: [], worth: [], properties: [], room: [], schools: [], awards: [], schoolYear: { end: '', haveCents: 0, billsCents: 0, weekCents: 0, money: [] }, hiddenSections: [], papers: [], log: [], bankCents: 0, checkedIn: '',
 };
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);

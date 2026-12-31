@@ -11,6 +11,10 @@ A static bilingual site, public tax and program data files, and build tooling. T
 | Visitor to website host | IP address and browser headers, as with any site | HTTPS, security headers, no third-party requests (tested) |
 | Form to the browser's own storage | All answers, budget, imported transactions, claim progress | Never sent: tests check that every request goes to this site and that none is a POST. Undo, full delete and a shared-computer warning. Not encrypted, so anyone who can open this browser profile can read it |
 | Tour seen or turned down | One mark, in `localStorage`, key `canspend-tour` | Says nothing about the person. "Delete everything" removes it (tested) |
+| Colours and text size | Two words, in `localStorage`, key `canspend-display` | Says nothing about the person. "Delete everything" removes it (tested) |
+| Site search | What is typed in the search box | Matched in the browser against a list in the page. Never sent, saved or put in the address |
+| Short check on a program page | Answers about one program, some about health | Held in the open page only. Never saved or sent (tested) |
+| Report a mistake, to GitHub | The program's name and id, and what the visitor then writes on github.com | Opens only when pressed. The link holds nothing about the visitor (tested), and the page warns that reports are public |
 | Sample household to the tab's own storage | Made-up people, in `sessionStorage`, key `canspend-sample` | Gone when the tab closes. The visitor's own plan is neither read nor changed while a sample is open (tested) |
 | Bank file to browser | Transactions | Read in the browser with a 10 MB limit. Nothing is saved until the user agrees |
 | Backup file to and from browser | A full copy of the answers, unencrypted | Made only when the user asks. A restored file is parsed as data, its outer shape is checked, and a damaged one leads to a recovery page |
