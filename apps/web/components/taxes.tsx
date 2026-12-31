@@ -2,6 +2,7 @@
 import { FREQUENCIES, type Frequency } from '@charles/budget';
 import { rank, returnLines, type HouseholdAssessment } from '@charles/eligibility';
 import { type IncomeKind, calculatePay } from '@charles/tax-engine';
+import Link from 'next/link';
 import { useState } from 'react';
 import { longDate, money } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
@@ -71,7 +72,7 @@ function Summary() {
             <h3>{name}</h3>
             {slips.length > 0 ? <><h4>{x.slips}</h4><ul>{slips.map((s) => <li key={s}>{s}</li>)}</ul></> : null}
             <h4>{x.summary}</h4>
-            <ul>{mine.map((a) => <li key={a.key}><a href={`/${locale}/programs/${a.program.id}`}>{a.program.name[locale]}</a> <span className="hint">{returnLines(a.program).length > 0 ? `${t.benefits.returnLine(returnLines(a.program).length)} ${returnLines(a.program).join(', ')}` : ''}</span>{a.program.claim?.documents[0] ? <><br /><span className="hint">{a.program.claim.documents[0].item[locale]}</span></> : null}</li>)}</ul>
+            <ul>{mine.map((a) => <li key={a.key}><Link href={`/${locale}/programs/${a.program.id}`}>{a.program.name[locale]}</Link> <span className="hint">{returnLines(a.program).length > 0 ? `${t.benefits.returnLine(returnLines(a.program).length)} ${returnLines(a.program).join(', ')}` : ''}</span>{a.program.claim?.documents[0] ? <><br /><span className="hint">{a.program.claim.documents[0].item[locale]}</span></> : null}</li>)}</ul>
             <details><summary>{x.lines}</summary><p className="hint">{x.lineNote}</p><table className="sum"><tbody>{lines.map((l) => <tr key={l.line}><th scope="row">{t.pay.line} {l.line}</th><td><Cents value={l.cents} /></td></tr>)}</tbody></table></details>
           </div>
         );
@@ -186,7 +187,7 @@ function Room() {
         <>
           <h3>{x.schoolGrants}</h3>
           <p className="hint">{x.schoolNote}</p>
-          <ul className="rows">{grants.map((a) => <li key={a.key}><a href={`/${locale}/programs/${a.program.id}`}>{a.program.name[locale]}</a> ({kidName(saved, a.subject.child ?? 0, t)})<br /><span className="hint">{t.outcome[a.outcome]}. {amountText(a, locale, t)}</span></li>)}</ul>
+          <ul className="rows">{grants.map((a) => <li key={a.key}><Link href={`/${locale}/programs/${a.program.id}`}>{a.program.name[locale]}</Link> ({kidName(saved, a.subject.child ?? 0, t)})<br /><span className="hint">{t.outcome[a.outcome]}. {amountText(a, locale, t)}</span></li>)}</ul>
         </>
       ) : null}
       <h3>{x.work}</h3>

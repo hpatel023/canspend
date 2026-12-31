@@ -5,6 +5,7 @@ Canadian budgeting and benefits site. The full spec is `docs/SPEC.md`; status an
 ## Commands
 - `npm run check`: typecheck, lint, tests and data validation, run in parallel. Must pass before a commit.
 - `npm run e2e`: builds the site and runs browser and accessibility tests.
+- `BASE_PATH=/canspend npm run build:pages`, then `npm run e2e:pages`: builds and tests the plain files for GitHub Pages.
 - `npm run dev`: local site at http://localhost:3000.
 - Node is in `~/.local/node/bin`. If `node` is not found, add that folder to `PATH`.
 

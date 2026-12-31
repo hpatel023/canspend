@@ -4,9 +4,8 @@ import { type HouseholdAssessment, type Profile, type Situation, type Tables, as
 import { Table } from '@charles/tax-engine';
 import { type ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { type Locale, MESSAGES } from '../lib/i18n.ts';
-import { EMPTY, type Saved, readSaved, toProfile } from '../lib/saved.ts';
-
-const KEY = 'canspend';
+import { BASE } from '../lib/product.ts';
+import { EMPTY, KEY, type Saved, readSaved, toProfile } from '../lib/saved.ts';
 
 interface Facts {
   programs: Program[];
@@ -73,7 +72,7 @@ export function StoreProvider({ locale, children }: { locale: Locale; children: 
 
   useEffect(() => {
     const get = async (file: string): Promise<unknown> => {
-      const response = await fetch(`/data/${file}`);
+      const response = await fetch(`${BASE}/data/${file}`);
       if (!response.ok) throw new Error(file);
       return response.json() as Promise<unknown>;
     };

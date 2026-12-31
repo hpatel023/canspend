@@ -18,6 +18,7 @@ A static bilingual site, public tax and program data files, and build tooling. T
 | Data files to website | Public facts | Schema validation, official-source allowlist, review before merge |
 | Official pages to `watch/` (weekly) | Public page text | Official-site allowlist checked before and after redirects, size and time limits, scripts removed in memory and only text and link addresses saved (never the page itself), text compared but never run, new links listed for a person and never opened, never written to `data/`; the reading job has no write access or secrets |
 | Developer to repo to host | Code | CI checks, secret scan, dependency scan, pinned actions |
+| Repo to GitHub Pages | The built site: public pages and facts, no answers | The build job has no publishing rights; the publishing job runs no repository code. Pages are marked `noindex` |
 
 ## What must be protected later
 
@@ -31,8 +32,9 @@ Income, family, disability, Indigenous identity and immigration answers; budgets
 | Lookalike or unofficial links | Exact-domain allowlist, HTTPS only | Built and tested |
 | Malicious dependency or CI action | Lockfile, exact versions, actions pinned to commits, audit, install scripts not approved by default | Built |
 | Secret committed to the repo | `.gitignore`, gitleaks over full history, denied reads in Claude settings | Built |
-| Script injection | React escaping and a content security policy. The policy still allows inline scripts, which Next.js static pages need | Answers now sit in the browser, so an injected script could read them. No page inserts raw HTML and no outside script loads. **Must be tightened with nonces or hashes before accounts exist or the site is published** |
-| Clickjacking, content sniffing, downgrade | `frame-ancestors 'none'`, `nosniff`, HSTS | Built and tested |
+| Script injection | React escaping and a content security policy. The policy still allows inline scripts, which Next.js static pages need | Answers now sit in the browser, so an injected script could read them. No page inserts raw HTML and no outside script loads. On the GitHub Pages build this is fixed: each page carries a policy that names its own inline scripts by hash, and nothing else may run (tested). **The server build must be tightened the same way before accounts exist** |
+| Clickjacking, content sniffing, downgrade | `frame-ancestors 'none'`, `nosniff`, HSTS | Built and tested on the server build. **GitHub Pages cannot send these headers**, so another site could frame the preview. Accepted while there are no accounts and no action on the page sends anything |
+| Another GitHub Pages site of the same account reads the answers | All sites at `<account>.github.io` share one browser storage | Do not host any other project site on the same account, or use a custom domain. Must be settled before launch |
 | One user reading another's data | Database row-level security, with tests | Phase 5 |
 | Account takeover or enumeration | Passkeys, two-factor authentication, rate limits, uniform responses, safe recovery | Phase 5 |
 | Database or backup exposure | Encryption at rest, plus application-level encryption for sensitive answers | Phase 5 |

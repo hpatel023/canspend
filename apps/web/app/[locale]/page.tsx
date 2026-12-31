@@ -1,22 +1,70 @@
+import type { TaxYear } from '@charles/data-schema';
+import { Table } from '@charles/tax-engine';
 import Link from 'next/link';
+import { Icon } from '../../components/icon.tsx';
+import { TryPay } from '../../components/try-pay.tsx';
+import { Welcome } from '../../components/welcome.tsx';
+import { STAGES } from '../../lib/ages.ts';
+import { longDate } from '../../lib/format.ts';
 import { MESSAGES } from '../../lib/i18n.ts';
+import { readData, shownPrograms } from '../../lib/programs.ts';
 import { localeOf } from '../../lib/titled.ts';
+import { samplePay } from '../../lib/try-pay.ts';
+
+const ICONS = ['pay', 'benefits', 'budget', 'plans'] as const;
 
 export default async function Home(props: { params: Promise<{ locale: string }> }) {
   const locale = await localeOf(props);
   const t = MESSAGES[locale];
+  const h = t.home;
+  const year = new Date().getFullYear();
+  const [programs, federal, ontario] = await Promise.all([shownPrograms(), readData(`tax/${String(year)}/ca.json`), readData(`tax/${String(year)}/on.json`)]);
+  const first = samplePay(5_500_000, year, new Table(federal as TaxYear), new Table(ontario as TaxYear));
+  const count = (where: string): number => programs.filter((p) => p.jurisdiction === where).length;
+  const checked = programs.map((p) => p.verifiedOn ?? '').sort().at(-1) ?? '';
   return (
     <main id="main" className="home">
-      <h1>{t.title}</h1>
-      <p className="intro">{t.intro}</p>
-      <p className="actions"><Link className="button" href={`/${locale}/start`}>{t.start}</Link> <Link className="button second" href={`/${locale}/ages`}>{t.footer.ages}</Link></p>
-      <p className="hint">{t.startNote} {t.never}</p>
-      <h2>{t.questionsTitle}</h2>
-      <dl className="answers">
-        {t.questions.map((question, i) => (
-          <div key={question}><dt>{question}</dt><dd>{t.answers[i]}</dd></div>
-        ))}
+      <div className="hero">
+        <div>
+          <Welcome locale={locale} />
+          <h1>{t.title}</h1>
+          <p className="intro">{t.intro}</p>
+          <p className="actions"><Link className="button" href={`/${locale}/start`}>{t.start}</Link> <Link className="button second" href={`/${locale}/ages`}>{t.footer.ages}</Link></p>
+          <p className="small">{t.startNote} {t.never}</p>
+        </div>
+        <TryPay locale={locale} first={first} />
+      </div>
+      <dl className="facts">
+        {h.facts(count('ca'), count('on'), longDate(checked, locale)).map(([value, label]) => <div key={label}><dt>{label}</dt><dd className="num">{value}</dd></div>)}
       </dl>
+      <section>
+        <h2>{t.questionsTitle}</h2>
+        <ul className="answers">
+          {t.questions.map((question, i) => <li key={question}><Icon name={ICONS[i] ?? 'check'} /><h3>{question}</h3><p>{t.answers[i]}</p></li>)}
+        </ul>
+      </section>
+      <section>
+        <h2>{h.agesTitle}</h2>
+        <p>{h.agesNote}</p>
+        <ul className="stages">
+          {STAGES.map((s) => {
+            const [name, goal] = t.ages.stages[s.id];
+            return <li key={s.id}><Link href={`/${locale}/ages#${s.id}`}>{name}</Link><p>{goal}</p></li>;
+          })}
+        </ul>
+      </section>
+      <section>
+        <h2>{h.trustTitle}</h2>
+        <ul className="trust">
+          {[...t.how.parts.slice(0, 3), ...t.privacy.parts.slice(0, 1)].map(([title, text], i) => <li key={title}><Icon name={(['search', 'check', 'taxes', 'shield'] as const)[i] ?? 'check'} /><div><h3>{title}</h3><p>{text}</p></div></li>)}
+        </ul>
+        <p><Link href={`/${locale}/how`}>{h.trustMore}</Link></p>
+      </section>
+      <section className="last">
+        <h2>{h.lastTitle}</h2>
+        <p>{h.lastNote}</p>
+        <Link className="button" href={`/${locale}/start`}>{h.last}</Link>
+      </section>
       <p className="note">{t.status}</p>
     </main>
   );

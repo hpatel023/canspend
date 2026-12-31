@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { adultNames } from '../lib/people.ts';
 import { kept, paycheque, taxAlreadyTaken } from '../lib/results.ts';
+import { type Part, Split } from './split.tsx';
 import { useResults, useStore } from './store.tsx';
 import { Cents, Gate, Radios } from './ui.tsx';
 
@@ -16,7 +17,7 @@ export function Pay() {
 }
 
 function Figures() {
-  const { t, saved, facts, today } = useStore();
+  const { t, locale, saved, facts, today } = useStore();
   const results = useResults();
   const [view, setView] = useState<'all' | '0' | '1'>('all');
   const p = t.pay;
@@ -27,11 +28,15 @@ function Figures() {
   const chosen = adult === null ? tax.adults : tax.adults.filter((_, i) => i === adult);
   const add = (of: (a: (typeof chosen)[number]) => number): number => chosen.reduce((n, a) => n + of(a), 0);
   const { gross, keep, complete } = kept(tax, adult);
-  const rows: [string, number][] = [
-    [p.federal, -add((a) => a.federalTax)],
-    [p.cpp, -add((a) => a.cppAndEi)],
+  const rows: [string, number, Part['id']?][] = [
+    [p.federal, -add((a) => a.federalTax), 'federal'],
+    [p.cpp, -add((a) => a.cppAndEi), 'cpp'],
     [p.repay, -add((a) => a.benefitRepayment)],
     [p.credits, add((a) => a.refundableCredits)],
+  ];
+  // Credits paid as cash are part of what is kept, so the bar covers income and credits together.
+  const parts: Part[] | null = !complete || add((a) => a.benefitRepayment) !== 0 ? null : [
+    { id: 'keep', label: p.keep, cents: keep }, { id: 'federal', label: p.federal, cents: add((a) => a.federalTax) }, { id: 'provincial', label: p.provincial, cents: add((a) => a.provincialTax ?? 0) }, { id: 'cpp', label: p.cpp, cents: add((a) => a.cppAndEi) },
   ];
   // Tax each employer takes, compared with the year's tax, gives the likely refund.
   const withheld = saved.people.slice(0, names.length).map((person) => {
@@ -47,15 +52,16 @@ function Figures() {
       {names.length > 1 ? <Radios legend={t.common.view} value={view} options={[['all', t.common.everyone], ['0', names[0] ?? ''], ['1', names[1] ?? '']]} onChange={setView} /> : null}
       <section className="card">
         <h2>{p.perYear}</h2>
+        {parts ? <Split locale={locale} parts={parts} list={false} /> : null}
         <table className="sum">
           <tbody>
             <tr><th scope="row">{p.gross}</th><td><Cents value={gross} whole /></td></tr>
-            {rows.filter(([, cents]) => cents !== 0).map(([label, cents]) => <tr key={label}><th scope="row">{label}</th><td><Cents value={cents} whole /></td></tr>)}
+            {rows.filter(([, cents]) => cents !== 0).map(([label, cents, part]) => <tr key={label}><th scope="row" data-part={parts ? part : undefined}>{label}</th><td><Cents value={cents} whole /></td></tr>)}
             {complete
-              ? <tr><th scope="row">{p.provincial}</th><td><Cents value={-add((a) => a.provincialTax ?? 0)} whole /></td></tr>
+              ? <tr><th scope="row" data-part={parts ? 'provincial' : undefined}>{p.provincial}</th><td><Cents value={-add((a) => a.provincialTax ?? 0)} whole /></td></tr>
               : <tr><th scope="row">{p.noProvincial}</th><td>{p.notYet}</td></tr>}
           </tbody>
-          <tfoot><tr><th scope="row">{p.keep}</th><td><Cents value={keep} whole /></td></tr></tfoot>
+          <tfoot><tr><th scope="row" data-part={parts ? 'keep' : undefined}>{p.keep}</th><td><Cents value={keep} whole /></td></tr></tfoot>
         </table>
         {complete ? null : <p className="note">{t.overview.noProvince}</p>}
       </section>

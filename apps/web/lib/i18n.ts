@@ -1,5 +1,6 @@
 import type { StageId, StageTool } from './ages.ts';
 import type { Award, ClaimStatus, LogKind } from './saved.ts';
+import type { StepId } from './steps.ts';
 import type { Frequency, PaymentPlan } from '@charles/budget';
 import type { Custody, Outcome, Relationship } from '@charles/eligibility';
 import type { IncomeKind, Omission, Province } from '@charles/tax-engine';
@@ -30,6 +31,15 @@ const en = {
   never: 'We never ask for your SIN, a CRA login or a bank login.',
   notAdvice: 'General information and estimates only. This is not financial, tax or legal advice. Before you file or make a big decision, contact a tax professional or the Canada Revenue Agency.',
   independent: 'This is an independent service. It is not part of, or endorsed by, any government.',
+  home: {
+    menu: 'Site', plan: 'My plan', back: (name: string) => (name === '' ? 'Welcome back.' : `Welcome back, ${name}.`), open: 'Open my plan',
+    tryTitle: 'Try it: what do you keep?', tryLabel: 'Your pay in a year, before tax', trySlide: 'Slide to change your pay', tryBad: 'Enter an amount up to $250,000.', tryKeep: 'a month to keep',
+    tryNote: (year: number) => `Estimate for ${String(year)}: age 30, one job in Ontario, before other credits and deductions.`,
+    facts: (federal: number, ontario: number, date: string): [string, string][] => [[String(federal), 'federal programs'], [String(ontario), 'Ontario programs'], [date, 'latest check against official pages'], ['$0', 'to use, with no account and no ads']],
+    agesTitle: 'Made for every age, from middle school to retirement', agesNote: 'Pick where you are now. See what to do first and which programs to know about.',
+    trustTitle: 'Why you can trust the numbers', trustMore: 'How we work it out',
+    lastTitle: 'Ready to see your own numbers?', lastNote: 'Answer what you know and skip the rest. You can change it at any time.', last: 'Build my plan',
+  },
   nav: { label: 'Main', overview: 'Overview', pay: 'Pay', benefits: 'Benefits', budget: 'Budget', bills: 'Bills', plans: 'Plans', taxes: 'Tax time', settings: 'Household' },
   footer: { programs: 'All programs', ages: 'Money by age', ready: 'Get ready: ages 11 to 18', glossary: 'Plain-language glossary', how: 'How we work it out', privacy: 'Your privacy' },
   common: {
@@ -71,9 +81,14 @@ const en = {
   confidence: { high: 'High confidence', medium: 'Medium confidence', low: 'Low confidence' },
   types: { benefit: 'Benefit', 'refundable-credit': 'Refundable tax credit', 'non-refundable-credit': 'Tax credit', deduction: 'Tax deduction', grant: 'Grant', rebate: 'Rebate', 'registered-plan': 'Savings plan', loan: 'Loan: must be repaid' },
   overview: {
+    hello: { morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening' }, helloName: (hello: string, name: string) => (name === '' ? `${hello}.` : `${hello}, ${name}.`),
+    madeFor: (ages: string[], kids: number, province: string) => `This plan is built from your answers: ${ages.length > 1 ? `ages ${ages.join(' and ')}` : `age ${ages[0] ?? ''}`}${kids > 0 ? `, ${String(kids)} ${kids === 1 ? 'child' : 'children'}` : ''}, ${province}.`,
+    steps: 'Your next steps', stepsDone: (n: number, of: number) => `${String(n)} of ${String(of)} done`, stepDone: 'Done', stepToDo: 'To do', stage: 'Your stage of life', stageLink: 'Programs to know about at your age',
+    stepTexts: { answers: ['Answer the questions left', 'Each answer checks more programs for you.'], file: ['File your latest tax return', 'Most payments start only after you file.'], claim: ['Start your first claim', 'Open your claim plan for the forms and steps.'], budget: ['Make a budget', 'Start with a suggestion based on your take-home pay.'], goal: ['Set one goal', 'Give your extra money a job, with a monthly amount.'], bills: ['Check your regular bills', 'Find subscriptions and plans you could cut.'] } as Record<StepId, [string, string]>,
+    claimStart: (name: string) => `Start with: ${name}`,
     statusChanged: 'Your family situation changed this year. These estimates treat the whole year the same way, so your real tax and benefits can differ.', olderReturns: (years: string) => `Returns still to file: ${years}. Late returns can still bring a refund or past benefits.`, checkOn: (name: string) => `Check on your claim: ${name}`, checkOnNote: 'The day you chose to check on it.', due: 'Time to check on these claims', sections: 'Hidden sections',
     title: 'Your overview', keep: 'What do I keep?', keepNote: (n: string) => `${n} a year before tax`, noProvince: 'This is after federal tax, CPP and EI only. Your province’s tax is not included yet, so your real take-home pay is lower.',
-    missing: 'What am I missing?', missingNone: 'Nothing with a clear amount yet.', upTo: 'up to', inYear: 'a year in programs you are likely eligible for', once: (n: string) => `Plus up to ${n} in single payments.`, leftOut: (n: number) => `${String(n)} more likely ${n === 1 ? 'match has' : 'matches have'} no amount shown.`,
+    missing: 'What am I missing?', missingNone: 'Nothing with a clear amount yet.', missingCheck: (n: number) => `${String(n)} ${n === 1 ? 'program' : 'programs'} still to check. Your answers will sort them.`, upTo: 'up to', inYear: 'a year in programs you are likely eligible for', once: (n: string) => `Plus up to ${n} in single payments.`, leftOut: (n: number) => `${String(n)} more likely ${n === 1 ? 'match has' : 'matches have'} no amount shown.`,
     go: 'Where should it go?', noBudget: 'You have no budget yet.', left: 'left each month after bills and goals', over: 'more planned than comes in each month', ahead: 'How do I get ahead?', noGoals: 'Set a goal and see the monthly amount.', goals: (n: number) => `${String(n)} ${n === 1 ? 'goal' : 'goals'} in progress`,
     seePay: 'See my pay', seeBenefits: 'See my claim plan', seeBudget: 'Open my budget', seePlans: 'Plan ahead',
     fileFirst: 'File your tax return first', fileWhy: 'Most benefits and credits are paid only to people who file, even with no income. Filing is free for many people.', fileLink: 'Free tax clinics (canada.ca)', nextQuestion: 'One answer would help most', coming: 'Coming up in the next 12 months', comingNone: 'No changes from birthdays or new benefit years.',
@@ -233,7 +248,7 @@ const en = {
   },
   privacy: {
     title: 'Your privacy', parts: [
-      ['Your answers stay with you', 'They are saved only in this browser. We do not receive them, so we cannot see, sell or lose them.'], ['No tracking', 'There are no cookies, ads or analytics.'], ['What we never ask for', 'Your SIN, a CRA login, a bank login or a photo of a receipt.'], ['Your partner and children', 'Use nicknames, and ask your partner before you enter their details.'], ['You are in control', 'Download a copy or delete everything at any time on the Household page.'], ['Shared computers', 'Anyone who uses this browser can open your answers. Delete everything when you finish.'],
+      ['Your answers stay with you', 'They are saved only in this browser. We do not receive them, so we cannot see, sell or lose them.'], ['No tracking', 'There are no cookies, ads or analytics.'], ['What the web host sees', 'GitHub hosts this preview. Like any web host, it sees your internet address and which page you open. It may be outside Canada. It never receives your answers.'], ['What we never ask for', 'Your SIN, a CRA login, a bank login or a photo of a receipt.'], ['Your partner and children', 'Use nicknames, and ask your partner before you enter their details.'], ['You are in control', 'Download a copy or delete everything at any time on the Household page.'], ['Shared computers', 'Anyone who uses this browser can open your answers. Delete everything when you finish.'],
     ] as [string, string][],
   },
 };
@@ -258,6 +273,15 @@ const fr: typeof en = {
   never: 'Nous ne demandons jamais votre NAS, ni vos accès à l’ARC ou à votre banque.',
   notAdvice: 'Renseignements généraux et estimations seulement. Ceci n’est pas un conseil financier, fiscal ou juridique. Avant de produire votre déclaration ou de prendre une décision importante, consultez un fiscaliste ou l’Agence du revenu du Canada.',
   independent: 'Ce service est indépendant. Il ne relève d’aucun gouvernement et n’est approuvé par aucun gouvernement.',
+  home: {
+    menu: 'Site', plan: 'Mon plan', back: (name) => (name === '' ? 'Bon retour.' : `Bon retour, ${name}.`), open: 'Ouvrir mon plan',
+    tryTitle: 'Essayez : que vous reste-t-il?', tryLabel: 'Votre paie par année, avant impôt', trySlide: 'Glissez pour changer votre paie', tryBad: 'Entrez un montant d’au plus 250 000 $.', tryKeep: 'par mois',
+    tryNote: (year) => `Estimation pour ${String(year)} : 30 ans, un emploi en Ontario, avant les autres crédits et déductions.`,
+    facts: (federal, ontario, date) => [[String(federal), 'programmes fédéraux'], [String(ontario), 'programmes de l’Ontario'], [date, 'dernière vérification avec les pages officielles'], ['0 $', 'à payer, sans compte ni publicité']],
+    agesTitle: 'Pour tous les âges, du début du secondaire à la retraite', agesNote: 'Choisissez où vous en êtes. Voyez quoi faire en premier et les programmes à connaître.',
+    trustTitle: 'Pourquoi vous fier aux chiffres', trustMore: 'Voir notre méthode',
+    lastTitle: 'Envie de voir vos propres chiffres?', lastNote: 'Répondez à ce que vous savez et passez le reste. Vous pouvez tout modifier en tout temps.', last: 'Créer mon plan',
+  },
   nav: { label: 'Principal', overview: 'Aperçu', pay: 'Paie', benefits: 'Prestations', budget: 'Budget', bills: 'Factures', plans: 'Projets', taxes: 'Impôts', settings: 'Ménage' },
   footer: { programs: 'Tous les programmes', ages: 'L’argent à chaque âge', ready: 'Se préparer : 11 à 18 ans', glossary: 'Glossaire en langage clair', how: 'Notre méthode', privacy: 'Votre vie privée' },
   common: {
@@ -299,9 +323,14 @@ const fr: typeof en = {
   confidence: { high: 'Confiance élevée', medium: 'Confiance moyenne', low: 'Confiance faible' },
   types: { benefit: 'Prestation', 'refundable-credit': 'Crédit d’impôt remboursable', 'non-refundable-credit': 'Crédit d’impôt', deduction: 'Déduction', grant: 'Subvention', rebate: 'Remise', 'registered-plan': 'Régime d’épargne', loan: 'Prêt : à rembourser' },
   overview: {
+    hello: { morning: 'Bonjour', afternoon: 'Bon après-midi', evening: 'Bonsoir' }, helloName: (hello, name) => (name === '' ? `${hello}.` : `${hello}, ${name}.`),
+    madeFor: (ages, kids, province) => `Ce plan est fait à partir de vos réponses : ${ages.join(' et ')} ans${kids > 0 ? `, ${String(kids)} ${kids === 1 ? 'enfant' : 'enfants'}` : ''}, ${province}.`,
+    steps: 'Vos prochaines étapes', stepsDone: (n, of) => `${String(n)} sur ${String(of)} ${n < 2 ? 'terminée' : 'terminées'}`, stepDone: 'Terminé', stepToDo: 'À faire', stage: 'Votre étape de vie', stageLink: 'Programmes à connaître à votre âge',
+    stepTexts: { answers: ['Répondre aux questions qui restent', 'Chaque réponse vérifie d’autres programmes pour vous.'], file: ['Produire votre dernière déclaration de revenus', 'La plupart des versements ne commencent qu’ensuite.'], claim: ['Commencer votre première demande', 'Ouvrez votre plan de demandes pour voir les formulaires et les étapes.'], budget: ['Faire un budget', 'Commencez par une suggestion fondée sur votre paie nette.'], goal: ['Fixer un objectif', 'Donnez un rôle à l’argent qui reste, avec un montant par mois.'], bills: ['Vérifier vos factures régulières', 'Trouvez les abonnements et forfaits à réduire.'] },
+    claimStart: (name) => `Commencez par : ${name}`,
     statusChanged: 'Votre situation familiale a changé cette année. Ces estimations traitent toute l’année de la même façon : l’impôt et les prestations réels peuvent différer.', olderReturns: (years) => `Déclarations encore à produire : ${years}. Une déclaration tardive peut encore donner droit à un remboursement ou à des prestations passées.`, checkOn: (name) => `Faites le suivi de votre demande : ${name}`, checkOnNote: 'Le jour que vous avez choisi pour vérifier.', due: 'Demandes à vérifier maintenant', sections: 'Sections masquées',
     title: 'Votre aperçu', keep: 'Combien me reste-t-il?', keepNote: (n) => `${n} par année avant impôt`, noProvince: 'Montant après l’impôt fédéral, le RPC et l’assurance-emploi seulement. L’impôt de votre province n’est pas encore inclus : votre paie nette réelle est plus basse.',
-    missing: 'Qu’est-ce que je manque?', missingNone: 'Rien avec un montant clair pour l’instant.', upTo: 'jusqu’à', once: (n) => `Plus jusqu’à ${n} en versements uniques.`, inYear: 'par année en programmes auxquels vous êtes probablement admissible', leftOut: (n) => `${String(n)} ${n === 1 ? 'autre programme probable n’a' : 'autres programmes probables n’ont'} pas de montant affiché.`,
+    missing: 'Qu’est-ce que je manque?', missingNone: 'Rien avec un montant clair pour l’instant.', missingCheck: (n) => `${String(n)} ${n < 2 ? 'programme' : 'programmes'} à vérifier. Vos réponses feront le tri.`, upTo: 'jusqu’à', once: (n) => `Plus jusqu’à ${n} en versements uniques.`, inYear: 'par année en programmes auxquels vous êtes probablement admissible', leftOut: (n) => `${String(n)} ${n === 1 ? 'autre programme probable n’a' : 'autres programmes probables n’ont'} pas de montant affiché.`,
     go: 'Où devrait aller mon argent?', noBudget: 'Vous n’avez pas encore de budget.', left: 'de reste chaque mois après les factures et objectifs', over: 'de trop prévu chaque mois', ahead: 'Comment prendre de l’avance?', noGoals: 'Fixez un objectif et voyez le montant par mois.', goals: (n) => `${String(n)} ${n === 1 ? 'objectif' : 'objectifs'} en cours`,
     seePay: 'Voir ma paie', seeBenefits: 'Voir mes demandes à faire', seeBudget: 'Ouvrir mon budget', seePlans: 'Planifier',
     fileFirst: 'Produisez d’abord votre déclaration', fileWhy: 'La plupart des prestations et crédits sont versés seulement aux personnes qui produisent une déclaration, même sans revenu. C’est gratuit pour bien des gens.', fileLink: 'Comptoirs d’impôts gratuits (canada.ca)', nextQuestion: 'La réponse qui aiderait le plus', coming: 'Dans les 12 prochains mois', comingNone: 'Aucun changement lié aux anniversaires ou aux nouvelles années de prestations.',
@@ -461,7 +490,7 @@ const fr: typeof en = {
   },
   privacy: {
     title: 'Votre vie privée', parts: [
-      ['Vos réponses restent chez vous', 'Elles sont enregistrées seulement dans ce navigateur. Nous ne les recevons pas : nous ne pouvons ni les voir, ni les vendre, ni les perdre.'], ['Aucun suivi', 'Il n’y a ni témoins, ni publicité, ni outil d’analyse.'], ['Ce que nous ne demandons jamais', 'Votre NAS, un accès à l’ARC ou à votre banque, ou la photo d’un reçu.'], ['Votre conjoint et vos enfants', 'Utilisez des surnoms et demandez l’accord de votre conjoint avant d’entrer ses renseignements.'], ['Vous avez le contrôle', 'Téléchargez une copie ou supprimez tout en tout temps à la page Ménage.'], ['Ordinateurs partagés', 'Toute personne qui utilise ce navigateur peut ouvrir vos réponses. Supprimez tout quand vous avez fini.'],
+      ['Vos réponses restent chez vous', 'Elles sont enregistrées seulement dans ce navigateur. Nous ne les recevons pas : nous ne pouvons ni les voir, ni les vendre, ni les perdre.'], ['Aucun suivi', 'Il n’y a ni témoins, ni publicité, ni outil d’analyse.'], ['Ce que voit l’hébergeur', 'GitHub héberge cette version préliminaire. Comme tout hébergeur, il voit votre adresse Internet et la page que vous ouvrez. Il peut être hors du Canada. Il ne reçoit jamais vos réponses.'], ['Ce que nous ne demandons jamais', 'Votre NAS, un accès à l’ARC ou à votre banque, ou la photo d’un reçu.'], ['Votre conjoint et vos enfants', 'Utilisez des surnoms et demandez l’accord de votre conjoint avant d’entrer ses renseignements.'], ['Vous avez le contrôle', 'Téléchargez une copie ou supprimez tout en tout temps à la page Ménage.'], ['Ordinateurs partagés', 'Toute personne qui utilise ce navigateur peut ouvrir vos réponses. Supprimez tout quand vous avez fini.'],
     ],
   },
 };

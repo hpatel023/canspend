@@ -16,9 +16,16 @@ const csp = [
   "frame-ancestors 'none'",
 ].join('; ');
 
-const config: NextConfig = {
+const shared: NextConfig = {
   poweredByHeader: false,
   turbopack: { root: join(import.meta.dirname, '..', '..') },
+};
+
+/** Plain files for GitHub Pages. It cannot send headers or redirects, so scripts/build-pages.ts writes those into the pages. */
+const files: NextConfig = { ...shared, output: 'export', trailingSlash: true, basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? '' };
+
+const server: NextConfig = {
+  ...shared,
   headers: () =>
     Promise.resolve([
       {
@@ -42,4 +49,4 @@ const config: NextConfig = {
     ]),
 };
 
-export default config;
+export default process.env.STATIC_SITE === '1' ? files : server;

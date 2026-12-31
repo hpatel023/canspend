@@ -1,5 +1,5 @@
 import { LOCALES, MESSAGES, isLocale } from '../../../lib/i18n.ts';
-import { PRODUCT_NAME } from '../../../lib/product.ts';
+import { BASE, PRODUCT_NAME } from '../../../lib/product.ts';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -10,12 +10,12 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
   const { locale } = await params;
   if (!isLocale(locale)) return new Response(null, { status: 404 });
   return new Response(JSON.stringify({
-    id: '/', name: PRODUCT_NAME, short_name: PRODUCT_NAME, description: MESSAGES[locale].description, lang: `${locale}-CA`,
-    start_url: `/${locale}/overview`, scope: '/', display: 'standalone', background_color: '#f3f6f5', theme_color: '#0b5a44',
+    id: `${BASE}/`, name: PRODUCT_NAME, short_name: PRODUCT_NAME, description: MESSAGES[locale].description, lang: `${locale}-CA`,
+    start_url: `${BASE}/${locale}/overview`, scope: `${BASE}/`, display: 'standalone', background_color: '#f3f6f5', theme_color: '#0b5a44',
     icons: [
-      { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
-      { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      { src: `${BASE}/icon-192.png`, sizes: '192x192', type: 'image/png' },
+      { src: `${BASE}/icon-512.png`, sizes: '512x512', type: 'image/png' },
+      { src: `${BASE}/icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
   }), { headers: { 'Content-Type': 'application/manifest+json' } });
 }

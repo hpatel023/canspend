@@ -150,6 +150,8 @@ export interface Saved {
 export const newPerson = (): Person => ({
   name: '', birthDate: '', pays: [], selfEmploymentCents: 0, others: [], retirementPlanCents: 0, rrspCents: 0, fhsaCents: 0, incomeDone: false, net: {}, topics: {}, answers: {}, sensitive: false, unfiled: [],
 });
+/** The name of the one item kept in the browser's storage. */
+export const KEY = 'canspend';
 export const EMPTY: Saved = {
   version: 1, province: 'on', relationship: 'single', relationshipSince: '', partnerAgreed: false, people: [newPerson()], kids: [], answers: {}, ready: false, claims: {}, tracked: {}, items: [], goals: [], split: { by: 'equal' },
   transactions: [], corrections: {}, subscriptions: [], debts: [], things: [], worth: [], properties: [], room: [], schools: [], awards: [], schoolYear: { end: '', haveCents: 0, billsCents: 0, weekCents: 0, money: [] }, hiddenSections: [], log: [], bankCents: 0, checkedIn: '',

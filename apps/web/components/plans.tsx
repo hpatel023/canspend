@@ -1,5 +1,6 @@
 'use client';
 import { type DebtOrder, type Flow, type MortgageInput, type PaymentPlan, addDays, addMonths, cashForecast, divideWindfall, goalFlows, mortgage, payDebts, project, rental, rentOrBuy } from '@charles/budget';
+import Link from 'next/link';
 import { useState } from 'react';
 import { longDate, money, percentText, rateFromPercent } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
@@ -151,7 +152,7 @@ function Home() {
         </div>
       ) : <p className="note warn">{h.bad}</p>}
       <p className="hint">{h.insurance} {h.penalty}</p>
-      {programs.length > 0 ? <><h3>{h.programs}</h3><ul>{programs.map((a) => <li key={a.key}><a href={`/${locale}/programs/${a.program.id}`}>{a.program.name[locale]}</a></li>)}</ul></> : null}
+      {programs.length > 0 ? <><h3>{h.programs}</h3><ul>{programs.map((a) => <li key={a.key}><Link href={`/${locale}/programs/${a.program.id}`}>{a.program.name[locale]}</Link></li>)}</ul></> : null}
       <h2>{h.rentOr}</h2>
       <div className="grid">
         <MoneyField label={h.rent} value={r.rent} onChange={(rent) => { setR({ ...r, rent }); }} />

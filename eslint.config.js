@@ -4,7 +4,7 @@ import tseslint from 'typescript-eslint';
 const pure = (what) => `Engines must be pure: pass ${what} in as an argument.`;
 
 export default tseslint.config(
-  { ignores: ['**/.next/**', '**/node_modules/**', '**/next-env.d.ts', '**/test-results/**', '**/playwright-report/**'] },
+  { ignores: ['**/.next/**', '**/out/**', '**/node_modules/**', '**/next-env.d.ts', '**/test-results/**', '**/playwright-report/**'] },
   ...tseslint.configs.strictTypeChecked,
   {
     languageOptions: {

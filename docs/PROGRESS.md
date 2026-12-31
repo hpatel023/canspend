@@ -24,11 +24,13 @@ On 2026-12-30 the owner asked the lead engineer to make all decisions. Spending,
 | Free or paid | Free through the beta; decide before launch | |
 | Free forever if a paid plan is added | Tax results, benefit matching and all claim steps | These serve the product's main goal |
 | Quick estimate without an account | Yes, in the browser only | Nothing is sent to the server |
-| Hosting | Vercel `yul1` and Supabase `ca-central-1`, provisional | Both list Canadian regions. Code stays portable (plain Postgres, no provider-only features) |
+| Preview hosting | GitHub Pages, as plain files (`npm run build:pages`) | The owner asked for GitHub on 2026-12-30. It is free, and answers stay in the browser, so no answers reach GitHub. It logs visitors' IP addresses. Its rules (docs.github.com, read 2026-12-30) do not allow a commercial online service, passwords or payments, and set a soft limit of 100 GB a month, so it suits the free preview only |
+| Hosting once accounts exist | Vercel `yul1` and Supabase `ca-central-1`, provisional | Both list Canadian regions. Code stays portable (plain Postgres, no provider-only features) |
 | Languages | `/en` and `/fr` pages with a typed text file, no library | A missing translation fails the typecheck |
 | Where answers are kept | Only in the visitor's browser, until accounts exist | It works today at no cost, and there is nothing on a server to leak. The limits: one device, and clearing the browser deletes everything, so a copy can be downloaded |
 | Which programs the preview shows | `verified` and `published` records | Before launch, change `shownPrograms` in `apps/web/lib/programs.ts` to `published` only |
-| Look | Cool grey-white background, dark green text, spruce accent, system font. Marigold marks only money there to claim | Calm and readable, loads no font files, follows the light or dark setting |
+| Look | Cool grey-white background, dark green text, spruce accent, system font. Marigold marks only money there to claim | Calm and readable, loads no font files, follows the light or dark setting. A deep green band marks the home page and the personal greeting; pay is shown as one bar in four colours checked for colour blindness |
+| Personal plan | The overview greets the person, says which answers it uses, and lists next steps and advice for their age | The owner asked for something that feels individual. Fixed rules in `apps/web/lib/steps.ts` choose the steps |
 | Teen page | Forgets everything when it closes | Safest choice for ages 11 to 18 |
 | Teen page ages | 11 to 18; the spec says 13 to 17 | The owner asked for a site that works from middle school to retirement. The page collects nothing, so younger readers add no privacy risk |
 | Money by age | A public guide for eight stages of life, from middle school to hard times | It gives each age a starting point. It lists only verified programs, and a test enforces that |
@@ -174,8 +176,8 @@ The program list searches names, agencies and amounts, and filters by government
 
 ## Owner tasks
 
-1. Create a free GitHub account and a private repository, so CI can run.
-2. Create a free Vercel account, for the preview. Before relying on the free plan, confirm its terms allow this project.
+1. Create a GitHub repository for the code and turn on GitHub Pages with "GitHub Actions" as the source. The free plan needs a public repository for Pages. Also allow Actions to open pull requests, for the weekly page reading.
+2. Later, when accounts are built: create a Vercel account and confirm its terms allow this project.
 3. Download the Revenu Québec documents listed in `docs/manual-checks.md`.
 4. Before Phase 5: get written confirmation from Supabase that backups stay in Canada, and from Vercel about where logs and cached data are stored.
 

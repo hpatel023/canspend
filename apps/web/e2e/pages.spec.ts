@@ -1,0 +1,86 @@
+import { existsSync } from 'node:fs';
+import { readFile, readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { type Page, expect, test } from '@playwright/test';
+import { MESSAGES } from '../lib/i18n.ts';
+
+const BASE = process.env.BASE_PATH ?? '/canspend';
+const OUT = join(import.meta.dirname, '..', 'out');
+
+/** Collects anything the browser refused or failed to run. */
+function problems(page: Page): string[] {
+  const list: string[] = [];
+  page.on('pageerror', (e) => list.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') list.push(m.text()); });
+  page.on('response', (r) => { if (r.status() >= 400) list.push(`${String(r.status())} ${r.url()}`); });
+  return list;
+}
+
+for (const [language, home] of [['fr-CA', 'fr'], ['en-CA', 'en']] as const) {
+  test.describe(language, () => {
+    test.use({ locale: language });
+    test(`the first page opens in the browser's language (${home})`, async ({ page }) => {
+      const bad = problems(page);
+      await page.goto(`${BASE}/`);
+      await expect(page).toHaveURL(`${BASE}/${home}/`);
+      expect(bad).toEqual([]);
+    });
+  });
+}
+
+test('the whole path from the first question to a claim works from plain files', async ({ page }) => {
+  const bad = problems(page);
+  const sent: string[] = [];
+  // GET and HEAD carry no content, so nothing typed can leave with them.
+  page.on('request', (r) => { if (!['GET', 'HEAD'].includes(r.method()) || new URL(r.url()).host !== '127.0.0.1:3200') sent.push(r.url()); });
+  const t = MESSAGES.en;
+  await page.goto(`${BASE}/en/`);
+  await page.getByRole('link', { name: t.start, exact: true }).first().click();
+  const next = page.getByRole('button', { name: t.common.next, exact: true });
+  await page.getByRole('radio', { name: t.relationships.single, exact: true }).check();
+  await next.click();
+  await page.getByLabel(t.onboarding.birthDate).fill('1994-05-10');
+  await next.click();
+  await page.getByRole('button', { name: t.onboarding.addJob }).click();
+  await page.getByLabel(t.onboarding.pay).fill('1900');
+  await next.click();
+  await page.getByRole('button', { name: t.onboarding.finish }).click();
+  await expect(page.getByRole('heading', { level: 1, name: t.overview.title })).toBeVisible();
+  for (const tab of ['pay', 'benefits', 'budget', 'bills', 'plans', 'taxes', 'settings'] as const) {
+    const link = page.getByRole('navigation', { name: t.nav.label }).getByRole('link', { name: t.nav[tab], exact: true });
+    await link.click();
+    await expect(link).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  }
+  await page.getByRole('link', { name: 'Français' }).click();
+  await expect(page).toHaveURL(`${BASE}/fr/settings/`);
+  expect(bad).toEqual([]);
+  expect(sent).toEqual([]);
+});
+
+test('a missing page says so', async ({ request }) => {
+  const response = await request.get(`${BASE}/en/nothing-here`);
+  expect(response.status()).toBe(404);
+  expect(await response.text()).toContain('This page does not exist');
+});
+
+test('every page has its own script policy, stays out of search results, and links only to pages that exist', async () => {
+  const pages = (await readdir(OUT, { recursive: true })).filter((f) => f.endsWith('.html'));
+  expect(pages.length).toBeGreaterThan(500);
+  const broken = new Set<string>();
+  for (const file of pages) {
+    const html = await readFile(join(OUT, file), 'utf8');
+    const policy = /<head[^>]*><meta http-equiv="Content-Security-Policy" content="([^"]*)"/.exec(html)?.[1] ?? '';
+    const scripts = policy.split('; ').find((d) => d.startsWith('script-src')) ?? '';
+    if (!scripts.includes("'self'") || scripts.includes('unsafe')) broken.add(`policy: ${file}`);
+    if (!/<meta name="robots" content="noindex/.test(html)) broken.add(`robots: ${file}`);
+    for (const [, address = ''] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+      const path = address.slice(BASE.length);
+      const target = path.endsWith('/') ? `${path}index.html` : path;
+      if (!address.startsWith(`${BASE}/`) || !existsSync(join(OUT, target))) broken.add(address);
+    }
+  }
+  expect([...broken]).toEqual([]);
+});

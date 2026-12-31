@@ -1,6 +1,6 @@
 'use client';
 import { summarize } from '@charles/budget';
-import { householdQuestions, householdTotal, yearAhead } from '@charles/eligibility';
+import { type HouseholdAssessment, ageOn, householdQuestions, householdTotal, rank, yearAhead } from '@charles/eligibility';
 import Link from 'next/link';
 import { type ReactNode, useMemo, useState } from 'react';
 import { type CalendarEvent, calendarFile, datesFor } from '../lib/calendar.ts';
@@ -10,6 +10,8 @@ import { LINKS } from '../lib/links.ts';
 import { adultNames } from '../lib/people.ts';
 import { kept } from '../lib/results.ts';
 import { isCouple } from '../lib/saved.ts';
+import { nextSteps, stageFor, topClaim } from '../lib/steps.ts';
+import { Icon } from './icon.tsx';
 import { NextQuestion } from './questions.tsx';
 import { useResults, useStore } from './store.tsx';
 import { Cents, Gate, Out, Radios } from './ui.tsx';
@@ -19,8 +21,62 @@ export function Overview() {
   return (
     <>
       <h1>{t.overview.title}</h1>
-      <Gate><Answers /></Gate>
+      <Gate><Hello /><Answers /></Gate>
     </>
+  );
+}
+
+/** A greeting, and what the plan is based on, so it is clear that it is this household's own. */
+function Hello() {
+  const { t, saved, today } = useStore();
+  const o = t.overview;
+  const hour = new Date().getHours();
+  const adults = saved.people.slice(0, isCouple(saved) ? 2 : 1);
+  return (
+    <div className="hello">
+      <p className="hi">{o.helloName(o.hello[hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'], saved.people[0]?.name.trim() ?? '')}</p>
+      <p>{o.madeFor(adults.map((p) => String(ageOn(p.birthDate, today))), saved.kids.length, t.provinces[saved.province])}</p>
+    </div>
+  );
+}
+
+/** What to do next, worked out from the answers so far. */
+function Steps({ all, questionsLeft }: { all: HouseholdAssessment[]; questionsLeft: number }) {
+  const { t, locale, saved, today } = useStore();
+  const o = t.overview;
+  const ranked = rank(all) as HouseholdAssessment[];
+  const steps = nextSteps(saved, isCouple(saved) ? 2 : 1, ranked, questionsLeft);
+  const first = topClaim(ranked);
+  const done = steps.filter((s) => s.done).length;
+  const stage = stageFor(ageOn(saved.people[0]?.birthDate ?? today, today));
+  const [name, goal, advice] = t.ages.stages[stage];
+  const pages = { answers: 'overview#question', file: 'taxes', claim: 'benefits', budget: 'budget', goal: 'budget', bills: 'bills' } as const;
+  return (
+    <div className="plan">
+      <section className="card">
+        <h2>{o.steps}</h2>
+        <p className="hint">{o.stepsDone(done, steps.length)}</p>
+        <progress aria-label={o.steps} max={steps.length} value={done} />
+        <ol className="steps">
+          {steps.map((s) => (
+            <li key={s.id} className={s.done ? 'done' : undefined}>
+              <span className="tick">{s.done ? <Icon name="check" /> : null}</span>
+              <div>
+                <Link href={`/${locale}/${pages[s.id]}`}>{o.stepTexts[s.id][0]}</Link> <span className="hint">({s.done ? o.stepDone : o.stepToDo})</span>
+                {s.done ? null : <p className="hint">{s.id === 'claim' && first ? o.claimStart(first.program.name[locale]) : o.stepTexts[s.id][1]}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="card stage">
+        <p className="hint">{o.stage}</p>
+        <h2>{name}</h2>
+        <p>{goal}</p>
+        <ul>{advice.map((a) => <li key={a}>{a}</li>)}</ul>
+        <p><Link href={`/${locale}/ages#${stage}`}>{o.stageLink}</Link></p>
+      </section>
+    </div>
   );
 }
 
@@ -40,7 +96,9 @@ function Answers() {
   const budget = summarize(saved.items, saved.goals, adults, saved.split, today);
   const leftCents = adultView === null ? budget.leftCents : (budget.people[adultView]?.leftCents ?? 0);
   const noAmount = total.leftOut.filter((l) => l.because === 'no-amount').length;
-  const [question] = householdQuestions(all);
+  const questions = householdQuestions(all);
+  const [question] = questions;
+  const unchecked = all.filter((a) => a.outcome === 'needs-info').length;
   const names = adultNames(saved, t);
   const unfiled = saved.people.slice(0, adults).some((p) => p.answers['person.filedLatestReturn'] === false);
   const unfiledYears = [...new Set(saved.people.slice(0, adults).flatMap((p) => p.unfiled))].sort();
@@ -103,7 +161,7 @@ function Answers() {
                 {tax.complete ? null : <p className="note">{o.noProvince}</p>}
               </>
             ) : null}
-            <Link className="button" href={`/${locale}/pay`}>{o.seePay}</Link>
+            <Link className="button second" href={`/${locale}/pay`}>{o.seePay}</Link>
           </>
         ))}
         {card('missing', o.missing, (
@@ -113,10 +171,10 @@ function Answers() {
                 {total.maxCents > 0 ? <><p className="big">{total.minCents === total.maxCents ? null : <small>{o.upTo} </small>}<Cents value={total.maxCents} whole /></p>
                 <p className="hint">{o.inYear}</p></> : null}
               </>
-            ) : <p>{o.missingNone}</p>}
+            ) : <p>{unchecked > 0 ? o.missingCheck(unchecked) : o.missingNone}</p>}
             {total.onceMaxCents > 0 ? <p>{o.once(money(total.onceMaxCents, locale, true))}</p> : null}
             {noAmount > 0 ? <p className="hint">{o.leftOut(noAmount)}</p> : null}
-            <Link className="button" href={`/${locale}/benefits`}>{o.seeBenefits}</Link>
+            <Link className="button second" href={`/${locale}/benefits`}>{o.seeBenefits}</Link>
           </>
         ), total.counted.length > 0 ? 'card claim' : 'card')}
         {card('go', o.go, (
@@ -127,18 +185,19 @@ function Answers() {
                 <p className="hint">{leftCents < 0 ? o.over : o.left}</p>
               </>
             )}
-            <Link className="button" href={`/${locale}/budget`}>{o.seeBudget}</Link>
+            <Link className="button second" href={`/${locale}/budget`}>{o.seeBudget}</Link>
           </>
         ))}
         {card('ahead', o.ahead, (
           <>
             <p>{saved.goals.length === 0 ? o.noGoals : o.goals(saved.goals.length)}</p>
-            <Link className="button" href={`/${locale}/plans`}>{o.seePlans}</Link>
+            <Link className="button second" href={`/${locale}/plans`}>{o.seePlans}</Link>
           </>
         ))}
       </div>
+      {question ? <section className="card" id="question"><h2>{o.nextQuestion}</h2><NextQuestion /></section> : null}
+      <Steps all={all} questionsLeft={questions.length} />
       {saved.hiddenSections.length > 0 ? <details><summary>{o.sections} ({String(saved.hiddenSections.length)})</summary><ul className="rows">{titles.filter(([id]) => saved.hiddenSections.includes(id)).map(([id, title]) => <li key={id} className="line"><span>{title}</span><button type="button" className="quiet" onClick={() => { update((s) => ({ ...s, hiddenSections: s.hiddenSections.filter((x) => x !== id) })); }}>{t.common.showAgain}</button></li>)}</ul></details> : null}
-      {question ? <section className="card"><h2>{o.nextQuestion}</h2><NextQuestion /></section> : null}
       <section>
         <h2>{o.coming}</h2>
         {events.length === 0 ? <p>{o.comingNone}</p> : (

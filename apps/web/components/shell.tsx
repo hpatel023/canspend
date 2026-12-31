@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { type ReactNode, useEffect, useRef } from 'react';
 import { type Locale, MESSAGES } from '../lib/i18n.ts';
-import { PRODUCT_NAME } from '../lib/product.ts';
+import { BASE, PRODUCT_NAME } from '../lib/product.ts';
+import { Icon, Mark } from './icon.tsx';
 import { StoreProvider, useStore } from './store.tsx';
 
 const TABS = ['overview', 'pay', 'benefits', 'budget', 'bills', 'plans', 'taxes', 'settings'] as const;
@@ -37,22 +38,24 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
   }, [path]);
   return (
     <StoreProvider locale={locale}>
-      <nav ref={tabs} className="tabs" aria-label={t.nav.label}>
-        <ul>
-          {TABS.map((tab) => {
-            const href = `/${locale}/${tab}`;
-            return (
-              <li key={tab}>
-                <Link href={href} aria-current={path === href ? 'page' : undefined}>{t.nav[tab]}</Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-      <main id="main">
-        <Undo />
-        {children}
-      </main>
+      <div className="app">
+        <nav ref={tabs} className="tabs" aria-label={t.nav.label}>
+          <ul>
+            {TABS.map((tab) => {
+              const href = `/${locale}/${tab}`;
+              return (
+                <li key={tab}>
+                  <Link href={href} aria-current={path.replace(/\/$/, '') === href ? 'page' : undefined}><Icon name={tab} />{t.nav[tab]}</Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <main id="main">
+          <Undo />
+          {children}
+        </main>
+      </div>
     </StoreProvider>
   );
 }
@@ -62,16 +65,23 @@ export function LanguageLink({ locale }: { locale: Locale }) {
   const path = usePathname();
   const to = locale === 'en' ? 'fr' : 'en';
   return (
-    <a href={path.replace(/^\/(en|fr)/, `/${to}`)} lang={`${to}-CA`} hrefLang={`${to}-CA`}>
+    <a href={BASE + path.replace(/^\/(en|fr)/, `/${to}`)} lang={`${to}-CA`} hrefLang={`${to}-CA`}>
       {to === 'fr' ? 'Français' : 'English'}
     </a>
   );
 }
+const PAGES = ['programs', 'ages', 'how'] as const;
 export function Header({ locale }: { locale: Locale }) {
+  const t = MESSAGES[locale];
+  const path = usePathname().replace(/\/$/, '');
   return (
     <header>
-      <Link className="name" href={`/${locale}`}>{PRODUCT_NAME}</Link>
+      <Link className="name" href={`/${locale}`}><Mark />{PRODUCT_NAME}</Link>
+      <nav className="site" aria-label={t.home.menu}>
+        <ul>{PAGES.map((page) => <li key={page}><Link href={`/${locale}/${page}`} aria-current={path === `/${locale}/${page}` ? 'page' : undefined}>{t.footer[page]}</Link></li>)}</ul>
+      </nav>
       <LanguageLink locale={locale} />
+      <Link className="button" href={`/${locale}/overview`}>{t.home.plan}</Link>
     </header>
   );
 }

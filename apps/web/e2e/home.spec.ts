@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { MESSAGES } from '../lib/i18n.ts';
 
 for (const { path, lang, switchTo } of [
   { path: '/en', lang: 'en-CA', switchTo: 'Français' },
@@ -80,3 +81,21 @@ test('a visitor can search every program and narrow the list', async ({ page }) 
   await page.getByLabel('Search').fill('dental');
   await expect(rows.first()).toContainText(/dental/i);
 });
+
+for (const locale of ['en', 'fr'] as const) {
+  test(`the pay example follows what is typed and refuses a wrong amount (${locale})`, async ({ page }) => {
+    const h = MESSAGES[locale].home;
+    await page.goto(`/${locale}`);
+    const box = page.getByLabel(h.tryLabel);
+    const result = page.locator('[data-total=try]');
+    await expect(box).toBeEnabled();
+    const before = await result.innerText();
+    await box.fill('90000');
+    await expect(result).not.toHaveText(before);
+    await expect(page.locator('.try .split li')).toHaveCount(4);
+    await expect(page.getByRole('slider')).toHaveValue('90000');
+    await box.fill('abc');
+    await expect(page.getByRole('main').getByRole('alert')).toHaveText(h.tryBad);
+    await expect(result).toHaveCount(0);
+  });
+}

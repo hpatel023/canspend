@@ -362,3 +362,27 @@ for (const locale of ['en', 'fr'] as const) {
     }
   });
 }
+
+test('the plan greets the person by name, says what it is based on, and ticks off steps', async ({ page }) => {
+  const o = MESSAGES.en.overview;
+  await begin(page, SINGLE);
+  await expect(page.getByText(o.madeFor(['32'], 0, 'Ontario'))).toBeVisible();
+  const budget = page.locator('.steps li').filter({ hasText: o.stepTexts.budget[0] });
+  await expect(budget).toContainText(o.stepToDo);
+  await expect(page.getByRole('heading', { name: MESSAGES.en.ages.stages.building[0] })).toBeVisible();
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('canspend') ?? '{}') as { people: { name: string }[] };
+    if (saved.people[0]) saved.people[0].name = 'Maya';
+    localStorage.setItem('canspend', JSON.stringify(saved));
+  });
+  await page.reload();
+  await expect(page.getByText(/^Good (morning|afternoon|evening), Maya\.$/)).toBeVisible();
+  await page.getByRole('link', { name: 'Budget', exact: true }).click();
+  await page.getByRole('button', { name: 'Start with a suggestion' }).click();
+  await page.getByRole('link', { name: 'Overview', exact: true }).click();
+  await expect(budget).toContainText(o.stepDone);
+  await page.goto('/en');
+  await expect(page.getByText(MESSAGES.en.home.back('Maya'))).toBeVisible();
+  await page.getByRole('link', { name: MESSAGES.en.home.open }).click();
+  await expect(page.getByRole('heading', { level: 1, name: o.title })).toBeVisible();
+});

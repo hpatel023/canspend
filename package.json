@@ -19,7 +19,9 @@
     "watch": "node scripts/watch-sources.ts",
     "dev": "npm run dev -w apps/web",
     "build": "npm run build -w apps/web",
-    "e2e": "npm run e2e -w apps/web"
+    "build:pages": "node scripts/build-pages.ts",
+    "e2e": "npm run e2e -w apps/web",
+    "e2e:pages": "npm run e2e:pages -w apps/web"
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "16.5.3",

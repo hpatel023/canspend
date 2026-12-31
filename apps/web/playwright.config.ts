@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './e2e',
+  testIgnore: 'pages.spec.ts',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: 'list',
