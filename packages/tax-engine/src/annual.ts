@@ -2,7 +2,7 @@ import { type CppResult, scheduleEight } from './cpp.ts';
 import { Exact } from './exact.ts';
 import type { Adult, AdultResult, Household, HouseholdResult, Line, Omission } from './household.ts';
 import { INCOME_KINDS } from './household.ts';
-import { type Table, federalBasicAmount, ontarioHealthPremium, ontarioSurtax, orZero, part } from './table.ts';
+import { type Table, federalBasicAmount, formulaTax, ontarioHealthPremium, ontarioSurtax, orZero, part } from './table.ts';
 
 const HALF = Exact.rate('0.5');
 
@@ -196,14 +196,17 @@ export class HouseholdCalculator {
   readonly #h: Household;
   readonly #federal: Table;
   readonly #ontario: Table | null;
+  /** Another province or territory's numbers, for the shorter calculation by the payroll formula. */
+  readonly #other: Table | null;
   readonly #facts: readonly Facts[];
   readonly #relatives: readonly Relative[];
   readonly omissions = new Set<Omission>();
 
-  constructor(household: Household, federal: Table, ontario: Table | null) {
+  constructor(household: Household, federal: Table, ontario: Table | null, other: Table | null = null) {
     this.#h = household;
     this.#federal = federal;
     this.#ontario = household.residence === 'on' ? ontario : null;
+    this.#other = other && other.jurisdiction === household.residence && !['on', 'qc'].includes(household.residence) ? other : null;
     this.#facts = household.adults.map((a) => gatherFacts(a, federal));
     this.#relatives = listRelatives(household, federal.year);
     this.#findOmissions();
@@ -216,7 +219,8 @@ export class HouseholdCalculator {
     const has = (kind: (typeof INCOME_KINDS)[number]): boolean => this.#h.adults.some((a) => (a.income?.[kind] ?? 0) > 0);
     const children = this.#h.children ?? [];
     const ontario = this.#ontario;
-    add(!ontario, 'provincial-tax');
+    add(!ontario && !this.#other, 'provincial-tax');
+    add(this.#other !== null, 'provincial-basic');
     add(this.#h.residence === 'qc' || this.#h.adults.some((a) => a.jobs?.some((j) => j.province === 'qc')), 'quebec-work');
     add(has('eiRegular') && !this.#federal.has('ei-repayment-threshold'), 'ei-repayment');
     add(has('foreign'), 'foreign-tax-credit');
@@ -501,6 +505,11 @@ export class HouseholdCalculator {
       provincial: { offered: 0, tuition: 0, needed: 0 },
     };
     const tuitionLeft = (adult.tuition ?? 0) + (adult.tuitionCarriedForward ?? 0) - tuition;
+    if (!on && this.#other) {
+      // Other provinces and territories: the rates, the basic personal amount and the CPP and EI credits, as an employer works it out.
+      const provincialTax = add('provincial-tax', formulaTax(this.#other, fed, Exact.of(income.taxable), undefined, Exact.of(cppCredit + eiCredit)).round());
+      return { credits: { federalTax, provincialTax, ontarioReductionBase: null, lines, tuitionLeft, tuitionTaken }, transfer };
+    }
     if (!on) return { credits: { federalTax, provincialTax: null, ontarioReductionBase: null, lines, tuitionLeft, tuitionTaken }, transfer };
 
     // Form ON428, part B.
@@ -633,9 +642,10 @@ export class HouseholdCalculator {
 }
 
 /** Calculates the year's return for a household, choosing the best allowed way to share credits between partners. */
-export function calculateYear(household: Household, federal: Table, ontario: Table | null): HouseholdResult {
-  if (ontario && ontario.year !== federal.year) throw new Error('Federal and provincial data are for different years');
-  const calculator = new HouseholdCalculator(household, federal, ontario);
+/** `other` holds the numbers of the province or territory of residence when that is not Ontario or Quebec. */
+export function calculateYear(household: Household, federal: Table, ontario: Table | null, other: Table | null = null): HouseholdResult {
+  if ((ontario && ontario.year !== federal.year) || (other && other.year !== federal.year)) throw new Error('Federal and provincial data are for different years');
+  const calculator = new HouseholdCalculator(household, federal, ontario, other);
   const people = household.adults.length === 2 ? [0, 1] : [0];
   const medical = (household.medicalExpenses ?? 0) > 0 ? people : [0];
   const donors = (household.donations ?? 0) > 0 ? people : [0];

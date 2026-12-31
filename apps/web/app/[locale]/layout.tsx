@@ -9,7 +9,7 @@ import { DISPLAY_SCRIPT } from '../../lib/display.ts';
 import { NAV, titleOf } from '../../lib/nav.ts';
 import { LOCALES, MESSAGES, isLocale } from '../../lib/i18n.ts';
 import { BASE, PRODUCT_NAME } from '../../lib/product.ts';
-import '@fontsource-variable/manrope/wght.css';
+import '@fontsource-variable/open-sans/wght.css';
 import '../globals.css';
 
 interface Props {

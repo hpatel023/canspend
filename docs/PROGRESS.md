@@ -5,7 +5,7 @@
 | Phase | Status |
 |---|---|
 | 1. Foundation | Built locally; waiting on owner accounts for CI and the preview deployment |
-| 2. Tax engine | Federal and Ontario built. Quebec waiting on owner checks (`docs/manual-checks.md`) |
+| 2. Tax engine | Federal and Ontario built in full. For 2027, ten more provinces and territories have provincial tax from the payroll guide's formulas (rates, basic amount, CPP and EI credits, and the BC reduction, Alberta supplemental credit and Yukon rules). Manitoba is recorded but held back. Quebec waiting on owner checks (`docs/manual-checks.md`) |
 | 3. Benefits research | Federal: 177 programs recorded in eight batches, 173 verified. Nothing is published. 38 federal programs wait on pages that did not open. Ontario: 118 programs recorded in five batches, all verified |
 | 4. Eligibility engine | Built for federal programs; spec review done and its bugs fixed |
 | 5. Design and onboarding | Built in the browser. Accounts wait for the owner's hosting decision |
@@ -29,7 +29,7 @@ On 2026-12-30 the owner asked the lead engineer to make all decisions. Spending,
 | Languages | `/en` and `/fr` pages with a typed text file, no library | A missing translation fails the typecheck |
 | Where answers are kept | Only in the visitor's browser, until accounts exist | It works today at no cost, and there is nothing on a server to leak. The limits: one device, and clearing the browser deletes everything, so a copy can be downloaded |
 | Which programs the preview shows | `verified` and `published` records | Before launch, change `shownPrograms` in `apps/web/lib/programs.ts` to `published` only |
-| Look | Bright and friendly, like a consumer finance or tax app: a light page, white cards, one strong blue for anything to press, and five soft colours (blue, yellow, mint, violet, coral) that take turns on tiles, page tops and menu entries. The site has its own drawings (`apps/web/public/art`, ten SVG files) and drawn faces for the made-up households; a visitor's own household gets initials on a disc, so nothing is assumed about them. The home page is tiles, not rows. Graphs: take-home pay as pay rises (home page and Pay), and the path to the first goal (overview). Every graph shows its figures on pointing and has a table. One sans typeface (Manrope, open licence, kept with the site's own files). The plan is still an app: a rail down the side on a computer, a bar at the thumb on a phone | The owner turned down four designs on 2026-12-30 and 31: green, plain navy, a serif "editorial" one, and a navy bank-app one ("take information from google and … turbotax … add visuals and graphs"). TurboTax Canada's and Google Pay's pages were read for structure only on 2026-12-31: both lean on pictures of people, product screens and illustrations; nothing was copied or saved. No photographs were downloaded: pictures on the web belong to others, and saved web files set off the owner's antivirus before, so every picture is drawn for this site. Follows the device's light or dark setting, or the choice under Display. Bars and lines use colours checked for colour blindness |
+| Look | Online banking, after the picture the owner sent on 2026-12-31: a solid blue bar across the top with the menus in white, the plan's pages as a row of tabs under it, white panels with a thin edge on a light grey page, square corners, the Open Sans typeface (served with the site's own files) and one blue for anything to press. No drawings or cartoon faces: people are shown as initials, and the pictures are the household's own numbers as bars, lines and tables. Public pages stay white. | The owner rejected six looks: green, plain navy, serif, a navy app with a side rail, a bright pastel design with drawings ("looks too AI… should mainly be a white website"), then sent a bank's online banking screen as the example. Structure follows that screen; no bank's name, logo or colours are copied. |
 | Menu | Three groups everywhere: Find money, Your plan, Learn. A menu for each on a computer, one sheet on a phone, and the same three columns in the footer. The list is in `apps/web/lib/nav.ts` | A flat row of links gave no sense of what the site holds. The menus work without scripts |
 | Home page | A picture of a real plan beside each claim the page makes. The figures are worked out for the sample family by the same engine when the site is built (`apps/web/lib/preview.ts`) | Banks show the product, not a description of it. Nothing is typed in by hand, so the pictures cannot drift from the rules |
 | Personal plan | The overview greets the person, says which answers it uses, and lists next steps and advice for their age | The owner asked for something that feels individual. Fixed rules in `apps/web/lib/steps.ts` choose the steps |
@@ -43,6 +43,8 @@ On 2026-12-30 the owner asked the lead engineer to make all decisions. Spending,
 | Tax years | 2025 (final forms, used to prove the annual calculation), 2026 and 2027 (provisional) | The 2026 forms are not out until early 2027 |
 | Missing numbers | The engine leaves the item out and names it in `omissions` | A missing number is better than a wrong one |
 | Take-home pay for Quebec work | Federal deductions only, no total | The provincial part needs Revenu Québec's guide |
+| Tax in the other provinces and territories, 2027 | Shown for AB, BC, NB, NL, NS, NT, NU, PE, SK and YT with the note that only the rates, the basic personal amount and the CPP and EI credits are counted | Source: CRA guide T4127, 124th edition, effective 2027-01-01, Table 8.1 and the basic amounts, read twice on 2026-12-31. Every constant in the table follows from its thresholds and rates. Other credits (age, spouse, low-income reductions other than BC's) are not in yet, so the result is labelled as a basic estimate |
+| Manitoba tax, 2027 | Recorded in `data/tax/2027/mb.json` and tested, but not shown on the site (`HELD` in `apps/web/app/data/[file]/route.ts`) | T4127 for 2027 gives thresholds of $47,000 and $100,000. CRA's page of 2026 rates gives $47,564 and $101,200. Nothing official explains the difference, so Manitoba residents still see federal tax only |
 | Ontario tax reduction per dependant, 2026 | $554 | The Ontario Fall Statement says $554. CRA guide T4032-ON for 2026 says $575 |
 | OAS repayment threshold, 2025 | $93,454 | CRA's indexation page and the T1 agree. Line 16 of the Federal Worksheet's text version says $93,343 |
 
@@ -57,6 +59,7 @@ On 2026-12-30 the owner asked the lead engineer to make all decisions. Spending,
 ## Known limits of the tax engine
 
 Reported in `omissions` when they apply:
+- Outside Ontario and Quebec, 2027: provincial tax counts the rates, the basic personal amount and the CPP and EI credits only (`provincial-basic`). 2026 and earlier have no provincial tax for these places: CRA publishes no 2026 payroll guide in a readable page, and its page of 2026 brackets has no basic amounts.
 - Ontario credit for other than eligible dividends in 2026 and 2027: rate not confirmed.
 - 2027 EI repayment, LIFT credit, and Ontario medical and child disability amounts: not published yet.
 - Ontario child care (CARE) credit, foreign tax credit, alternative minimum tax.
@@ -256,6 +259,7 @@ Redesign, asked for by the owner the same night (easier questions, sections, a t
 2. Later, when accounts are built: create a Vercel account and confirm its terms allow this project.
 3. Download the Revenu Québec documents listed in `docs/manual-checks.md`.
 4. Before Phase 5: get written confirmation from Supabase that backups stay in Canada, and from Vercel about where logs and cached data are stored.
+5. Compare one paycheque for each of the ten new provinces and territories with CRA's online payroll calculator for 2027, and look up why Manitoba's thresholds differ between the 2027 payroll guide and CRA's page of 2026 rates.
 
 ## Open questions
 

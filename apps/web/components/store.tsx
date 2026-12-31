@@ -89,7 +89,7 @@ export function StoreProvider({ locale, children }: { locale: Locale; children: 
       .then(([programs, tax, dates, merchants]) => {
         // The files were checked against their schemas before the build.
         const tables = Object.fromEntries(
-          Object.entries(tax as Record<string, { federal: TaxYear; ontario: TaxYear }>).map(([y, d]) => [y, { federal: new Table(d.federal), ontario: new Table(d.ontario) }]),
+          Object.entries(tax as Record<string, { federal: TaxYear; ontario: TaxYear; others?: Record<string, TaxYear> }>).map(([y, d]) => [y, { federal: new Table(d.federal), ontario: new Table(d.ontario), others: Object.fromEntries(Object.entries(d.others ?? {}).map(([j, file]) => [j, new Table(file)])) }]),
         );
         setFacts({ programs: programs as Program[], tables, dates: dates as KeyDate[], merchants: merchants as Merchant[] });
       })

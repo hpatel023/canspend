@@ -3,12 +3,14 @@ import { type Claim, type HouseholdAssessment, type Tables, rank } from '@charle
 import { type HouseholdResult, type PayResult, calculatePay } from '@charles/tax-engine';
 import type { ClaimStatus, Person } from './saved.ts';
 
-/** A paycheque for work in Ontario, or the federal part for Quebec. Null where the engine has no rules yet. */
+/** A paycheque for work in any province or territory; for Quebec, the federal part only. Null where that year's numbers are not recorded. */
 export function paycheque(job: Person['pays'][number], yearlyPension: number, tables: Tables, date: string): PayResult | null {
   const table = tables[date.slice(0, 4)];
-  if (!table?.ontario || (job.province !== 'on' && job.province !== 'qc') || job.cents === 0) return null;
+  // Quebec reads no provincial numbers, so any table of the year will do.
+  const provincial = job.province === 'on' || job.province === 'qc' ? table?.ontario : table?.others?.[job.province];
+  if (!table || !provincial || job.cents === 0) return null;
   const periodsPerYear = FREQUENCIES[job.every];
-  return calculatePay({ province: job.province, periodsPerYear, pay: job.cents, retirementSavings: Math.round(yearlyPension / periodsPerYear) }, table.federal, table.ontario);
+  return calculatePay({ province: job.province, periodsPerYear, pay: job.cents, retirementSavings: Math.round(yearlyPension / periodsPerYear) }, table.federal, provincial);
 }
 
 /** Money kept in a year: income less tax, CPP and EI. Provincial tax is left out when it is not known. */

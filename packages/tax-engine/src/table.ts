@@ -4,6 +4,7 @@ import { Exact } from './exact.ts';
 /** One jurisdiction's published numbers for one year. Asking for a number the file lacks is an error, never a guess. */
 export class Table {
   readonly year: number;
+  readonly jurisdiction: TaxYear['jurisdiction'];
   readonly provisional: boolean;
   readonly thresholds: readonly number[];
   readonly #rates: readonly Exact[];
@@ -11,6 +12,7 @@ export class Table {
 
   constructor(data: TaxYear) {
     this.year = data.year;
+    this.jurisdiction = data.jurisdiction;
     this.provisional = data.status === 'provisional';
     this.thresholds = data.brackets.map((b) => b.fromCents);
     this.#rates = data.brackets.map((b) => Exact.rate(b.rate));
@@ -85,6 +87,37 @@ export function federalBasicAmount(federal: Table, netIncome: Exact): Exact {
   const width = Exact.of(federal.threshold(4)).minus(from);
   const used = netIncome.minus(from).orZero().over(width).times(extra);
   return low.plus(extra.minus(used).orZero());
+}
+
+/**
+ * A year's provincial or territorial tax by the payroll formula of guide T4127 (option 1): the rates, the basic personal amount,
+ * the credits for CPP and EI, and the one item that some provinces add. Ontario has its own, fuller calculation.
+ * `claim` replaces the basic personal amount when a TD1 total is known. `contributions` is the CPP and EI that earns a credit.
+ */
+export function formulaTax(p: Table, federal: Table, income: Exact, claim: Exact | undefined, contributions: Exact): Exact {
+  const where = p.jurisdiction;
+  const bracket = p.payrollBracket(income);
+  const basic = (): Exact => {
+    // Yukon follows the federal amount.
+    if (where === 'yt') return federalBasicAmount(federal, income);
+    const full = Exact.of(p.cents('basic-personal'));
+    if (!p.has('basic-personal-from')) return full;
+    // Manitoba: the amount shrinks to nothing between two incomes.
+    const from = Exact.of(p.cents('basic-personal-from'));
+    const width = Exact.of(p.cents('basic-personal-until')).minus(from);
+    return full.minus(income.minus(from).orZero().min(width).times(full).over(width));
+  };
+  const usual = (claim ?? basic()).plus(contributions).times(p.lowestRate);
+  let credits = usual;
+  // Yukon: its own credit on the Canada employment amount.
+  if (where === 'yt') credits = credits.plus(income.min(Exact.of(federal.cents('employment'))).times(p.lowestRate));
+  // Alberta: a supplemental credit on the part of the usual credits above a set amount.
+  if (p.has('supplemental-from')) credits = credits.plus(usual.minus(Exact.of(p.cents('supplemental-from'))).orZero().times(p.rate('supplemental-rate')));
+  const tax = income.times(bracket.rate).minus(Exact.of(bracket.constant)).minus(credits).orZero();
+  // British Columbia: a reduction for low income that shrinks as income rises.
+  if (!p.has('reduction-max')) return tax;
+  const reduction = Exact.of(p.cents('reduction-max')).minus(income.minus(Exact.of(p.cents('reduction-from'))).orZero().times(p.rate('reduction-rate'))).orZero();
+  return tax.minus(reduction.min(tax));
 }
 
 /** The Ontario health premium rises in five steps of taxable income. */

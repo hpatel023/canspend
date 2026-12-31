@@ -1,10 +1,11 @@
 import { Exact } from './exact.ts';
-import { type Table, federalBasicAmount, ontarioHealthPremium, ontarioSurtax } from './table.ts';
+import type { Province } from './household.ts';
+import { type Table, federalBasicAmount, formulaTax, ontarioHealthPremium, ontarioSurtax } from './table.ts';
 
 /** One paycheque. All amounts are cents. Based on CRA guide T4127, option 1. */
 export interface PayInput {
-  /** Province of employment. Quebec returns federal deductions only; Revenu Québec sets the provincial part. */
-  province: 'on' | 'qc';
+  /** Province or territory of employment. Quebec returns federal deductions only; Revenu Québec sets the provincial part. */
+  province: Province;
   periodsPerYear: number;
   /** Regular pay for the period, including taxable benefits. */
   pay: number;
@@ -50,8 +51,12 @@ export interface PayResult {
   steps: Step[];
 }
 
-export function calculatePay(input: PayInput, federal: Table, ontario: Table): PayResult {
+/** `provincial` holds the numbers of the province of employment. For Quebec it is not read. */
+export function calculatePay(input: PayInput, federal: Table, provincial: Table): PayResult {
   const quebec = input.province === 'qc';
+  if (!quebec && provincial.jurisdiction !== input.province) throw new Error(`The tax table is for ${provincial.jurisdiction}, not ${input.province}`);
+  if (!quebec && provincial.year !== federal.year) throw new Error('Federal and provincial data are for different years');
+  const ontario = provincial;
   const periods = Exact.of(input.periodsPerYear);
   const bonus = input.bonus ?? 0;
   const gross = input.pay + bonus;
@@ -128,6 +133,7 @@ export function calculatePay(input: PayInput, federal: Table, ontario: Table): P
     const f = federal.payrollBracket(income);
     const basic = income.times(f.rate).minus(Exact.of(f.constant)).minus(claim.plus(credits).plus(employment).times(federal.lowestRate)).orZero();
     if (quebec) return { federal: basic.minus(basic.times(federal.rate('quebec-abatement'))), provincial: Exact.ZERO };
+    if (input.province !== 'on') return { federal: basic, provincial: formulaTax(provincial, federal, income, input.provincialClaim === undefined ? undefined : Exact.of(input.provincialClaim), credits) };
 
     const p = ontario.payrollBracket(income);
     const provincialClaim = Exact.of(input.provincialClaim ?? ontario.cents('basic-personal'));

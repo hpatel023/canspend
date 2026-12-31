@@ -37,7 +37,8 @@ export interface Profile {
   claims?: Record<string, Claim>;
 }
 /** Published tax tables by year. The latest year not after the date is used. */
-export type Tables = Record<string, { federal: Table; ontario: Table | null }>;
+/** `others` holds the provinces and territories that are worked out by the shorter payroll formula. */
+export type Tables = Record<string, { federal: Table; ontario: Table | null; others?: Partial<Record<Province, Table>> }>;
 
 /** Input names that stand for something the user enters elsewhere, not for a question. */
 export type Missing = { need: 'income'; adult: number } | { need: 'question'; input: string; adult?: number; child?: number };
@@ -153,9 +154,9 @@ function tablesFor(tables: Tables, date: string): Tables[string] & { year: numbe
 }
 
 export function estimateTax(profile: Profile, date: string, tables: Tables): HouseholdResult | null {
-  const { federal, ontario } = tablesFor(tables, date);
+  const { federal, ontario, others } = tablesFor(tables, date);
   const household = taxHousehold(profile, date);
-  return household && calculateYear(household, federal, ontario);
+  return household && calculateYear(household, federal, ontario, others?.[household.residence] ?? null);
 }
 
 /** Everything about the household on one date that does not depend on which program is being checked. */
@@ -173,9 +174,9 @@ export interface Situation {
 }
 export function situationOn(entered: Profile, date: string, tables: Tables): Situation {
   const profile = reopened(entered, date);
-  const { federal, ontario } = tablesFor(tables, date);
+  const { federal, ontario, others } = tablesFor(tables, date);
   const household = taxHousehold(profile, date);
-  return { profile, date, federal, ontario, household, tax: household && calculateYear(household, federal, ontario) };
+  return { profile, date, federal, ontario, household, tax: household && calculateYear(household, federal, ontario, others?.[household.residence] ?? null) };
 }
 
 /** The tax year a program looks at. Payments from January to June use the return from two years before. */

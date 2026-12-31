@@ -1,0 +1,49 @@
+{
+  "year": 2027,
+  "jurisdiction": "sk",
+  "status": "provisional",
+  "provisionalReason": {
+    "en": "The 2027 tax forms are not published yet. These numbers are the ones employers use for 2027 paycheques. Only the rates, the basic personal amount and the credits for CPP and EI are counted.",
+    "fr": "Les formulaires d’impôt de 2027 ne sont pas encore publiés. Ces chiffres sont ceux que les employeurs utilisent pour les paies de 2027. Seuls les taux, le montant personnel de base et les crédits pour le RPC et l’assurance-emploi sont comptés."
+  },
+  "sources": [
+    {
+      "id": "t4127",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+      "checkedOn": "2026-12-31",
+      "supports": "T4127, 124th edition, effective January 1, 2027: table 8.1 rates, thresholds and constants; table 8.2 basic amount; chapters 2 and 4 formulas for this province or territory"
+    }
+  ],
+  "brackets": [
+    {
+      "fromCents": 0,
+      "rate": "0.105",
+      "source": "t4127"
+    },
+    {
+      "fromCents": 5595000,
+      "rate": "0.125",
+      "source": "t4127"
+    },
+    {
+      "fromCents": 15985600,
+      "rate": "0.145",
+      "source": "t4127"
+    }
+  ],
+  "credits": [
+    {
+      "id": "basic-personal",
+      "label": {
+        "en": "Basic personal amount",
+        "fr": "Montant personnel de base"
+      },
+      "value": {
+        "cents": 2141100
+      },
+      "source": "t4127"
+    }
+  ],
+  "contributions": [],
+  "other": []
+}

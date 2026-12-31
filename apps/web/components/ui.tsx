@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { type ReactNode, useId, useState } from 'react';
 import { centsText, money, typedCents } from '../lib/format.ts';
 import { toProfile } from '../lib/saved.ts';
-import { Art, type ArtName, type Hue } from './art.tsx';
 import { Icon, type IconName } from './icon.tsx';
 import { useStore } from './store.tsx';
 
@@ -14,18 +13,12 @@ export function Cents({ value, whole = false }: { value: number; whole?: boolean
   return <span className="num">{money(value, locale, whole)}</span>;
 }
 
-/** The drawing and the colour that belong to each page of the plan. */
-export const PAGE_ART: Record<'pay' | 'benefits' | 'budget' | 'bills' | 'plans' | 'taxes' | 'settings' | 'papers', readonly [ArtName, Hue]> = {
-  pay: ['pay', 'sky'], benefits: ['benefits', 'sun'], budget: ['budget', 'mint'], bills: ['bills', 'coral'], plans: ['goals', 'violet'], taxes: ['tax', 'sky'], settings: ['home', 'sky'], papers: ['tax', 'sun'],
-};
-
-/** The top of each page of the plan: a drawing, the name and one line on what it is for. */
+/** The top of each page of the plan: the name and one line on what it is for. */
 export function PageHead({ page }: { page: 'pay' | 'benefits' | 'budget' | 'bills' | 'plans' | 'taxes' | 'settings' | 'papers' }) {
   const { t } = useStore();
   return (
-    <div className="pagehead" data-hue={PAGE_ART[page][1]}>
+    <div className="pagehead">
       <div><h1>{t[page].title}</h1><p>{t.about[page]}</p></div>
-      <Art name={PAGE_ART[page][0]} />
     </div>
   );
 }

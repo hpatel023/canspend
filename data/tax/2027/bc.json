@@ -1,0 +1,103 @@
+{
+  "year": 2027,
+  "jurisdiction": "bc",
+  "status": "provisional",
+  "provisionalReason": {
+    "en": "The 2027 tax forms are not published yet. These numbers are the ones employers use for 2027 paycheques. Only the rates, the basic personal amount and the credits for CPP and EI are counted.",
+    "fr": "Les formulaires d’impôt de 2027 ne sont pas encore publiés. Ces chiffres sont ceux que les employeurs utilisent pour les paies de 2027. Seuls les taux, le montant personnel de base et les crédits pour le RPC et l’assurance-emploi sont comptés."
+  },
+  "sources": [
+    {
+      "id": "t4127",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+      "checkedOn": "2026-12-31",
+      "supports": "T4127, 124th edition, effective January 1, 2027: table 8.1 rates, thresholds and constants; table 8.2 basic amount; chapters 2 and 4 formulas for this province or territory"
+    }
+  ],
+  "brackets": [
+    {
+      "fromCents": 0,
+      "rate": "0.056",
+      "source": "t4127"
+    },
+    {
+      "fromCents": 5036300,
+      "rate": "0.077",
+      "source": "t4127"
+    },
+    {
+      "fromCents": 10072800,
+      "rate": "0.105",
+      "source": "t4127"
+    },
+    {
+      "fromCents": 11564800,
+      "rate": "0.1229",
+      "source": "t4127"
+    },
+    {
+      "fromCents": 14043000,
+      "rate": "0.147",
+      "source": "t4127"
+    },
+    {
+      "fromCents": 19040500,
+      "rate": "0.168",
+      "source": "t4127"
+    },
+    {
+      "fromCents": 26554500,
+      "rate": "0.205",
+      "source": "t4127"
+    }
+  ],
+  "credits": [
+    {
+      "id": "basic-personal",
+      "label": {
+        "en": "Basic personal amount",
+        "fr": "Montant personnel de base"
+      },
+      "value": {
+        "cents": 1321600
+      },
+      "source": "t4127"
+    }
+  ],
+  "contributions": [],
+  "other": [
+    {
+      "id": "reduction-max",
+      "label": {
+        "en": "Most the tax reduction can be",
+        "fr": "Maximum de la réduction d’impôt"
+      },
+      "value": {
+        "cents": 69000
+      },
+      "source": "t4127"
+    },
+    {
+      "id": "reduction-from",
+      "label": {
+        "en": "Income where the tax reduction starts to shrink",
+        "fr": "Revenu où la réduction d’impôt commence à diminuer"
+      },
+      "value": {
+        "cents": 2557000
+      },
+      "source": "t4127"
+    },
+    {
+      "id": "reduction-rate",
+      "label": {
+        "en": "Rate at which the tax reduction shrinks",
+        "fr": "Taux de diminution de la réduction d’impôt"
+      },
+      "value": {
+        "rate": "0.0356"
+      },
+      "source": "t4127"
+    }
+  ]
+}

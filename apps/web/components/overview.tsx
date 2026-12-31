@@ -11,7 +11,7 @@ import { adultNames } from '../lib/people.ts';
 import { type Group, VIEWS, groupOf, kept, payParts } from '../lib/results.ts';
 import { isCouple } from '../lib/saved.ts';
 import { nextSteps, stageFor, topClaim } from '../lib/steps.ts';
-import { Art, Initial } from './art.tsx';
+import { Initial } from './art.tsx';
 import { Chart } from './chart.tsx';
 import { Icon, type IconName } from './icon.tsx';
 import { NextQuestion } from './questions.tsx';
@@ -44,7 +44,6 @@ function Hello() {
         <p className="hi">{o.helloName(o.hello[hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'], saved.people[0]?.name.trim() ?? '')}</p>
         <p className="made"><span className="faces" aria-hidden="true">{adults.map((p, i) => <Initial key={p.name + String(i)} name={p.name} n={i} />)}{saved.kids.map((k, i) => <Initial key={`k${String(i)}`} name={k.name} n={i + 2} />)}</span>{o.madeFor(adults.map((p) => String(ageOn(p.birthDate, today))), saved.kids.length, t.provinces[saved.province])}</p>
       </div>
-      <Art name="home" />
     </div>
   );
 }
@@ -199,7 +198,7 @@ function Answers() {
           <>
             <p className="big"><Cents value={Math.round(tax.keep / 12)} whole /> <small>{t.common.month}</small></p>
             <p className="hint">{o.keepNote(money(tax.gross, locale, true))}</p>
-            {parts ? <Split locale={locale} parts={[{ id: 'keep', label: t.pay.keep, cents: parts.keep }, { id: 'federal', label: t.pay.federal, cents: parts.federal }, { id: 'provincial', label: t.pay.provincial, cents: parts.provincial }, { id: 'cpp', label: t.pay.cpp, cents: parts.cpp }]} /> : null}
+            {parts ? <Split locale={locale} parts={[{ id: 'keep', label: t.pay.keep, cents: parts.keep }, { id: 'federal', label: t.pay.federal, cents: parts.federal }, { id: 'provincial', label: saved.province === 'on' ? t.pay.provincial : t.pay.noProvincial, cents: parts.provincial }, { id: 'cpp', label: t.pay.cpp, cents: parts.cpp }]} /> : null}
           </>
         ) : null)}
         {stat('go', 'budget', o.go, saved.items.length === 0 ? <p>{o.noBudget}</p> : <><p className="big"><Cents value={Math.abs(leftCents)} whole /></p><p className="hint">{leftCents < 0 ? o.over : o.left}</p>{month ? <Split locale={locale} parts={month} /> : null}</>)}
@@ -227,6 +226,7 @@ function Answers() {
         ) : <p>{saved.goals.length === 0 ? o.noGoals : o.goals(saved.goals.length)}</p>)}
       </div>
       {tax && !tax.complete && !saved.hiddenSections.includes('keep') ? <p className="note">{o.noProvince}</p> : null}
+      {situation.tax?.omissions.includes('provincial-basic') && !saved.hiddenSections.includes('keep') ? <p className="note">{o.basicProvince}</p> : null}
       {question ? <section className="card" id="question"><h2>{o.nextQuestion}</h2><NextQuestion /></section> : null}
       <Suggestions choices={situation.tax?.choices} all={adultView === null ? all : all.filter((a) => a.subject.adult === adultView)} />
       <div className="plan">

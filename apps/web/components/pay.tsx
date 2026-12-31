@@ -22,6 +22,8 @@ function Figures() {
   const results = useResults();
   const [view, setView] = useState<'all' | '0' | '1'>('all');
   const p = t.pay;
+  // Outside Ontario the same line is named for any province or territory.
+  const provincialLabel = saved.province === 'on' ? p.provincial : p.noProvincial;
   const tax = results?.situation.tax;
   if (!tax || !facts) return null;
   const names = adultNames(saved, t);
@@ -37,7 +39,7 @@ function Figures() {
   ];
   // Credits paid as cash are part of what is kept, so the bar covers income and credits together.
   const parts: Part[] | null = !complete || add((a) => a.benefitRepayment) !== 0 ? null : [
-    { id: 'keep', label: p.keep, cents: keep }, { id: 'federal', label: p.federal, cents: add((a) => a.federalTax) }, { id: 'provincial', label: p.provincial, cents: add((a) => a.provincialTax ?? 0) }, { id: 'cpp', label: p.cpp, cents: add((a) => a.cppAndEi) },
+    { id: 'keep', label: p.keep, cents: keep }, { id: 'federal', label: p.federal, cents: add((a) => a.federalTax) }, { id: 'provincial', label: provincialLabel, cents: add((a) => a.provincialTax ?? 0) }, { id: 'cpp', label: p.cpp, cents: add((a) => a.cppAndEi) },
   ];
   // Tax each employer takes, compared with the year's tax, gives the likely refund.
   const withheld = saved.people.slice(0, names.length).map((person) => {
@@ -72,12 +74,13 @@ function Figures() {
             <tr><th scope="row">{p.gross}</th><td><Cents value={gross} whole /></td></tr>
             {rows.filter(([, cents]) => cents !== 0).map(([label, cents, part]) => <tr key={label}><th scope="row" data-part={parts ? part : undefined}>{label}</th><td><Cents value={cents} whole /></td></tr>)}
             {complete
-              ? <tr><th scope="row" data-part={parts ? 'provincial' : undefined}>{p.provincial}</th><td><Cents value={-add((a) => a.provincialTax ?? 0)} whole /></td></tr>
+              ? <tr><th scope="row" data-part={parts ? 'provincial' : undefined}>{provincialLabel}</th><td><Cents value={-add((a) => a.provincialTax ?? 0)} whole /></td></tr>
               : <tr><th scope="row">{p.noProvincial}</th><td>{p.notYet}</td></tr>}
           </tbody>
           <tfoot><tr><th scope="row" data-part={parts ? 'keep' : undefined}>{p.keep}</th><td><Cents value={keep} whole /></td></tr></tfoot>
         </table>
         {complete ? null : <p className="note">{t.overview.noProvince}</p>}
+        {tax.omissions.includes('provincial-basic') ? <p className="note">{t.overview.basicProvince}</p> : null}
         </div>
       </section>
 
@@ -101,7 +104,7 @@ function Figures() {
                   <tbody>
                     <tr><th scope="row">{t.onboarding.pay}</th><td><Cents value={job.cents} /></td></tr>
                     <tr><th scope="row">{p.federal}</th><td><Cents value={-pay.federalTax} /></td></tr>
-                    {pay.provincialTax === null ? null : <tr><th scope="row">{p.provincial}</th><td><Cents value={-pay.provincialTax} /></td></tr>}
+                    {pay.provincialTax === null ? null : <tr><th scope="row">{job.province === 'on' ? p.provincial : p.noProvincial}</th><td><Cents value={-pay.provincialTax} /></td></tr>}
                     <tr><th scope="row">{p.cpp}</th><td><Cents value={-(pay.cpp + pay.cpp2 + pay.ei + pay.qpip)} /></td></tr>
                   </tbody>
                   {pay.takeHome === null ? null : <tfoot><tr><th scope="row">{p.takeHome}</th><td><Cents value={pay.takeHome} /></td></tr></tfoot>}
@@ -139,7 +142,7 @@ function Figures() {
             {names.length > 1 ? <h3>{names[adult ?? k]}</h3> : null}
             <table className="sum">
               <tbody>
-                {a.lines.filter((l) => l.cents !== 0).map((l) => <tr key={l.line}><th scope="row">{/^\d+$/.test(l.line) ? `${p.line} ${l.line}` : p.provincial}</th><td><Cents value={l.cents} /></td></tr>)}
+                {a.lines.filter((l) => l.cents !== 0).map((l) => <tr key={l.line}><th scope="row">{/^\d+$/.test(l.line) ? `${p.line} ${l.line}` : provincialLabel}</th><td><Cents value={l.cents} /></td></tr>)}
               </tbody>
             </table>
           </div>

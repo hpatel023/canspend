@@ -1,10 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { TOUR_KEY } from '../lib/saved.ts';
-import { Art, type ArtName } from './art.tsx';
-import { Icon, type IconName } from './icon.tsx';
+import { Icon } from './icon.tsx';
 
-const CARD_ART: Partial<Record<IconName, ArtName>> = { overview: 'home', benefits: 'benefits', budget: 'budget', pay: 'pay', taxes: 'tax', bills: 'bills', plans: 'goals', lock: 'trust', shield: 'trust', settings: 'home', check: 'ask' };
 import { useStore } from './store.tsx';
 
 /** Five short cards that show how the plan works. Offered once and never forced. The button to see them again stays. */
@@ -54,7 +52,7 @@ export function Tour({ offer }: { offer: boolean }) {
           </section>
         )}
       <dialog ref={dialog} className="tour" aria-label={w.label} onClose={done}>
-        <div className="picture"><Art name={CARD_ART[icon] ?? 'ask'} /></div>
+        <div className="picture"><Icon name={icon} /></div>
         <p className="hint">{w.at(at + 1, w.cards.length)}</p>
         <h2 ref={heading} tabIndex={-1}>{title}</h2>
         <p>{text}</p>

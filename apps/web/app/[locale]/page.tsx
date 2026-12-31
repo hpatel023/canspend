@@ -2,7 +2,7 @@ import type { TaxYear } from '@charles/data-schema';
 import { Table } from '@charles/tax-engine';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Art, type ArtName, Faces, hueAt } from '../../components/art.tsx';
+import { Initials, hueAt } from '../../components/art.tsx';
 import { Icon } from '../../components/icon.tsx';
 import { Samples } from '../../components/samples.tsx';
 import { TryPay } from '../../components/try-pay.tsx';
@@ -17,8 +17,6 @@ import { localeOf } from '../../lib/titled.ts';
 import { payCurve, samplePay } from '../../lib/try-pay.ts';
 
 const LINKS = ['pay', 'start', 'budget', 'plans'] as const;
-const STEP_ART: readonly ArtName[] = ['ask', 'benefits', 'tax'];
-const STEP_HUE = ['violet', 'sun', 'sky'] as const;
 const FACT_ICONS = ['search', 'map', 'shield', 'heart'] as const;
 
 export default async function Home(props: { params: Promise<{ locale: string }> }) {
@@ -36,7 +34,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
   /** A picture of the sample household's plan. Every figure in it comes from the same engine as a visitor's own plan. */
   const shot = (body: ReactNode): ReactNode => (sample ? (
     <figure className="shot">
-      <figcaption><Faces looks={['sam', 'alex']} /> {sample.names} <span className="chip">{h.sampleTag}</span></figcaption>
+      <figcaption><Initials letters={['S', 'A']} /> {sample.names} <span className="chip">{h.sampleTag}</span></figcaption>
       {body}
     </figure>
   ) : null);
@@ -92,10 +90,8 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         </div>
         {sample ? (
           <div className="collage">
-          <span className="blob one" aria-hidden="true" /><span className="blob two" aria-hidden="true" />
-          <Art name="benefits" />
           <figure className="preview">
-            <figcaption><Faces looks={['sam', 'alex', 'kid', 'kid2']} /> <strong>{sample.names}</strong> <span>{h.sampleNote}</span> <span className="chip">{h.sampleTag}</span></figcaption>
+            <figcaption><Initials letters={['S', 'A', 'M', 'L']} /> <strong>{sample.names}</strong> <span>{h.sampleNote}</span> <span className="chip">{h.sampleTag}</span></figcaption>
             {sample.missingCents > 0 ? (
               <div className="headline">
                 <p>{h.mayMiss}</p>
@@ -111,13 +107,6 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
             </dl>
             <p className="stamp"><Icon name="shield" />{h.checkedOn(checked)}</p>
           </figure>
-          {sample.goal ? (
-            <div className="float" aria-hidden="true">
-              <span className="float-icon"><Icon name="plans" /></span>
-              <p><strong>{sample.goal.name}</strong><span className="num">{h.goalSaved($(sample.goal.savedCents), $(sample.goal.targetCents))}</span></p>
-              <i style={{ width: `${String(Math.min(100, Math.round((sample.goal.savedCents / Math.max(1, sample.goal.targetCents)) * 100)))}%` }} />
-            </div>
-          ) : null}
           </div>
         ) : null}
       </div>
@@ -146,7 +135,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
       </section>
       <section>
         <h2>{h.stepsTitle}</h2>
-        <ol className="how">{h.steps.map(([title, text], i) => <li key={title} data-hue={STEP_HUE[i] ?? 'sky'}><Art name={STEP_ART[i] ?? 'ask'} /><h3>{title}</h3><p>{text}</p></li>)}</ol>
+        <ol className="how">{h.steps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
       </section>
       <section id="samples" className="band">
         <h2>{t.samples.title}</h2>
@@ -165,7 +154,6 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         </ul>
       </section>
       <section className="band proof">
-        <Art name="trust" />
         <div>
           <h2>{h.trustTitle}</h2>
           <ul className="trust">
@@ -182,7 +170,6 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         <h2>{h.lastTitle}</h2>
         <p>{h.lastNote}</p>
         <Link className="button" href={`/${locale}/start`}>{h.last}</Link>
-        <Art name="family" />
       </section>
       <p className="note">{t.status}</p>
     </main>
