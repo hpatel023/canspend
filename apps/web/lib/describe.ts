@@ -1,5 +1,5 @@
 import type { Program, Rule } from '@charles/data-schema';
-import { type Condition, QUESTIONS, WORKED_OUT, goesByTaxYear } from '@charles/eligibility';
+import { type Condition, type HouseholdAssessment, type Period, QUESTIONS, WORKED_OUT, goesByTaxYear } from '@charles/eligibility';
 import { longDate, money } from './format.ts';
 import type { Locale, Messages } from './i18n.ts';
 
@@ -60,4 +60,13 @@ export function publicAmount(p: Program, locale: Locale, t: Messages): string {
   if (a.kind === 'formula') return a.highestCents === undefined ? t.programs.depends : capital(`${t.programs.upTo(money(a.highestCents, locale))} ${t.period[a.period]}`);
   const text = a.minCents === a.maxCents ? money(a.maxCents, locale) : a.minCents === 0 ? t.programs.upTo(money(a.maxCents, locale)) : `${t.programs.between} ${money(a.minCents, locale)} ${t.plans.future.and} ${money(a.maxCents, locale)}`;
   return capital(`${text} ${t.period[a.period]}`);
+}
+
+/** What one program is worth to this household, in words. */
+export function amountText(a: HouseholdAssessment, locale: Locale, t: Messages): string {
+  const v = a.value;
+  const per = (p: Period): string => (p === 'once' ? t.benefits.value.once : t.period[p]);
+  if (v.kind === 'exact') return `${money(v.cents, locale)} ${per(v.period)}`;
+  if (v.kind === 'range') return `${v.minCents === 0 ? t.overview.upTo : `${money(v.minCents, locale)} –`} ${money(v.maxCents, locale)} ${per(v.period)}`;
+  return v.missing.length > 0 ? t.benefits.value.unknownAsk : t.benefits.value.none;
 }

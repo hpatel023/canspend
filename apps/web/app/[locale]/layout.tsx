@@ -6,8 +6,11 @@ import { Mark } from '../../components/icon.tsx';
 import { DisplaySettings } from '../../components/display.tsx';
 import { Header } from '../../components/shell.tsx';
 import { DISPLAY_SCRIPT } from '../../lib/display.ts';
+import { NAV, titleOf } from '../../lib/nav.ts';
 import { LOCALES, MESSAGES, isLocale } from '../../lib/i18n.ts';
 import { BASE, PRODUCT_NAME } from '../../lib/product.ts';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
 import '../globals.css';
 
 interface Props {
@@ -43,13 +46,26 @@ export default async function LocaleLayout({ children, params }: Props) {
         <Header locale={locale} />
         {children}
         <footer>
-          <p className="name"><Mark />{PRODUCT_NAME}</p>
-          <ul>
-            {(['search', 'programs', 'events', 'ages', 'ready', 'glossary', 'how', 'privacy'] as const).map((page) => <li key={page}><Link href={`/${locale}/${page}`}>{t.footer[page]}</Link></li>)}
-          </ul>
+          <div className="foot">
+            <div className="foot-brand">
+              <p className="name"><Mark />{PRODUCT_NAME}</p>
+              <p>{t.menu.tagline}</p>
+              <p><Link className="button" href={`/${locale}/start`}>{t.home.last}</Link></p>
+            </div>
+            <nav aria-label={t.menu.footer}>
+              {NAV.map((group) => (
+                <div key={group.id}>
+                  <h2>{t.menu.groups[group.id]}</h2>
+                  <ul>{group.pages.map((p) => <li key={p.id}><Link href={`/${locale}/${p.id}`}>{titleOf(t, p.id)}</Link></li>)}</ul>
+                </div>
+              ))}
+            </nav>
+          </div>
           <DisplaySettings locale={locale} />
-          <p><strong>{t.notAdvice}</strong></p>
-          <p>{t.independent}</p>
+          <div className="foot-legal">
+            <p><strong>{t.notAdvice}</strong></p>
+            <p>{t.independent}</p>
+          </div>
         </footer>
       </body>
     </html>

@@ -29,7 +29,9 @@ On 2026-12-30 the owner asked the lead engineer to make all decisions. Spending,
 | Languages | `/en` and `/fr` pages with a typed text file, no library | A missing translation fails the typecheck |
 | Where answers are kept | Only in the visitor's browser, until accounts exist | It works today at no cost, and there is nothing on a server to leak. The limits: one device, and clearing the browser deletes everything, so a copy can be downloaded |
 | Which programs the preview shows | `verified` and `published` records | Before launch, change `shownPrograms` in `apps/web/lib/programs.ts` to `published` only |
-| Look | Cool paper background, midnight navy, royal blue for anything to press, system font. Gold marks only money there to claim | The owner turned down the first, green design on 2026-12-30. Loads no font files. Follows the device's light or dark setting, or the choice under Display. Pay is shown as one bar in four colours checked for colour blindness |
+| Look | Midnight navy, royal blue for anything to press, gold for money there to claim. Headlines and big numbers in a serif typeface (Instrument Serif, open licence), kept with the site's own files; everything else in the system font. Dark bands for the top of the home page, the trust section and the footer | The owner turned down the green design on 2026-12-30, and that night the first navy one too: every page was the same white box, with no pictures and a weak menu. Third design, 2026-12-31, after reading how TD, Monzo, Wealthsimple and GOV.UK lay out their sites (structure only; nothing copied or saved). No font is fetched from another company. Follows the device's light or dark setting, or the choice under Display. Pay is shown as one bar in four colours checked for colour blindness |
+| Menu | Three groups everywhere: Find money, Your plan, Learn. A menu for each on a computer, one sheet on a phone, and the same three columns in the footer. The list is in `apps/web/lib/nav.ts` | A flat row of links gave no sense of what the site holds. The menus work without scripts |
+| Home page | A picture of a real plan beside each claim the page makes. The figures are worked out for the sample family by the same engine when the site is built (`apps/web/lib/preview.ts`) | Banks show the product, not a description of it. Nothing is typed in by hand, so the pictures cannot drift from the rules |
 | Personal plan | The overview greets the person, says which answers it uses, and lists next steps and advice for their age | The owner asked for something that feels individual. Fixed rules in `apps/web/lib/steps.ts` choose the steps |
 | Teen page | Forgets everything when it closes | Safest choice for ages 11 to 18 |
 | Teen page ages | 11 to 18; the spec says 13 to 17 | The owner asked for a site that works from middle school to retirement. The page collects nothing, so younger readers add no privacy risk |
@@ -240,7 +242,11 @@ Redesign, asked for by the owner the same night (easier questions, sections, a t
 6. [x] "Report a mistake" on every program page: opens a public GitHub issue, with a warning first.
 7. [x] Display settings at the foot of every page: light, dark or automatic, and larger text.
 8. [x] A short check on public program pages that stores nothing (spec, Phase 11). It is offered where up to nine plain questions settle the rules. Programs that depend on the whole household, such as the Canada Child Benefit, link to the full questions instead.
-9. [ ] A separate reviewer reads the finished site against the spec, and the findings are fixed.
+9. [ ] Third design, asked for by the owner at 00:35 on 2026-12-31 ("very visually strong", "a lot more of a comprehensive structure", "easy to navigate", like a bank's site). In three stages, each tested and put online:
+   - [x] Stage 1: typeface and colours, grouped menus, column footer, and a home page with pictures of a real sample plan. Put online 2026-12-31.
+   - [ ] Stage 2: one template for the public pages (a trail, a page band, clearer program pages).
+   - [ ] Stage 3: the plan pages (grouped side menu, charts, one consistent look).
+10. [ ] A separate reviewer reads the finished site against the spec, and the findings are fixed.
 
 ## Owner tasks
 

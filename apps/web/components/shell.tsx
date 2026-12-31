@@ -1,8 +1,9 @@
 'use client';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { type Locale, MESSAGES } from '../lib/i18n.ts';
+import { NAV, titleOf } from '../lib/nav.ts';
 import { BASE, PRODUCT_NAME } from '../lib/product.ts';
 import { Icon, Mark } from './icon.tsx';
 import { StoreProvider, useStore } from './store.tsx';
@@ -94,23 +95,71 @@ export function LanguageLink({ locale }: { locale: Locale }) {
   );
 }
 
-const PAGES = ['programs', 'events', 'ages', 'how'] as const;
-const MENU = ['search', ...PAGES, 'ready', 'glossary', 'privacy'] as const;
+/** The top of every page: three short menus on a computer, one sheet on a phone. They work without scripts; the script only closes them. */
 export function Header({ locale }: { locale: Locale }) {
   const t = MESSAGES[locale];
+  const m = t.menu;
   const path = usePathname().replace(/\/$/, '');
+  const bar = useRef<HTMLElement>(null);
+  const shut = (keep?: Element): void => {
+    bar.current?.querySelectorAll('details[open]').forEach((d) => { if (d !== keep) d.removeAttribute('open'); });
+  };
+  useEffect(() => {
+    const top = bar.current;
+    const click = (e: MouseEvent): void => {
+      // A press outside the bar, or on a link inside it, closes whatever is open.
+      if (!(e.target instanceof Element) || !top?.contains(e.target) || e.target.closest('a')) top?.querySelectorAll('details[open]').forEach((d) => { d.removeAttribute('open'); });
+    };
+    const key = (e: KeyboardEvent): void => {
+      const open = e.key === 'Escape' ? top?.querySelector('details[open]') : null;
+      if (!open) return;
+      open.removeAttribute('open');
+      open.querySelector('summary')?.focus();
+    };
+    document.addEventListener('click', click);
+    document.addEventListener('keydown', key);
+    return () => { document.removeEventListener('click', click); document.removeEventListener('keydown', key); };
+  }, []);
+  const at = (id: string): string => `/${locale}/${id}`;
+  const start = (
+    <div className="mega-start">
+      <strong>{m.startTitle}</strong>
+      <p>{m.startNote}</p>
+      <Link className="button" href={at('start')}>{t.home.last}</Link>
+    </div>
+  );
   return (
-    <header>
+    <header ref={bar}>
       <Link className="name" href={`/${locale}`}><Mark />{PRODUCT_NAME}</Link>
       <nav className="site" aria-label={t.home.menu}>
-        <ul>{PAGES.map((page) => <li key={page}><Link href={`/${locale}/${page}`} aria-current={path === `/${locale}/${page}` ? 'page' : undefined}>{t.footer[page]}</Link></li>)}</ul>
+        {NAV.map((group) => (
+          <details key={group.id} name="site" className={group.pages.some((p) => path === at(p.id)) ? 'here' : undefined} onToggle={(e) => { if (e.currentTarget.open) shut(e.currentTarget); }}>
+            <summary>{m.groups[group.id]}</summary>
+            <div className="mega">
+              <ul>
+                {group.pages.map((p) => (
+                  <li key={p.id}><Link href={at(p.id)} aria-current={path === at(p.id) ? 'page' : undefined}><Icon name={p.icon} /><strong>{titleOf(t, p.id)}</strong><span className="hint">{m.notes[p.id]}</span></Link></li>
+                ))}
+              </ul>
+              {start}
+            </div>
+          </details>
+        ))}
       </nav>
-      <Link className="find" href={`/${locale}/search`}><Icon name="search" /><span className="hidden">{t.footer.search}</span></Link>
+      <Link className="find" href={at('search')}><Icon name="search" /><span>{t.footer.search}</span></Link>
       <LanguageLink locale={locale} />
-      <Link className="button" href={`/${locale}/overview`}>{t.home.plan}</Link>
-      <details className="menu" key={path}>
+      <Link className="button" href={at('overview')}>{t.home.plan}</Link>
+      <details className="menu" onToggle={(e) => { if (e.currentTarget.open) shut(e.currentTarget); }}>
         <summary><Icon name="menu" /><span className="hidden">{t.home.menuOpen}</span></summary>
-        <nav aria-label={t.home.menu}><ul>{MENU.map((page) => <li key={page}><Link href={`/${locale}/${page}`} aria-current={path === `/${locale}/${page}` ? 'page' : undefined}>{t.footer[page]}</Link></li>)}</ul></nav>
+        <nav aria-label={t.home.menu}>
+          {NAV.map((group) => (
+            <div key={group.id}>
+              <p className="menu-group">{m.groups[group.id]}</p>
+              <ul>{group.pages.map((p) => <li key={p.id}><Link href={at(p.id)} aria-current={path === at(p.id) ? 'page' : undefined}><Icon name={p.icon} />{titleOf(t, p.id)}</Link></li>)}</ul>
+            </div>
+          ))}
+          {start}
+        </nav>
       </details>
     </header>
   );

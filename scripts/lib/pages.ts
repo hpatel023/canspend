@@ -6,7 +6,9 @@ const hash = (script: string): string => `'sha256-${createHash('sha256').update(
  * GitHub Pages cannot send security headers, so the policy goes into each page. It must come before any script.
  * Only the inline scripts that were in the page when it was built may run, each named by its hash.
  */
-export function withPolicy(html: string): string {
+export function withPolicy(built: string): string {
+  // With a font in the site, Next.js adds a hint to connect early to "/". On a project site that is another address, so it goes.
+  const html = built.replace(/<link rel="preconnect" href="\/"[^>]*>/g, '');
   const inline = [...html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => hash(m[1] ?? ''));
   const policy = [
     "default-src 'self'", `script-src ${["'self'", ...new Set(inline)].join(' ')}`, "style-src 'self' 'unsafe-inline'", "img-src 'self' data:",

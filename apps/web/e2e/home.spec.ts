@@ -42,6 +42,37 @@ test('the top bar fits narrow phones with wide letters', async ({ page }) => {
   }
 });
 
+for (const locale of ['en', 'fr'] as const) {
+  test(`the menus on a computer open one at a time, close with Escape and lead to every page (${locale})`, async ({ page }) => {
+    const t = MESSAGES[locale];
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`/${locale}`);
+    const menus = page.locator('.site details');
+    await expect(menus).toHaveCount(3);
+    const find = page.locator('.site summary', { hasText: t.menu.groups.find });
+    const plan = page.locator('.site summary', { hasText: t.menu.groups.plan });
+    await find.click();
+    await expect(page.locator('.site').getByRole('link', { name: t.footer.events })).toBeVisible();
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    // The page must not grow sideways when a menu is open.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    await plan.click();
+    await expect(page.locator('.site details[open]')).toHaveCount(1);
+    await expect(page.locator('.site').getByRole('link', { name: t.nav.budget })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.site details[open]')).toHaveCount(0);
+    await expect(plan).toBeFocused();
+    await find.click();
+    await page.locator('.site').getByRole('link', { name: t.footer.events }).click();
+    await expect(page.getByRole('heading', { level: 1, name: t.events.title })).toBeVisible();
+    await expect(page.locator('.site details[open]')).toHaveCount(0);
+    // The footer lists the same pages, in the same three groups.
+    const foot = page.getByRole('contentinfo').getByRole('navigation', { name: t.menu.footer });
+    await expect(foot.getByRole('heading', { level: 2 })).toHaveText(Object.values(t.menu.groups));
+    await expect(foot.getByRole('link')).toHaveCount(16);
+  });
+}
+
 test('the first page follows the browser language', async ({ request }) => {
   const visit = async (language: string) =>
     (await request.get('/', { headers: { 'accept-language': language }, maxRedirects: 0 })).headers().location;

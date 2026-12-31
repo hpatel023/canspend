@@ -1,8 +1,8 @@
 'use client';
-import { type Claim, type HouseholdAssessment, type Period, QUESTIONS, amountsOutdated, householdTotal } from '@charles/eligibility';
+import { type Claim, type HouseholdAssessment, QUESTIONS, amountsOutdated, householdTotal } from '@charles/eligibility';
 import Link from 'next/link';
 import { type ReactNode, useEffect, useState } from 'react';
-import { amountNotes, describe, wordsFor } from '../lib/describe.ts';
+import { amountNotes, amountText, describe, wordsFor } from '../lib/describe.ts';
 import { longDate, money } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { adultNames, kidName, patch, without } from '../lib/people.ts';
@@ -15,6 +15,7 @@ import { HowAmount } from './working.tsx';
 import { useResults, useStore } from './store.tsx';
 import { Cents, DateField, Gate, MoneyField, Out, PageHead, Select } from './ui.tsx';
 
+export { amountText };
 const ICONS: Record<string, IconName> = { benefit: 'pay', 'refundable-credit': 'taxes', 'non-refundable-credit': 'taxes', deduction: 'taxes', grant: 'star', rebate: 'bills', 'registered-plan': 'plans', loan: 'key' };
 /** Rows shown before "Show more". */
 const PAGE = 10;
@@ -120,14 +121,6 @@ function Plan() {
       <p className="hint"><Link href={`/${locale}/programs`}>{t.footer.programs}</Link></p>
     </>
   );
-}
-
-export function amountText(a: HouseholdAssessment, locale: 'en' | 'fr', t: ReturnType<typeof useStore>['t']): string {
-  const v = a.value;
-  const per = (p: Period): string => (p === 'once' ? t.benefits.value.once : t.period[p]);
-  if (v.kind === 'exact') return `${money(v.cents, locale)} ${per(v.period)}`;
-  if (v.kind === 'range') return `${v.minCents === 0 ? t.overview.upTo : `${money(v.minCents, locale)} –`} ${money(v.maxCents, locale)} ${per(v.period)}`;
-  return v.missing.length > 0 ? t.benefits.value.unknownAsk : t.benefits.value.none;
 }
 
 /** One line for each program. Opening it shows what to do first, then the reasons and sources. */

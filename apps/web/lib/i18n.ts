@@ -2,6 +2,7 @@ import type { IconName } from '../components/icon.tsx';
 import type { StageId, StageTool } from './ages.ts';
 import type { LifeId, ScreenId, Source } from './flow.ts';
 import type { EventId } from './events.ts';
+import type { PageId } from './nav.ts';
 import type { Award, ClaimStatus, LogKind } from './saved.ts';
 import type { ViewId } from './results.ts';
 import type { StepId } from './steps.ts';
@@ -21,7 +22,7 @@ const en = {
   description: 'Clear answers about pay, taxes, benefits and budgets in Canada.',
   title: 'Know what you keep, and what you may be missing',
   intro: 'Answer a few questions about your household. See your take-home pay, the benefits and credits you are likely eligible for, and how to claim each one.',
-  start: 'Start',
+  start: 'Check what I can get',
   startNote: 'Free. No account. Your answers stay in this browser and are not sent to us.',
   status: 'Early preview, with federal programs and some from Ontario and Quebec. Ontario tax is included; other provincial tax and programs are still to come. Results are estimates.',
   questionsTitle: 'Four answers for your household',
@@ -45,6 +46,11 @@ const en = {
     noAmount: 'Amount depends on your situation', gateway: 'It unlocks other programs.', tax: 'Claim it on your tax return.', claim: 'You do not receive this yet.', how: 'How to apply', all: (n: number) => `See all ${String(n)} suggestions`, open: 'Open my claim plan',
   },
   home: {
+    eyebrow: 'Free · No account · English and French', hero: ['Find the money you may be missing.', 'Then put it to work.'] as [string, string],
+    assure: ['Free, with no account and no ads', 'Your answers stay on your device', 'Never asks for your SIN or a bank login'],
+    sampleTag: 'Sample household', sampleNote: '2 children · Ontario', sampleLabel: (who: string) => `Sample plan for ${who}`, mayMiss: 'May be missing', aYear: 'a year', firstStep: 'First step', comesIn: 'Comes in each month', leftEach: 'Left each month', goalSaved: (saved: string, target: string) => `${saved} of ${target}`, eachMonth: (amount: string) => `${amount} a month`, rarely: 'Rarely used. Worth a second look.',
+    checkedOn: (date: string) => `Checked against official pages on ${date}`,
+    featureLinks: ['See my take-home pay', 'Find my programs', 'Build my budget', 'Plan my goals'], eventsTitle: 'Start from what happened',
     menuOpen: 'Menu',
     stepsTitle: 'How it works', steps: [['Tell us about your household', 'Where you live, who is at home and what you earn. Skip anything you do not know.'], ['See what applies to you', 'We check your answers against every program we have, and explain why each one fits or not.'], ['Apply, step by step', 'Get the forms, documents, deadlines and official links. Tick off steps and track each claim.']] as [string, string][],
     faqTitle: 'Common questions', faq: [
@@ -103,6 +109,15 @@ const en = {
       unsure: ['We cannot tell yet', 'These answers would settle it:'],
       decides: ['Your answers fit so far', 'The agency decides one or more parts case by case. Read the rules below, then apply if they sound like you.'],
     } as Record<'likely' | 'no' | 'unsure' | 'decides', [string, string]>,
+  },
+  menu: {
+    groups: { find: 'Find money', plan: 'Your plan', learn: 'Learn' }, footer: 'Footer', tagline: 'Free, independent help to find benefits and plan your money in Canada.',
+    startTitle: 'Not sure where to start?', startNote: 'Answer a few questions and see which programs fit your household.',
+    notes: {
+      search: 'Programs, words and pages in one box', programs: 'Every program we have checked, in plain words', events: 'A baby, a lost job, a move: what to do first', ages: 'What matters at each stage of life',
+      overview: 'Your numbers and your next steps', benefits: 'Programs matched to your answers', budget: 'What comes in and goes out each month', taxes: 'What to have ready before you file', pay: 'What is left of each paycheque', bills: 'Regular charges, and what to cut', plans: 'A home, a debt, a windfall, retirement', settings: 'Change your answers, or delete them',
+      how: 'Where the numbers come from', glossary: 'Tax and benefit words, explained', ready: 'First job, saving, school and scams', privacy: 'Everything you type stays on your device',
+    } as Record<PageId, string>,
   },
   nav: { label: 'Main', overview: 'Overview', pay: 'Pay', benefits: 'Benefits', budget: 'Budget', bills: 'Bills', plans: 'Plans', taxes: 'Tax time', settings: 'Household' },
   footer: { search: 'Search', events: 'Life events', programs: 'All programs', ages: 'Money by age', ready: 'Get ready: ages 11 to 18', glossary: 'Plain-language glossary', how: 'How we work it out', privacy: 'Your privacy' },
@@ -374,7 +389,7 @@ const fr: typeof en = {
   description: 'Des réponses claires sur la paie, les impôts, les prestations et le budget au Canada.',
   title: 'Sachez ce qui vous reste et ce qui pourrait vous manquer',
   intro: 'Répondez à quelques questions sur votre ménage. Voyez votre paie nette, les prestations et crédits auxquels vous êtes probablement admissible, et comment demander chacun.',
-  start: 'Commencer',
+  start: 'Voir ce que je peux recevoir',
   startNote: 'Gratuit. Aucun compte. Vos réponses restent dans ce navigateur et ne nous sont pas envoyées.',
   status: 'Version préliminaire, avec les programmes fédéraux et certains programmes de l’Ontario et du Québec. L’impôt de l’Ontario est inclus; les autres impôts et programmes provinciaux viendront plus tard. Les résultats sont des estimations.',
   questionsTitle: 'Quatre réponses pour votre ménage',
@@ -398,6 +413,11 @@ const fr: typeof en = {
     noAmount: 'Le montant dépend de votre situation', gateway: 'Donne accès à d’autres programmes.', tax: 'À demander dans votre déclaration de revenus.', claim: 'Vous ne recevez pas encore cette aide.', how: 'Comment faire la demande', all: (n) => `Voir les ${String(n)} suggestions`, open: 'Ouvrir mon plan de demandes',
   },
   home: {
+    eyebrow: 'Gratuit · Sans compte · En français et en anglais', hero: ['Trouvez l’argent qui pourrait vous manquer.', 'Puis mettez-le à profit.'] as [string, string],
+    assure: ['Gratuit, sans compte ni publicité', 'Vos réponses restent sur votre appareil', 'Ne demande jamais votre NAS ni vos accès bancaires'],
+    sampleTag: 'Ménage fictif', sampleNote: '2 enfants · Ontario', sampleLabel: (who: string) => `Exemple de plan pour ${who}`, mayMiss: 'Pourrait manquer', aYear: 'par année', firstStep: 'Première étape', comesIn: 'Entre chaque mois', leftEach: 'Reste chaque mois', goalSaved: (saved: string, target: string) => `${saved} sur ${target}`, eachMonth: (amount: string) => `${amount} par mois`, rarely: 'Peu utilisé. À revoir.',
+    checkedOn: (date: string) => `Vérifié avec les pages officielles le ${date}`,
+    featureLinks: ['Voir ma paie nette', 'Trouver mes programmes', 'Faire mon budget', 'Planifier mes objectifs'], eventsTitle: 'Partez de ce qui vous arrive',
     menuOpen: 'Menu',
     stepsTitle: 'Comment ça marche', steps: [['Parlez-nous de votre ménage', 'Où vous habitez, qui vit avec vous et vos revenus. Passez ce que vous ne savez pas.'], ['Voyez ce qui vous concerne', 'Nous comparons vos réponses à tous nos programmes et expliquons pourquoi chacun convient ou non.'], ['Faites vos demandes, étape par étape', 'Obtenez les formulaires, les documents, les dates limites et les liens officiels. Cochez les étapes et suivez chaque demande.']],
     faqTitle: 'Questions fréquentes', faq: [
@@ -455,6 +475,15 @@ const fr: typeof en = {
       no: ['Cela ne semble pas vous convenir pour l’instant', 'Une de vos réponses ne respecte pas les règles ci-dessous. Si votre situation change, vérifiez de nouveau.'],
       unsure: ['Nous ne pouvons pas encore le dire', 'Ces réponses permettraient de trancher :'],
       decides: ['Vos réponses conviennent jusqu’ici', 'L’organisme décide d’une ou de plusieurs parties au cas par cas. Lisez les règles ci-dessous, puis faites la demande si elles vous ressemblent.'],
+    },
+  },
+  menu: {
+    groups: { find: 'Trouver de l’argent', plan: 'Votre plan', learn: 'Apprendre' }, footer: 'Pied de page', tagline: 'Une aide gratuite et indépendante pour trouver des prestations et planifier votre argent au Canada.',
+    startTitle: 'Vous ne savez pas par où commencer?', startNote: 'Répondez à quelques questions et voyez quels programmes conviennent à votre ménage.',
+    notes: {
+      search: 'Programmes, mots et pages au même endroit', programs: 'Tous les programmes vérifiés, en mots simples', events: 'Un bébé, un emploi perdu, un déménagement : quoi faire d’abord', ages: 'Ce qui compte à chaque étape de la vie',
+      overview: 'Vos chiffres et vos prochaines étapes', benefits: 'Les programmes selon vos réponses', budget: 'Ce qui entre et ce qui sort chaque mois', taxes: 'Ce qu’il faut avant de produire votre déclaration', pay: 'Ce qui reste de chaque paie', bills: 'Vos frais réguliers, et quoi couper', plans: 'Une maison, une dette, une rentrée d’argent, la retraite', settings: 'Modifiez vos réponses ou supprimez-les',
+      how: 'D’où viennent les chiffres', glossary: 'Les mots de l’impôt et des prestations, expliqués', ready: 'Premier emploi, épargne, études et fraudes', privacy: 'Tout ce que vous tapez reste sur votre appareil',
     },
   },
   nav: { label: 'Principal', overview: 'Aperçu', pay: 'Paie', benefits: 'Prestations', budget: 'Budget', bills: 'Factures', plans: 'Projets', taxes: 'Impôts', settings: 'Ménage' },
