@@ -71,6 +71,7 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
               <li className="more"><button type="button" aria-expanded={more} aria-current={underMore ? 'true' : undefined} onClick={() => { setOpen(more ? null : path); }}><Icon name="more" />{t.common.more}</button></li>
               {TABS.slice(FIRST).map((tab) => link(tab, true))}
             </ul>
+            <p className="tabs-safe"><Icon name="lock" />{t.home.assure[1]}</p>
           </nav>
         )}
         <main id="main">

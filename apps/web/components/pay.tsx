@@ -49,9 +49,13 @@ function Figures() {
   return (
     <>
       {names.length > 1 ? <Radios switcher legend={t.common.view} value={view} options={[['all', t.common.everyone], ['0', names[0] ?? ''], ['1', names[1] ?? '']]} onChange={setView} /> : null}
-      <section className="card">
-        <p className="hint">{p.keep}</p>
-        <p className="big lead"><Cents value={Math.round(keep / 12)} whole /> <small>{t.common.month}</small></p>
+      <section className="card month year">
+        <div>
+          <p className="hint">{p.keep}</p>
+          <p className="big lead"><Cents value={Math.round(keep / 12)} whole /> <small>{t.common.month}</small></p>
+          <p className="hint"><Cents value={keep} whole /> {t.common.year}</p>
+        </div>
+        <div>
         <h2>{p.perYear}</h2>
         {parts ? <Split locale={locale} parts={parts} list={false} /> : null}
         <table className="sum">
@@ -65,10 +69,12 @@ function Figures() {
           <tfoot><tr><th scope="row" data-part={parts ? 'keep' : undefined}>{p.keep}</th><td><Cents value={keep} whole /></td></tr></tfoot>
         </table>
         {complete ? null : <p className="note">{t.overview.noProvince}</p>}
+        </div>
       </section>
 
       <section>
         <h2>{p.perPay}</h2>
+        <div className="slips">
         {selected.flatMap(({ pays, i }) => pays.map(({ job, pay }) => (
           <div className="card" key={job.id}>
             <h3>{names.length > 1 ? `${names[i] ?? ''}: ` : ''}{p.jobPay(t.frequency[job.every])}</h3>
@@ -88,8 +94,10 @@ function Figures() {
             ) : <p className="note">{p.otherProvince}</p>}
           </div>
         )))}
+        </div>
       </section>
 
+      <div className="slips">
       {selected.map(({ i, result, year, known }) => {
         // Without withholding figures for every job, a refund would be a guess.
         if (!result || result.totalPayable === null || !known) return null;
@@ -104,6 +112,7 @@ function Figures() {
           </section>
         );
       })}
+      </div>
 
       <details>
         <summary>{p.how}</summary>

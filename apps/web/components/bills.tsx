@@ -62,7 +62,7 @@ function List() {
       <section>
         <h2>{b.list}</h2>
         {saved.subscriptions.length === 0 ? <p className="hint">{b.none}</p> : <p className="big"><Cents value={total} whole /> <small>{b.perYear}</small></p>}
-        <ul className="cards">
+        <ul className="cards bills">
           {saved.subscriptions.map((s) => <li key={s.id}><One s={s} flags={flags.get(s.id) ?? []} raised={charges.get(s.id)?.raisedFrom ?? null} /></li>)}
         </ul>
         <AddBill />
@@ -181,6 +181,15 @@ function One({ s, flags, raised }: { s: Subscription; flags: string[]; raised: n
       </p>
       {s.state === 'cancelling' ? <><p className="note">{b.cancelHelp}</p>{company ? <p><Out href={company.cancelUrl}>{b.cancelPage(company.name)}</Out></p> : null}<button type="button" onClick={() => { set({ state: 'cancelled', cancelledOn: today }, t.common.changed); }}>{b.confirmStopped}</button></> : null}
       <Check label={b.rarely} checked={s.rarelyUsed ?? false} onChange={(rarelyUsed) => { set({ rarelyUsed }); }} />
+      <div className="actions">
+        {s.state === undefined || s.state === 'keep' ? (
+          <>
+            <button type="button" className="quiet" onClick={() => { set({ state: 'cancelling' }); }}>{b.cancel}</button>
+            <button type="button" className="quiet" onClick={() => { set({ state: 'paused' }, t.common.changed); }}>{b.pause}</button>
+          </>
+        ) : <button type="button" className="quiet" onClick={() => { set({ state: 'keep' }, t.common.changed); }}>{b.keepIt}</button>}
+        <button type="button" className="quiet" onClick={() => { update((x) => ({ ...x, subscriptions: x.subscriptions.filter((y) => y.id !== s.id) }), t.common.removed(s.name)); }}>{t.common.remove}</button>
+      </div>
       <details>
         <summary>{t.common.edit}</summary>
         <TextField label={t.common.name} value={s.name} onChange={(name) => { set({ name }); }} />
@@ -191,15 +200,6 @@ function One({ s, flags, raised }: { s: Subscription; flags: string[]; raised: n
         <DateField label={b.next} value={s.nextDate ?? ''} onChange={(nextDate) => { if (nextDate !== '') set({ nextDate }); }} />
         <DateField label={`${b.trial} (${t.common.optional})`} value={s.trialEnds ?? ''} onChange={(trialEnds) => { if (trialEnds !== '') set({ trialEnds }); }} />
       </details>
-      <div className="actions">
-        {s.state === undefined || s.state === 'keep' ? (
-          <>
-            <button type="button" className="quiet" onClick={() => { set({ state: 'cancelling' }); }}>{b.cancel}</button>
-            <button type="button" className="quiet" onClick={() => { set({ state: 'paused' }, t.common.changed); }}>{b.pause}</button>
-          </>
-        ) : <button type="button" className="quiet" onClick={() => { set({ state: 'keep' }, t.common.changed); }}>{b.keepIt}</button>}
-        <button type="button" className="quiet" onClick={() => { update((x) => ({ ...x, subscriptions: x.subscriptions.filter((y) => y.id !== s.id) }), t.common.removed(s.name)); }}>{t.common.remove}</button>
-      </div>
     </article>
   );
 }
@@ -213,7 +213,7 @@ function AddBill() {
   const [budget, setBudget] = useState(false);
   const [n, setN] = useState(0);
   return (
-    <form className="card" onSubmit={(e) => {
+    <form className="card adder" onSubmit={(e) => {
       e.preventDefault();
       if (name.trim() === '' || cents === 0) return;
       const category = categorize(name, saved.corrections);

@@ -247,6 +247,7 @@ Redesign, asked for by the owner the same night (easier questions, sections, a t
    - [x] Stage 2: one template for the public pages (a trail, a page band, clearer program pages). Put online 2026-12-31.
    - [x] Stage 3: the plan pages (headline amounts in the display typeface, a stronger greeting, a titled side menu). Put online 2026-12-31. More charts on the overview are still an idea, not done.
    - [x] Stage 4, after the owner rejected the serif look at about 00:40 on 2026-12-31 and asked for a bank's app: sans typeface and brighter palette everywhere, the plan as an app with a side rail, and a rebuilt dashboard.
+   - [x] Stage 5: the same patterns on the other plan pages. The dashboard opens with one full-width card (the yearly amount and how many programs sit behind it), then three even cards. Pay shows the year beside the monthly amount, with pay slips and refunds side by side. Each bill is one compact row. Short forms sit on one line on a computer. The side rail ends with a privacy note.
 10. [ ] A separate reviewer reads the finished site against the spec, and the findings are fixed.
 
 ## Owner tasks

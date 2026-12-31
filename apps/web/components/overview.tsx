@@ -1,5 +1,5 @@
 'use client';
-import { summarize } from '@charles/budget';
+import { planGoal, summarize } from '@charles/budget';
 import { type HouseholdAssessment, ageOn, householdQuestions, householdTotal, rank, yearAhead } from '@charles/eligibility';
 import Link from 'next/link';
 import { type ReactNode, useMemo, useState } from 'react';
@@ -8,7 +8,7 @@ import { awardDates } from '../lib/school.ts';
 import { longDate, money, save, shortDate } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { adultNames } from '../lib/people.ts';
-import { kept, payParts } from '../lib/results.ts';
+import { type Group, VIEWS, groupOf, kept, payParts } from '../lib/results.ts';
 import { isCouple } from '../lib/saved.ts';
 import { nextSteps, stageFor, topClaim } from '../lib/steps.ts';
 import { Icon, type IconName } from './icon.tsx';
@@ -103,6 +103,12 @@ function Answers() {
   const tax = situation.tax ? kept(situation.tax, adultView) : null;
   // One adult's view holds the programs that adult would claim.
   const total = householdTotal(adultView === null ? all : all.filter((a) => a.subject.adult === adultView));
+  const viewed = adultView === null ? all : all.filter((a) => a.subject.adult === adultView);
+  // The same three counts as the first three parts of the Benefits page.
+  const tally = (['now', 'tax', 'check'] as const).map((id) => {
+    const groups: readonly Group[] = VIEWS.find((v) => v.id === id)?.groups ?? [];
+    return { id, count: viewed.filter((x) => groups.includes(groupOf(x))).length };
+  });
   const budget = summarize(saved.items, saved.goals, adults, saved.split, today);
   const leftCents = adultView === null ? budget.leftCents : (budget.people[adultView]?.leftCents ?? 0);
   const parts = situation.tax ? payParts(situation.tax, adultView) : null;
@@ -148,14 +154,19 @@ function Answers() {
     </li>
   );
 
-  const stat = (id: string, page: string, title: string, body: ReactNode, className = 'stat') => saved.hiddenSections.includes(id) ? null : (
+  const stat = (id: string, page: string, title: string, body: ReactNode, className = 'stat', side: ReactNode = null) => saved.hiddenSections.includes(id) ? null : (
     <section className={`${className} at-${id}`} key={id}>
-      <h2>{ICONS[id] ? <Icon name={ICONS[id]} /> : null}<Link href={`/${locale}/${page}`}>{title}</Link></h2>
-      {body}
+      <div>
+        <h2>{ICONS[id] ? <Icon name={ICONS[id]} /> : null}<Link href={`/${locale}/${page}`}>{title}</Link></h2>
+        {body}
+      </div>
+      {side}
     </section>
   );
   const titles: [string, string][] = [['keep', o.keep], ['missing', o.missing], ['go', o.go], ['ahead', o.ahead]];
   const goal = saved.goals.find((g) => g.targetCents > 0);
+  const others = saved.goals.filter((g) => g.targetCents > 0 && g !== goal).slice(0, 2);
+  const monthly = goal ? planGoal(goal, today).monthlyCents : 0;
   const due = waiting.filter((w) => w.on <= today);
 
   return (
@@ -175,7 +186,7 @@ function Answers() {
       <div className="numbers">
         {stat('missing', 'benefits', o.missing, total.maxCents > 0
           ? <><p className="big">{total.minCents === total.maxCents ? null : <small>{o.upTo} </small>}<Cents value={total.maxCents} whole /></p><p className="hint">{o.inYear}</p></>
-          : <p>{total.onceMaxCents > 0 ? o.once(money(total.onceMaxCents, locale, true)) : unchecked > 0 ? o.missingCheck(unchecked) : o.missingNone}</p>, total.counted.length > 0 ? 'stat gold' : 'stat')}
+          : <p>{total.onceMaxCents > 0 ? o.once(money(total.onceMaxCents, locale, true)) : unchecked > 0 ? o.missingCheck(unchecked) : o.missingNone}</p>, total.counted.length > 0 ? 'stat gold' : 'stat', <ul className="tally">{tally.map((x) => <li key={x.id}><strong>{String(x.count)}</strong> {t.benefits.views[x.id][0]}</li>)}</ul>)}
         {stat('keep', 'pay', o.keep, tax ? (
           <>
             <p className="big"><Cents value={Math.round(tax.keep / 12)} whole /> <small>{t.common.month}</small></p>
@@ -188,7 +199,8 @@ function Answers() {
           <>
             <p className="big"><Cents value={goal.savedCents} whole /> <small>{o.ofGoal(money(goal.targetCents, locale, true))}</small></p>
             <progress aria-label={goal.name} max={goal.targetCents} value={Math.min(goal.savedCents, goal.targetCents)} />
-            <p className="hint">{goal.name}{saved.goals.length > 1 ? ` · ${o.goals(saved.goals.length)}` : ''}</p>
+            <p className="hint">{goal.name}{monthly > 0 ? ` · ${money(monthly, locale, true)} ${t.common.month}` : ''}</p>
+            {others.length > 0 ? <ul className="more-goals">{others.map((g) => <li key={g.id}><span>{g.name}</span><span><Cents value={g.savedCents} whole /> <small>{o.ofGoal(money(g.targetCents, locale, true))}</small></span><progress aria-label={g.name} max={g.targetCents} value={Math.min(g.savedCents, g.targetCents)} /></li>)}</ul> : null}
           </>
         ) : <p>{saved.goals.length === 0 ? o.noGoals : o.goals(saved.goals.length)}</p>)}
       </div>

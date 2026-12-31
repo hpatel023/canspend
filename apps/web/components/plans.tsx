@@ -60,7 +60,7 @@ function Debts() {
       <h2>{d.title}</h2>
       <ul className="cards">
         {saved.debts.filter((x) => !x.hidden).map((x) => (
-          <li key={x.id} className="card">
+          <li key={x.id} className="card across">
             <TextField label={t.common.name} value={x.name} onChange={(name) => { update((s) => ({ ...s, debts: patch(s.debts, x.id, { name }) })); }} />
             <MoneyField label={d.balance} value={x.balanceCents} onChange={(balanceCents) => { update((s) => ({ ...s, debts: patch(s.debts, x.id, { balanceCents }) })); }} />
             <RateField label={d.rate} value={x.yearlyRate} onChange={(yearlyRate) => { update((s) => ({ ...s, debts: patch(s.debts, x.id, { yearlyRate }) })); }} />
