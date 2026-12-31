@@ -1,0 +1,113 @@
+Line 40427 – Minimum tax carryover
+Personal income tax
+Minimum tax carryover – Personal income tax
+Federal: Line 40427
+Provincial or territorial: Line 61540
+Tax year: 2025| Prior tax years: 2024 and earlier
+You may be able to claim a credit on line 40427 to recover some of the minimum tax you paid in previous years if you do not have to pay minimum tax this year.
+If you are looking for information about minimum tax for a trust, see T4013 – T3 Trust Guide.
+On this page
+Who can claim this credit
+How much you can claim
+How to claim this credit
+References
+Who can claim this credit
+Generally, you can claim this credit if you meet all of the following conditions:
+You paid minimum tax on any of your income tax returns for 2016 to 2024
+You do not have to pay minimum tax for 2025
+You have federal income tax payable for the year
+You have an available minimum tax carryover from a prior year
+Where to find your carryover amount
+You can find your carryover amount on your notice of assessment or notice of reassessment for the most recent prior tax year.
+Any available minimum tax carryover amount that is not used within the 7-year carry-forward period is lost.
+Get a copy of your notice of assessment
+How much you can claim
+The amount you can claim depends on your minimum tax carryover and the result of the calculation on Form T691, Alternative Minimum Tax.
+Calculate your minimum tax carryover
+Federal amount for 2025
+Complete the parts of Form T691, Alternative Minimum Tax, that apply to you to calculate the amount you can claim.
+Provincial and territorial amounts for 2025
+The minimum tax carryover amount you can claim may also vary depending on the province or territory where you lived at the end of the year:
+Alberta
+Complete line 61540 on Form AB428 to calculate your claim.
+British Columbia
+Complete line 61540 on Form BC428 to calculate your claim.
+Manitoba
+Complete line 61540 on Form MB428 to calculate your claim.
+New Brunswick
+Complete line 61540 on Form NB428 to calculate your claim.
+Newfoundland and Labrador
+Complete line 61540 on Form NL428 to calculate your claim.
+Northwest Territories
+Complete line 61540 on Form NT428 to calculate your claim.
+Nova Scotia
+Complete line 61540 on Form NS428 to calculate your claim.
+Nunavut
+Complete line 61540 on Form NU428 to calculate your claim.
+Ontario
+Complete line 61540 on Form ON428 to calculate your claim.
+Prince Edward Island
+Complete line 61540 on Form PE428 to calculate your claim.
+Quebec
+Refer to: Revenu Québec
+Saskatchewan
+Complete line 61540 on Form SK428 to calculate your claim.
+Yukon
+Complete line 61540 on Form YK428 to calculate your claim.
+How to claim this credit
+You can claim this credit only if your regular tax for the year is higher than your minimum tax.
+Claim the minimum tax carryover amount on your federal tax return and your provincial or territorail Form 428.
+Federal tax return
+On line 40427 of your federal tax return, enter the federal minimum tax carryover amount that you determined under How much you can claim.
+Provincial or territorial Form 428
+Residents of a province or territory other than Quebec
+On line 61540 of your provincial or territorial Form 428, enter the provincial or territorial minimum tax carryover amount that you determined under How much you can claim.
+Province or territory
+Form
+Alberta
+Form AB428
+British Columbia
+Form BC428
+Manitoba
+Form MB428
+New Brunswick
+Form NB428
+Newfoundland and Labrador
+Form NL428
+Northwest Territories
+Form NT428
+Nova Scotia
+Form NS428
+Nunavut
+Form NU428
+Ontario
+Form ON428
+Prince Edward Island
+Form PE428
+Saskatchewan
+Form SK428
+Yukon
+Form YK428
+Residents of Quebec
+Province or territory
+Form
+Quebec
+Refer to:
+Revenu Québec
+Supporting documents
+Electronic filing
+Do not send any supporting documents when you file your tax return.
+Keep them in case the Canada Revenue Agency (CRA) asks to see them later.
+Paper filing
+The CRA encourages you to file your return electronically. However, if you file on paper, attach your documents for the amounts that you are claiming.
+References
+Forms and publications
+Form T691, Alternative Minimum Tax
+Form TP-776.42, Alternative Minimum Tax (Revenu Québec)
+Related topics
+Line 41700 – Minimum tax
+Legislation
+ITA: 120.2(1)
+Minimum tax carry-over
+ITA: 127.5
+Obligation to pay minimum tax

@@ -1,0 +1,231 @@
+Policy Framework: Vaccine Impact Assistance Program
+Last updated: November 16, 2026
+This document is subject to periodic updates. Please consult this page to ensure you're referencing the most current version.
+On this page
+Overview
+Guiding Principles
+Eligibility Requirements
+Claims Assessment
+Medical Assessment
+Financial Support
+Appealing Decisions
+Appendix A: Financial Support Details
+Appendix B: Definitions for the Purposes of the Program
+1. Overview
+The Vaccine Impact Assistance Program (the "Program") provides access to Financial Support for individuals in Canada who have experienced a Serious and Permanent injury as a result of receiving a Health Canada-authorized vaccine Administered in Canada on or after December 8, 2020.
+The Program is based on the principle of reciprocity; people who suffer a Serious and Permanent Vaccine Injury as a result of being immunized should be supported in a fair and timely manner, without having to incur the additional burden of pursuing litigation.
+The Program is established by the Government of Canada and administered by the Public Health Agency of Canada. The Government of Quebec independently administers its Vaccine Injury Compensation Program, and individuals who receive a vaccine in Quebec must apply to Quebec's program. This Policy Framework does not apply to Quebec's program.
+The purpose of this Policy Framework is to establish the rules, principles, and requirements governing the Program, including eligibility, Medical Assessment, decision-making, Financial Support, and appeals.
+Guidance documents in support of this Policy Framework are available and provide plain-language explanations and operational direction to support consistent application of the Policy Framework. The guidance documents do not modify this Policy Framework. In the event of any inconsistency, this Policy Framework prevails.
+2. Guiding Principles
+The Program is administered in accordance with the following principles:
+Fairness and Transparency: Decisions are made impartially and communicated clearly, with reasons that explain how evidence and criteria were applied.
+Evidence-Informed Decision-Making: Eligibility and Financial Support Decisions are based on medical evidence and consistent application of Program criteria.
+Integrity of Information: Claimants, Authorized Representatives, and Beneficiaries are responsible for providing information that is accurate, complete, and verifiable.
+Consistency and Predictability: Policies and procedures are applied consistently to ensure equitable treatment and predictable outcomes for all Claimants and Beneficiaries.
+Accessibility: The Program strives to process claims, collect records, and communicate decisions in a manner that is accessible and easy to understand.
+3. Eligibility Requirements
+3.1 The Program's eligibility requirements are designed to ensure fair and equitable access to support for anyone who experiences a Serious and Permanent injury as a result of receiving a Health Canada-authorized vaccine.
+3.2 Requirements
+To be eligible for the Program, a Vaccine Recipient must have experienced a Serious and Permanent injury as a result of receiving a Health Canada-authorized vaccine, Administered in Canada, on or after December 8, 2020. A Vaccine Recipient, or their Authorized Representative, may submit a claim and is referred to as a "Claimant" in this Policy Framework.
+3.2.1 Health Canada-authorized vaccines administered to members of the Canadian Armed Forces, Government of Canada officials, and their dependents who are deployed or posted outside of Canada are considered to have been Administered in Canada for the purposes of the Program.
+3.2.2 All current and future Health Canada-authorized vaccines or immunoglobulin administered for prophylactic purposes that provides protection from preventable infectious disease, and are authorized for sale by Health Canada at the time of administration, are covered under the Program. This does not include a vaccine only authorized for clinical trials. A full list of Health Canada-authorized vaccines can be found in the National Vaccine Catalogue.
+3.3 Three-year time limit
+Claimants will have up to three years after the date of vaccination to submit a claim. In the event of a death, an Authorized Representative will have up to three years after the date of death of the Vaccine Recipient to submit a claim for a death benefit.
+3.3.1 When an injury becomes apparent gradually, the time limit will be counted from:
+3.3.1.1 the day the injury first becomes apparent; or
+3.3.1.2 the day when a link with the vaccine is established by credible sources.
+3.3.2 Exceptions to the three-year time limit may be granted in rare and exceptional circumstances. Exceptional circumstances must be supported by documentation.
+Exceptions may be granted in cases where: (a) credible evidence explains the delay; (b) the delay arose from circumstances beyond the Claimant's control; and (c) it is reasonable, in the circumstances, to extend the time limit, with the onus on a Claimant to demonstrate that an exception is warranted.
+3.4 Reconsideration
+Claimants may submit a reconsideration request if their claim was ineligible under section 3.3 for not being submitted within the time limit.
+3.4.1 Reconsideration requests must be submitted within 90 days of the date on which the Notice of ineligibility is dated and must include a clear rationale explaining the basis for reconsideration, with supporting documentation.
+4. Claims Assessment
+4.1 Integrity of information
+Claimants must provide complete and accurate information, including personal identification details, vaccination records, medical documentation supporting a Serious and Permanent injury, and any additional materials requested by the Program to assess eligibility for the Program.
+4.2 Timelines and completeness of documentation
+Claims must be submitted within the prescribed timelines, and all documentation must be sufficient to allow the Program to verify the vaccine received and to evaluate the seriousness and permanence of the injury, probable causal relationship of the injury to the vaccine, and the Severity of a Vaccine Injury. Once received, the Program will acknowledge receipt of the claim, request any additional necessary information, assess eligibility requirements and, if deemed eligible, proceed to the Medical Assessment stage to determine eligibility for Financial Support.
+4.3 Program process overview
+An eligibility requirements assessment, Medical Assessment, and Financial Assessment are conducted through a staged assessment process. Claimants are updated at each stage.
+Stage 1: Submission of claim and eligibility requirements assessment
+The Claimant submits a completed application form along with all required documentation to initiate the claim. The Program reviews the submission to determine whether the Claimant meets the eligibility criteria. If the criteria are met, the Claimant is notified that the claim will proceed to the next stage.
+If the criteria are not met, the Claimant is notified that the claim is ineligible. The Claimant may request a reconsideration of this decision in accordance with section 3.4.
+Stage 2: Review of documentation and Medical Assessment
+The Program reviews medical records and supporting documents submitted by the Claimant to prepare the file for the Medical Assessment. If additional records are required, the Program requests them from the Claimant.
+Medical records must be from healthcare professionals licensed in Canada and in good standing with their relevant provincial or territorial regulatory college, providing opinions within their area of experience and expertise.
+Medical experts then assess the available medical records and supporting documents to determine whether the criteria for Serious and Permanent injury are met, and if there is a probable causal relationship between the injury and a Health Canada-authorized vaccine. Where criteria for Serious, Permanent and a probable causal relationship are all established, they also evaluate the Severity of the Vaccine Injury.
+Stage 3: Financial Assessment
+The Program determines the amount of injury indemnity or eligibility for a death benefit pursuant to sections 6.6.1 and 6.6.7 based on the Medical Assessment.
+Beneficiaries seeking other forms of Financial Support under sections 6.6.2 and 6.6.3 must submit a Medical Monitoring Form, which is used to assess eligibility for, and level of, Financial Support under these categories.
+4.4 Notices
+Notices will be issued to Claimants to communicate, as applicable:
+a determination of eligibility or ineligibility to the Program, and the outcome of any reconsideration request;
+Notice of Decision: the outcomes of the Medical Assessment, which may include the Severity assessment where relevant, and resulting amount of injury indemnity or in rare circumstances, a death benefit;
+Notice of Appeal: any appeal Decision(s).
+Notices will clearly outline the Program's Decisions and information on the Claimant's available options for reconsideration or appeal.
+In addition, the Program will issue notices reflecting a determination of eligibility or ineligibility to the Program, and the outcome of any reconsideration request.
+5. Medical Assessment
+5.1 The objective of the Medical Assessment process is to determine whether a Serious and Permanent Medical Condition was probably caused by a Health Canada-authorized vaccine. When criteria for Serious, Permanent and a probable causal relationship are established, the condition is considered a Vaccine Injury. Once a Vaccine Injury is established, a Severity assessment process will then determine the amount of the injury indemnity.
+5.1.1 Serious is defined as a life-threatening or life-altering Medical Condition that may require in-person hospitalization or prolongs an existing hospitalization, and results in a persistent or significant disability or incapacity.
+5.1.2 Permanent is determined when examinations and accepted medical knowledge do not point to any significant foreseeable improvement in the Vaccine Recipient's condition.
+5.1.3 Severity is defined as the degree to which a Medical Condition limits bodily function, daily activities, or participation in usual roles. Severity is measured using Program criteria and a standardized assessment guide to assign a Severity rating, expressed as a percentage.
+5.1.4 Medical Assessments of deceased Vaccine Recipients do not include an assessment for Serious and Permanent or Severity.
+5.2 Process
+The Medical Assessment will be conducted by medical experts using accepted medical practices, such as assessing strength of evidence, temporal relationship, and exclusion of other probable causes of the Medical Condition. The Medical Assessment will also consider the timing of symptom onset and relevant population-based scientific evidence on vaccine-related causality.
+5.3 Severity assessment
+Medical experts will conduct a Severity assessment for claims that meet the criteria for Serious, Permanent, and a probable causal relationship to the vaccine.
+5.3.1 Severity rating
+Using a standardized assessment guide, medical experts assign a Severity rating expressed as a percentage. This rating reflects the overall impact of the injury on the Vaccine Recipient's functioning and daily life.
+5.4 Legacy decisions
+Medical Assessment decisions for Claimants approved under the Vaccine Injury Support Program (VISP) administered by OXARO Inc. (formerly RCGT Consulting) on or before March 31, 2026 are preserved and will not be altered by changes to the Medical Assessment processes established under the Vaccine Impact Assistance Program, effective April 1, 2026. VISP Medical Assessment decisions may be altered by appeal of the Severity assessment or changes in Medical Condition, pursuant to section 7.
+6. Financial Support
+6.1 The Program provides Financial Support to eligible Beneficiaries in the form of a Vaccine Injury indemnity; income support; reimbursement of certain Medically Necessary expenses including those that assist with activities of daily living, independence, mobility, and personal care, where such supports are required due to the Vaccine Injury; and, in rare circumstances, a death benefit.
+6.2 Beneficiaries are only eligible for Financial Support up to maximum amounts payable under the Program that have not otherwise been paid or reimbursed by another payer. Where a Beneficiary receives a monetary court award or negotiated settlement for the same Vaccine Injury, the Beneficiary may be required to repay all or part of any Financial Support received through the VISP or VIAP. Future Financial Support may also be reduced or discontinued. Such determinations will be made on a case-by-case basis.
+6.3 Beneficiaries must repay any Financial Support received under the Program that is subsequently determined to be ineligible. When a Beneficiary has received more Financial Support than they were eligible for, the overpayment amount must be repaid by the Beneficiary to the Government of Canada, upon request.
+When a Beneficiary has received less Financial Support than they were eligible for, any outstanding amount will be paid to the Beneficiary as a lump sum.
+6.4 Financial Support payments are government program benefits payments provided as a result of Vaccine Injury or death and are not intended to be a source of income for tax purposes.
+6.5 Beneficiaries are required to submit a Medical Monitoring Form annually in order to be eligible for Financial Support under sections 6.6.2 and 6.6.3. A Medical Monitoring Form may also be required on an ad hoc basis where changes to the Beneficiary's Medical Condition may affect their eligibility for, or level of, Financial Support.
+6.6 Categories of Financial Support
+Beneficiaries will be assessed by the Program for eligibility for the following categories of Financial Support. Payments will be made in accordance with Appendix A: Financial Support Details and indexed annually to account for cost-of-living increases.
+6.6.1 Vaccine Injury indemnity
+6.6.1.1 A Vaccine Injury indemnity is payable to all Beneficiaries with the exception of Beneficiaries eligible for a death benefit.
+6.6.1.2 A Vaccine Injury indemnity is issued as a one-time lump-sum payment, up to the maximum amount established by the Program.
+6.6.1.3 The amount of the Vaccine Injury indemnity is based on the Program's Severity assessment.
+6.6.1.4 A Vaccine Injury indemnity assessed and approved by OXARO Inc. under the VISP that has not been paid will be paid by the Program.
+6.6.2 Income support
+Income support is a government benefit payment to supplement after-tax earnings. Income support is available to a Beneficiary whose capacity to earn Income is reduced as a result of their Vaccine Injury, and who had earned Income at any time during the five years preceding the Vaccine Injury.
+6.6.2.1 If a Beneficiary is not able to earn Income due to their Vaccine Injury, the income support amount will be calculated at 90% of the highest annual gross Income earned by the Beneficiary during the five years preceding the Vaccine Injury, up to a maximum annual amount established by the Program.
+If a Beneficiary is able to earn some Income that is less than Income earned prior to the Vaccine Injury and this reduction is due to the Vaccine Injury, the amount of income support is calculated at 90% of the difference between the annual gross Income the Beneficiary is currently earning, assessed using the most recent tax year, and their highest annual gross Income earned during the five years preceding the Vaccine Injury, up to a maximum annual amount established by the Program.
+The Program will reduce the eligible gross amount by the applicable federal and provincial income taxes to calculate an after-tax earnings to be paid out.
+Any federal or provincial income tax amounts under this section are used solely to calculate an after-tax earnings reference amount. They are not deducted or withheld from the income support payable to the Beneficiary, and VIAP will not remit any portion of the income support to the Canada Revenue Agency (CRA) or to a provincial tax authority.
+6.6.2.2 Eligible income support payments are issued monthly. Monthly payments will be equal to the annual eligible amount divided by 12.
+6.6.2.3 Eligibility for income support, and the amount of income support payable, are determined through a Financial Assessment based on the following:
+The Medical Assessment and a Medical Monitoring Form that provides information on the Beneficiary's capacity to earn Income as a result of the Vaccine Injury;
+CRA tax documentation, provided directly to the Program by the CRA with Beneficiary consent, provided through the CRA Consent Form, to confirm the highest Income earned for the calendar year(s) in the five years immediately preceding the Vaccine Injury;
+CRA tax documentation, provided directly to the Program by the CRA with Beneficiary consent, provided through the CRA Consent Form, to confirm Income earned for each calendar year for which income support is requested.
+6.6.2.4 The Program will continue to provide income support that was assessed and approved by OXARO under the VISP until March 31, 2027. Starting April 1, 2027, income support payments will be calculated under section 6.6.2.
+6.6.2.5 The Program will conduct annual or ad hoc Financial Assessments based on information from the Medical Monitoring Form, employment, Income, or other relevant information received, that may affect eligibility for income support or the amount payable. In addition, a Beneficiary may request a Financial Assessment where new information is available that may affect eligibility or the amount payable.
+6.6.3 Reimbursement of Eligible Expenses
+6.6.3.1 The Program provides some Financial Support for certain Medically Necessary treatment and rehabilitation expenses required for treating or rehabilitating from a Vaccine Injury up to a maximum amount established by the Program.
+6.6.3.2 Certain Medically Necessary treatment and rehabilitation expenses will be paid as set out by the Program for:
+prescription medications
+medical equipment and supplies
+health services from select provincially regulated health care professionals as specified in Appendix A: Financial Support Details
+limited home care services
+limited home and vehicle adaptation
+6.6.3.3 Travel expenses to access certain Medically Necessary treatment and rehabilitation services will be paid by the Program, up to a maximum amount established by the Program, for:
+accommodation
+transportation
+food
+6.6.3.4 Emergency ground transportation expenses to a hospital for medical emergencies as a result of the Vaccine Injury will be paid by the Program.
+6.6.4 Documentation Requirements for Expense Reimbursement
+Financial Support payments for treatment and rehabilitation expenses require the following documentation:
+A Medical Monitoring Form
+A prescription or referral from a physician or nurse practitioner licensed in Canada and working within their scope of practice confirming that the treatment or rehabilitation expenses are Medically Necessary;
+Receipts for treatment or rehabilitation expenses that include, when applicable, a provincial regulatory body license number of the health care professional who provided or dispensed the treatment or rehabilitation; and
+Program pre-determination for certain treatment and rehabilitation expenses.
+Pre-determination is granted for a specific monetary amount and will not be increased to reflect actual costs if they exceed the pre-determined amount.
+To be reimbursed, the Beneficiary must submit Receipts for all pre-determination treatment and rehabilitation expenses that were subject to Program pre-determination.
+6.6.5 In accordance with section 6.6.3, the Program may, in its discretion, provide some time-limited Financial Support for certain Medically Necessary treatment and rehabilitation expenses required for treating or rehabilitating from a Vaccine Injury, that were assessed and approved by OXARO under the VISP, for expenses that occurred after March 31, 2026. For Financial Support payments to be considered by the Program, documentation is required to demonstrate that:
+the expense was assessed and approved for coverage by OXARO under the VISP, and
+the expense satisfies the requirements in section 6.6.4, as applicable.
+6.6.6 Certain Medically Necessary expenses incurred during the time period between the date of onset of the Vaccine Injury, as determined by the Medical Assessment, and the date of the Notice of Decision, may be eligible for reimbursement.
+6.6.6.1 Within twelve calendar months of the Notice of Decision date, documentation must be submitted in accordance with section 6.6.4.
+6.6.6.2 Exceptions to documentation requirements in section 6.6.4 may be granted in rare and exceptional cases. Exceptional cases must be supported by documentation.
+6.6.7 Death Benefits
+6.6.7.1 A death benefit and funeral support payment are issued when a Vaccine Recipient is deceased as a result of receiving a Health Canada-authorized vaccine and a probable causal relationship has been determined by the Program.
+6.6.7.2 A death benefit is issued as a one-time lump-sum payment to the estate of the Vaccine Recipient.
+6.6.7.3 A funeral support payment is issued as a one-time lump-sum payment to the estate of the Vaccine Recipient.
+6.6.7.4 Bereavement support payments are available to reimburse family members of approved deceased Claimants for costs associated with psychological care, up to a maximum amount established by the Program.
+7. Appealing Decisions
+7.1 The appeal process is intended to provide Claimants and Beneficiaries with a fair and transparent mechanism to request a review of certain assessment Decisions made by the Program.
+7.2 Appealable decisions
+Appeals are limited to Decisions related to the Medical Assessment process. Decisions on eligibility are subject to the reconsideration process in section 3.4.
+Appealable Decisions include:
+Causality assessment: determination of whether there is a probable causal relationship between the injury and a Health Canada-authorized vaccine, based on scientific, epidemiological, and medical evidence.
+Serious and Permanent assessment: determination of whether an injury or Medical Condition meets program criteria for Serious and Permanent.
+Severity assessment: determination of the level of injury indemnity based on the Severity of the Vaccine Injury.
+7.3 Appealing VIAP decisions
+An appeal form must be submitted within 90 days of the date of the Notice of Decision.
+7.3.1 For appeals to be considered, they must include:
+A clear rationale explaining which aspects of the Medical Assessment are being challenged, and;
+At least one of the following:
+Identification of information or clinical findings in the claim that were not adequately considered, or
+New supporting documentation such as credible medical information, or
+New medical records, or
+Evidence that the Claimant is in the process of obtaining new medical records.
+7.4 Appealing VISP decisions
+Under the VISP, a Claimant could submit an appeal within 60 days of the decision letter date. For VISP decision letters dated on or after January 30, 2026, Claimants may submit an appeal until August 30, 2026.
+Appeals of VISP decisions submitted prior to April 1, 2026 must include a clear rationale explaining which aspects of the Medical Assessment are being challenged, consistent with section 7.3.1. Appeals will not be assessed until this requirement is met.
+7.5 Adjustment of Financial Support following appeal
+If an appeal results in a revised Medical Assessment, and as a result Financial Support is assessed at a lower amount than the original assessment, any amount previously paid in excess of the revised amount will be considered an overpayment and must be repaid to the Government of Canada. Overpayments that are determined to be a debt to the Crown are subject to the application of interest in accordance with the Financial Administration Act and Interest and Administrative Charges Regulations.
+Appendix A: Financial Support Details
+1. Injury Indemnity
+A Beneficiary is paid an injury indemnity in accordance with section 6.6.1 of the Policy Framework.
+Maximum Amount
+$329,759
+2. Income Support
+In accordance with section 6.6.2 of the Policy Framework, income support eligibility and amounts are assessed annually.
+Maximum Annual Amount
+$106,853
+3. Reimbursement of Medically Necessary Treatment and Rehabilitation Expenses
+Eligible Medically Necessary treatment and rehabilitation expenses will be reimbursed when incurred in Canada for the treatment or rehabilitation of a Vaccine Injury, up to a maximum amount established by the Program for the relevant category. Eligible Medically Necessary expense categories include:
+3.1. Prescription Medications
+Reimbursements of prescription medication expenses require the following documentation:
+A Medical Monitoring Form;
+A prescription from a physician or nurse practitioner licensed in Canada and working within their scope of practice; and
+A Receipt for the prescription medication indicating that it was paid in full and that includes a Drug Identification Number (DIN).
+The Program will reimburse eligible costs associated with generic or biosimilar medications prescribed by a physician or nurse practitioner licensed in Canada that are Medically Necessary to treat the Beneficiary's Vaccine Injury. An exception will be granted where the prescription is for a non-generic or non-biosimilar alternative, or where the generic or biosimilar medication is not available due to a drug shortage.
+Maximum Annual Amount
+Actual eligible costs fully reimbursed
+Appendix B: Definitions for the Purposes of the Program
+Administered in Canada
+A Health Canada-authorized vaccine administered in Canada on or after December 8, 2020. For the purposes of the Program, vaccines administered to members of the Canadian Armed Forces, Government of Canada officials, and their dependents while deployed or posted outside Canada are deemed to have been Administered in Canada.
+Authorized Representative
+An adult who is allowed to act for the Vaccine Recipient. This could be a parent or guardian of a minor, someone authorized to act for an incapacitated or deceased person, or someone the Vaccine Recipient has chosen by signing an Authorized Representative Form through informed consent.
+Beneficiary
+A Claimant whose claim has been approved and receives Financial Support from the Program.
+Claimant
+An individual who submitted a claim to the Program. This may be the Vaccine Recipient, or it may be someone identified in the system by an individual acting on their behalf (the Authorized Representative). In some cases, the Vaccine Recipient could be deceased, and the Authorized Representative would interact with the Program on their behalf under the authority of the last will and testament.
+Decision
+A determination made by the Program based on the evidence and information available. A Decision outlines the outcome of a Claimant's claim at specific stages of the Program (eligibility, Medical Assessment, and appeal) and forms the basis for the Notice of Decision.
+Financial Assessment
+An assessment conducted by the Program to review relevant financial and medical information provided by the Medical Monitoring Form and/or CRA tax documentation, provided directly to the Program by the CRA with Beneficiary consent, to calculate the amount of income support and/or eligibility for reimbursement of treatment and rehabilitation expenses.
+Financial Support
+The monetary amounts provided to the Beneficiary under the Program. Financial support may include: (a) injury indemnity; (b) income support; (c) some medical and rehabilitation expenses; and (d) death benefit.
+Health Canada-authorized vaccine
+A vaccine or immunoglobulin administered for protection from a preventable infectious disease and authorized for sale by Health Canada at the time of administration. This does not include a product authorized solely for clinical trials.
+Income
+Income derived from the active performance of work or the provision of personal services by a Beneficiary, whether as an employee or as a self-employed person, including:
+Wages, Salaries, and Commissions
+Compensation received for employment, including hourly wages, salaries, commissions, bonuses, overtime pay, gratuities, and taxable employment benefits.
+Self-Employment or Business Income
+Net income generated from carrying on a trade, profession, or business in which the individual materially participates, including fees for services, contract payments, and other remuneration arising from entrepreneurial or professional activities.
+Exclusions
+Income does not include:
+Passive or investment income, including dividends, interest, capital gains, or rental income where the individual does not materially participate;
+Pension income or retirement benefits;
+Tax-exempt benefits, financial gifts, inheritances, or windfalls;
+Any other form of income not derived from personal labour or active participation in a business enterprise.
+Medical Assessment
+An assessment conducted under the Program by qualified medical professionals, supported by credible scientific, epidemiological, and medical evidence, based on the Vaccine Recipient's medical history, vaccination information, clinical records, and any other relevant documentation, for the purpose of determining: (a) whether the claimed Medical Condition meets Program criteria for Serious and Permanent; (b) whether a probable causal relationship to the vaccine is established; and (c) the degree to which a Medical Condition limits bodily function, activities, or participation in usual roles.
+Medical Condition
+A broad term that includes all diseases, lesions, disorders, or non-pathologic conditions that normally receive medical treatment, or a condition where the outcome is death.
+Medical Monitoring Form
+Documentation completed by a Beneficiary's licensed physician or nurse practitioner that provides information about the Beneficiary's current Medical Condition or any changes to that condition, and any treatment and rehabilitation that is Medically Necessary related to the Vaccine Injury.
+Medically Necessary
+Expenses for treatment, rehabilitation, equipment or services are considered medically necessary if they are prescribed or referred by a physician or nurse practitioner licensed in Canada and practicing within their scope for the purpose of treating the Vaccine Injury, rehabilitating from the Vaccine Injury or assisting with activities of daily living, independence, mobility, and/or personal care required due to the severity of the Vaccine Injury.
+Notice of Decision
+A formal written communication from the Program that outlines the outcome of a Claimant's case, the reasons for the decision, and any available options for reconsideration or appeal. It may include determinations of eligibility, results of the Medical Assessment, and any appeal decisions.
+Permanent
+A Medical Condition is considered permanent when examinations and accepted medical knowledge do not point to any significant foreseeable improvement in the individual's condition.
+Receipt
+A verifiable proof that a payment has been made and received, including receipts, invoices marked as paid, or transaction confirmations that substantiate the payment.
+Serious
+A life-threatening or life-altering Medical Condition that may require in-person hospitalization or prolongs an existing hospitalization, and results in a persistent or significant disability, incapacity or death.
+Severity
+The degree to which a Medical Condition limits bodily function, daily activities, or participation in usual roles. Severity is measured using Program criteria and a standardized assessment guide to assign a Severity rating, expressed as a percentage.
+Vaccine Injury
+A Medical Condition that, after Medical Assessment, has met the criteria for Serious, Permanent and probable causal relationship to a Health Canada-authorized vaccine received by the individual.
+Vaccine Recipient
+An individual who received the vaccine and experienced an injury.

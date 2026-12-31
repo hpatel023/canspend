@@ -1,9 +1,37 @@
 {
+  "https://boardinghomesclassaction.com/frequently-asked-questions/": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://boardinghomesclassaction.com/who-qualifies-for-boarding-homes-compensation/": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://budget.ontario.ca/2026/fallstatement/annex.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://budget.ontario.ca/2026/fallstatement/chapter-1b-costs.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://budget.ontario.ca/2026/fallstatement/provisions.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
   "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=CDB0004": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=EMP5632": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=EMP5633": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=EMP5635": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -27,6 +55,10 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1002": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1151": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -47,6 +79,14 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1640": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP1901": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP3008": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -60,6 +100,54 @@
     "changedOn": null
   },
   "https://catalogue.servicecanada.gc.ca/content/EForms/en/Detail.html?Form=ISP3550": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://data.ontario.ca/dataset/ontario-guaranteed-annual-income-system-benefit-rates": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://englishfrench.ca/destination-clic/destination-clic-timeline/": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://englishfrench.ca/explore-timeline/": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109272": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109289": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109291": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109293": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109295": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_110873": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_110911": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_111287": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_111288": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -89,6 +177,14 @@
   },
   "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/gst191/gst191-26e.pdf": {
     "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/gst518/gst518-25e.pdf": {
+    "readOn": null,
+    "changedOn": null
+  },
+  "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1198/t1198-26e.pdf": {
+    "readOn": null,
     "changedOn": null
   },
   "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/xe8/xe8-24e.pdf": {
@@ -127,6 +223,26 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/canadian-heritage/services/funding/athlete-assistance.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/canadian-heritage/services/funding/athlete-assistance/policies-procedures.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/canadian-heritage/services/funding/destination-clic.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/canadian-heritage/services/funding/explore.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2024/08/indigenous-survivors-of-federal-boarding-homes-can-now-submit-claims-under-the-percival-settlement-agreement.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/department-finance/news/2026/04/temporarily-suspending-the-federal-fuel-excise-tax.html": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -139,11 +255,31 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/department-national-defence/services/benefits-military/health-support/sexual-misconduct-response/legal-assistance-program/legal-services.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/benefits-ill-injured.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/benefits-ill-injured/spousal-education-upgrade-benefit.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/employment-social-development/corporate/contact/cpp.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
   "https://www.canada.ca/en/employment-social-development/corporate/contact/ei-individual.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/corporate/portfolio/service-canada/ei-seasonal-workers.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/news/2026/11/backgrounder--team-canada-strong.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -163,6 +299,10 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/courses-training.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/premium/rates2027.html": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -171,7 +311,55 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/employment-social-development/programs/foreign-credential-recognition.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/programs/indigenous-skills-employment-training/service-delivery-organizations.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/employment-social-development/services/education/grants/disabilities.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/funding/red-seal-completion-bonus.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/funding/red-seal-completion-bonus/after-apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/funding/red-seal-completion-bonus/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/funding/red-seal-completion-bonus/contact-us.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/funding/red-seal-completion-bonus/qualify.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/parents-young-victims-crime.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/parents-young-victims-crime/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/parents-young-victims-crime/contact-us.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/parents-young-victims-crime/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/parents-young-victims-crime/follow-up.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -192,6 +380,78 @@
     "changedOn": null
   },
   "https://www.canada.ca/en/employment-social-development/services/wage-earner-protection/employee/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/work-sharing.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/employment-social-development/services/work-sharing/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/canada-greener-homes-initiative/canada-greener-homes-affordability-program.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/health-canada/services/health-services-benefits/national-pharmacare/how-access.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/financial.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/government-assisted-refugee-program.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care/interim-federal-health-program.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care/interim-federal-health-program/coverage-summary.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/refugees/help-within-canada/health-care/interim-federal-health-program/eligibility.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/appeals-guidance.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/contact-us.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/eligibility-guidance.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/forms.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/policy-framework.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/public-health/services/immunization-vaccines/vaccine-impact-assistance-program/supports-you-could-receive.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -236,6 +496,38 @@
     "changedOn": null
   },
   "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/child-disability-benefit.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/2026-northern-ontario-energy-credit-noec-calculation-sheets.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/northern-ontario-energy-credit-questions-answers.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-oeptc-calculation-sheets/2026-ontario-energy-property-tax-credit-calculation-sheets.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-questions-answers.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-senior-homeowners-property-tax-grant-oshptg-questions-answers.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-trillium-benefit-questions-answers.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario/ostc-seniors-income-threshold-qa.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -307,11 +599,27 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/gst518.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc151.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc381.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc4625.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc66.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc7190-on.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -335,7 +643,27 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1198.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1212.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1223.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2038-ind.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2091ind.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2157.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -351,7 +679,19 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2209.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2222.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t657.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t691.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -360,6 +700,10 @@
     "changedOn": null
   },
   "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t778.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t90.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -387,6 +731,10 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/gst-hst-credit.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4044/employment-expenses.html": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -407,6 +755,10 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s3.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s5.html": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -415,7 +767,31 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s8.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/5000-s9.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-a.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-tc.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-tca.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-tg.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -427,11 +803,23 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/indigenous-peoples/information-indians.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/individual-payments/income-tax-instalments/due-dates.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-specific-situations/motor-vehicles.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/employees-partners/file.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -452,6 +840,18 @@
     "changedOn": null
   },
   "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate/who-can-apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/housing-rebates/ontario-enhanced-new-housing/how-apply/home-purchased-from-builder.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/housing-rebates/ontario-enhanced-new-housing/what-rebate.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/housing-rebates/ontario-enhanced-new-housing/who-can-apply.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -503,6 +903,10 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-20700-registered-pension-plan-rpp-deduction.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-20800-rrsp-deduction.html": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -531,6 +935,10 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22200-deduction-cpp-qpp-contributions-on-self-employment-other-earnings.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22900-other-employment-expenses.html": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -539,7 +947,27 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-23200-other-deductions.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-24400-canadian-forces-personnel-police-deduction.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-24900-security-options-deductions.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25000-other-payments-deduction.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25300-net-capital-losses-other-years.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25400-capital-gains-deduction.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -627,6 +1055,22 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-40425-federal-dividend-tax-credit.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-40427-minimum-tax-carryover.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-40500-federal-foreign-tax-credit.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-41200-investment-tax-credit.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45200-refundable-medical-expense-supplement.html": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -663,6 +1107,10 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/lines-21699-21700-business-investment-loss.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/lines-21999-22000-support-payments-made.html": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -671,11 +1119,27 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/lines-413-414-labour-sponsored-funds-tax-credit.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/lines-46800-46900-eligible-educator-school-supply-tax-credit.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/multigenerational-home-renovation/eligible-mhrtc.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-10100-employment-income/tax-exempt-income-for-emergency-services-volunteers.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/principal-residence-other-real-estate.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-13000-other-income/line-13010-scholarships-fellowships-bursaries-artists-project-grants-awards.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -703,6 +1167,14 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/pooled-registered-pension-plan-prpp-information-individuals.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/pooled-registered-pension-plan-prpp-information-individuals/joining-a-prpp.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/canada-disability-savings-grant-canada-disability-savings-bond.html": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -712,6 +1184,34 @@
     "changedOn": null
   },
   "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-disability-savings-plan-rdsp/opening-rdsp.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/resp-contributions.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/resp-works.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-education-savings-plans-resps/who-a-subscriber.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-retirement-income-fund-rrif.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-retirement-income-fund-rrif/setting-a-rrif.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/alda.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -871,6 +1371,10 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/services/benefits/education/student-aid/reservists.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/services/benefits/ei/caregiving.html": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -995,11 +1499,19 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/vocational-rehabilitation.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/services/benefits/publicpensions/cpp/amount.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
   "https://www.canada.ca/en/services/benefits/publicpensions/cpp/apply.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/child-rearing.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -1031,6 +1543,10 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-split-credits.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-survivor-pension.html": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -1047,7 +1563,15 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/services/benefits/publicpensions/cpp/share-cpp.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/services/benefits/publicpensions/cpp/when-start.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/benefits/publicpensions/international/agreements.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -1131,11 +1655,27 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/ei-apprentices.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/loan.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.canada.ca/en/services/jobs/workplace/health-safety/compensation/federal-workers.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/jobs/workplace/health-safety/compensation/federal-workers/accident-illness-what-to-do.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.canada.ca/en/services/life-events/retirement/sources-income.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.canada.ca/en/services/transport/electric-vehicles/electric-vehicle-incentives.html": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -1152,6 +1692,358 @@
     "changedOn": null
   },
   "https://www.canada.ca/fr/services/prestations/calendrier.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.cmhc-schl.gc.ca/consumers/home-buying/mortgage-loan-insurance-for-consumers/cmhc-eco-products": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.cmhc-schl.gc.ca/consumers/home-buying/mortgage-loan-insurance-for-consumers/cmhc-eco-products/cmhc-eco-improvement": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.mpac.ca/en/MakingChangesUpdates/ExemptionSeniorsandPersonsDisability": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/document/gasoline-tax/first-nations-purchases-tax-exempt-gas": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/document/harmonized-sales-tax-hst/hst-ontario-first-nations-rebate": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/document/land-transfer-tax/exemption-certain-transfers-farmed-land": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/document/land-transfer-tax/land-transfer-tax-refunds-first-time-homebuyers": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/document/land-transfer-tax/transfers-land-between-spouses": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/document/non-resident-speculation-tax/non-resident-speculation-tax-rebates-and-refunds": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/document/ontario-disability-support-program-policy-directives-income-support/920-transition-child": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/document/ontario-works-policy-directives/76-transition-child-benefit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/document/provincial-land-tax/provincial-land-tax-deferral-program-low-income-seniors-and-low-income": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/laws/statute/07t11": {
+    "readOn": null,
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/adoption-services-and-supports": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/apply-disaster-recovery-assistance": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/apply-emergency-assistance": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/assistance-children-severe-disabilities-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/assistive-devices-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/better-jobs-ontario": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/change-name": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/child-care-subsidies": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/community-food-program-donation-tax-credit-farmers": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/compensation-loss-land-titles-assurance-fund": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/conservation-land-tax-incentive-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/dental-care-seniors": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/eligibility-ontario-works-financial-assistance": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/farm-property-class-tax-rate-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/financial-supports-apprentices-and-sponsors": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/funding-caregivers-children-need-protection": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/get-accessible-parking-permit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/get-coverage-prescription-drugs": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/get-dental-care": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/get-fertility-treatments": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/get-help-high-prescription-drug-costs": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/getting-married": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/guaranteed-annual-income-system-payments-seniors": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/have-your-court-fees-waived": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/heritage-property-tax-relief": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/home-and-vehicle-modification-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/hospital-chronic-care-co-payment": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/housing-in-ontario": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/income-support-odsp": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/inherited-metabolic-diseases-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/internal-reviews-and-appeals-social-assistance": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/learn-about-ohip-plus": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/learn-about-osap": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/low-income-workers-tax-credit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/manage-energy-costs-your-home": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/managed-forest-tax-incentive-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/motor-vehicle-accident-claims-fund": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/northern-health-travel-grant-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ohip-coverage-while-outside-canada": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-autism-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-autism-program-core-clinical-services": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-bridging-participant-assistance-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-child-benefit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-child-care-tax-credit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-cleft-lip-and-palate-and-craniofacial-dental-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-disability-support-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-disability-support-program-eligibility-income-support": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-dividend-tax-credit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-fertility-treatment-tax-credit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-focused-flow-through-share-tax-credit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-job-creation-partnerships": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-learn-and-stay-grant": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-new-home-affordability-payment": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-postsecondary-application-fee-reimbursement-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-seniors-care-home-tax-credit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-seniors-public-transit-tax-credit": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-tax-reduction": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/ontario-works": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/oral-and-maxillofacial-rehabilitation-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/osap-for-under-represented-learners": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/passport-program-adults-developmental-disability": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/paying-long-term-care": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/political-contribution-tax-credit-individuals": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/quest-gold": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/resident-loan-interest-relief-program": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/seniors-ontario-drug-benefit-deductible-and-prescription-co-payment": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/social-assistance": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/soldiers-aid-commission": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/special-services-home": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/start-summer-company-students": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/starter-company-plus": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/support-youth-child-welfare-system": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/transfer-ownership-vehicle-family-member": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "https://www.ontario.ca/page/transition-child-benefit": {
     "readOn": "2026-12-30",
     "changedOn": null
   },
@@ -1343,6 +2235,10 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.veterans.gc.ca/en/housing-and-home-life/long-term-care": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/compensation-illness-or-injury/additional-pain-and-suffering-compensation": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -1363,6 +2259,10 @@
     "readOn": "2026-12-30",
     "changedOn": null
   },
+  "https://www.veterans.gc.ca/en/mental-and-physical-health/mental-health-and-wellness/medical-costs/mental-health-benefits": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
   "https://www.veterans.gc.ca/en/mental-and-physical-health/physical-health-and-wellness/rehabilitation-services": {
     "readOn": "2026-12-30",
     "changedOn": null
@@ -1370,5 +2270,57 @@
   "https://www.veterans.gc.ca/en/veterans-rights/how-to-appeal": {
     "readOn": "2026-12-30",
     "changedOn": null
+  },
+  "https://www.veterans.gc.ca/eng/education-and-jobs/finding-a-job/career-transition-services": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "links:https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/benefits-ill-injured.html": {
+    "readOn": "2026-12-30",
+    "changedOn": "2026-12-30"
+  },
+  "links:https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-ontario.html": {
+    "readOn": "2026-12-30",
+    "changedOn": "2026-12-30"
+  },
+  "links:https://www.canada.ca/en/services/benefits/calendar.html": {
+    "readOn": "2026-12-30",
+    "changedOn": "2026-12-30"
+  },
+  "links:https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans.html": {
+    "readOn": "2026-12-30",
+    "changedOn": null
+  },
+  "links:https://www.canada.ca/en/services/benefits/finder.html": {
+    "readOn": "2026-12-30",
+    "changedOn": "2026-12-30"
+  },
+  "links:https://www.ontario.ca/page/financial-supports-apprentices-and-sponsors": {
+    "readOn": "2026-12-30",
+    "changedOn": "2026-12-30"
+  },
+  "links:https://www.ontario.ca/page/housing-in-ontario": {
+    "readOn": "2026-12-30",
+    "changedOn": "2026-12-30"
+  },
+  "links:https://www.ontario.ca/page/manage-energy-costs-your-home": {
+    "readOn": "2026-12-30",
+    "changedOn": "2026-12-30"
+  },
+  "links:https://www.ontario.ca/page/ministry-labour-immigration-training-skills-development": {
+    "readOn": "2026-12-30",
+    "changedOn": "2026-12-30"
+  },
+  "links:https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits": {
+    "readOn": "2026-12-30",
+    "changedOn": "2026-12-30"
+  },
+  "links:https://www.ontario.ca/page/support-youth-child-welfare-system": {
+    "readOn": "2026-12-30",
+    "changedOn": "2026-12-30"
+  },
+  "links:https://www.ontario.ca/page/what-ohip-covers": {
+    "readOn": "2026-12-30",
+    "changedOn": "2026-12-30"
   }
 }

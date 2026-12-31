@@ -15,16 +15,18 @@ export function ProgramList({ locale, programs }: { locale: Locale; programs: Li
   const topics = (Object.keys(TOPICS) as TopicId[]).filter((id) => programs.some((p) => p.topics.includes(id)));
   return (
     <>
-      <div className="field">
-        <label htmlFor="search">{t.search}</label>
-        <span className="hint" id="searchHint">{t.searchHint}</span>
-        <input id="search" type="search" autoComplete="off" aria-describedby="searchHint" value={text} onChange={(e) => { setText(e.target.value); }} />
+      <div className="card filters">
+        <div className="field">
+          <label htmlFor="search">{t.search}</label>
+          <span className="hint" id="searchHint">{t.searchHint}</span>
+          <input id="search" type="search" autoComplete="off" aria-describedby="searchHint" value={text} onChange={(e) => { setText(e.target.value); }} />
+        </div>
+        <Select label={t.about} value={topic} options={[['all', t.anything], ...topics.map((id) => [id, TOPICS[id][locale]] as const)]} onChange={setTopic} />
+        <Select label={t.from} value={from} options={[['all', t.everywhere], ['ca', t.levels.ca], ['on', t.levels.on]]} onChange={setFrom} />
       </div>
-      <Select label={t.about} value={topic} options={[['all', t.anything], ...topics.map((id) => [id, TOPICS[id][locale]] as const)]} onChange={setTopic} />
-      <Select label={t.from} value={from} options={[['all', t.everywhere], ['ca', t.levels.ca], ['on', t.levels.on]]} onChange={setFrom} />
       <p role="status" className="hint">{shown.length === 0 ? t.noMatch : t.count(shown.length)}</p>
-      <ul className="rows">
-        {shown.map((p) => <li key={p.id}><Link href={`/${locale}/programs/${p.id}`}>{p.name}</Link><br /><span className="hint">{t.levels[p.from]} · {p.type}</span></li>)}
+      <ul className="rows tiles">
+        {shown.map((p) => <li key={p.id}><Link href={`/${locale}/programs/${p.id}`}>{p.name}</Link><span className="hint">{t.levels[p.from]} · {p.type}</span></li>)}
       </ul>
     </>
   );

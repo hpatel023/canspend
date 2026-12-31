@@ -354,13 +354,13 @@ for (const locale of ['en', 'fr'] as const) {
       expect(problems).toEqual([]);
     });
   }
-  test(`every public page is accessible and fits a small phone (${locale})`, async ({ page }) => {
-    for (const path of ['programs', 'programs/canada-child-benefit', 'programs/disability-tax-credit', 'ages', 'ready', 'glossary', 'how', 'privacy']) {
+  for (const path of ['programs', 'programs/canada-child-benefit', 'programs/disability-tax-credit', 'ages', 'ready', 'glossary', 'how', 'privacy']) {
+    test(`the public page ${path} is accessible and fits a small phone (${locale})`, async ({ page }) => {
       await page.goto(`/${locale}/${path}`);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await fits(page, path);
-    }
-  });
+    });
+  }
 }
 
 test('the plan greets the person by name, says what it is based on, and ticks off steps', async ({ page }) => {

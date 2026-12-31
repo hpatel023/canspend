@@ -1,0 +1,14 @@
+Line 20700 – Registered pension plan (RPP) deduction
+Generally, you can deduct the total of all amounts from box 20 of your T4 slips, box 032 of your T4A slips, and your union or RPP receipts.
+See Guide T4040, RRSPs and Other Registered Plans for Retirement, to find out how much you can deduct if you contributed:
+more than $3,500 to an RPP and your information slips show a past-service amount for service before 1990
+an amount to an RPP in a previous year for a period before 1990 and you have not fully deducted that amount
+Note
+You may be able to deduct the contributions that you made to a pension plan in a foreign country. To find out how much you can deduct, see line 20600.
+Forms and publications
+Income Tax Package
+Form RC267, Employee Contributions to a United States Retirement Plan for Temporary Assignments
+Form RC268, Employee Contributions to a United States Retirement Plan for Cross-border Commuters
+Form RC269, Employee Contributions to a Foreign Pension Plan or Social Security Arrangement for Non-United States Plans or Arrangements
+Guide T4040, RRSPs and Other Registered Plans for Retirement
+Interpretation Bulletin IT-167R6, Registered Pension Funds or Plans – Employee's Contributions Archived

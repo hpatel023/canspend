@@ -45,16 +45,22 @@ export default async function Page(props: Props) {
       <p><Link href={`/${locale}/programs`}>{t.programs.back}</Link></p>
       <h1>{program.name[locale]}</h1>
       <p className="tags"><span className="tag">{t.types[program.type]}</span> <span className="hint">{program.agency[locale]}</span></p>
-      <h2>{t.programs.amount}</h2>
-      <p>{publicAmount(program, locale, t)}</p>
-      <h2>{t.programs.rules}</h2>
-      <Rules line={outline(program.eligibility, locale, t)} t={t.programs} />
-      <p><Link className="button" href={`/${locale}/start`}>{t.programs.check}</Link></p>
-      {unlocks.length > 0 ? <><h2>{t.benefits.unlocks}</h2><ul>{unlocks.map((p) => <li key={p.id}><Link href={`/${locale}/programs/${p.id}`}>{p.name[locale]}</Link></li>)}</ul></> : null}
-      <h2>{t.benefits.steps}</h2>
-      <ClaimRecord program={program} locale={locale} heading="h3" />
-      {program.verifiedOn ? <p className="hint">{t.benefits.verified} {longDate(program.verifiedOn, locale)}</p> : null}
-      <p className="note">{t.benefits.scam}</p>
+      <div className="program">
+        <aside className="card" aria-label={t.programs.amount}>
+          <h2>{t.programs.amount}</h2>
+          <p>{publicAmount(program, locale, t)}</p>
+          <p><Link className="button" href={`/${locale}/start`}>{t.programs.check}</Link></p>
+          {program.verifiedOn ? <p className="hint">{t.benefits.verified} {longDate(program.verifiedOn, locale)}</p> : null}
+        </aside>
+        <div>
+          <h2>{t.programs.rules}</h2>
+          <Rules line={outline(program.eligibility, locale, t)} t={t.programs} />
+          {unlocks.length > 0 ? <><h2>{t.benefits.unlocks}</h2><ul>{unlocks.map((p) => <li key={p.id}><Link href={`/${locale}/programs/${p.id}`}>{p.name[locale]}</Link></li>)}</ul></> : null}
+          <h2>{t.benefits.steps}</h2>
+          <ClaimRecord program={program} locale={locale} heading="h3" />
+          <p className="note">{t.benefits.scam}</p>
+        </div>
+      </div>
     </main>
   );
 }

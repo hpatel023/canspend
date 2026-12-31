@@ -174,6 +174,8 @@ The program list searches names, agencies and amounts, and filters by government
 
 **Order of work.** The product (phases 5 to 11) is built next on the verified federal data. The rest of Phase 3 (remaining federal programs, Ontario, Quebec) follows.
 
+**Links, 2026-12-30.** `npm run watch` read all 568 official pages behind the records. None is gone and none changed. 17 could not be read: 13 because the site asks automated readers not to open them, 3 because Veterans Affairs' rules could not be read, and 1 Ontario law page that came back empty. These need a person. The first reading of the 11 lists found four subjects still to research: Ontario's Home Renovation Savings, Peak Perks, WSIB benefits, and shared-equity homes.
+
 ## Owner tasks
 
 1. Create a GitHub repository for the code and turn on GitHub Pages with "GitHub Actions" as the source. The free plan needs a public repository for Pages. Also allow Actions to open pull requests, for the weekly page reading.

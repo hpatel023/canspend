@@ -1,0 +1,51 @@
+Personal income tax
+Labour-sponsored funds tax credit – Personal income tax
+Federal: Lines 41300 and 41400
+Tax year: 2026| Prior tax years: 2025 and earlier
+You may be able to claim the labour-sponsored funds tax credit if you purchased approved shares of the capital stock of a prescribed labour-sponsored venture capital corporation (LSVCC).
+The labour-sponsored funds tax credit for a solely federally registered LSVCC was eliminated for the 2017 and subsequent tax years.
+On this page
+Who can claim this credit
+How to claim
+Who can claim this credit
+You may be able to claim the labour-sponsored funds tax credit if all of the following conditions apply:
+You became the first registered holder to acquire, or irrevocably subscribe to and pay for, an approved share of the capital stock of a prescribed LSVCC
+Purchasing shares through a TFSA or RRSP
+You may purchase approved shares of a prescribed LSVCC directly or through a tax-free savings account (TFSA) or a registered retirement savings plan (RRSP), including a spousal or common-law partner RRSP.
+If the first registered holder of the shares is a spousal or common-law partner RRSP, either the RRSP contributor or the RRSP annuitant may claim the credit for those shares. The credit cannot be split between the contributor and the annuitant.
+You acquired the share within the tax year of the tax return or the first 60 days of the following year
+Eligible share purchase dates for the 2026 tax return
+You can claim the credit on your 2026 tax return for eligible shares purchased between January 1, 2026 and March 2, 2027, inclusive.
+You have not already claimed the full credit for the share in a previous tax year
+Rule for shares purchased in the first 60 days of the year
+If you purchased shares between January 1, 2026, and March 2, 2026, inclusive, you can claim the credit on your 2026 tax return only if you did not claim the full amount on your 2025 tax return. You may choose to claim a part of the credit on your 2025 return, and the unused part on your 2026 tax return.
+The share qualifies for the labour-sponsored funds tax credit under federal and provincial or territorial rules
+Provincially or territorially registered LSVCC
+You can claim the federal labour-sponsored funds tax credit for shares of a provincially or territorially registered LSVCC only if a provincial or territorial tax credit is also available for those shares.
+For example, if a province or territory does not allow you to claim its labour-sponsored funds tax credit once you reach age 65, you cannot claim the federal tax credit for those shares either.
+How to claim
+Steps
+Enter your net cost on line 41300
+Enter the net cost of your shares in a provincially registered LSVCC on line 41300 of your income tax and benefit return.
+Net cost
+Your net cost is the amount you paid for the shares, minus any government assistance received for those shares, other than federal, provincial, or territorial tax credits
+Claim the amount of your allowable credit on line 41400
+Enter the allowable credit on line 41400 of your income tax and benefit return, up to a maximum of $750.
+Calculate your allowable credit
+The allowable credit is 15% of the lesser of:
+$5,000
+the net cost reported on line 41300
+Claim your provincial or territorial credit (if applicable)
+Your province or territory may offer a similar tax credit. Be sure to fill out the tax and credit form for your province or territory of residence.
+If you were a resident of Quebec on December 31, 2026, see the guide for your provincial tax return for Quebec.
+References
+Related topics
+RRSPs and related plans
+Example – RRSPs and the Labour-sponsored funds tax credit
+Legislation
+ITA: 127.4
+Labour-sponsored funds tax credit: definitions, eligibility and calculation rules
+ITA: 204.81
+Conditions for registration of labour-sponsored venture capital corporations
+ITR: 6701
+Identifies the labour-sponsored venture capital corporations prescribed under the Income Tax Regulations

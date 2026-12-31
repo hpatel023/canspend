@@ -117,6 +117,18 @@ main ul.answers, main ul.stages, main ul.trust { display: grid; gap: 1rem; max-w
 .last { padding: 2rem 1.25rem; background: var(--tint); border-radius: 14px; }
 .home > .note { max-width: none; margin-top: 2rem; }
 
+/* Programs */
+.filters .field:last-child { margin: 0; }
+main ul.tiles { display: grid; gap: 0.75rem; }
+.rows.tiles > li { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 0.25rem; padding: 0.875rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.rows.tiles > li:hover { border-color: var(--accent); }
+.tiles a { font-weight: 600; text-decoration: none; }
+.tiles a::after { content: ''; position: absolute; inset: 0; border-radius: 10px; }
+.program { display: grid; gap: 1rem; margin-top: 1rem; }
+.program > * { min-width: 0; }
+.program > div > h2:first-child { margin-top: 0; }
+.program aside { margin: 0; }
+
 /* Where a year's pay goes */
 .split { margin: 0.75rem 0 1rem; }
 .split .bar { display: flex; gap: 2px; height: 1.125rem; }
@@ -275,7 +287,9 @@ footer a { display: block; padding: 0.5rem 0; }
   :root { --edge-x: max(1.5rem, calc((100vw - 72rem) / 2)); }
   .tabs { padding: 0 1.5rem; }
   .four, .grid, .answers, .trust, .plan { grid-template-columns: 1fr 1fr; }
-  main ul.stages { grid-template-columns: 1fr 1fr; }
+  main ul.stages, main ul.tiles { grid-template-columns: 1fr 1fr; }
+  .filters { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 0 1.25rem; align-items: end; }
+  .filters .field { margin: 0; }
   .facts { grid-template-columns: repeat(4, auto); justify-content: space-between; }
   .grid { align-items: end; }
   .card { padding: 1.25rem; }
@@ -288,6 +302,10 @@ footer a { display: block; padding: 0.5rem 0; }
   .site { margin-right: auto; }
   .hero { grid-template-columns: 1.15fr 1fr; gap: 3.5rem; padding-block: 4rem; }
   main ul.answers, main ul.stages { grid-template-columns: repeat(4, 1fr); }
+  main ul.tiles { grid-template-columns: repeat(3, 1fr); }
+  .program { grid-template-columns: minmax(0, 1fr) 20rem; gap: 3rem; align-items: start; }
+  .program aside { grid-column: 2; position: sticky; top: 1rem; }
+  .program > div { grid-column: 1; grid-row: 1; }
   .app { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: start; gap: 2.5rem; padding: 0 var(--edge-x); }
   .app main { padding-inline: 0; }
   .tabs { top: 1rem; margin-top: 1.75rem; padding: 0.5rem; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: visible; }
