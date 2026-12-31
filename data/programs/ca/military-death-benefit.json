@@ -52,6 +52,7 @@
       "fr": "Au total pour la famille, libre d’impôt"
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": null,
   "delivery": "application",
   "claim": {

@@ -68,6 +68,7 @@
       "fr": "Le montant complet de 1 000 $ s’applique jusqu’à 38 237 $ de revenu familial. Versé jusqu’à l’année de vos 49 ans, au plus 20 000 $ au total."
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": "two-years-before",
   "delivery": "application",
   "claim": {

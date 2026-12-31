@@ -60,6 +60,7 @@
       "fr": "Limite de 2026, pour l’entretien ménager et du terrain seulement. L’entretien du terrain est limité à 1 922,72 $."
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": null,
   "delivery": "application",
   "claim": {

@@ -88,6 +88,7 @@
       "fr": "Pour chaque proche adulte que vous soutenez. Il diminue lorsque son revenu net dépasse 20 944 $."
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": "current",
   "delivery": "automatic-after-filing",
   "claim": {

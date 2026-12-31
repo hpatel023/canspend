@@ -168,6 +168,7 @@
       "fr": "Jusqu’à l’année de vos 49 ans, au plus 70 000 $ au total"
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": "two-years-before",
   "delivery": "application",
   "claim": {

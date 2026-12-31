@@ -45,6 +45,7 @@
       "fr": "Vous pourriez payer moins que le tarif complet de 70,00 $ par jour, ou 2 129,17 $ par mois. Avec une personne à charge, il n’y a aucuns frais si votre revenu mensuel commun est de 4 708 $ ou moins. Votre maison et vos REER ne comptent pas."
     }
   },
+  "amountsUntil": "2027-06-30",
   "incomeYearUsed": null,
   "delivery": "application",
   "claim": {

@@ -161,6 +161,7 @@
       "fr": "Jusqu’à 15 semaines, dès 12 semaines avant la date prévue"
     }
   },
+  "amountsUntil": "2027-12-31",
   "incomeYearUsed": null,
   "delivery": "application",
   "claim": {

@@ -51,6 +51,7 @@
       "fr": "Le montant dépend de votre âge et de vos gains de l’année précédente. En 2027, chaque année de cotisations ajoute au plus 56,58 $ par mois à 65 ans."
     }
   },
+  "amountsUntil": "2027-12-31",
   "incomeYearUsed": null,
   "delivery": "automatic-after-filing",
   "claim": {

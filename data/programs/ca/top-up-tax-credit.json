@@ -49,6 +49,7 @@
       "fr": "Il maintient une partie de vos crédits à 15 % au lieu de 14 %. La feuille de travail fédérale fait le calcul."
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": "current",
   "delivery": "automatic-after-filing",
   "claim": {

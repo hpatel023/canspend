@@ -122,6 +122,7 @@
       "fr": "Jusqu’à 92 $ par mois, non imposables, de juillet 2026 à juin 2027. Elle baisse de 0,50 $ par mois pour chaque tranche de 24 $ de revenu privé par année, ou de 48 $ pour un couple."
     }
   },
+  "amountsUntil": "2027-06-30",
   "incomeYearUsed": "benefit-year",
   "delivery": "automatic-after-filing",
   "claim": {

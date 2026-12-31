@@ -74,6 +74,8 @@ export const Program = z
     /** Only where the program's meaning differs from CRA's. */
     definitions: z.array(z.strictObject({ term: z.enum(['partner', 'family', 'income', 'dependant']), meaning: Bilingual })),
     amount: Amount,
+    /** Last day the recorded amounts are known to apply. For a tax credit or deduction, the end of the last tax year they cover. Left out when they are not reset on a schedule. */
+    amountsUntil: IsoDate.optional(),
     /** null when no income test applies. */
     incomeYearUsed: z.enum(['current', 'previous', 'two-years-before', 'benefit-year']).nullable(),
     delivery: z.enum(['automatic-after-filing', 'application']),

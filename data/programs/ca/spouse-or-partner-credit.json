@@ -111,6 +111,7 @@
       ]
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": "current",
   "delivery": "automatic-after-filing",
   "claim": {

@@ -192,6 +192,7 @@
       "fr": "Standard : jusqu’à 40 semaines partagées, 35 pour un parent, en 52 semaines. Prolongée : jusqu’à 69 partagées, 61 pour un parent, en 78 semaines."
     }
   },
+  "amountsUntil": "2027-12-31",
   "incomeYearUsed": null,
   "delivery": "application",
   "claim": {

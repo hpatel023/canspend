@@ -48,6 +48,7 @@
       "fr": "De 5 % à 50 % de la pleine pension d’invalidité, selon la durée et la puissance détentrice. Un supplément familial est possible."
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": null,
   "delivery": "application",
   "claim": {

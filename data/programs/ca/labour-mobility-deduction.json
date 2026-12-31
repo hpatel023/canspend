@@ -59,10 +59,11 @@
   "amount": {
     "kind": "unknown",
     "reason": {
-      "en": "It lowers your taxable income, so what you save depends on your tax rate and province. For 2026 you can deduct up to $10,000 of lodging, one round trip and meals on that trip, but not more than half your pay from that work.",
-      "fr": "Elle réduit votre revenu imposable; l’économie dépend donc de votre taux d’imposition et de votre province. Pour 2026, vous pouvez déduire jusqu’à 10 000 $ pour l’hébergement, un aller-retour et les repas de ce trajet, sans dépasser la moitié de votre paie pour ce travail."
+      "en": "It lowers your taxable income, so what you save depends on your tax rate and province. You can deduct up to $10,000 in 2026 ($10,260 in 2027) of lodging, one round trip and meals on that trip, but not more than half your pay from that work.",
+      "fr": "Elle réduit votre revenu imposable; l’économie dépend donc de votre taux d’imposition et de votre province. Vous pouvez déduire jusqu’à 10 000 $ en 2026 (10 260 $ en 2027) pour l’hébergement, un aller-retour et les repas de ce trajet, sans dépasser la moitié de votre paie pour ce travail."
     }
   },
+  "amountsUntil": "2027-12-31",
   "incomeYearUsed": "current",
   "delivery": "automatic-after-filing",
   "claim": {
@@ -147,7 +148,7 @@
     {
       "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
       "checkedOn": "2026-12-30",
-      "supports": "2026 indexed amounts",
+      "supports": "2026 and 2027 indexed amounts",
       "fields": [
         "amount"
       ]

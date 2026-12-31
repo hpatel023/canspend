@@ -43,10 +43,11 @@
   "amount": {
     "kind": "unknown",
     "reason": {
-      "en": "It lowers your taxable income, so what you save depends on your tax rate and province. For 2026 you can deduct the cost of new tools over $1,501, up to $1,000.",
-      "fr": "Elle réduit votre revenu imposable; l’économie dépend donc de votre taux d’imposition et de votre province. Pour 2026, vous pouvez déduire le coût des outils neufs dépassant 1 501 $, jusqu’à 1 000 $."
+      "en": "It lowers your taxable income, so what you save depends on your tax rate and province. You can deduct the cost of new tools over $1,501 in 2026 ($1,540 in 2027), up to $1,000.",
+      "fr": "Elle réduit votre revenu imposable; l’économie dépend donc de votre taux d’imposition et de votre province. Vous pouvez déduire le coût des outils neufs dépassant 1 501 $ en 2026 (1 540 $ en 2027), jusqu’à 1 000 $."
     }
   },
+  "amountsUntil": "2027-12-31",
   "incomeYearUsed": "current",
   "delivery": "automatic-after-filing",
   "claim": {
@@ -154,7 +155,7 @@
     {
       "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
       "checkedOn": "2026-12-30",
-      "supports": "2026 indexed amounts",
+      "supports": "2026 and 2027 indexed amounts",
       "fields": [
         "amount"
       ]

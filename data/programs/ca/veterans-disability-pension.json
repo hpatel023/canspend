@@ -81,6 +81,7 @@
       "fr": "À vie, selon le degré d’invalidité. Un supplément est versé pour le conjoint et les enfants. Sous 5 %, c’est une somme forfaitaire."
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": null,
   "delivery": "application",
   "claim": {

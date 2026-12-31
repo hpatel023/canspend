@@ -76,6 +76,7 @@
       "fr": "Limite de 2026 pour les soins à domicile, selon les besoins. Le transport, les soins ambulatoires et l’adaptation du domicile ont des limites distinctes."
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": null,
   "delivery": "application",
   "claim": {

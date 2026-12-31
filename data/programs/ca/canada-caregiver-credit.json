@@ -100,6 +100,7 @@
       "fr": "Pour chaque personne soutenue. Jusqu’à 1 228,22 $ pour un adulte, selon son revenu net, ou 383,60 $ pour un enfant de moins de 18 ans."
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": "current",
   "delivery": "automatic-after-filing",
   "claim": {

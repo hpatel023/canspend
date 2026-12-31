@@ -94,6 +94,7 @@
       "fr": "Partie fédérale seulement. Une partie est de 33 % si votre revenu imposable dépasse 258 482 $."
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": "current",
   "delivery": "automatic-after-filing",
   "claim": {

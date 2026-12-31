@@ -45,6 +45,7 @@
       "fr": "Ce que vous y gagnez est libre d’impôt. Les droits ajoutés sont de 7 000 $ pour 2026 et de 7 500 $ pour 2027, en plus des droits inutilisés."
     }
   },
+  "amountsUntil": "2027-12-31",
   "incomeYearUsed": null,
   "delivery": "application",
   "claim": {

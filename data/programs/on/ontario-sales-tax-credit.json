@@ -201,6 +201,7 @@
       "fr": "Versé le 10 de chaque mois dans la Prestation Trillium de l’Ontario. Un total de 500 $ ou moins est versé une seule fois, habituellement en juillet."
     }
   },
+  "amountsUntil": "2027-06-30",
   "incomeYearUsed": "benefit-year",
   "delivery": "automatic-after-filing",
   "claim": {

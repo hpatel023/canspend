@@ -209,10 +209,11 @@
     "minCents": 0,
     "maxCents": 268800,
     "duration": {
-      "en": "$56 a week of study with one or two dependants, $84 with three or more. This amount is set until July 31, 2027.",
-      "fr": "56 $ par semaine d’études avec une ou deux personnes à charge, 84 $ avec trois ou plus. Ce montant est fixé jusqu’au 31 juillet 2027."
+      "en": "$56 a week of study with one or two dependants, $84 with three or more.",
+      "fr": "56 $ par semaine d’études avec une ou deux personnes à charge, 84 $ avec trois ou plus."
     }
   },
+  "amountsUntil": "2027-07-31",
   "incomeYearUsed": "previous",
   "delivery": "application",
   "claim": {

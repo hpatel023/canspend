@@ -64,6 +64,7 @@
       "fr": "Selon cinq niveaux, d’après les soins nécessaires"
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": null,
   "delivery": "application",
   "claim": {

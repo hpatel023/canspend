@@ -89,6 +89,7 @@
       "fr": "Vous ne payez pas la franchise annuelle de 100 $ et vous payez jusqu’à 2 $ par ordonnance au lieu de 6,11 $."
     }
   },
+  "amountsUntil": "2027-07-31",
   "incomeYearUsed": "previous",
   "delivery": "application",
   "claim": {

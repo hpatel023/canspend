@@ -169,6 +169,7 @@
       "fr": "Jusqu’à 26 semaines au total, dans les 52 semaines suivant la date du certificat médical"
     }
   },
+  "amountsUntil": "2027-12-31",
   "incomeYearUsed": null,
   "delivery": "application",
   "claim": {

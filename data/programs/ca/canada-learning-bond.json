@@ -116,6 +116,7 @@
     "minCents": 50000,
     "maxCents": 200000
   },
+  "amountsUntil": "2027-06-30",
   "incomeYearUsed": "benefit-year",
   "delivery": "application",
   "claim": {

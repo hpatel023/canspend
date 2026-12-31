@@ -1,6 +1,6 @@
 import { type Program, type Rule, inputsUsed } from '@charles/data-schema';
 import { describe, expect, it } from 'vitest';
-import { type Answer, type Answers, type Condition, assess, calculate, evaluate, lookAhead, nextQuestions, rank, unclaimedTotal } from '../src/index.ts';
+import { type Answer, type Answers, type Condition, amountsOutdated, assess, calculate, evaluate, lookAhead, nextQuestions, rank, unclaimedTotal } from '../src/index.ts';
 import { PROGRAMS } from './data.ts';
 
 const TODAY = '2026-12-30';
@@ -178,6 +178,16 @@ describe('totals and ranking', () => {
     const weekly = make('w', 100, { amount: { kind: 'formula', period: 'week', formula: { cents: 100 } } });
     expect(assess(weekly, { 'person.age': 30 }, TODAY).yearly).toBeNull();
     expect(run([weekly]).leftOut).toEqual([{ id: 'w', because: 'no-amount' }]);
+  });
+  it('trusts an amount less once its last known day has passed, except for a tax year that has ended', () => {
+    const on = (type: Program['type'], amountsUntil: string, date: string): string => assess(make('x', 1, { type, amountsUntil }), { 'person.age': 30 }, date).confidence;
+    expect(on('benefit', '2026-12-31', '2026-12-31')).toBe('high');
+    expect(on('benefit', '2026-12-31', '2027-01-01')).toBe('low');
+    expect(on('non-refundable-credit', '2026-12-31', '2027-03-01')).toBe('high');
+    expect(on('refundable-credit', '2027-06-30', '2027-07-01')).toBe('low');
+    const lasting = PROGRAMS.filter((p) => p.amountsUntil === undefined);
+    expect(lasting.length).toBeGreaterThan(0);
+    expect(lasting.some((p) => amountsOutdated(p, '2099-01-01'))).toBe(false);
   });
   it('shows closed, future and proposed programs as not available', () => {
     const on = (extra: Partial<Program>): string => assess(make('x', 1, extra), { 'person.age': 30 }, TODAY).outcome;

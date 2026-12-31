@@ -43,10 +43,11 @@
   "amount": {
     "kind": "unknown",
     "reason": {
-      "en": "It lowers your taxable income, so what you save depends on your tax rate and province. Your own limit is on your notice of assessment. The most that new room can grow for 2026 is $33,810.",
-      "fr": "Elle réduit votre revenu imposable; l’économie dépend donc de votre taux d’imposition et de votre province. Votre propre limite figure sur votre avis de cotisation. Pour 2026, les nouveaux droits ne peuvent dépasser 33 810 $."
+      "en": "It lowers your taxable income, so what you save depends on your tax rate and province. Your own limit is on your notice of assessment. The most that new room can grow is $33,810 for 2026 and $35,390 for 2027.",
+      "fr": "Elle réduit votre revenu imposable; l’économie dépend donc de votre taux d’imposition et de votre province. Votre propre limite figure sur votre avis de cotisation. Les nouveaux droits ne peuvent dépasser 33 810 $ pour 2026 et 35 390 $ pour 2027."
     }
   },
+  "amountsUntil": "2027-12-31",
   "incomeYearUsed": "current",
   "delivery": "automatic-after-filing",
   "claim": {
@@ -134,7 +135,7 @@
     {
       "url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
       "checkedOn": "2026-12-30",
-      "supports": "2026 dollar limits",
+      "supports": "2026 and 2027 dollar limits",
       "fields": [
         "amount"
       ]

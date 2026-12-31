@@ -53,6 +53,7 @@
       "fr": "Elle réduit votre revenu imposable; l’économie dépend donc de votre taux d’imposition et de votre province. Elle vise les outils coûteux au-delà de la déduction pour gens de métier. La limite dépend de votre revenu d’apprenti, et les montants inutilisés sont reportables."
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": "current",
   "delivery": "automatic-after-filing",
   "claim": {

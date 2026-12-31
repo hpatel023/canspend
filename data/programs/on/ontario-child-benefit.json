@@ -138,6 +138,7 @@
       "fr": "Versée chaque mois avec l’Allocation canadienne pour enfants, jusqu’aux 18 ans de l’enfant."
     }
   },
+  "amountsUntil": "2027-06-30",
   "incomeYearUsed": "benefit-year",
   "delivery": "automatic-after-filing",
   "claim": {

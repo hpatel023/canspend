@@ -45,6 +45,7 @@
       "fr": "Elle vous verse un revenu à vie, qui commence au plus tard à la fin de l’année de vos 85 ans. Vous pouvez y transférer jusqu’à 25 % d’un régime, et au plus 180 000 $ au total en 2026 (190 000 $ en 2027)."
     }
   },
+  "amountsUntil": "2027-12-31",
   "incomeYearUsed": null,
   "delivery": "application",
   "claim": {

@@ -194,6 +194,7 @@
       ]
     }
   },
+  "amountsUntil": "2027-06-30",
   "incomeYearUsed": "benefit-year",
   "delivery": "automatic-after-filing",
   "claim": {

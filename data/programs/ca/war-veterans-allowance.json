@@ -82,6 +82,7 @@
       "fr": "D’octobre à décembre 2026, plus jusqu’à 326,00 $ par enfant. Une personne seule peut recevoir jusqu’à 2 131,63 $."
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": "current",
   "delivery": "application",
   "claim": {

@@ -37,6 +37,11 @@ const isOpen = (p: Program, date: string): boolean =>
   (p.effectiveFrom === null || p.effectiveFrom <= date) &&
   (p.effectiveTo === null || date <= p.effectiveTo);
 
+/** Tax measures are claimed on a return for an earlier year, so their amounts stay right after that year ends. */
+export const goesByTaxYear = (p: Program): boolean => ['deduction', 'non-refundable-credit', 'refundable-credit'].includes(p.type) && p.amountsUntil?.endsWith('-12-31') === true;
+/** Whether the recorded amounts have passed the last day they are known to apply. */
+export const amountsOutdated = (p: Program, date: string): boolean => p.amountsUntil !== undefined && !goesByTaxYear(p) && p.amountsUntil < date;
+
 export function assess(program: Program, answers: Answers, date: string): Assessment {
   const verdict = evaluate(program.eligibility, answers);
   const value = valueOf(program, answers);
@@ -56,7 +61,7 @@ export function assess(program: Program, answers: Answers, date: string): Assess
       : value.kind === 'exact'
         ? { minCents: value.cents * times, maxCents: value.cents * times }
         : { minCents: value.minCents * times, maxCents: value.maxCents * times };
-  const confidence = outcome === 'needs-info' ? 'low' : value.kind === 'exact' ? 'high' : 'medium';
+  const confidence = outcome === 'needs-info' ? 'low' : amountsOutdated(program, date) ? 'low' : value.kind === 'exact' ? 'high' : 'medium';
   return { program, outcome, verdict, value, yearly, confidence };
 }
 

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ClaimRecord } from '../../../../components/claim.tsx';
-import { type Line, outline, publicAmount } from '../../../../lib/describe.ts';
+import { type Line, amountNotes, outline, publicAmount } from '../../../../lib/describe.ts';
 import { longDate } from '../../../../lib/format.ts';
 import { MESSAGES, type Messages } from '../../../../lib/i18n.ts';
 import { shownPrograms } from '../../../../lib/programs.ts';
@@ -49,6 +49,7 @@ export default async function Page(props: Props) {
         <aside className="card" aria-label={t.programs.amount}>
           <h2>{t.programs.amount}</h2>
           <p>{publicAmount(program, locale, t)}</p>
+          {amountNotes(program, locale, t).map((n) => <p key={n} className="hint">{n}</p>)}
           <p><Link className="button" href={`/${locale}/start`}>{t.programs.check}</Link></p>
           {program.verifiedOn ? <p className="hint">{t.benefits.verified} {longDate(program.verifiedOn, locale)}</p> : null}
         </aside>

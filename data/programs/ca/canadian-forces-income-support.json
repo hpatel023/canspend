@@ -104,6 +104,7 @@
       "fr": "D’octobre à décembre 2026, plus jusqu’à 455,71 $ par enfant. Une personne seule peut recevoir jusqu’à 2 131,63 $ et un orphelin 976,82 $."
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": "current",
   "delivery": "application",
   "claim": {

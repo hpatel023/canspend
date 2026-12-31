@@ -78,13 +78,14 @@
       ]
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": "current",
   "delivery": "automatic-after-filing",
   "claim": {
     "steps": [
       {
-        "en": "Claim it on line 30000. It means you pay no federal tax on about the first $16,452 of income in 2026.",
-        "fr": "Demandez-le à la ligne 30000. Vous ne payez donc pas d’impôt fédéral sur les premiers 16 452 $ environ de revenu en 2026."
+        "en": "Claim it on line 30000. It means you pay no federal tax on about the first $16,452 of income in 2026, or $16,879 in 2027.",
+        "fr": "Demandez-le à la ligne 30000. Vous ne payez donc pas d’impôt fédéral sur les premiers 16 452 $ environ de revenu en 2026, ou 16 879 $ en 2027."
       },
       {
         "en": "Keep your receipts and documents. CRA may ask for them later.",
@@ -144,7 +145,7 @@
     {
       "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
       "checkedOn": "2026-12-30",
-      "supports": "2026 indexed amounts",
+      "supports": "2026 and 2027 indexed amounts",
       "fields": [
         "amount"
       ]

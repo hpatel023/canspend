@@ -68,6 +68,7 @@
       "fr": "Signalez tout changement au bureau régional. Le maximum change chaque mois de juillet."
     }
   },
+  "amountsUntil": "2027-06-30",
   "incomeYearUsed": "previous",
   "delivery": "application",
   "claim": {

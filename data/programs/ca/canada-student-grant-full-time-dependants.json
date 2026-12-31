@@ -186,10 +186,11 @@
     "minCents": 0,
     "maxCents": 224000,
     "duration": {
-      "en": "For each dependant, up to $280 a month of study. This amount is set until July 31, 2027.",
-      "fr": "Pour chaque personne à charge, jusqu’à 280 $ par mois d’études. Ce montant est fixé jusqu’au 31 juillet 2027."
+      "en": "For each dependant, up to $280 a month of study.",
+      "fr": "Pour chaque personne à charge, jusqu’à 280 $ par mois d’études."
     }
   },
+  "amountsUntil": "2027-07-31",
   "incomeYearUsed": "previous",
   "delivery": "application",
   "claim": {

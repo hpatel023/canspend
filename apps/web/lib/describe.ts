@@ -1,6 +1,6 @@
 import type { Program, Rule } from '@charles/data-schema';
-import { type Condition, QUESTIONS, WORKED_OUT } from '@charles/eligibility';
-import { money } from './format.ts';
+import { type Condition, QUESTIONS, WORKED_OUT, goesByTaxYear } from '@charles/eligibility';
+import { longDate, money } from './format.ts';
 import type { Locale, Messages } from './i18n.ts';
 
 const BY_INPUT = new Map(QUESTIONS.map((q) => [q.input, q]));
@@ -38,6 +38,13 @@ export function outline(rule: Rule, locale: Locale, t: Messages): Line {
   const lines = ('all' in rule ? rule.all : rule.any).map((r) => outline(r, locale, t)).flatMap((l) => ('group' in l && l.group === group ? l.lines : [l]));
   const [only] = lines;
   return lines.length === 1 && only ? only : { group, lines };
+}
+
+/** What limits the amount: how long it lasts, what it covers, and how long it is known to apply. */
+export function amountNotes(p: Program, locale: Locale, t: Messages): string[] {
+  const duration = p.amount.kind === 'unknown' ? undefined : p.amount.duration?.[locale];
+  const until = p.amountsUntil === undefined ? undefined : goesByTaxYear(p) ? t.programs.taxYear(p.amountsUntil.slice(0, 4)) : t.programs.until(longDate(p.amountsUntil, locale));
+  return [duration, until].filter((n) => n !== undefined);
 }
 
 /** The amount on a program's public page, before anyone's answers are known. */

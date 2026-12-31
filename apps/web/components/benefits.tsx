@@ -1,8 +1,8 @@
 'use client';
-import { type Claim, type HouseholdAssessment, type Period, QUESTIONS, householdTotal, rank } from '@charles/eligibility';
+import { type Claim, type HouseholdAssessment, type Period, QUESTIONS, amountsOutdated, householdTotal, rank } from '@charles/eligibility';
 import Link from 'next/link';
 import { type ReactNode, useState } from 'react';
-import { describe, wordsFor } from '../lib/describe.ts';
+import { amountNotes, describe, wordsFor } from '../lib/describe.ts';
 import { money } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { adultNames, kidName, patch, without } from '../lib/people.ts';
@@ -93,7 +93,7 @@ export function amountText(a: HouseholdAssessment, locale: 'en' | 'fr', t: Retur
 }
 
 function Card({ a, group, onTrack }: { a: HouseholdAssessment; group: Group; onTrack: () => void }) {
-  const { t, locale, saved, update, facts } = useStore();
+  const { t, locale, saved, update, facts, today } = useStore();
   const b = t.benefits;
   const p = a.program;
   const names = adultNames(saved, t);
@@ -122,6 +122,8 @@ function Card({ a, group, onTrack }: { a: HouseholdAssessment; group: Group; onT
       {a.outcome === 'not-eligible' || a.outcome === 'not-available' ? null : (
         <p><strong>{p.amount.kind === 'unknown' ? p.amount.reason[locale] : amountText(a, locale, t)}</strong>{a.outcome === 'likely' ? <span className="hint"> {t.confidence[a.confidence]}</span> : null}</p>
       )}
+      {a.outcome === 'not-eligible' || a.outcome === 'not-available' ? null : amountNotes(p, locale, t).map((n) => <p key={n} className="hint">{n}</p>)}
+      {a.outcome !== 'not-eligible' && a.outcome !== 'not-available' && amountsOutdated(p, today) ? <p className="note">{t.programs.outdated}</p> : null}
       {a.incomeEstimated && a.outcome !== 'not-eligible' && a.program.incomeYearUsed !== null ? <p className="hint">{b.incomeEstimated(a.incomeYear ?? 0)}</p> : null}
       {p.unlocks.length > 0 && active ? <p className="hint">{b.unlocks}: {p.unlocks.map((id) => facts?.programs.find((x) => x.id === id)?.name[locale] ?? id).join(', ')}</p> : null}
       {group === 'receiving' && a.claim === null ? <p className="hint">{b.auto}</p> : null}

@@ -180,6 +180,12 @@ The program list searches names, agencies and amounts, and filters by government
 
 **Faster results.** Checking a household against every program reuses the answers that programs share, so it takes about a quarter of the time. All 36,740 results for the sample families on two dates, and 12 year-ahead lists, were identical before and after.
 
+**January 2027 updates, 2026-12-30.** The amounts already published for 2027 were already in: CPP, EI, OAS and the Guaranteed Income Supplement (January to March), the wage earner program and the TFSA. The 2027 RRSP limit, tool threshold, work travel limit and basic personal amount were added, each read again on CRA's pages. Not published yet: veterans rates (the page still shows 2026), disability savings grant and bond income levels, and CRA's 2027 filing dates. The family member rule for RDSPs still ends on 2026-12-31.
+
+- Each record that is reset on a schedule now has `amountsUntil`, the last day its amounts are known to apply. The program page shows it. After that day a result says the amount has ended and its confidence is low. For a tax credit it names the last tax year covered. The weekly reading lists the records that end within 45 days.
+- Found and fixed: 94 records had a note about the amount, such as "Up to 26 weeks" or "This is a loan that you pay back", that the site never showed. Program pages and results now show it.
+- Tax credit records keep their 2026 amounts, because the return people file in early 2027 is for 2026.
+
 ## Owner tasks
 
 1. Create a GitHub repository for the code and turn on GitHub Pages with "GitHub Actions" as the source. The free plan needs a public repository for Pages. Also allow Actions to open pull requests, for the weekly page reading.

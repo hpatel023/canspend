@@ -888,7 +888,11 @@
     "kind": "range",
     "period": "year",
     "minCents": 0,
-    "maxCents": 764600
+    "maxCents": 764600,
+    "duration": {
+      "en": "The top of this range is the most anyone could get for 2025. It depends on your province, family and pay.",
+      "fr": "Le haut de cette fourchette est le maximum possible pour 2025. Le montant dépend de votre province, de votre famille et de votre paie."
+    }
   },
   "incomeYearUsed": "current",
   "delivery": "automatic-after-filing",

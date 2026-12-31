@@ -68,6 +68,7 @@
       "fr": "Elle complète votre revenu jusqu’à 90 % de votre solde militaire avant la libération, ou au moins 60 002,64 $ par année avant impôt (2026). La pension militaire, le RPC et les revenus semblables sont soustraits. Après 65 ans, elle passe à 70 %."
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": "current",
   "delivery": "application",
   "claim": {

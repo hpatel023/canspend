@@ -216,6 +216,7 @@
       "fr": "Examens, nettoyages, obturations, radiographies et soins urgents gratuits. Les appareils orthodontiques ne sont pas couverts."
     }
   },
+  "amountsUntil": "2027-06-30",
   "incomeYearUsed": "previous",
   "delivery": "application",
   "claim": {

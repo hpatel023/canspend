@@ -86,6 +86,7 @@
     "minCents": 0,
     "maxCents": 94705
   },
+  "amountsUntil": "2027-12-31",
   "incomeYearUsed": null,
   "delivery": "application",
   "claim": {

@@ -123,6 +123,7 @@
       ]
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": "previous",
   "delivery": "application",
   "claim": {

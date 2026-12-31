@@ -51,6 +51,7 @@
       "fr": "Vos frais mensuels deviennent environ un douzième de votre revenu annuel après impôt, moins 149 $ pour vos besoins personnels. Le tarif de base complet est de 2 129,17 $. Une maison dont vous êtes propriétaire ne compte pas."
     }
   },
+  "amountsUntil": "2027-06-30",
   "incomeYearUsed": "previous",
   "delivery": "application",
   "claim": {

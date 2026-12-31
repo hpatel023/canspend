@@ -71,13 +71,14 @@
       "fr": "Elle réduit votre revenu imposable; sa valeur dépend donc de votre taux d’imposition. Vous pouvez déduire ce que vous avez payé, jusqu’à 8 000 $ par enfant de moins de 7 ans, 5 000 $ par enfant de 7 à 16 ans et 11 000 $ par enfant ayant droit au crédit pour personnes handicapées, sans dépasser les deux tiers de votre revenu gagné."
     }
   },
+  "amountsUntil": "2027-12-31",
   "incomeYearUsed": "current",
   "delivery": "automatic-after-filing",
   "claim": {
     "steps": [
       {
-        "en": "You can claim for your or your partner’s child, or for another child who depends on you and had a net income of $16,452 or less in 2026.",
-        "fr": "Vous pouvez demander la déduction pour votre enfant ou celui de votre conjoint, ou pour un autre enfant à votre charge dont le revenu net était de 16 452 $ ou moins en 2026."
+        "en": "You can claim for your or your partner’s child, or for another child who depends on you and had a net income of $16,452 or less in 2026 ($16,879 in 2027).",
+        "fr": "Vous pouvez demander la déduction pour votre enfant ou celui de votre conjoint, ou pour un autre enfant à votre charge dont le revenu net était de 16 452 $ ou moins en 2026 (16 879 $ en 2027)."
       },
       {
         "en": "Get receipts. If you paid an individual, the receipt must show their Social Insurance Number. Never enter it on this site.",
@@ -215,7 +216,7 @@
     {
       "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
       "checkedOn": "2026-12-30",
-      "supports": "2026 basic personal amount, the income limit for a dependent child",
+      "supports": "2026 and 2027 basic personal amounts, the income limit for a dependent child",
       "fields": [
         "claim"
       ]

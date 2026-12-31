@@ -72,6 +72,7 @@
       "fr": "Au total, imposable. Jusqu’à 50 569,97 $ avec 6 années de service, ou 101 139,94 $ avec 12 années. Les cours de courte durée sont limités à 6 321,24 $."
     }
   },
+  "amountsUntil": "2026-12-31",
   "incomeYearUsed": null,
   "delivery": "application",
   "claim": {

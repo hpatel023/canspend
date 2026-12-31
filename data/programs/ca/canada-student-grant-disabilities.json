@@ -86,10 +86,11 @@
       "cents": 280000
     },
     "duration": {
-      "en": "Each school year, August 1 to July 31. This amount is set until July 31, 2027.",
-      "fr": "Chaque année scolaire, du 1er août au 31 juillet. Ce montant est fixé jusqu’au 31 juillet 2027."
+      "en": "Each school year, August 1 to July 31.",
+      "fr": "Chaque année scolaire, du 1er août au 31 juillet."
     }
   },
+  "amountsUntil": "2027-07-31",
   "incomeYearUsed": null,
   "delivery": "application",
   "claim": {

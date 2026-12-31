@@ -178,6 +178,9 @@ if (reviewed !== -1) {
   }
   const stale = pages.filter((p) => p.usedBy.length > 0 && isStale(states[p.url]?.readOn ?? null, today)).map((p) => `- ${p.url} (${p.usedBy.join(', ')})`);
 
+  const soon = new Date(Date.parse(today) + 45 * 86_400_000).toISOString().slice(0, 10);
+  const renew = programs.flatMap((p) => (p.amountsUntil !== undefined && p.amountsUntil <= soon ? [`- ${p.amountsUntil}: ${p.id}`] : []));
+
   const section = (title: string, items: string[], join = '\n'): string => `## ${title} (${String(items.length)})\n\n${items.sort().join(join) || 'None.'}\n`;
   const report = [
     `# Official pages: ${today}\n`,
@@ -188,6 +191,7 @@ if (reviewed !== -1) {
     section('Pages that are gone', gone),
     section('Changed pages', changed, '\n\n'),
     section('Not checked', failed),
+    section('Amounts that end within 45 days, or already ended: look for the new ones', renew),
     section('Not read for 90 days: hide these amounts', stale),
   ].join('\n');
   writeFileSync(join(out, 'report.md'), report);
