@@ -220,6 +220,10 @@ const en = {
     change: { likely: 'You are likely eligible from this day.', 'needs-info': 'Check this again on this day.', 'not-eligible': 'You are likely no longer eligible from this day.' }, allDates: 'More dates', calendar: 'Add these dates to my calendar', calendarNote: 'This saves a calendar file with program names but no amounts. Anyone who sees your calendar can read them.', dateSource: 'Official dates',
     report: 'Tell CRA soon after a birth, separation, move, marriage or death. Late news can mean paying benefits back.', notSupported: 'We do not cover non-residents, bankruptcy or a deceased person’s return.', officialHelp: 'Official help for these situations',
   },
+  chart: {
+    table: 'Show the numbers as a table', before: 'Pay before tax', curve: 'How take-home pay grows as pay goes up', curveLabel: 'A line chart of take-home pay for each level of pay before tax.', curveNote: 'For one job in Ontario with no other income, credits or deductions.', yours: 'Your pay', here: 'This pay',
+    goalPath: 'A line chart of the money saved for this goal, month by month, until it is reached.', month: 'Month', saved: 'Saved', reached: (when: string) => `Reached in ${when}`,
+  },
   pay: {
     title: 'What you keep', perYear: 'In a year', gross: 'Income before tax', federal: 'Federal tax', provincial: 'Ontario tax', noProvincial: 'Provincial or territorial tax', notYet: 'Not included yet', cpp: 'CPP and EI', cppSelf: 'CPP on self-employment', repay: 'Benefits to repay', credits: 'Refundable credits', keep: 'You keep',
     perPay: 'On each paycheque', jobPay: (every: string) => `Paid ${every}`, takeHome: 'Take-home pay', quebec: 'Quebec tax is not included yet.', otherProvince: 'We calculate paycheques for work in Ontario, and the federal part for Quebec. Other provinces come later.',
@@ -586,6 +590,10 @@ const fr: typeof en = {
     fileFirst: 'Produisez d’abord votre déclaration', fileWhy: 'La plupart des prestations et crédits sont versés seulement aux personnes qui produisent une déclaration, même sans revenu. C’est gratuit pour bien des gens.', fileLink: 'Comptoirs d’impôts gratuits (canada.ca)', nextQuestion: 'La réponse qui aiderait le plus', coming: 'Dans les 12 prochains mois', comingNone: 'Aucun changement lié aux anniversaires ou aux nouvelles années de prestations.',
     change: { likely: 'Vous êtes probablement admissible à partir de ce jour.', 'needs-info': 'Vérifiez de nouveau ce jour-là.', 'not-eligible': 'Vous n’êtes probablement plus admissible à partir de ce jour.' }, allDates: 'Autres dates', calendar: 'Ajouter ces dates à mon calendrier', calendarNote: 'Un fichier de calendrier est enregistré avec le nom des programmes, sans montant. Toute personne qui voit votre calendrier peut les lire.', dateSource: 'Dates officielles',
     report: 'Avisez vite l’ARC d’une naissance, d’une séparation, d’un déménagement, d’un mariage ou d’un décès. Un retard peut vous obliger à rembourser des prestations.', notSupported: 'Nous ne couvrons pas les non-résidents, la faillite ni la déclaration d’une personne décédée.', officialHelp: 'Aide officielle pour ces situations',
+  },
+  chart: {
+    table: 'Afficher les chiffres dans un tableau', before: 'Paie avant impôt', curve: 'Comment la paie nette augmente avec la paie', curveLabel: 'Un graphique de la paie nette pour chaque niveau de paie avant impôt.', curveNote: 'Pour un emploi en Ontario, sans autre revenu, crédit ni déduction.', yours: 'Votre paie', here: 'Cette paie',
+    goalPath: 'Un graphique de l’argent épargné pour cet objectif, mois par mois, jusqu’à ce qu’il soit atteint.', month: 'Mois', saved: 'Épargné', reached: (when) => `Atteint en ${when}`,
   },
   pay: {
     title: 'Ce qui vous reste', perYear: 'Par année', gross: 'Revenu avant impôt', federal: 'Impôt fédéral', provincial: 'Impôt de l’Ontario', noProvincial: 'Impôt provincial ou territorial', notYet: 'Pas encore inclus', cpp: 'RPC et assurance-emploi', cppSelf: 'RPC sur le travail à votre compte', repay: 'Prestations à rembourser', credits: 'Crédits remboursables', keep: 'Il vous reste',

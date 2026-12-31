@@ -2,6 +2,7 @@ import type { TaxYear } from '@charles/data-schema';
 import { Table } from '@charles/tax-engine';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { Art, type ArtName, Faces, hueAt } from '../../components/art.tsx';
 import { Icon } from '../../components/icon.tsx';
 import { Samples } from '../../components/samples.tsx';
 import { TryPay } from '../../components/try-pay.tsx';
@@ -13,9 +14,12 @@ import { MESSAGES } from '../../lib/i18n.ts';
 import { samplePreview } from '../../lib/preview.ts';
 import { readData, shownPrograms } from '../../lib/programs.ts';
 import { localeOf } from '../../lib/titled.ts';
-import { samplePay } from '../../lib/try-pay.ts';
+import { payCurve, samplePay } from '../../lib/try-pay.ts';
 
 const LINKS = ['pay', 'start', 'budget', 'plans'] as const;
+const STEP_ART: readonly ArtName[] = ['ask', 'benefits', 'tax'];
+const STEP_HUE = ['violet', 'sun', 'sky'] as const;
+const FACT_ICONS = ['search', 'map', 'shield', 'heart'] as const;
 
 export default async function Home(props: { params: Promise<{ locale: string }> }) {
   const locale = await localeOf(props);
@@ -25,18 +29,19 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
   const year = Number(today.slice(0, 4));
   const [programs, federal, ontario, sample] = await Promise.all([shownPrograms(), readData(`tax/${String(year)}/ca.json`), readData(`tax/${String(year)}/on.json`), samplePreview(locale, today)]);
   const first = samplePay(5_500_000, year, new Table(federal as TaxYear), new Table(ontario as TaxYear));
+  const curve = payCurve(year, new Table(federal as TaxYear), new Table(ontario as TaxYear));
   const count = (where: string): number => programs.filter((p) => p.jurisdiction === where).length;
   const checked = longDate(programs.map((p) => p.verifiedOn ?? '').sort().at(-1) ?? today, locale);
   const $ = (cents: number): string => money(cents, locale, true);
   /** A picture of the sample household's plan. Every figure in it comes from the same engine as a visitor's own plan. */
   const shot = (body: ReactNode): ReactNode => (sample ? (
     <figure className="shot">
-      <figcaption><span className="chip">{h.sampleTag}</span> {sample.names}</figcaption>
+      <figcaption><Faces looks={['sam', 'alex']} /> {sample.names} <span className="chip">{h.sampleTag}</span></figcaption>
       {body}
     </figure>
   ) : null);
   const shots: ReactNode[] = sample ? [
-    <TryPay key="pay" locale={locale} first={first} />,
+    <TryPay key="pay" locale={locale} first={first} curve={curve} />,
     shot(
       <ol className="claims">
         {sample.claims.map((c, i) => (
@@ -73,7 +78,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         ) : null}
       </>,
     ),
-  ] : [<TryPay key="pay" locale={locale} first={first} />];
+  ] : [<TryPay key="pay" locale={locale} first={first} curve={curve} />];
   return (
     <main id="main" className="home">
       <div className="hero">
@@ -86,8 +91,11 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
           <ul className="assure">{h.assure.map((line) => <li key={line}><Icon name="check" />{line}</li>)}</ul>
         </div>
         {sample ? (
+          <div className="collage">
+          <span className="blob one" aria-hidden="true" /><span className="blob two" aria-hidden="true" />
+          <Art name="benefits" />
           <figure className="preview">
-            <figcaption><span className="chip">{h.sampleTag}</span> <strong>{sample.names}</strong> <span>{h.sampleNote}</span></figcaption>
+            <figcaption><Faces looks={['sam', 'alex', 'kid', 'kid2']} /> <strong>{sample.names}</strong> <span>{h.sampleNote}</span> <span className="chip">{h.sampleTag}</span></figcaption>
             {sample.missingCents > 0 ? (
               <div className="headline">
                 <p>{h.mayMiss}</p>
@@ -103,15 +111,23 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
             </dl>
             <p className="stamp"><Icon name="shield" />{h.checkedOn(checked)}</p>
           </figure>
+          {sample.goal ? (
+            <div className="float" aria-hidden="true">
+              <span className="float-icon"><Icon name="plans" /></span>
+              <p><strong>{sample.goal.name}</strong><span className="num">{h.goalSaved($(sample.goal.savedCents), $(sample.goal.targetCents))}</span></p>
+              <i style={{ width: `${String(Math.min(100, Math.round((sample.goal.savedCents / Math.max(1, sample.goal.targetCents)) * 100)))}%` }} />
+            </div>
+          ) : null}
+          </div>
         ) : null}
       </div>
       <dl className="facts">
-        {h.facts(count('ca'), count('on') + count('qc'), checked).map(([value, label]) => <div key={label}><dt>{label}</dt><dd className="num">{value}</dd></div>)}
+        {h.facts(count('ca'), count('on') + count('qc'), checked).map(([value, label], i) => <div key={label} data-hue={hueAt(i)}><Icon name={FACT_ICONS[i] ?? 'check'} /><dt>{label}</dt><dd className="num">{value}</dd></div>)}
       </dl>
       <div className="features">
         <h2 className="topline">{t.questionsTitle}</h2>
         {t.questions.map((question, i) => (
-          <section key={question} className="feature">
+          <section key={question} className="feature" data-hue={hueAt(i)}>
             <div className="say">
               <p className="nth" aria-hidden="true">{`0${String(i + 1)}`}</p>
               <h3>{question}</h3>
@@ -125,12 +141,12 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
       <section className="band warm">
         <h2>{h.eventsTitle}</h2>
         <p>{t.events.homeNote}</p>
-        <ul className="picks">{EVENTS.slice(0, 8).map((x) => <li key={x.id}><Link href={`/${locale}/events/${x.id}`}><Icon name={x.icon} />{t.events.list[x.id][0]}</Link></li>)}</ul>
+        <ul className="picks">{EVENTS.slice(0, 8).map((x, i) => <li key={x.id} data-hue={hueAt(i)}><Link href={`/${locale}/events/${x.id}`}><Icon name={x.icon} />{t.events.list[x.id][0]}</Link></li>)}</ul>
         <p><Link className="go" href={`/${locale}/events`}>{t.events.all}<Icon name="arrow" /></Link></p>
       </section>
       <section>
         <h2>{h.stepsTitle}</h2>
-        <ol className="how">{h.steps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
+        <ol className="how">{h.steps.map(([title, text], i) => <li key={title} data-hue={STEP_HUE[i] ?? 'sky'}><Art name={STEP_ART[i] ?? 'ask'} /><h3>{title}</h3><p>{text}</p></li>)}</ol>
       </section>
       <section id="samples" className="band">
         <h2>{t.samples.title}</h2>
@@ -141,19 +157,22 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         <h2>{h.agesTitle}</h2>
         <p>{h.agesNote}</p>
         <ul className="stages">
-          {STAGES.map((s) => {
+          {STAGES.map((s, i) => {
             const [name, goal] = t.ages.stages[s.id];
             const [range, what] = stageName(name);
-            return <li key={s.id}><Link href={`/${locale}/ages#${s.id}`}><span className="range">{range}</span>{what ? <> <span className="what">{what}</span></> : null}</Link><p>{goal}</p></li>;
+            return <li key={s.id} data-hue={hueAt(i)}><Link href={`/${locale}/ages#${s.id}`}><span className="range">{range}</span>{what ? <> <span className="what">{what}</span></> : null}</Link><p>{goal}</p></li>;
           })}
         </ul>
       </section>
-      <section className="band dark">
-        <h2>{h.trustTitle}</h2>
-        <ul className="trust">
-          {[...t.how.parts.slice(0, 3), ...t.privacy.parts.slice(0, 1)].map(([title, text], i) => <li key={title}><Icon name={(['search', 'check', 'taxes', 'shield'] as const)[i] ?? 'check'} /><div><h3>{title}</h3><p>{text}</p></div></li>)}
-        </ul>
-        <p><Link className="go" href={`/${locale}/how`}>{h.trustMore}<Icon name="arrow" /></Link></p>
+      <section className="band proof">
+        <Art name="trust" />
+        <div>
+          <h2>{h.trustTitle}</h2>
+          <ul className="trust">
+            {[...t.how.parts.slice(0, 3), ...t.privacy.parts.slice(0, 1)].map(([title, text], i) => <li key={title} data-hue={hueAt(i)}><Icon name={(['search', 'check', 'taxes', 'shield'] as const)[i] ?? 'check'} /><div><h3>{title}</h3><p>{text}</p></div></li>)}
+          </ul>
+          <p><Link className="go" href={`/${locale}/how`}>{h.trustMore}<Icon name="arrow" /></Link></p>
+        </div>
       </section>
       <section className="asked">
         <h2>{h.faqTitle}</h2>
@@ -163,6 +182,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         <h2>{h.lastTitle}</h2>
         <p>{h.lastNote}</p>
         <Link className="button" href={`/${locale}/start`}>{h.last}</Link>
+        <Art name="family" />
       </section>
       <p className="note">{t.status}</p>
     </main>

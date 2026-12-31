@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { adultNames } from '../lib/people.ts';
 import { kept, paycheque, taxAlreadyTaken } from '../lib/results.ts';
+import { payCurve, samplePay } from '../lib/try-pay.ts';
+import { PayCurve } from './pay-curve.tsx';
 import { type Part, Split } from './split.tsx';
 import { useResults, useStore } from './store.tsx';
 import { Cents, Gate, PageHead, Radios } from './ui.tsx';
@@ -44,6 +46,13 @@ function Figures() {
     const periods = { weekly: 52, biweekly: 26, 'semi-monthly': 24, monthly: 12, quarterly: 4, yearly: 1 } as const;
     return { known, pays, year: pays.reduce((n, { job, pay }) => n + (pay ? (pay.federalTax + (pay.provincialTax ?? 0)) * periods[job.every] : 0), 0) };
   });
+  // The same example as on the home page: one job in Ontario and nothing else. It shows the shape; the figures above use every answer.
+  const both = saved.province === 'on' ? facts.tables[String(tax.year)] : undefined;
+  const table = both?.ontario ? { federal: both.federal, ontario: both.ontario } : null;
+  const ownGross = adult === null ? 0 : gross;
+  const top = Math.max(15_000_000, Math.ceil((ownGross * 1.4) / 1_000_000) * 1_000_000);
+  const curve = table ? payCurve(tax.year, table.federal, table.ontario, Math.min(top, 100_000_000)) : null;
+  const own = table && ownGross > 0 && ownGross <= top ? samplePay(ownGross, tax.year, table.federal, table.ontario) : null;
   const selected = withheld.map((w, i) => ({ ...w, i, result: tax.adults[i] })).filter(({ i }) => adult === null || i === adult);
 
   return (
@@ -71,6 +80,14 @@ function Figures() {
         {complete ? null : <p className="note">{t.overview.noProvince}</p>}
         </div>
       </section>
+
+      {curve ? (
+        <section>
+          <h2>{t.chart.curve}</h2>
+          <PayCurve locale={locale} curve={curve} own={own} ownText={names.length > 1 && adult !== null ? names[adult] : undefined} />
+          <p className="hint">{t.chart.curveNote}</p>
+        </section>
+      ) : null}
 
       <section>
         <h2>{p.perPay}</h2>

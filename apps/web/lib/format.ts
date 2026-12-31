@@ -8,6 +8,9 @@ export function money(cents: number, locale: Locale, whole = false): string {
   return new Intl.NumberFormat(tag(locale), { style: 'currency', currency: 'CAD', currencyDisplay: 'narrowSymbol', signDisplay: 'negative', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(cents / 100);
 }
 export const longDate = (date: string, locale: Locale): string => new Intl.DateTimeFormat(tag(locale), { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
+/** A short amount for the side of a chart, such as $50K. */
+export const shortMoney = (cents: number, locale: Locale): string => new Intl.NumberFormat(tag(locale), { style: 'currency', currency: 'CAD', currencyDisplay: 'narrowSymbol', notation: 'compact', maximumFractionDigits: 1 }).format(cents / 100);
+export const monthYear = (date: string, locale: Locale): string => new Intl.DateTimeFormat(tag(locale), { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 export const shortDate = (date: string, locale: Locale): string => new Intl.DateTimeFormat(tag(locale), { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 
 /** What someone typed, as cents. Null when it is not an amount. */

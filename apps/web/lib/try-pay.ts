@@ -16,3 +16,8 @@ export function samplePay(cents: number, year: number, federal: Table, ontario: 
   // Tax credits paid as cash are left out here, because they depend on more than pay.
   return { year, gross: cents, federal: a.federalTax, provincial: a.provincialTax, cpp: a.cppAndEi, keep: cents - a.federalTax - a.provincialTax - a.cppAndEi };
 }
+
+/** Take-home pay at each step from nothing to the top of the chart, with the visitor's own pay added as a point. */
+export function payCurve(year: number, federal: Table, ontario: Table, topCents = 15_000_000, steps = 30): Sample[] {
+  return Array.from({ length: steps + 1 }, (_, i) => samplePay(Math.round((topCents / steps) * i), year, federal, ontario));
+}

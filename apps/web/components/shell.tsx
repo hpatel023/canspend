@@ -5,6 +5,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { type Locale, MESSAGES } from '../lib/i18n.ts';
 import { NAV, titleOf } from '../lib/nav.ts';
 import { BASE, PRODUCT_NAME } from '../lib/product.ts';
+import { type Hue, hueAt } from './art.tsx';
 import { Icon, Mark } from './icon.tsx';
 import { StoreProvider, useStore } from './store.tsx';
 import { Tour } from './tour.tsx';
@@ -12,6 +13,8 @@ import { Tour } from './tour.tsx';
 /** The first four are always in reach on a phone. The rest open under More. */
 const TABS = ['overview', 'benefits', 'budget', 'taxes', 'pay', 'bills', 'plans', 'settings'] as const;
 const FIRST = 4;
+/** Each page keeps one colour, in the menu and at its top. */
+const TAB_HUE: Record<(typeof TABS)[number], Hue> = { overview: 'sky', benefits: 'sun', budget: 'mint', taxes: 'sky', pay: 'sky', bills: 'coral', plans: 'violet', settings: 'sky' };
 
 function Undo() {
   const { t, undoLabel, undo, dismiss, notKept } = useStore();
@@ -55,7 +58,7 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
   const more = open === path;
   const link = (tab: (typeof TABS)[number], extra: boolean) => {
     const href = `/${locale}/${tab}`;
-    return <li key={tab} className={extra ? 'extra' : undefined}><Link href={href} aria-current={path === href ? 'page' : undefined}><Icon name={tab} />{t.nav[tab]}</Link></li>;
+    return <li key={tab} className={extra ? 'extra' : undefined} data-hue={TAB_HUE[tab]}><Link href={href} aria-current={path === href ? 'page' : undefined}><Icon name={tab} />{t.nav[tab]}</Link></li>;
   };
   const underMore = TABS.slice(FIRST).some((tab) => path === `/${locale}/${tab}`);
   // The first questions fill the page: nothing else to press until there are results.
@@ -139,8 +142,8 @@ export function Header({ locale }: { locale: Locale }) {
             <summary>{m.groups[group.id]}</summary>
             <div className="mega">
               <ul>
-                {group.pages.map((p) => (
-                  <li key={p.id}><Link href={at(p.id)} aria-current={path === at(p.id) ? 'page' : undefined}><Icon name={p.icon} /><strong>{titleOf(t, p.id)}</strong><span className="hint">{m.notes[p.id]}</span></Link></li>
+                {group.pages.map((p, i) => (
+                  <li key={p.id} data-hue={hueAt(i)}><Link href={at(p.id)} aria-current={path === at(p.id) ? 'page' : undefined}><Icon name={p.icon} /><strong>{titleOf(t, p.id)}</strong><span className="hint">{m.notes[p.id]}</span></Link></li>
                 ))}
               </ul>
               {start}
@@ -157,7 +160,7 @@ export function Header({ locale }: { locale: Locale }) {
           {NAV.map((group) => (
             <div key={group.id}>
               <p className="menu-group">{m.groups[group.id]}</p>
-              <ul>{group.pages.map((p) => <li key={p.id}><Link href={at(p.id)} aria-current={path === at(p.id) ? 'page' : undefined}><Icon name={p.icon} />{titleOf(t, p.id)}</Link></li>)}</ul>
+              <ul>{group.pages.map((p, i) => <li key={p.id} data-hue={hueAt(i)}><Link href={at(p.id)} aria-current={path === at(p.id) ? 'page' : undefined}><Icon name={p.icon} />{titleOf(t, p.id)}</Link></li>)}</ul>
             </div>
           ))}
           {start}

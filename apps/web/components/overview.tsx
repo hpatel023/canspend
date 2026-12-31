@@ -1,16 +1,18 @@
 'use client';
-import { planGoal, summarize } from '@charles/budget';
+import { addMonths, planGoal, summarize } from '@charles/budget';
 import { type HouseholdAssessment, ageOn, householdQuestions, householdTotal, rank, yearAhead } from '@charles/eligibility';
 import Link from 'next/link';
 import { type ReactNode, useMemo, useState } from 'react';
 import { type CalendarEvent, calendarFile, datesFor } from '../lib/calendar.ts';
 import { awardDates } from '../lib/school.ts';
-import { longDate, money, save, shortDate } from '../lib/format.ts';
+import { longDate, money, monthYear, save, shortDate, shortMoney } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { adultNames } from '../lib/people.ts';
 import { type Group, VIEWS, groupOf, kept, payParts } from '../lib/results.ts';
 import { isCouple } from '../lib/saved.ts';
 import { nextSteps, stageFor, topClaim } from '../lib/steps.ts';
+import { Art, Initial } from './art.tsx';
+import { Chart } from './chart.tsx';
 import { Icon, type IconName } from './icon.tsx';
 import { NextQuestion } from './questions.tsx';
 import { Split } from './split.tsx';
@@ -36,10 +38,13 @@ function Hello() {
   const hour = new Date().getHours();
   const adults = saved.people.slice(0, isCouple(saved) ? 2 : 1);
   return (
-    <div className="hello">
-      <h1>{o.title}</h1>
-      <p className="hi">{o.helloName(o.hello[hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'], saved.people[0]?.name.trim() ?? '')}</p>
-      <p>{o.madeFor(adults.map((p) => String(ageOn(p.birthDate, today))), saved.kids.length, t.provinces[saved.province])}</p>
+    <div className="hello" data-hue="sky">
+      <div>
+        <h1>{o.title}</h1>
+        <p className="hi">{o.helloName(o.hello[hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'], saved.people[0]?.name.trim() ?? '')}</p>
+        <p className="made"><span className="faces" aria-hidden="true">{adults.map((p, i) => <Initial key={p.name + String(i)} name={p.name} n={i} />)}{saved.kids.map((k, i) => <Initial key={`k${String(i)}`} name={k.name} n={i + 2} />)}</span>{o.madeFor(adults.map((p) => String(ageOn(p.birthDate, today))), saved.kids.length, t.provinces[saved.province])}</p>
+      </div>
+      <Art name="home" />
     </div>
   );
 }
@@ -167,6 +172,9 @@ function Answers() {
   const goal = saved.goals.find((g) => g.targetCents > 0);
   const others = saved.goals.filter((g) => g.targetCents > 0 && g !== goal).slice(0, 2);
   const monthly = goal ? planGoal(goal, today).monthlyCents : 0;
+  // The months it takes to reach the first goal at its monthly amount.
+  const months = goal && monthly > 0 ? Math.min(60, Math.ceil((goal.targetCents - goal.savedCents) / monthly)) : 0;
+  const path = goal && months >= 2 ? Array.from({ length: months + 1 }, (_, i) => Math.min(goal.targetCents, goal.savedCents + monthly * i)) : null;
   const due = waiting.filter((w) => w.on <= today);
 
   return (
@@ -200,6 +208,20 @@ function Answers() {
             <p className="big"><Cents value={goal.savedCents} whole /> <small>{o.ofGoal(money(goal.targetCents, locale, true))}</small></p>
             <progress aria-label={goal.name} max={goal.targetCents} value={Math.min(goal.savedCents, goal.targetCents)} />
             <p className="hint">{goal.name}{monthly > 0 ? ` · ${money(monthly, locale, true)} ${t.common.month}` : ''}</p>
+            {path ? (
+              <Chart
+                small
+                label={t.chart.goalPath}
+                xs={path.map((_, i) => i)}
+                lines={[{ name: t.chart.saved, values: path, tone: 'goal' }]}
+                xText={(i) => monthYear(addMonths(today, i), locale)}
+                yText={(y) => money(y, locale, true)}
+                yTick={(y) => shortMoney(y, locale)}
+                mark={(path.at(-1) ?? 0) >= goal.targetCents ? { x: months, text: t.chart.reached(monthYear(addMonths(today, months), locale)) } : undefined}
+                xHead={t.chart.month}
+                tableLabel={t.chart.table}
+              />
+            ) : null}
             {others.length > 0 ? <ul className="more-goals">{others.map((g) => <li key={g.id}><span>{g.name}</span><span><Cents value={g.savedCents} whole /> <small>{o.ofGoal(money(g.targetCents, locale, true))}</small></span><progress aria-label={g.name} max={g.targetCents} value={Math.min(g.savedCents, g.targetCents)} /></li>)}</ul> : null}
           </>
         ) : <p>{saved.goals.length === 0 ? o.noGoals : o.goals(saved.goals.length)}</p>)}
