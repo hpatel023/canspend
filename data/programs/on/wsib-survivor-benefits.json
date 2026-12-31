@@ -1,0 +1,111 @@
+{
+  "id": "wsib-survivor-benefits",
+  "name": {
+    "en": "WSIB benefits for families after a death from work",
+    "fr": "Prestations de survivant de la CSPAAT"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Workplace Safety and Insurance Board (WSIB)",
+    "fr": "Commission de la sécurité professionnelle et de l’assurance contre les accidents du travail (CSPAAT)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.relativeDiedFromWorkInOntario",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must be the spouse or a dependant, and WSIB must accept that work caused the death.",
+          "fr": "Vous devez être le conjoint ou une personne à charge, et la CSPAAT doit reconnaître que le travail a causé le décès."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.relativeDiedFromWorkInOntario"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The spouse or dependants of the person who died",
+    "fr": "Le conjoint ou les personnes à charge de la personne décédée"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A lump sum and a monthly payment for a spouse and dependent children, reasonable funeral and transport costs, and grief counselling. The amounts differ for every family.",
+      "fr": "Une somme forfaitaire et un versement mensuel au conjoint et aux enfants à charge, les frais raisonnables de funérailles et de transport, et du soutien au deuil. Les montants varient selon la famille."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Call WSIB to make a claim, and send documents online.",
+        "fr": "Appelez la CSPAAT pour présenter une demande et envoyez les documents en ligne."
+      },
+      {
+        "en": "Ask for grief counselling, or for help to find work as a spouse, within the first year.",
+        "fr": "Demandez le soutien au deuil, ou l’aide à l’emploi pour le conjoint, au cours de la première année."
+      }
+    ],
+    "applyUrl": "https://www.wsib.ca/en/survivorsbenefits",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Workplace Safety and Insurance Board (WSIB)",
+      "fr": "Commission de la sécurité professionnelle et de l’assurance contre les accidents du travail (CSPAAT)"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the person who signed the letter to look again. If you still disagree, send the Intent to Object form. WSIB must receive it within 30 days for a return-to-work decision, or six months for any other. You do not need a representative, and the form lists groups that help for free.",
+      "fr": "Demandez à la personne qui a signé la lettre de réexaminer la décision. Si vous êtes toujours en désaccord, envoyez le formulaire d’intention de contester. La CSPAAT doit le recevoir dans les 30 jours pour une décision sur le retour au travail, ou dans les six mois pour toute autre décision. Vous n’avez pas besoin d’un représentant, et le formulaire nomme des organismes qui aident gratuitement."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.wsib.ca/en/survivorsbenefits",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, the four types of help and the one-year limits",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.wsib.ca/en/injured-or-ill-people/appeals/disagreeing-wsib-decision-about-claim",
+      "checkedOn": "2026-12-30",
+      "supports": "How to ask for a new look and object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

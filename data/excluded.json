@@ -2736,6 +2736,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "shared-equity-homeownership",
+    "name": "Shared equity homeownership",
+    "jurisdiction": "on",
+    "reason": "A guide to private and local deals, not one program with its own rules. It sends buyers to their local service manager. It also describes the federal First-Time Home Buyer Incentive, so it may be out of date.",
+    "url": "https://www.ontario.ca/page/shared-equity-homeownership",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "skills-development-fund-training-stream",
     "name": "Skills Development Fund Training Stream",
     "jurisdiction": "on",

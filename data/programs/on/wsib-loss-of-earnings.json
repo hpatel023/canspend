@@ -1,0 +1,143 @@
+{
+  "id": "wsib-loss-of-earnings",
+  "name": {
+    "en": "WSIB pay for lost wages (loss of earnings)",
+    "fr": "Indemnité de la CSPAAT pour perte de gains"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Workplace Safety and Insurance Board (WSIB)",
+    "fr": "Commission de la sécurité professionnelle et de l’assurance contre les accidents du travail (CSPAAT)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hurtOrSickFromWorkInOntario",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.lostPayFromWorkInjury",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "WSIB must cover your employer and accept your claim. Report even if you are not sure.",
+          "fr": "La CSPAAT doit couvrir votre employeur et accepter votre demande. Déclarez l’accident même en cas de doute."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hurtOrSickFromWorkInOntario",
+    "person.lostPayFromWorkInjury",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who was hurt or became ill",
+    "fr": "La personne blessée ou malade"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "85% of your take-home pay, up to a yearly maximum, for injuries since 1998. It is paid every two weeks, normally until you recover, lose no more pay, or turn 65. If you were 63 or older when hurt, it lasts up to two years. You report it on your tax return but pay no income tax on it.",
+      "fr": "85 % de votre paie nette, jusqu’à un maximum annuel, pour les blessures depuis 1998. Elle est versée toutes les deux semaines, normalement jusqu’à ce que vous soyez rétabli, ne perdiez plus de salaire ou ayez 65 ans. Si vous aviez 63 ans ou plus au moment de la blessure, elle dure au plus deux ans. Vous la déclarez, mais ne payez pas d’impôt sur ce montant."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get medical help and tell your employer as soon as you can.",
+        "fr": "Obtenez des soins et avisez votre employeur dès que possible."
+      },
+      {
+        "en": "Report it to WSIB yourself, even if your employer or doctor also reports it. Without your own report, pay for lost wages stops after two weeks.",
+        "fr": "Déclarez l’accident vous-même à la CSPAAT, même si votre employeur ou votre médecin le fait aussi. Sans votre déclaration, l’indemnité pour perte de salaire cesse après deux semaines."
+      },
+      {
+        "en": "Tell WSIB within 10 days if your health, work or income changes in an important way.",
+        "fr": "Avisez la CSPAAT dans les 10 jours si votre santé, votre travail ou votre revenu change de façon importante."
+      }
+    ],
+    "applyUrl": "https://www.wsib.ca/en/loss-earnings-benefit",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Workplace Safety and Insurance Board (WSIB)",
+      "fr": "Commission de la sécurité professionnelle et de l’assurance contre les accidents du travail (CSPAAT)"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the person who signed the letter to look again. If you still disagree, send the Intent to Object form. WSIB must receive it within 30 days for a return-to-work decision, or six months for any other. You do not need a representative, and the form lists groups that help for free.",
+      "fr": "Demandez à la personne qui a signé la lettre de réexaminer la décision. Si vous êtes toujours en désaccord, envoyez le formulaire d’intention de contester. La CSPAAT doit le recevoir dans les 30 jours pour une décision sur le retour au travail, ou dans les six mois pour toute autre décision. Vous n’avez pas besoin d’un représentant, et le formulaire nomme des organismes qui aident gratuitement."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Report within six months of the injury, or of the diagnosis of a work-related illness",
+    "fr": "Déclarez dans les six mois suivant la blessure ou le diagnostic d’une maladie liée au travail"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.wsib.ca/en/loss-earnings-benefit",
+      "checkedOn": "2026-12-30",
+      "supports": "85% rate, payment every two weeks, when it ends and changes to report",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.wsib.ca/en/injured-or-ill-people/resources-injured-or-ill-people/your-guide-benefits-support-and-next-steps",
+      "checkedOn": "2026-12-30",
+      "supports": "Six-month limit to report, what approved claims can pay and how a claim moves",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.wsib.ca/en/injured-or-ill-people/appeals/disagreeing-wsib-decision-about-claim",
+      "checkedOn": "2026-12-30",
+      "supports": "How to ask for a new look and object",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.wsib.ca/en/businesses/claims/wsib-benefits",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can get benefits, and that no income tax is paid on them",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

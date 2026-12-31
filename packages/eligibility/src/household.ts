@@ -260,6 +260,20 @@ function oasIncome(s: Situation, i: number, net: number, year: number): number |
 
 type Mutable = Record<string, Answer | undefined>;
 
+/** Answers that are the same for many programs, kept only while one household is assessed. */
+const reused = new WeakMap<Situation, Map<string, Mutable>>();
+function once(s: Situation, key: string, work: () => Mutable): Readonly<Mutable> {
+  const kept = reused.get(s);
+  const found = kept?.get(key);
+  if (found) return found;
+  const made = work();
+  kept?.set(key, made);
+  return made;
+}
+const HOUSEHOLD_QUESTIONS = QUESTIONS.filter((q) => /^(household|family|couple)\./.test(q.input));
+const CHILD_QUESTIONS = QUESTIONS.filter((q) => q.input.startsWith('child.'));
+const answersTo = (questions: readonly Question[], answers: Answers | undefined, topics: AdultProfile['topics']): Mutable => Object.fromEntries(questions.map((q) => [q.input, raw(q, answers, topics)]));
+
 /** One adult's answers, given or worked out, named as the "person." inputs. */
 function personAnswers(s: Situation, i: number, used: Program['incomeYearUsed']): Mutable {
   const { profile, date } = s;
@@ -379,13 +393,11 @@ export function answersFor(s: Situation, program: Program, { adult: i, child }: 
   const year = yearOf(date);
   const used = program.incomeYearUsed;
   const target = incomeYear(used, date);
-  const people = profile.adults.map((_, k) => personAnswers(s, k, used));
+  const people = profile.adults.map((_, k) => once(s, `adult ${String(k)} ${String(used)}`, () => personAnswers(s, k, used)));
   const me = people[i];
   if (!me) throw new Error(`No adult ${String(i)}`);
   const other = people[1 - i];
-  const out: Mutable = { ...me, ...taxAnswers(s, i, program) };
-  const topics = householdTopics(profile);
-  for (const q of QUESTIONS) if (/^(household|family|couple)\./.test(q.input)) out[q.input] = raw(q, profile.answers, topics);
+  const out: Mutable = { ...me, ...taxAnswers(s, i, program), ...once(s, 'household', () => answersTo(HOUSEHOLD_QUESTIONS, profile.answers, householdTopics(profile))) };
 
   // Children in care are paid for through another allowance.
   const kids = profile.children.filter(bornBy(date)).filter((c) => custody.includes(c.custody) && c.answers?.['child.receivesSpecialAllowance'] !== true);
@@ -443,8 +455,7 @@ export function answersFor(s: Situation, program: Program, { adult: i, child }: 
 
   const kid = child === undefined ? undefined : profile.children[child];
   if (kid) {
-    for (const q of QUESTIONS) if (q.input.startsWith('child.')) out[q.input] = raw(q, kid.answers, topics);
-    Object.assign(out, {
+    Object.assign(out, once(s, `child ${String(child)}`, () => answersTo(CHILD_QUESTIONS, kid.answers, householdTopics(profile))), {
       'child.age': ageOn(kid.birthDate, date), 'child.ageAtYearEnd': year - yearOf(kid.birthDate), 'child.birthDate': kid.birthDate,
       'child.isResidentOfCanada': me['person.livesInCanada'],
     } satisfies Mutable);
@@ -592,8 +603,10 @@ export function assessHousehold(programs: readonly Program[], situation: Situati
     return { ...withSharedCustody(s, withTaxEstimate(s, assess(program, answers, s.date)), subject), answers };
   };
   const supplement = programs.find((p) => p.id === 'guaranteed-income-supplement');
-  const s: Situation = { ...situation };
-  if (supplement) s.gis = s.profile.adults.map((_, adult) => run(s, supplement, { adult }).outcome === 'likely');
+  // Fresh copies, so nothing kept here outlives this assessment.
+  const first: Situation = { ...situation };
+  const s: Situation = supplement ? { ...situation, gis: first.profile.adults.map((_, adult) => run(first, supplement, { adult }).outcome === 'likely') } : first;
+  reused.set(s, new Map());
   return programs.flatMap((program) =>
     subjectsOf(program, s).map((choices): HouseholdAssessment => {
       const tried = choices.map((subject) => ({ subject, result: run(s, program, subject) }));

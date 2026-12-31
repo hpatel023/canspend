@@ -160,3 +160,27 @@ describe('Ontario business money by age', () => {
     expect([at('starter-company-plus', 17, {}), at('starter-company-plus', 20, { 'person.studentStatus': 'full-time' }), at('starter-company-plus', 18, { 'person.isHighSchoolStudent': true })]).toEqual(['not-eligible', 'not-eligible', 'not-eligible']);
   });
 });
+
+describe('Ontario help after a work injury, and money for saving energy', () => {
+  const at = (id: string, answers: Answers): unknown => {
+    const program = PROGRAMS.find((p) => p.id === id);
+    if (!program) throw new Error(id);
+    return assess(program, { 'person.province': 'on', ...answers }, TODAY).outcome;
+  };
+  const hurt = { 'person.hurtOrSickFromWorkInOntario': true };
+  it('pay for lost wages needs a work injury and lost pay, and WSIB must still accept the claim', () => {
+    expect(at('wsib-loss-of-earnings', { ...hurt, 'person.lostPayFromWorkInjury': true })).toBe('needs-info');
+    expect(at('wsib-loss-of-earnings', { ...hurt, 'person.lostPayFromWorkInjury': false })).toBe('not-eligible');
+    expect(at('wsib-loss-of-earnings', { ...hurt, 'person.lostPayFromWorkInjury': true, 'person.province': 'qc' })).toBe('not-eligible');
+    expect(at('wsib-loss-of-earnings', {})).toBe('needs-info');
+  });
+  it('health care needs no lost pay, and lasting harm is asked for separately', () => {
+    expect(at('wsib-health-care-benefits', hurt)).toBe('needs-info');
+    expect(at('wsib-non-economic-loss', { ...hurt, 'person.permanentHarmFromWorkInjury': false })).toBe('not-eligible');
+    expect(at('wsib-survivor-benefits', { 'person.relativeDiedFromWorkInOntario': false })).toBe('not-eligible');
+  });
+  it('Peak Perks needs a smart thermostat on central air', () => {
+    expect(at('peak-perks', { 'household.paysElectricityBill': true, 'household.hasSmartThermostatAndCentralAir': false })).toBe('not-eligible');
+    expect(at('home-renovation-savings-program', { 'household.planningHomeEnergyUpgrade': false })).toBe('not-eligible');
+  });
+});

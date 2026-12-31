@@ -84,6 +84,7 @@ yes('person.livesInNorthernOntario', 'Do you live in Northern Ontario? That is A
 yes('household.youthHavePrivateDrugPlan', 'Does a private plan pay for drugs for the people under 25 in your home?', 'Un régime privé paie-t-il les médicaments des personnes de moins de 25 ans de votre foyer?');
 yes('child.hasSevereDisabilityWithExtraCosts', 'Does this child live at home and have a severe disability that brings extra costs?', 'Cet enfant vit-il à la maison et a-t-il un handicap grave qui entraîne des frais supplémentaires?');
 yes('household.paysElectricityBill', 'Does your household pay its own electricity bill?', 'Votre ménage paie-t-il sa propre facture d’électricité?');
+yes('household.hasSmartThermostatAndCentralAir', 'Do you have a smart thermostat that controls central air conditioning or a central heat pump?', 'Avez-vous un thermostat intelligent qui commande un climatiseur central ou une thermopompe centrale?');
 yes('child.needsExtraHelpDueToDisability', 'Does this child need extra help each day because of a physical or developmental disability?', 'Cet enfant a-t-il besoin d’aide supplémentaire chaque jour en raison d’un handicap physique ou d’une déficience intellectuelle?');
 yes('child.hasAutismDiagnosis', 'Does this child have a written autism diagnosis?', 'Cet enfant a-t-il un diagnostic écrit d’autisme?');
 
@@ -533,6 +534,12 @@ yes('household.ownsForestOfAtLeast4Hectares', 'Do you own at least 4 hectares (9
 yes('household.ownsProvinciallySignificantNaturalLand', 'Has Ontario identified part of your land as a significant wetland, natural area or habitat?', 'L’Ontario a-t-il désigné une partie de votre terrain comme milieu humide, zone naturelle ou habitat d’importance?');
 yes('household.ownsDesignatedHeritageProperty', 'Do you own a building with a heritage designation?', 'Possédez-vous un bâtiment désigné à valeur patrimoniale?');
 
+topic = 'loss';
+yes('person.relativeDiedFromWorkInOntario', 'Did your spouse, or someone you depended on for money, die because of a job in Ontario?', 'Votre conjoint, ou une personne dont vous dépendiez financièrement, est-il décédé à cause d’un emploi en Ontario?');
+
+topic = 'renovation';
+yes('household.planningHomeEnergyUpgrade', 'Do you plan to add insulation, a heat pump, solar panels, new windows or an energy-saving appliance?', 'Prévoyez-vous d’ajouter de l’isolant, une thermopompe, des panneaux solaires, de nouvelles fenêtres ou un électroménager économe?');
+
 topic = 'business';
 yes('person.startingOrGrowingSmallBusiness', 'Do you want to start, buy or grow a small business?', 'Voulez-vous lancer, acheter ou développer une petite entreprise?');
 
@@ -541,6 +548,9 @@ yes('household.homeDamagedByNaturalDisaster', 'Did a flood, storm or other natur
 yes('person.hurtOrPropertyDamagedInAccidentWithNoInsurance', 'Were you hurt, or was your property damaged, in a car accident that no car insurance covers?', 'Avez-vous été blessé, ou vos biens ont-ils été endommagés, dans un accident de voiture qu’aucune assurance automobile ne couvre?');
 yes('person.lostMoneyToTitleFraudOrRegistryError', 'Did you lose money because of real estate fraud or a mistake in the land registry?', 'Avez-vous perdu de l’argent à cause d’une fraude immobilière ou d’une erreur du registre foncier?');
 yes('person.paidForEmergencyCareOutsideCanada', 'Did you pay for emergency medical care outside Canada?', 'Avez-vous payé des soins médicaux d’urgence à l’étranger?');
+yes('person.hurtOrSickFromWorkInOntario', 'Were you hurt at a job in Ontario, or did that job make you sick?', 'Vous êtes-vous blessé dans un emploi en Ontario, ou cet emploi vous a-t-il rendu malade?');
+yes('person.lostPayFromWorkInjury', 'Did you miss work or earn less because of it?', 'Avez-vous manqué du travail ou gagné moins à cause de cela?');
+yes('person.permanentHarmFromWorkInjury', 'Did it leave you with a lasting problem, physical or mental?', 'Cela vous a-t-il laissé un problème durable, physique ou mental?');
 
 topic = 'assistance';
 yes('person.cannotPayForFoodOrHousing', 'Do you have trouble paying for food or housing now?', 'Avez-vous actuellement de la difficulté à payer la nourriture ou le logement?');
@@ -598,6 +608,9 @@ const OFF_WORK: TopicId[] = ['jobloss', 'leave', 'baby'];
 const SHARED: Record<string, TopicId[] | undefined> = {
   'child.adoptedFromOntarioSocietyCare': ['baby', 'caregiver'],
   'person.isIndigenousStudentInOntario': ['studies', 'indigenous'],
+  'person.hurtOrSickFromWorkInOntario': ['leave', 'disability', 'assistance'],
+  'person.lostPayFromWorkInjury': ['leave', 'disability', 'assistance'],
+  'person.permanentHarmFromWorkInjury': ['leave', 'disability', 'assistance'],
   'person.temporarilyCaresForSomeoneElsesChild': ['caregiver', 'assistance'],
   'person.works30HoursForOwnNewBusinessOrNonProfit': ['loans', 'business'],
   'person.paysHospitalChronicCareCopayment': ['health', 'caregiver', 'retirement'],
@@ -632,7 +645,7 @@ export function topicState(question: Question, topics: Partial<Record<TopicId, b
 
 /** Topics and questions about health, disability, prison and immigration. They are asked only after a separate yes. */
 export const SENSITIVE_TOPICS: ReadonlySet<TopicId> = new Set<TopicId>(['leave', 'disability', 'health', 'caregiver', 'assistance', 'newcomer', 'indigenous', 'custody']);
-const SENSITIVE_INPUTS = new Set(['child.adoptedFromOntarioSocietyCare', 'person.wantsFertilityTreatment', 'person.isOrWasInExtendedSocietyCare', 'person.isIndigenousStudentInOntario', 'person.isDeafAndStudiesInSignLanguageAbroad', 'person.paidForEmergencyCareOutsideCanada', 'child.needsExtraHelpDueToDisability', 'child.hasAutismDiagnosis', 'person.wasInCareAtAge18', 'household.needsHomeOrVehicleChangesForMobility', 'child.hasSevereDisabilityWithExtraCosts', 'family.fertilityCostsInCanada', 'person.becamePermanentResidentWithin4YearsOfPurchase', 'household.ownedHomeAdaptedToAvoidCareHome', 'person.immigrationStatus', 'person.sponsorshipAgreementActive', 'child.hasDisabilityTaxCredit',
+const SENSITIVE_INPUTS = new Set(['person.hurtOrSickFromWorkInOntario', 'person.lostPayFromWorkInjury', 'person.permanentHarmFromWorkInjury', 'child.adoptedFromOntarioSocietyCare', 'person.wantsFertilityTreatment', 'person.isOrWasInExtendedSocietyCare', 'person.isIndigenousStudentInOntario', 'person.isDeafAndStudiesInSignLanguageAbroad', 'person.paidForEmergencyCareOutsideCanada', 'child.needsExtraHelpDueToDisability', 'child.hasAutismDiagnosis', 'person.wasInCareAtAge18', 'household.needsHomeOrVehicleChangesForMobility', 'child.hasSevereDisabilityWithExtraCosts', 'family.fertilityCostsInCanada', 'person.becamePermanentResidentWithin4YearsOfPurchase', 'household.ownedHomeAdaptedToAvoidCareHome', 'person.immigrationStatus', 'person.sponsorshipAgreementActive', 'child.hasDisabilityTaxCredit',
   'person.experiencedMilitarySexualMisconduct', 'person.childDiedOrMissingFromCrime', 'person.crimeWithinLast3Years', 'person.legallyResponsibleForThatChild', 'person.earned5000BeforeIncident', 'person.offWorkOrAtMostHalfTimeSinceIncident']);
 export const isSensitive = (q: Question): boolean => SENSITIVE_TOPICS.has(q.topic) || SENSITIVE_INPUTS.has(q.input);
 

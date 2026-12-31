@@ -1,0 +1,103 @@
+{
+  "id": "home-renovation-savings-program",
+  "name": {
+    "en": "Home Renovation Savings Program",
+    "fr": "Programme Économies en rénovation résidentielle"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Save on Energy and Enbridge Gas",
+    "fr": "Économisez l’énergie et Enbridge Gas"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.planningHomeEnergyUpgrade",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The product must be on the program’s lists, and other terms apply. Read them before you buy.",
+          "fr": "Le produit doit figurer dans les listes du programme, et d’autres conditions s’appliquent. Lisez-les avant d’acheter."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.planningHomeEnergyUpgrade",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "A homeowner in Ontario, whatever fuel heats the home",
+    "fr": "Un propriétaire en Ontario, quel que soit le mode de chauffage"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "On its own: up to $12,000 for a ground source heat pump, $7,500 for a cold climate air source heat pump, $10,000 for solar panels and batteries, $1,250 for attic insulation, $200 for appliances and $100 for a smart thermostat. With a home energy assessment and two or more upgrades: $600 for the assessment, up to $7,700 for insulation, $500 for a heat pump water heater, up to $250 for air sealing and $100 for each window or door opening.",
+      "fr": "Seuls : jusqu’à 12 000 $ pour une thermopompe géothermique, 7 500 $ pour une thermopompe à air pour climat froid, 10 000 $ pour des panneaux solaires et batteries, 1 250 $ pour l’isolation du grenier, 200 $ pour des électroménagers et 100 $ pour un thermostat intelligent. Avec une évaluation énergétique et au moins deux améliorations : 600 $ pour l’évaluation, jusqu’à 7 700 $ pour l’isolation, 500 $ pour un chauffe-eau à thermopompe, jusqu’à 250 $ pour l’étanchéité à l’air et 100 $ par ouverture de fenêtre ou de porte."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Open the program’s website from this page and read the rules for your upgrade before you buy.",
+        "fr": "Ouvrez le site du programme à partir de cette page et lisez les règles de votre projet avant d’acheter."
+      },
+      {
+        "en": "To combine upgrades, book the home energy assessment first.",
+        "fr": "Pour combiner des améliorations, réservez d’abord l’évaluation énergétique."
+      }
+    ],
+    "applyUrl": "https://www.saveonenergy.ca/homerenovationsavings",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Home Renovation Savings, on its website",
+      "fr": "Le site du programme"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact the program through its website.",
+      "fr": "Communiquez avec le programme par son site."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.saveonenergy.ca/homerenovationsavings",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can apply, rebates for each upgrade and the assessment rule",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -6,7 +6,7 @@
 |---|---|
 | 1. Foundation | Built locally; waiting on owner accounts for CI and the preview deployment |
 | 2. Tax engine | Federal and Ontario built. Quebec waiting on owner checks (`docs/manual-checks.md`) |
-| 3. Benefits research | Federal: 177 programs recorded in eight batches, 173 verified. Nothing is published. 38 federal programs wait on pages that did not open. Ontario: 111 programs recorded in four batches, all verified |
+| 3. Benefits research | Federal: 177 programs recorded in eight batches, 173 verified. Nothing is published. 38 federal programs wait on pages that did not open. Ontario: 118 programs recorded in five batches, all verified |
 | 4. Eligibility engine | Built for federal programs; spec review done and its bugs fixed |
 | 5. Design and onboarding | Built in the browser. Accounts wait for the owner's hosting decision |
 | 6 to 9, 11. Budget, bills, plans, tax time, results | First version built in the browser; spec review done, its bugs fixed and missing features built |
@@ -174,7 +174,11 @@ The program list searches names, agencies and amounts, and filters by government
 
 **Order of work.** The product (phases 5 to 11) is built next on the verified federal data. The rest of Phase 3 (remaining federal programs, Ontario, Quebec) follows.
 
-**Links, 2026-12-30.** `npm run watch` read all 568 official pages behind the records. None is gone and none changed. 17 could not be read: 13 because the site asks automated readers not to open them, 3 because Veterans Affairs' rules could not be read, and 1 Ontario law page that came back empty. These need a person. The first reading of the 11 lists found four subjects still to research: Ontario's Home Renovation Savings, Peak Perks, WSIB benefits, and shared-equity homes.
+**Links, 2026-12-30.** `npm run watch` read all 568 official pages behind the records. None is gone and none changed. 17 could not be read: 13 because the site asks automated readers not to open them, 3 because Veterans Affairs' rules could not be read, and 1 Ontario law page that came back empty. These need a person. The first reading of the 11 lists was reviewed by hand. It led to batch 5.
+
+**Ontario batch 5 (7 verified).** Five WSIB benefits for work injuries, Peak Perks and Home Renovation Savings. The free energy upgrades record now shows its income limits. The blind check matched every value and added appeal limits, the rule for people hurt at 63 or older, and card expiry. Ontario.ca still says Home Renovation Savings pays "up to $200"; the program's own page lists rebates up to $12,000, so the record uses that page. `wsib.ca` and `saveonenergy.ca` were added to the official hosts because ontario.ca pages name them. Shared-equity homes are in `data/excluded.json`. WSIB's yearly maximum and current base amounts are in its policies, not read yet.
+
+**Faster results.** Checking a household against every program reuses the answers that programs share, so it takes about a quarter of the time. All 36,740 results for the sample families on two dates, and 12 year-ahead lists, were identical before and after.
 
 ## Owner tasks
 

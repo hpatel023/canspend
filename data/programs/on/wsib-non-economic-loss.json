@@ -1,0 +1,138 @@
+{
+  "id": "wsib-non-economic-loss",
+  "name": {
+    "en": "WSIB payment for lasting harm (non-economic loss)",
+    "fr": "Indemnité de la CSPAAT pour perte non financière"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Workplace Safety and Insurance Board (WSIB)",
+    "fr": "Commission de la sécurité professionnelle et de l’assurance contre les accidents du travail (CSPAAT)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hurtOrSickFromWorkInOntario",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.permanentHarmFromWorkInjury",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "WSIB must cover your employer and accept your claim. Report even if you are not sure.",
+          "fr": "La CSPAAT doit couvrir votre employeur et accepter votre demande. Déclarez l’accident même en cas de doute."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hurtOrSickFromWorkInOntario",
+    "person.permanentHarmFromWorkInjury",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who was hurt or became ill",
+    "fr": "La personne blessée ou malade"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It depends on how much of your body or mind is affected and your age when you were hurt. WSIB’s example for 2018: a 15% impairment paid $7,597 at age 52 and $9,997 at age 40. It is separate from pay for lost wages.",
+      "fr": "Elle dépend de la partie du corps ou de l’esprit touchée et de votre âge au moment de la blessure. Exemple de la CSPAAT pour 2018 : une déficience de 15 % donnait 7 597 $ à 52 ans et 9 997 $ à 40 ans. Elle s’ajoute à l’indemnité pour perte de gains."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get medical help and tell your employer as soon as you can.",
+        "fr": "Obtenez des soins et avisez votre employeur dès que possible."
+      },
+      {
+        "en": "Report it to WSIB yourself, even if your employer or doctor also reports it. Without your own report, pay for lost wages stops after two weeks.",
+        "fr": "Déclarez l’accident vous-même à la CSPAAT, même si votre employeur ou votre médecin le fait aussi. Sans votre déclaration, l’indemnité pour perte de salaire cesse après deux semaines."
+      },
+      {
+        "en": "When your condition is not expected to improve, ask your case manager about this benefit.",
+        "fr": "Quand votre état ne devrait plus s’améliorer, renseignez-vous sur cette indemnité auprès de votre gestionnaire de cas."
+      },
+      {
+        "en": "If the amount is over the yearly threshold, you have 30 days to choose monthly payments for life. Otherwise it is paid at once.",
+        "fr": "Si le montant dépasse le seuil annuel, vous avez 30 jours pour choisir des versements mensuels à vie. Sinon, il est payé en une fois."
+      }
+    ],
+    "applyUrl": "https://www.wsib.ca/en/benefits-non-economic-loss",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Workplace Safety and Insurance Board (WSIB)",
+      "fr": "Commission de la sécurité professionnelle et de l’assurance contre les accidents du travail (CSPAAT)"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the person who signed the letter to look again. If you still disagree, send the Intent to Object form. WSIB must receive it within 30 days for a return-to-work decision, or six months for any other. You do not need a representative, and the form lists groups that help for free.",
+      "fr": "Demandez à la personne qui a signé la lettre de réexaminer la décision. Si vous êtes toujours en désaccord, envoyez le formulaire d’intention de contester. La CSPAAT doit le recevoir dans les 30 jours pour une décision sur le retour au travail, ou dans les six mois pour toute autre décision. Vous n’avez pas besoin d’un représentant, et le formulaire nomme des organismes qui aident gratuitement."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Report within six months of the injury, or of the diagnosis of a work-related illness",
+    "fr": "Déclarez dans les six mois suivant la blessure ou le diagnostic d’une maladie liée au travail"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.wsib.ca/en/benefits-non-economic-loss",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, how it is worked out, WSIB’s 2018 example and payment choices",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.wsib.ca/en/injured-or-ill-people/resources-injured-or-ill-people/your-guide-benefits-support-and-next-steps",
+      "checkedOn": "2026-12-30",
+      "supports": "Six-month limit to report, what approved claims can pay and how a claim moves",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.wsib.ca/en/injured-or-ill-people/appeals/disagreeing-wsib-decision-about-claim",
+      "checkedOn": "2026-12-30",
+      "supports": "How to ask for a new look and object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

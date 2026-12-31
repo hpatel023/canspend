@@ -32,6 +32,16 @@
       "host": "mpac.ca",
       "namedOn": "https://www.ontario.ca/page/managed-forest-tax-incentive-program",
       "checkedOn": "2026-12-30"
+    },
+    {
+      "host": "saveonenergy.ca",
+      "namedOn": "https://www.ontario.ca/page/manage-energy-costs-your-home",
+      "checkedOn": "2026-12-30"
+    },
+    {
+      "host": "wsib.ca",
+      "namedOn": "https://www.ontario.ca/page/assistive-devices-program",
+      "checkedOn": "2026-12-30"
     }
   ]
 }

@@ -1,0 +1,109 @@
+{
+  "id": "peak-perks",
+  "name": {
+    "en": "Peak Perks (money for your smart thermostat)",
+    "fr": "Peak Perks (de l’argent pour votre thermostat intelligent)"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Save on Energy (Independent Electricity System Operator)",
+    "fr": "Économisez l’énergie (Société indépendante d’exploitation du réseau d’électricité)"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.paysElectricityBill",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.hasSmartThermostatAndCentralAir",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Your thermostat model must be on the list. You cannot be in a similar program, such as Hydro One’s myEnergy Rewards. Homes in Cornwall do not qualify. Renters can join.",
+          "fr": "Votre modèle de thermostat doit figurer dans la liste. Vous ne pouvez pas participer à un programme semblable, comme myEnergy Rewards d’Hydro One. Les logements de Cornwall sont exclus. Les locataires peuvent participer."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.hasSmartThermostatAndCentralAir",
+    "household.paysElectricityBill",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "A residential electricity customer",
+    "fr": "Un client résidentiel du service d’électricité"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "$75 when you join and $20 for each year you stay, for up to three thermostats. In return, your thermostat may change by up to two degrees for up to three hours on hot summer weekday afternoons. You can opt out each time.",
+      "fr": "75 $ à l’inscription et 20 $ par année de participation, pour un maximum de trois thermostats. En échange, votre thermostat peut varier d’au plus deux degrés pendant au plus trois heures, les après-midi de semaine très chauds en été. Vous pouvez refuser chaque fois."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Sign up on the page or in your thermostat’s app.",
+        "fr": "Inscrivez-vous dans la page ou dans l’application de votre thermostat."
+      },
+      {
+        "en": "The money comes as a virtual prepaid card or an e-Transfer, within 60 days. The card expires within six months, so use it soon.",
+        "fr": "L’argent arrive par carte prépayée virtuelle ou par virement électronique, dans les 60 jours. La carte expire dans les six mois : utilisez-la rapidement."
+      }
+    ],
+    "applyUrl": "https://saveonenergy.ca/For-Your-Home/Programs-and-Rebates/Peak-Perks",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Save on Energy (Independent Electricity System Operator)",
+      "fr": "Économisez l’énergie (Société indépendante d’exploitation du réseau d’électricité)"
+    },
+    "phone": "1-877-793-7375",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Write to info@peakperks.ca or call 1-877-793-7375.",
+      "fr": "Écrivez à info@peakperks.ca ou appelez au 1-877-793-7375."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://saveonenergy.ca/For-Your-Home/Programs-and-Rebates/Peak-Perks",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can join, $75 and $20, three-device limit and how adjustments work",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -7,8 +7,8 @@
   "formerNames": [],
   "jurisdiction": "on",
   "agency": {
-    "en": "Ontario Ministry of Energy and Mines",
-    "fr": "Ministère de l’Énergie et des Mines de l’Ontario"
+    "en": "Save on Energy (Independent Electricity System Operator)",
+    "fr": "Économisez l’énergie (Société indépendante d’exploitation du réseau d’électricité)"
   },
   "type": "benefit",
   "status": "active",
@@ -28,8 +28,8 @@
       },
       {
         "discretionary": {
-          "en": "Income limits depend on how many people live in the home. They are on the program’s own site.",
-          "fr": "Les limites de revenu dépendent du nombre de personnes dans le logement. Elles figurent sur le site du programme."
+          "en": "For free upgrades, last year’s household income before tax must be at most $49,233 for one person, $69,625 for two, $85,271 for three, $98,464 for four, $110,087 for five, $120,593 for six or $130,255 for seven or more. Social housing, on-reserve community members and people who received help such as Ontario Works, ODSP, the Guaranteed Income Supplement or the Ontario Electricity Support Program in the past 12 months also qualify. For an energy saving kit the limits are $71,437 for one, $101,027 for two, $123,731 for three, $142,873 for four, $159,737 for five and $174,983 for six or more.",
+          "fr": "Pour des améliorations gratuites, le revenu du ménage avant impôt de l’an dernier doit être d’au plus 49 233 $ pour une personne, 69 625 $ pour deux, 85 271 $ pour trois, 98 464 $ pour quatre, 110 087 $ pour cinq, 120 593 $ pour six ou 130 255 $ pour sept ou plus. Les logements sociaux, les membres de communautés dans une réserve et les personnes qui ont reçu une aide comme Ontario au travail, le POSPH, le Supplément de revenu garanti ou l’aide aux frais d’électricité dans les 12 derniers mois sont aussi admissibles. Pour une trousse d’économie d’énergie, les limites sont de 71 437 $ pour une personne, 101 027 $ pour deux, 123 731 $ pour trois, 142 873 $ pour quatre, 159 737 $ pour cinq et 174 983 $ pour six ou plus."
         }
       }
     ]
@@ -40,8 +40,8 @@
   ],
   "assessedOn": "family",
   "claimant": {
-    "en": "An owner, or a tenant with the landlord’s consent",
-    "fr": "Un propriétaire, ou un locataire avec le consentement du propriétaire"
+    "en": "An owner or tenant whose name is on the electricity account. A tenant also needs the landlord’s consent.",
+    "fr": "Un propriétaire ou un locataire dont le nom figure sur le compte d’électricité. Un locataire doit aussi avoir le consentement du propriétaire."
   },
   "definitions": [],
   "amount": {
@@ -51,16 +51,20 @@
       "fr": "Une trousse d’énergie ou des améliorations gratuites, comme des électroménagers, des coupe-froid ou une thermopompe. Elles peuvent réduire vos factures de 100 $ à 750 $ par année."
     }
   },
-  "incomeYearUsed": null,
+  "incomeYearUsed": "previous",
   "delivery": "application",
   "claim": {
     "steps": [
       {
-        "en": "Apply through the link on the page.",
-        "fr": "Faites la demande à partir du lien dans la page."
+        "en": "Fill out the form on the page, or call. A provider contacts you within three business days.",
+        "fr": "Remplissez le formulaire dans la page, ou appelez. Un fournisseur communique avec vous dans les trois jours ouvrables."
+      },
+      {
+        "en": "It is always free. Real providers never come to your door unannounced.",
+        "fr": "C’est toujours gratuit. Les vrais fournisseurs ne se présentent jamais à votre porte sans prévenir."
       }
     ],
-    "applyUrl": "https://www.ontario.ca/page/manage-energy-costs-your-home",
+    "applyUrl": "https://saveonenergy.ca/For-Your-Home/Programs-and-Rebates/Energy-Affordability-Program",
     "automaticTrigger": null,
     "forms": [],
     "documents": [],
@@ -68,8 +72,11 @@
       "en": "Save on Energy, online",
       "fr": "Économisez l’énergie, en ligne"
     },
-    "phone": null,
-    "processingTime": null,
+    "phone": "1-844-770-3148",
+    "processingTime": {
+      "en": "An energy saving kit arrives by mail in three to six weeks",
+      "fr": "Une trousse arrive par la poste en trois à six semaines"
+    },
     "ifRefused": {
       "en": "Contact your electricity company or the Ontario Energy Board.",
       "fr": "Communiquez avec votre distributeur d’électricité ou la Commission de l’énergie de l’Ontario."
@@ -88,6 +95,16 @@
       "supports": "Who can join, what is free and yearly savings",
       "fields": [
         "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://saveonenergy.ca/For-Your-Home/Programs-and-Rebates/Energy-Affordability-Program",
+      "checkedOn": "2026-12-30",
+      "supports": "Income limits, other ways to qualify, what is free, phone number and timing",
+      "fields": [
         "eligibility",
         "amount",
         "claim"

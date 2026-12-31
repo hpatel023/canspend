@@ -1,0 +1,120 @@
+{
+  "id": "wsib-loss-of-retirement-income",
+  "name": {
+    "en": "WSIB retirement money (loss of retirement income)",
+    "fr": "Indemnité de la CSPAAT pour perte de revenu de retraite"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Workplace Safety and Insurance Board (WSIB)",
+    "fr": "Commission de la sécurité professionnelle et de l’assurance contre les accidents du travail (CSPAAT)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hurtOrSickFromWorkInOntario",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.lostPayFromWorkInjury",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must have been under 64 when you were hurt and have received pay for lost wages for 12 months in a row. For injuries from 1990 to 1997 other rules apply.",
+          "fr": "Vous deviez avoir moins de 64 ans au moment de la blessure et avoir reçu l’indemnité pour perte de gains pendant 12 mois de suite. D’autres règles visent les blessures de 1990 à 1997."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hurtOrSickFromWorkInOntario",
+    "person.lostPayFromWorkInjury",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who was hurt or became ill",
+    "fr": "La personne blessée ou malade"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "WSIB sets aside 5% of each payment for lost wages from the 13th month. You can add another 5%. You get it with its investment income at age 65. You report it but pay no income tax on it.",
+      "fr": "La CSPAAT met de côté 5 % de chaque versement pour perte de gains dès le 13e mois. Vous pouvez ajouter 5 %. Vous recevez le tout avec les revenus de placement à 65 ans. Vous le déclarez, mais ne payez pas d’impôt sur ce montant."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "You do not need to ask. A letter comes about two months before you turn 65.",
+        "fr": "Vous n’avez rien à demander. Une lettre arrive environ deux mois avant vos 65 ans."
+      },
+      {
+        "en": "Keep your address and direct deposit up to date. If you want to add 5%, ask WSIB.",
+        "fr": "Gardez votre adresse et votre dépôt direct à jour. Pour ajouter 5 %, adressez-vous à la CSPAAT."
+      }
+    ],
+    "applyUrl": "https://www.wsib.ca/en/turning65",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Workplace Safety and Insurance Board (WSIB)",
+      "fr": "Commission de la sécurité professionnelle et de l’assurance contre les accidents du travail (CSPAAT)"
+    },
+    "phone": null,
+    "processingTime": {
+      "en": "About four to eight weeks after you turn 65",
+      "fr": "Environ quatre à huit semaines après vos 65 ans"
+    },
+    "ifRefused": {
+      "en": "Ask the person who signed the letter to look again. If you still disagree, send the Intent to Object form. WSIB must receive it within 30 days for a return-to-work decision, or six months for any other. You do not need a representative, and the form lists groups that help for free.",
+      "fr": "Demandez à la personne qui a signé la lettre de réexaminer la décision. Si vous êtes toujours en désaccord, envoyez le formulaire d’intention de contester. La CSPAAT doit le recevoir dans les 30 jours pour une décision sur le retour au travail, ou dans les six mois pour toute autre décision. Vous n’avez pas besoin d’un représentant, et le formulaire nomme des organismes qui aident gratuitement."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.wsib.ca/en/turning65",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, 5% set aside, payment at age 65 and the letter",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.wsib.ca/en/injured-or-ill-people/appeals/disagreeing-wsib-decision-about-claim",
+      "checkedOn": "2026-12-30",
+      "supports": "How to ask for a new look and object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}
