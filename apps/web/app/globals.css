@@ -41,7 +41,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .skip { position: absolute; left: -999rem; z-index: 3; }
 .skip:focus { left: 1rem; top: 0.5rem; padding: 0.5rem; background: var(--surface); }
 
-header { display: flex; align-items: center; gap: 0.5rem 1rem; padding: 0.5rem var(--edge-x); background: var(--surface); border-bottom: 1px solid var(--line); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.5rem var(--edge-x); background: var(--surface); border-bottom: 1px solid var(--line); }
 header > a { padding: 0.625rem 0; white-space: nowrap; }
 header > a.button { padding: 0.5rem 0.875rem; }
 .name { display: inline-flex; align-items: center; gap: 0.5rem; margin-right: auto; font-size: 1.1875rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
@@ -338,6 +338,11 @@ footer { padding: 1.5rem var(--edge-x) 5rem; background: var(--surface); border-
 footer ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0 0 0.5rem; padding: 0; list-style: none; }
 footer a { display: block; padding: 0.5rem 0; }
 
+header .short { display: none; }
+@media (max-width: 30rem) {
+  header .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  header .short { display: inline; padding: 0 0.375rem; }
+}
 @media (max-width: 23rem) {
   header .mark-logo { display: none; }
   header { gap: 0.5rem 0.625rem; }

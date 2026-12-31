@@ -35,6 +35,7 @@ export type Formula =
   | { max: Formula[] }
   | { times: Formula; rate: string }
   | { times: Formula; count: string }
+  | { bands: Formula; size: number; each: number }
   | { if: Rule; then: Formula; else: Formula };
 
 /** An amount in cents, described as data so that the steps can be shown to the user. */
@@ -48,6 +49,8 @@ export const Formula: z.ZodType<Formula> = z.lazy(() =>
     z.strictObject({ max: z.array(Formula).min(2) }),
     z.strictObject({ times: Formula, rate: Rate }),
     z.strictObject({ times: Formula, count: InputName }),
+    // An amount for every full band, such as $1 for each full $24 of income.
+    z.strictObject({ bands: Formula, size: Cents.positive(), each: Cents.positive() }),
     z.strictObject({ if: Rule, then: Formula, else: Formula }),
   ]),
 );

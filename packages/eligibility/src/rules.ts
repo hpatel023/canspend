@@ -69,12 +69,16 @@ export type Working =
   | { op: 'smallest' | 'largest'; parts: number[]; cents: number }
   | { op: 'rate'; of: number; rate: string; cents: number }
   | { op: 'count'; of: number; input: string; count: number; cents: number }
+  | { op: 'bands'; of: number; size: number; each: number; cents: number }
   | { op: 'half'; of: number; cents: number };
 export interface Explanation {
   /** The answers that were used. `money` says that a number is cents. */
   used: { input: string; value: Answer; money: boolean }[];
   steps: Working[];
 }
+
+/** The amount for every full band. Below zero there are none. */
+const inBands = (of: Exact, size: number, each: number): number => Math.floor(Math.max(0, of.round()) / size) * each;
 
 /** The working behind an amount: only the parts of the formula that applied. Null while an answer is missing. */
 export function explain(formula: Formula, answers: Answers): Explanation | null {
@@ -99,6 +103,12 @@ export function explain(formula: Formula, answers: Answers): Explanation | null 
     if ('if' in f) {
       walkRule(f.if);
       return run(evaluate(f.if, answers).truth === 'true' ? f.then : f.else);
+    }
+    if ('bands' in f) {
+      const of = run(f.bands).round();
+      const cents = inBands(Exact.of(of), f.size, f.each);
+      if (cents !== 0) steps.push({ op: 'bands', of, size: f.size, each: f.each, cents });
+      return Exact.of(cents);
     }
     if ('times' in f) {
       const from = steps.length;
@@ -156,6 +166,7 @@ export function calculate(formula: Formula, answers: Answers): Calculation {
     if ('min' in f) return f.min.map(run).reduce((a, b) => a.min(b));
     if ('max' in f) return f.max.map(run).reduce((a, b) => a.max(b));
     if ('times' in f) return run(f.times).times('rate' in f ? Exact.rate(f.rate) : number(f.count));
+    if ('bands' in f) return Exact.of(inBands(run(f.bands), f.size, f.each));
     const test = evaluate(f.if, answers);
     if (test.truth === 'unknown') {
       // Both branches could apply, so ask for everything that would settle the test.

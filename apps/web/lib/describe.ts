@@ -57,7 +57,7 @@ export function amountNotes(p: Program, locale: Locale, t: Messages): string[] {
 export function publicAmount(p: Program, locale: Locale, t: Messages): string {
   const a = p.amount;
   if (a.kind === 'unknown') return a.reason[locale];
-  if (a.kind === 'formula') return t.programs.depends;
+  if (a.kind === 'formula') return a.highestCents === undefined ? t.programs.depends : capital(`${t.programs.upTo(money(a.highestCents, locale))} ${t.period[a.period]}`);
   const text = a.minCents === a.maxCents ? money(a.maxCents, locale) : a.minCents === 0 ? t.programs.upTo(money(a.maxCents, locale)) : `${t.programs.between} ${money(a.minCents, locale)} ${t.plans.future.and} ${money(a.maxCents, locale)}`;
   return capital(`${text} ${t.period[a.period]}`);
 }

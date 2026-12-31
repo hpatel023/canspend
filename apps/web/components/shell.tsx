@@ -81,9 +81,10 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
 export function LanguageLink({ locale }: { locale: Locale }) {
   const path = usePathname();
   const to = locale === 'en' ? 'fr' : 'en';
+  const name = to === 'fr' ? 'Français' : 'English';
   return (
     <a href={BASE + path.replace(/^\/(en|fr)/, `/${to}`)} lang={`${to}-CA`} hrefLang={`${to}-CA`}>
-      {to === 'fr' ? 'Français' : 'English'}
+      <span className="long">{name}</span><span className="short" aria-hidden="true">{to.toUpperCase()}</span>
     </a>
   );
 }

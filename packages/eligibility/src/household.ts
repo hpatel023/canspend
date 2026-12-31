@@ -168,6 +168,8 @@ export interface Situation {
   household: Household | null;
   /** Set once the first pass has found who is likely to get the Guaranteed Income Supplement. */
   gis?: boolean[];
+  /** Which adults are likely eligible for the Allowance. The partner's supplement is lower when it is paid. */
+  allowance?: boolean[];
 }
 export function situationOn(entered: Profile, date: string, tables: Tables): Situation {
   const profile = reopened(entered, date);
@@ -445,11 +447,12 @@ export function answersFor(s: Situation, program: Program, { adult: i, child }: 
           'partner.receivesOldAgeSecurity': mine('person.receivesOldAgeSecurity'),
           'partner.receivesAllowance': mine('person.receivesAllowance'),
           'partner.sponsorshipAgreementActive': mine('person.sponsorshipAgreementActive'),
+          'partner.eligibleForAllowance': s.allowance?.[1 - i] === true,
           'partner.eligibleForGis': s.gis?.[1 - i] === true ? true : mine('person.receivesGuaranteedIncomeSupplement'),
         }
       : {
           'partner.immigrationStatus': 'none', 'partner.age': 0, 'partner.ageAtEndOfIncomeYear': 0, 'partner.hasNotAppliedForOwnCppPension': false, 'partner.netIncome': 0, 'partner.receivesOldAgeSecurity': false, 'partner.receivesAllowance': false,
-          'partner.sponsorshipAgreementActive': false, 'partner.eligibleForGis': false, 'partner.dependsOnPersonDueToInfirmity': false,
+          'partner.sponsorshipAgreementActive': false, 'partner.eligibleForGis': false, 'partner.eligibleForAllowance': false, 'partner.dependsOnPersonDueToInfirmity': false,
         },
   );
 
@@ -605,7 +608,12 @@ export function assessHousehold(programs: readonly Program[], situation: Situati
   const supplement = programs.find((p) => p.id === 'guaranteed-income-supplement');
   // Fresh copies, so nothing kept here outlives this assessment.
   const first: Situation = { ...situation };
-  const s: Situation = supplement ? { ...situation, gis: first.profile.adults.map((_, adult) => run(first, supplement, { adult }).outcome === 'likely') } : first;
+  const allowance = programs.find((p) => p.id === 'allowance');
+  const likely = (from: Situation, program: Program | undefined): boolean[] => from.profile.adults.map((_, adult) => program !== undefined && run(from, program, { adult }).outcome === 'likely');
+  // The Allowance depends on the partner's supplement, and then sets which table that supplement uses.
+  const second: Situation = supplement ? { ...situation, gis: likely(first, supplement) } : first;
+  const s: Situation = supplement && allowance ? { ...second, allowance: likely(second, allowance) } : second;
+  reused.set(second, new Map());
   reused.set(s, new Map());
   return programs.flatMap((program) =>
     subjectsOf(program, s).map((choices): HouseholdAssessment => {

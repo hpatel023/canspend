@@ -30,6 +30,18 @@ for (const { path, lang, switchTo } of [
   });
 }
 
+test('the top bar fits narrow phones with wide letters', async ({ page }) => {
+  for (const width of [320, 360]) {
+    await page.setViewportSize({ width, height: 740 });
+    for (const locale of ['en', 'fr']) {
+      await page.goto(`/${locale}`);
+      await page.addStyleTag({ content: 'body, button { font-family: Verdana, "DejaVu Sans", sans-serif !important; }' });
+      const over = await page.locator('header').evaluate((e) => e.scrollWidth - e.clientWidth);
+      expect(over, `${locale} ${String(width)}`).toBeLessThanOrEqual(0);
+    }
+  }
+});
+
 test('the first page follows the browser language', async ({ request }) => {
   const visit = async (language: string) =>
     (await request.get('/', { headers: { 'accept-language': language }, maxRedirects: 0 })).headers().location;

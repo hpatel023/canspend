@@ -18,7 +18,8 @@ const Period = z.enum(['once', 'week', 'month', 'quarter', 'year']);
 const Duration = Bilingual.optional();
 
 const Amount = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('formula'), period: Period, duration: Duration, formula: Formula }),
+  // `highestCents` is the published maximum, shown before anyone answers a question.
+  z.strictObject({ kind: z.literal('formula'), period: Period, duration: Duration, highestCents: NonNegativeCents.optional(), formula: Formula }),
   z
     .strictObject({
       kind: z.literal('range'),

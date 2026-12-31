@@ -116,6 +116,7 @@
   "inputsNeeded": [
     "family.incomeForOasBenefits",
     "household.hasPartner",
+    "partner.eligibleForAllowance",
     "partner.receivesAllowance",
     "partner.receivesOldAgeSecurity",
     "person.livesInCanada",
@@ -131,16 +132,278 @@
     {
       "term": "income",
       "meaning": {
-        "en": "Net income from line 23600 of the tax return, without OAS, GIS or Allowance payments and with an exemption for part of work income",
-        "fr": "Revenu net de la ligne 23600 de la déclaration, sans les paiements de la SV, du SRG ou de l’Allocation, et avec une exemption pour une partie du revenu de travail"
+        "en": "Net income from line 23600 of the tax return, without OAS, GIS or Allowance payments and with an exemption for part of work income. The amounts here are for people whose household receives the full Old Age Security pension",
+        "fr": "Revenu net de la ligne 23600 de la déclaration, sans les paiements de la SV, du SRG ou de l’Allocation, et avec une exemption pour une partie du revenu de travail. Les montants indiqués ici sont pour les ménages qui reçoivent la pleine pension de la Sécurité de la vieillesse"
       }
     }
   ],
   "amount": {
-    "kind": "range",
+    "kind": "formula",
     "period": "month",
-    "minCents": 0,
-    "maxCents": 114346
+    "highestCents": 114346,
+    "formula": {
+      "if": {
+        "input": "household.hasPartner",
+        "is": "eq",
+        "value": false
+      },
+      "then": {
+        "add": [
+          {
+            "max": [
+              {
+                "cents": 0
+              },
+              {
+                "subtract": [
+                  {
+                    "cents": 96634
+                  },
+                  {
+                    "bands": {
+                      "input": "family.incomeForOasBenefits"
+                    },
+                    "size": 2400,
+                    "each": 100
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "max": [
+              {
+                "cents": 0
+              },
+              {
+                "subtract": [
+                  {
+                    "cents": 17712
+                  },
+                  {
+                    "bands": {
+                      "subtract": [
+                        {
+                          "input": "family.incomeForOasBenefits"
+                        },
+                        {
+                          "cents": 200000
+                        }
+                      ]
+                    },
+                    "size": 4800,
+                    "each": 100
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "else": {
+        "if": {
+          "input": "partner.receivesOldAgeSecurity",
+          "is": "eq",
+          "value": true
+        },
+        "then": {
+          "add": [
+            {
+              "max": [
+                {
+                  "cents": 0
+                },
+                {
+                  "subtract": [
+                    {
+                      "cents": 63811
+                    },
+                    {
+                      "bands": {
+                        "input": "family.incomeForOasBenefits"
+                      },
+                      "size": 4800,
+                      "each": 100
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "max": [
+                {
+                  "cents": 0
+                },
+                {
+                  "subtract": [
+                    {
+                      "cents": 5019
+                    },
+                    {
+                      "bands": {
+                        "subtract": [
+                          {
+                            "input": "family.incomeForOasBenefits"
+                          },
+                          {
+                            "cents": 400000
+                          }
+                        ]
+                      },
+                      "size": 9600,
+                      "each": 100
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "else": {
+          "if": {
+            "any": [
+              {
+                "input": "partner.receivesAllowance",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "partner.eligibleForAllowance",
+                "is": "eq",
+                "value": true
+              }
+            ]
+          },
+          "then": {
+            "max": [
+              {
+                "cents": 26423
+              },
+              {
+                "add": [
+                  {
+                    "max": [
+                      {
+                        "cents": 0
+                      },
+                      {
+                        "subtract": [
+                          {
+                            "cents": 63811
+                          },
+                          {
+                            "bands": {
+                              "subtract": [
+                                {
+                                  "input": "family.incomeForOasBenefits"
+                                },
+                                {
+                                  "cents": 1228800
+                                }
+                              ]
+                            },
+                            "size": 4800,
+                            "each": 100
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "max": [
+                      {
+                        "cents": 0
+                      },
+                      {
+                        "subtract": [
+                          {
+                            "cents": 5019
+                          },
+                          {
+                            "bands": {
+                              "subtract": [
+                                {
+                                  "input": "family.incomeForOasBenefits"
+                                },
+                                {
+                                  "cents": 400000
+                                }
+                              ]
+                            },
+                            "size": 9600,
+                            "each": 100
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "else": {
+            "add": [
+              {
+                "max": [
+                  {
+                    "cents": 0
+                  },
+                  {
+                    "subtract": [
+                      {
+                        "cents": 96634
+                      },
+                      {
+                        "bands": {
+                          "subtract": [
+                            {
+                              "input": "family.incomeForOasBenefits"
+                            },
+                            {
+                              "cents": 921600
+                            }
+                          ]
+                        },
+                        "size": 4800,
+                        "each": 100
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "max": [
+                  {
+                    "cents": 0
+                  },
+                  {
+                    "subtract": [
+                      {
+                        "cents": 17712
+                      },
+                      {
+                        "bands": {
+                          "subtract": [
+                            {
+                              "input": "family.incomeForOasBenefits"
+                            },
+                            {
+                              "cents": 400000
+                            }
+                          ]
+                        },
+                        "size": 9600,
+                        "each": 100
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
   },
   "amountsUntil": "2027-03-31",
   "incomeYearUsed": "previous",
@@ -282,7 +545,7 @@
     {
       "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html",
       "checkedOn": "2026-12-30",
-      "supports": "Maximum payments, January to March 2027",
+      "supports": "Highest payments, January to March 2027",
       "fields": [
         "amount"
       ]
@@ -309,6 +572,14 @@
       "supports": "Yearly renewal, a drop in income, and payment by cheque",
       "fields": [
         "claim"
+      ]
+    },
+    {
+      "url": "https://open.canada.ca/data/en/dataset/dfa4daf1-669e-4514-82cd-982f27707ed0",
+      "checkedOn": "2026-12-30",
+      "supports": "The amount at every income, January to March 2027 (tables 1 to 4)",
+      "fields": [
+        "amount"
       ]
     }
   ],

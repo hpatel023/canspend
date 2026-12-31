@@ -224,7 +224,7 @@ The program list searches names, agencies and amounts, and filters by government
 Asked for by the owner on 2026-12-30: think of what else would make the site excellent, and build it. Each item is tested, committed and put online before the next.
 
 1. [x] New look, samples and suggestions: put online.
-2. [ ] Closer amounts for seniors. The Guaranteed Income Supplement and Allowance show only a maximum, which is far too high for a couple with a pension. Use the official income tables if they can be read; otherwise keep these maximums out of the headline total.
+2. [x] Exact amounts for seniors. The Guaranteed Income Supplement and both Allowances now follow the official tables on open.canada.ca. A test compares every one of the 5,151 income bands. The tables change every quarter: next on April 1, 2027. They assume a full Old Age Security pension; someone with fewer than 40 years in Canada may get a different amount.
 3. [ ] "Something happened?": one page for life events (a baby, a lost job, a separation, a death, a move, a first home, illness, caring for someone, arriving in Canada, retiring), each with what to do first and the checked programs.
 4. [ ] One list of papers: every document needed for the household's likely claims, each listed once, to tick off and print.
 5. [ ] Search the whole site: programs, words and pages in one box.

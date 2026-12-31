@@ -15,6 +15,7 @@ function left(w: Working, locale: Locale, t: Messages): string {
     case 'largest': return b.largest(w.parts.map((p) => money(p, locale)).join(', '));
     case 'rate': return b.rateOf(`${percentText(w.rate).replace('.', locale === 'fr' ? ',' : '.')}${locale === 'fr' ? ' ' : ''}%`, money(w.of, locale));
     case 'count': return `${money(w.of, locale)} × ${String(w.count)} (${wordsFor(w.input, locale)})`;
+    case 'bands': return b.bandsOf(money(w.each, locale), money(w.size, locale), money(w.of, locale));
     case 'half': return b.halfOf(money(w.of, locale));
   }
 }

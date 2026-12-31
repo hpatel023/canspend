@@ -92,10 +92,90 @@
     }
   ],
   "amount": {
-    "kind": "range",
+    "kind": "formula",
     "period": "month",
-    "minCents": 0,
-    "maxCents": 173309
+    "highestCents": 173309,
+    "formula": {
+      "add": [
+        {
+          "max": [
+            {
+              "cents": 0
+            },
+            {
+              "subtract": [
+                {
+                  "cents": 76555
+                },
+                {
+                  "bands": {
+                    "input": "person.incomeForOasBenefits"
+                  },
+                  "size": 4800,
+                  "each": 300
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "max": [
+            {
+              "cents": 0
+            },
+            {
+              "subtract": [
+                {
+                  "cents": 79042
+                },
+                {
+                  "bands": {
+                    "subtract": [
+                      {
+                        "input": "person.incomeForOasBenefits"
+                      },
+                      {
+                        "cents": 1228800
+                      }
+                    ]
+                  },
+                  "size": 2400,
+                  "each": 100
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "max": [
+            {
+              "cents": 0
+            },
+            {
+              "subtract": [
+                {
+                  "cents": 17712
+                },
+                {
+                  "bands": {
+                    "subtract": [
+                      {
+                        "input": "person.incomeForOasBenefits"
+                      },
+                      {
+                        "cents": 200000
+                      }
+                    ]
+                  },
+                  "size": 4800,
+                  "each": 100
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   },
   "amountsUntil": "2027-03-31",
   "incomeYearUsed": "previous",
@@ -234,7 +314,7 @@
     {
       "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html",
       "checkedOn": "2026-12-30",
-      "supports": "Maximum payment, January to March 2027",
+      "supports": "Highest payment, January to March 2027",
       "fields": [
         "amount"
       ]
@@ -261,6 +341,14 @@
       "supports": "Phone number and reconsideration",
       "fields": [
         "claim"
+      ]
+    },
+    {
+      "url": "https://open.canada.ca/data/en/dataset/dfa4daf1-669e-4514-82cd-982f27707ed0",
+      "checkedOn": "2026-12-30",
+      "supports": "The amount at every income, January to March 2027 (table 5)",
+      "fields": [
+        "amount"
       ]
     }
   ],
