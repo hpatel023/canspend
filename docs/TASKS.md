@@ -37,6 +37,7 @@ This is the list of everything the owner has asked for, what state each thing is
 | 15 | Works from middle school to retirement | Partly done |
 | 16 | Extra features thought up overnight | Done |
 | 17 | Look: sleek, professional, in the CANSave colours | Done to the brief; waiting for the owner's verdict |
+| 17a | Day and night mode | Done |
 | 18 | Graphs, pictures and visuals | Partly done |
 | 19 | Clear structure and easy navigation | Done |
 | 20 | Site works well and all checks pass | Partly done |
@@ -185,6 +186,13 @@ Count: 11 done, 12 partly done, 3 not started, 1 blocked, 2 waiting on owner.
 **Status:** Done to the brief; waiting for the owner's verdict.
 **Where:** Every page. White header with the CANSave logo, red main buttons, near-black for everything else, white panels on light grey, square corners. The front page no longer shows a made-up household: it has the take-home calculator and panels of real figures (tax brackets, CPP and EI, coming payment dates, programs by type). Styles are in `apps/web/app/globals.css`; the logo is in `apps/web/public/brand`.
 **Left:** The owner's opinion. The demo plans still exist (the owner asked for them earlier) but are named by situation, such as "Family of four".
+
+## 17a. Day and night mode
+
+**Asked:** 2026-12-31 ("make a day and night mode … like what websites have").
+**Status:** Done.
+**Where:** The sun or moon button at the top right of every page, and "Switch to night mode" in the phone menu. Text size and "same as device" are under Display at the foot of every page.
+**Left:** Nothing.
 
 ## 18. Graphs, pictures and visuals
 

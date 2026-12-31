@@ -1,28 +1,38 @@
 'use client';
-import { useEffect, useId, useState } from 'react';
-import { DISPLAY_KEY, type Display, NORMAL, SIZES, THEMES, readDisplay } from '../lib/display.ts';
+import { useId, useSyncExternalStore } from 'react';
+import { type Display, SIZES, THEMES, readDisplay, savedDisplay, setDisplay, watchDisplay } from '../lib/display.ts';
 import { type Locale, MESSAGES } from '../lib/i18n.ts';
 import { Icon } from './icon.tsx';
+
+const useDisplay = (): Display => readDisplay(useSyncExternalStore(watchDisplay, savedDisplay, () => ''));
+
+const DARK = '(prefers-color-scheme: dark)';
+const watchDevice = (tell: () => void): (() => void) => {
+  const query = window.matchMedia(DARK);
+  query.addEventListener('change', tell);
+  return () => { query.removeEventListener('change', tell); };
+};
+
+/** Day or night colours in one press. With `text` it also says which, for the phone menu. */
+export function ThemeToggle({ locale, text = false }: { locale: Locale; text?: boolean }) {
+  const t = MESSAGES[locale].display;
+  const now = useDisplay();
+  const deviceDark = useSyncExternalStore(watchDevice, () => window.matchMedia(DARK).matches, () => false);
+  const dark = now.theme === 'dark' || (now.theme === 'auto' && deviceDark);
+  const label = dark ? t.toLight : t.toDark;
+  return (
+    <button type="button" className={text ? 'theme wide' : 'theme'} aria-label={text ? undefined : label} title={text ? undefined : label} onClick={() => { setDisplay({ ...now, theme: dark ? 'light' : 'dark' }); }}>
+      <Icon name={dark ? 'sun' : 'moon'} />{text ? label : null}
+    </button>
+  );
+}
 
 /** Colours and text size, on every page. */
 export function DisplaySettings({ locale }: { locale: Locale }) {
   const t = MESSAGES[locale].display;
   const id = useId();
-  const [now, setNow] = useState<Display>(NORMAL);
-  useEffect(() => {
-    try {
-      setNow(readDisplay(window.localStorage.getItem(DISPLAY_KEY)));
-    } catch { /* Storage is blocked: the choice lasts until the page closes. */ }
-  }, []);
-  const set = (change: Partial<Display>): void => {
-    const next = { ...now, ...change };
-    setNow(next);
-    document.documentElement.dataset.theme = next.theme;
-    document.documentElement.dataset.size = next.size;
-    try {
-      window.localStorage.setItem(DISPLAY_KEY, `${next.theme} ${next.size}`);
-    } catch { /* As above. */ }
-  };
+  const now = useDisplay();
+  const set = (change: Partial<Display>): void => { setDisplay({ ...now, ...change }); };
   const part = <T extends string>(legend: string, name: string, options: readonly T[], labels: Record<T, string>, value: T, onChange: (v: T) => void) => (
     <fieldset className="field">
       <legend>{legend}</legend>

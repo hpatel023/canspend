@@ -11,7 +11,8 @@ import { STAGES, stageName } from '../../lib/ages.ts';
 import { EVENTS } from '../../lib/events.ts';
 import { longDate, money, percent } from '../../lib/format.ts';
 import { MESSAGES } from '../../lib/i18n.ts';
-import { readData, shownPrograms } from '../../lib/programs.ts';
+import { listData, readData, shownPrograms } from '../../lib/programs.ts';
+import { HELD_TAX } from '../../lib/tax-held.ts';
 import { localeOf } from '../../lib/titled.ts';
 import { payCurve, samplePay } from '../../lib/try-pay.ts';
 
@@ -59,6 +60,16 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
   const kinds = TYPES.map((type) => ({ type, n: programs.filter((p) => p.type === type).length })).filter((k) => k.n > 0);
   const most = Math.max(1, ...kinds.map((k) => k.n));
   const reason = federal.provisionalReason?.[locale];
+  // The latest year with tables for most of the country, so the comparison is ready before that year starts.
+  const places = new Map<string, string[]>();
+  for (const file of await listData('tax')) {
+    const [, y, place] = /^(\d{4})\/([a-z]{2})\.json$/.exec(file) ?? [];
+    if (y && place && place !== 'ca' && place !== 'qc' && !HELD_TAX.includes(place)) places.set(y, [...(places.get(y) ?? []), place]);
+  }
+  const [wideYear, widePlaces] = [...places].filter(([, list]) => list.length >= 3).sort(([x], [y]) => x.localeCompare(y)).at(-1) ?? ['', []];
+  const across = (await Promise.all(widePlaces.map(async (place) => (await readData(`tax/${wideYear}/${place}.json`)) as TaxYear)))
+    .flatMap((table) => (table.jurisdiction === 'ca' ? [] : [{ id: table.jurisdiction, name: t.provinces[table.jurisdiction], low: table.brackets[0]?.rate, high: table.brackets.at(-1)?.rate, basic: table.credits.find((c) => c.id === 'basic-personal') }]))
+    .sort((x, y) => x.name.localeCompare(y.name, locale));
   return (
     <main id="main" className="home">
       <div className="hero">
@@ -105,6 +116,20 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
             </ul>
             <p className="more"><Link className="go" href={`/${locale}/programs`}>{b.allPrograms}<Icon name="arrow" /></Link></p>
           </div>
+          {across.length > 0 ? (
+            <div className="panel full">
+              <h3>{b.provinces(wideYear)}</h3>
+              <div className="scroll" role="region" aria-label={b.provinces(wideYear)} tabIndex={0}>
+              <table className="rates">
+                <thead><tr><th scope="col">{b.place}</th><th scope="col">{b.lowest}</th><th scope="col">{b.highest}</th><th scope="col">{b.basic}</th></tr></thead>
+                <tbody>
+                  {across.map((row) => <tr key={row.id}><th scope="row">{row.name}</th><td className="num">{row.low ? percent(row.low, locale) : ''}</td><td className="num">{row.high ? percent(row.high, locale) : ''}</td><td>{row.basic ? <span className="num">{shown(row.basic.value)}</span> : b.asFederal}</td></tr>)}
+                </tbody>
+              </table>
+              </div>
+              <p className="hint">{b.provincesNote}</p>
+            </div>
+          ) : null}
         </div>
         <p className="hint">{b.source(checked)}{reason ? ` ${reason}` : ''}</p>
       </section>

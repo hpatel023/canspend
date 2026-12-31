@@ -6,6 +6,7 @@ import { type Locale, MESSAGES } from '../lib/i18n.ts';
 import { NAV, titleOf } from '../lib/nav.ts';
 import { BASE } from '../lib/product.ts';
 import { type Hue, hueAt } from './art.tsx';
+import { ThemeToggle } from './display.tsx';
 import { Icon, Logo } from './icon.tsx';
 import { StoreProvider, useStore } from './store.tsx';
 import { Tour } from './tour.tsx';
@@ -153,6 +154,7 @@ export function Header({ locale }: { locale: Locale }) {
       </nav>
       <Link className="find" href={at('search')}><Icon name="search" /><span>{t.footer.search}</span></Link>
       <LanguageLink locale={locale} />
+      <ThemeToggle locale={locale} />
       <Link className="button" href={at('overview')}>{t.home.plan}</Link>
       <details className="menu" onToggle={(e) => { if (e.currentTarget.open) shut(e.currentTarget); }}>
         <summary><Icon name="menu" /><span className="hidden">{t.home.menuOpen}</span></summary>
@@ -163,6 +165,7 @@ export function Header({ locale }: { locale: Locale }) {
               <ul>{group.pages.map((p, i) => <li key={p.id} data-hue={hueAt(i)}><Link href={at(p.id)} aria-current={path === at(p.id) ? 'page' : undefined}><Icon name={p.icon} />{titleOf(t, p.id)}</Link></li>)}</ul>
             </div>
           ))}
+          <p className="menu-theme"><ThemeToggle locale={locale} text /></p>
           {start}
         </nav>
       </details>
