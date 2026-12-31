@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { adultNames } from '../lib/people.ts';
 import { kept, paycheque, taxAlreadyTaken } from '../lib/results.ts';
-import { payCurve, samplePay } from '../lib/try-pay.ts';
+import { ONTARIO, payCurve, samplePay } from '../lib/try-pay.ts';
 import { PayCurve } from './pay-curve.tsx';
 import { type Part, Split } from './split.tsx';
 import { useResults, useStore } from './store.tsx';
@@ -53,7 +53,7 @@ function Figures() {
   const table = both?.ontario ? { federal: both.federal, ontario: both.ontario } : null;
   const ownGross = adult === null ? 0 : gross;
   const top = Math.max(15_000_000, Math.ceil((ownGross * 1.4) / 1_000_000) * 1_000_000);
-  const curve = table ? payCurve(tax.year, table.federal, table.ontario, Math.min(top, 100_000_000)) : null;
+  const curve = table ? payCurve(tax.year, table.federal, table.ontario, ONTARIO, Math.min(top, 100_000_000)) : null;
   const own = table && ownGross > 0 && ownGross <= top ? samplePay(ownGross, tax.year, table.federal, table.ontario) : null;
   const selected = withheld.map((w, i) => ({ ...w, i, result: tax.adults[i] })).filter(({ i }) => adult === null || i === adult);
 

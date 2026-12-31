@@ -449,6 +449,23 @@ test('the plan greets the person by name, says what it is based on, and ticks of
   await expect(page.getByRole('heading', { level: 1, name: o.title })).toBeVisible();
 });
 
+test('the next person on a shared device can start over from the front page', async ({ page }) => {
+  const h = MESSAGES.en.home;
+  await begin(page, SINGLE);
+  await page.goto('/en');
+  await page.getByRole('button', { name: h.reset }).click();
+  await expect(page.getByText(h.resetSure)).toBeVisible();
+  await page.getByRole('button', { name: h.resetNo }).click();
+  expect(await page.evaluate(() => localStorage.getItem('canspend'))).not.toBeNull();
+  await page.getByRole('button', { name: h.reset }).click();
+  await page.getByRole('button', { name: h.resetYes }).click();
+  await expect(page.getByRole('status').filter({ hasText: MESSAGES.en.settings.erased })).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('canspend'))).toBeNull();
+  await page.reload();
+  await expect(page.getByRole('link', { name: h.open })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: h.reset })).toHaveCount(0);
+});
+
 for (const locale of ['en', 'fr'] as const) {
   test(`a sample household opens a full plan and never touches the visitor's own (${locale})`, async ({ page }) => {
     const t = MESSAGES[locale];

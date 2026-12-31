@@ -194,6 +194,20 @@ Count: 11 done, 12 partly done, 3 not started, 1 blocked, 2 waiting on owner.
 **Where:** The sun or moon button at the top right of every page, and "Switch to night mode" in the phone menu. Text size and "same as device" are under Display at the foot of every page.
 **Left:** Nothing.
 
+## 17b. Remove "Welcome back, Billy Bob" and let the next person start over
+
+**Asked:** 2026-12-31 ("how do i reset it so that other people can use it", then "Welcome back, Billy Bob. can you get rid of the billy bob").
+**Status:** Done.
+**Where:** "Billy Bob" is the name the owner typed into their own test plan; it is saved only in their browser and no other visitor sees it. The front page now has "Not you? Start over" beside the greeting, which deletes everything saved in that browser after one confirmation (`apps/web/components/welcome.tsx`).
+**Left:** The owner presses it once on their own computer. Nothing else.
+
+## 17c. Province picker on the front-page calculator
+
+**Asked:** 2026-12-31 ("can you make the edits to make it good", after the list of suggested improvements).
+**Status:** Done; it appears from January 1, 2027, when the 2027 tables come into use.
+**Where:** Front page, take-home pay calculator, "Province or territory".
+**Left:** Quebec and Manitoba (see 29). Figures for 2026 for the other provinces cannot be recorded from a readable official source.
+
 ## 18. Graphs, pictures and visuals
 
 **Asked:** 2026-12-31 ("add visuals and graphs"), then the bank screen example the same day.

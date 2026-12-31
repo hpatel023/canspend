@@ -137,6 +137,34 @@ test('a visitor can search every program and narrow the list', async ({ page }) 
   await expect(rows.first()).toContainText(/dental/i);
 });
 
+test('from 2027 the pay example works for other provinces and territories, but not for the ones still held back', async ({ page }) => {
+  const t = MESSAGES.en;
+  // The tables for the other provinces and territories start with 2027.
+  await page.clock.setFixedTime(new Date('2027-02-01T12:00:00'));
+  await page.goto('/en');
+  const pick = page.getByLabel(t.home.tryPlace);
+  await expect(pick).toBeVisible();
+  await expect(pick).toHaveValue('on');
+  const result = page.locator('[data-total=try]');
+  const ontario = await result.innerText();
+  const places = await pick.locator('option').allInnerTexts();
+  expect(places).toEqual([...places].sort((a, b) => a.localeCompare(b, 'en')));
+  expect(places).toContain(t.provinces.yt);
+  expect(places).not.toContain(t.provinces.qc);
+  expect(places).not.toContain(t.provinces.mb);
+  await pick.selectOption({ label: t.provinces.ab });
+  await expect(result).not.toHaveText(ontario);
+  const parts = page.locator('.try .split li');
+  await expect(parts).toHaveCount(4);
+  await expect(parts.nth(2)).toContainText(t.pay.noProvincial);
+  await expect(page.locator('.try').getByText(t.overview.basicProvince)).toBeVisible();
+  await expect(page.locator('.try').getByText(t.home.tryNote(2027, t.provinces.ab))).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  await pick.selectOption({ label: t.provinces.on });
+  await expect(result).toHaveText(ontario);
+  await expect(parts.nth(2)).toContainText(t.pay.provincial);
+});
+
 for (const locale of ['en', 'fr'] as const) {
   test(`the pay example follows what is typed and refuses a wrong amount (${locale})`, async ({ page }) => {
     const h = MESSAGES[locale].home;
