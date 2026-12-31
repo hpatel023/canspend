@@ -16,5 +16,8 @@
   { "url": "https://www.quebec.ca/en/housing-territory/renting/financial-assistance-for-housing", "jurisdiction": "qc", "covers": "Help with rent" },
   { "url": "https://www.quebec.ca/en/finance-income-and-other-taxes/tax-credits-deductions", "jurisdiction": "qc", "covers": "Quebec tax credits and deductions" },
   { "url": "https://www.quebec.ca/en/family-and-support-for-individuals/pregnancy-parenthood/financial-support-pregnant-women-families", "jurisdiction": "qc", "covers": "Money for expecting parents and families" },
-  { "url": "https://www.quebec.ca/en/people-with-disabilities/tax-measures-and-pensions", "jurisdiction": "qc", "covers": "Money for people with disabilities" }
+  { "url": "https://www.quebec.ca/en/people-with-disabilities/tax-measures-and-pensions", "jurisdiction": "qc", "covers": "Money for people with disabilities" },
+  { "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/province-british-columbia.html", "jurisdiction": "bc", "covers": "British Columbia payments that CRA sends" },
+  { "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits", "jurisdiction": "bc", "covers": "British Columbia personal income tax credits" },
+  { "url": "https://www2.gov.bc.ca/gov/content/taxes/tax-updates/budget-changes", "jurisdiction": "bc", "covers": "British Columbia budget tax changes" }
 ]

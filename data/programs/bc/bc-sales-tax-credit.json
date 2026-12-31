@@ -1,0 +1,277 @@
+{
+  "id": "bc-sales-tax-credit",
+  "name": {
+    "en": "B.C. sales tax credit",
+    "fr": "Crédit de taxe de vente de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.age",
+            "is": "gte",
+            "value": 19
+          },
+          {
+            "input": "household.hasPartner",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.isOrWasParentLivingWithChild",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "family.adjustedNetIncome",
+                "is": "lt",
+                "value": {
+                  "cents": 2550000
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": false
+              },
+              {
+                "input": "family.adjustedNetIncome",
+                "is": "lt",
+                "value": {
+                  "cents": 1875000
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "household.hasPartner",
+    "person.age",
+    "person.isOrWasParentLivingWithChild",
+    "person.isResidentForTax",
+    "person.province"
+  ],
+  "assessedOn": "couple",
+  "claimant": {
+    "en": "One person for the couple",
+    "fr": "Une seule personne pour le couple"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "duration": {
+      "en": "$75 for you and $75 for your spouse or partner. It comes with your tax refund or lowers what you owe.",
+      "fr": "75 $ pour vous et 75 $ pour votre époux ou conjoint. Il s’ajoute à votre remboursement d’impôt ou réduit votre solde."
+    },
+    "highestCents": 15000,
+    "formula": {
+      "max": [
+        {
+          "cents": 0
+        },
+        {
+          "subtract": [
+            {
+              "if": {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": true
+              },
+              "then": {
+                "cents": 15000
+              },
+              "else": {
+                "cents": 7500
+              }
+            },
+            {
+              "times": {
+                "max": [
+                  {
+                    "cents": 0
+                  },
+                  {
+                    "subtract": [
+                      {
+                        "input": "family.adjustedNetIncome"
+                      },
+                      {
+                        "if": {
+                          "input": "household.hasPartner",
+                          "is": "eq",
+                          "value": true
+                        },
+                        "then": {
+                          "cents": 1800000
+                        },
+                        "else": {
+                          "cents": 1500000
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rate": "0.02"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out Form BC479 with your tax return. With a spouse or partner, decide who claims for both of you.",
+        "fr": "Remplissez le formulaire BC479 avec votre déclaration. En couple, décidez qui le demande pour vous deux."
+      },
+      {
+        "en": "You cannot claim it if you were in prison on December 31 and for more than six months of the year.",
+        "fr": "Vous ne pouvez pas le demander si vous étiez en prison le 31 décembre et pendant plus de six mois de l’année."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/sales-tax",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous le demandez dans votre déclaration de revenus. Il n’est pas accordé sans demande."
+    },
+    "forms": [
+      {
+        "number": "5010-TC",
+        "title": {
+          "en": "BC479, British Columbia Credits",
+          "fr": "BC479, Crédits de la Colombie-Britannique"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-tc.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You must claim it within 3 years after the end of the tax year.",
+    "fr": "Vous devez le demander dans les 3 ans suivant la fin de l’année d’imposition."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/sales-tax",
+      "checkedOn": "2026-12-31",
+      "supports": "Who can claim, $75 each, the 2% reduction over $15,000 or $18,000, prison rule and the 3-year limit",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-pc.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Income where the credit ends: $18,750 single and $25,500 for a couple; one claim per couple",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-31",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

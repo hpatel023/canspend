@@ -1,0 +1,207 @@
+{
+  "id": "bc-disability-amount",
+  "name": {
+    "en": "B.C. disability amount",
+    "fr": "Montant pour personnes handicapées de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.impairmentLasts12MonthsOrMore",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.hasMarkedRestriction",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.hasCumulativeSignificantLimitations",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesLifeSustainingTherapy",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasCumulativeSignificantLimitations",
+    "person.hasMarkedRestriction",
+    "person.impairmentLasts12MonthsOrMore",
+    "person.isResidentForTax",
+    "person.province",
+    "person.receivesLifeSustainingTherapy"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person with the impairment. Any part they do not need can go to a spouse, partner or supporting family member.",
+    "fr": "La personne ayant la déficience. La partie inutilisée peut aller à un époux, un conjoint ou un proche qui la soutient."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 87898,
+    "duration": {
+      "en": "For 2026: up to $555.13 for an adult (5.6% of $9,913), or up to $878.98 for a person under 18, who gets $5,783 more. The extra part is lower when child care or attendant care costs are above $3,358. It lowers your B.C. income tax. It is not paid out if you owe no B.C. tax.",
+      "fr": "Pour 2026 : jusqu’à 555,13 $ pour un adulte (5,6 % de 9 913 $), ou jusqu’à 878,98 $ pour une personne de moins de 18 ans, qui a droit à 5 783 $ de plus. Ce supplément diminue lorsque les frais de garde ou de préposé dépassent 3 358 $. Il réduit votre impôt de la Colombie-Britannique. Il n’est pas remboursé si vous ne devez pas d’impôt provincial."
+    }
+  },
+  "amountsUntil": "2026-12-31",
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "You need an approved Disability Tax Credit Certificate (Form T2201), as for the federal credit.",
+        "fr": "Il faut un certificat pour le crédit d’impôt pour personnes handicapées approuvé (formulaire T2201), comme pour le crédit fédéral."
+      },
+      {
+        "en": "Claim it on line 58440 of Form BC428. A supporting relative claims a transferred amount on line 58480.",
+        "fr": "Demandez-le à la ligne 58440 du formulaire BC428. Un proche qui vous soutient demande le montant transféré à la ligne 58480."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous le demandez dans votre déclaration de revenus. Il n’est pas accordé sans demande."
+    },
+    "forms": [
+      {
+        "number": "5010-C",
+        "title": {
+          "en": "BC428, British Columbia Tax",
+          "fr": "BC428, Impôt de la Colombie-Britannique"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-c.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can usually ask CRA to change returns for the 10 previous calendar years.",
+    "fr": "Vous pouvez habituellement demander à l’ARC de modifier les déclarations des 10 années civiles précédentes."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic",
+      "checkedOn": "2026-12-31",
+      "supports": "Disability amount $9,913 and $5,783 more for a child under 18 for 2026; transfer to a spouse",
+      "fields": [
+        "status",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/tax-rates",
+      "checkedOn": "2026-12-31",
+      "supports": "The lowest B.C. rate, used for the basic credits, is 5.60% for the 2026 tax year",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-pc.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Lines 58440 and 58480: same rules as federal lines 31600 and 31800",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-31",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

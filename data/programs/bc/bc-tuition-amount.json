@@ -1,0 +1,230 @@
+{
+  "id": "bc-tuition-amount",
+  "name": {
+    "en": "B.C. tuition amount",
+    "fr": "Montant pour frais de scolarité de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.eligibleTuitionFees",
+        "is": "gt",
+        "value": {
+          "cents": 10000
+        }
+      },
+      {
+        "any": [
+          {
+            "input": "person.coursesArePostSecondary",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "input": "person.coursesBuildJobSkills",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "person.ageAtYearEnd",
+                "is": "gte",
+                "value": 16
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input": "person.tuitionPaidByEmployerOrProgram",
+        "is": "eq",
+        "value": false
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.ageAtYearEnd",
+    "person.coursesArePostSecondary",
+    "person.coursesBuildJobSkills",
+    "person.eligibleTuitionFees",
+    "person.isResidentForTax",
+    "person.province",
+    "person.tuitionPaidByEmployerOrProgram"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student. Up to $5,000 of unused fees for the year can go to a spouse, partner, parent or grandparent.",
+    "fr": "L’étudiant. Jusqu’à 5 000 $ de frais inutilisés de l’année peuvent aller à un époux, un conjoint, un parent ou un grand-parent."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "5.6% of your eligible tuition fees. It lowers your B.C. tax. What you cannot use this year is carried forward or transferred.",
+      "fr": "5,6 % de vos frais de scolarité admissibles. Il réduit votre impôt provincial. La partie inutilisée cette année est reportée ou transférée."
+    }
+  },
+  "amountsUntil": "2026-12-31",
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out Schedule BC(S11) and claim it on line 58560 of Form BC428.",
+        "fr": "Remplissez l’annexe BC(S11) et demandez-le à la ligne 58560 du formulaire BC428."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous le demandez dans votre déclaration de revenus. Il n’est pas accordé sans demande."
+    },
+    "forms": [
+      {
+        "number": "5010-C",
+        "title": {
+          "en": "BC428, British Columbia Tax",
+          "fr": "BC428, Impôt de la Colombie-Britannique"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-c.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "5010-S11",
+        "title": {
+          "en": "Schedule BC(S11), British Columbia Tuition and Education Amounts",
+          "fr": "Annexe BC(S11), Montants relatifs aux frais de scolarité et aux études de la Colombie-Britannique"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-s11.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can usually ask CRA to change returns for the 10 previous calendar years.",
+    "fr": "Vous pouvez habituellement demander à l’ARC de modifier les déclarations des 10 années civiles précédentes."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic",
+      "checkedOn": "2026-12-31",
+      "supports": "Tuition: actual eligible fees; unused amounts can be transferred or carried forward; the education credit ended in 2019",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/tax-rates",
+      "checkedOn": "2026-12-31",
+      "supports": "The lowest B.C. rate, used for the basic credits, is 5.60% for the 2026 tax year",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-pc.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Line 58560, Schedule BC(S11), transfers up to $5,000 and carrying forward",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-31",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

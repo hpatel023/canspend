@@ -1,0 +1,214 @@
+{
+  "id": "bc-caregiver-amount",
+  "name": {
+    "en": "B.C. caregiver amount",
+    "fr": "Montant pour aidants naturels de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.supportsPersonWithInfirmity",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.relationshipToPersonSupported",
+        "is": "in",
+        "value": [
+          "partner",
+          "child",
+          "grandchild",
+          "parent",
+          "grandparent",
+          "sibling",
+          "aunt-uncle",
+          "niece-nephew"
+        ]
+      },
+      {
+        "input": "person.ageOfPersonSupported",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.netIncomeOfPersonSupported",
+        "is": "lt",
+        "value": {
+          "cents": 2535600
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.ageOfPersonSupported",
+    "person.isResidentForTax",
+    "person.netIncomeOfPersonSupported",
+    "person.province",
+    "person.relationshipToPersonSupported",
+    "person.supportsPersonWithInfirmity"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who gives support",
+    "fr": "La personne qui apporte le soutien"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 32390,
+    "duration": {
+      "en": "For each adult you support: 5.6% of up to $5,784 for 2026. It is lower when their net income is above $19,572. It lowers your B.C. income tax. It is not paid out if you owe no B.C. tax.",
+      "fr": "Pour chaque adulte que vous soutenez : 5,6 % d’un maximum de 5 784 $ pour 2026. Il diminue lorsque son revenu net dépasse 19 572 $. Il réduit votre impôt de la Colombie-Britannique. Il n’est pas remboursé si vous ne devez pas d’impôt provincial."
+    }
+  },
+  "amountsUntil": "2026-12-31",
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "The person must depend on you because of an impairment. It can be your spouse or partner, or a relative aged 18 or older.",
+        "fr": "La personne doit dépendre de vous en raison d’une déficience. Il peut s’agir de votre époux ou conjoint, ou d’un proche de 18 ans ou plus."
+      },
+      {
+        "en": "Work it out on Worksheet BC428 and claim it on line 58175 of Form BC428.",
+        "fr": "Calculez-le dans la feuille de travail BC428 et demandez-le à la ligne 58175 du formulaire BC428."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous le demandez dans votre déclaration de revenus. Il n’est pas accordé sans demande."
+    },
+    "forms": [
+      {
+        "number": "5010-C",
+        "title": {
+          "en": "BC428, British Columbia Tax",
+          "fr": "BC428, Impôt de la Colombie-Britannique"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-c.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can usually ask CRA to change returns for the 10 previous calendar years.",
+    "fr": "Vous pouvez habituellement demander à l’ARC de modifier les déclarations des 10 années civiles précédentes."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic",
+      "checkedOn": "2026-12-31",
+      "supports": "B.C. caregiver amount $5,784 for 2026, reduced when the dependant’s income exceeds $19,572",
+      "fields": [
+        "status",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/tax-rates",
+      "checkedOn": "2026-12-31",
+      "supports": "The lowest B.C. rate, used for the basic credits, is 5.60% for the 2026 tax year",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-pc.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Line 58175: spouse, partner or eligible relative aged 18 or older who depends on you because of an impairment; income limit; worksheet",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-31",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

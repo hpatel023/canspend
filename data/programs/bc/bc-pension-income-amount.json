@@ -1,0 +1,184 @@
+{
+  "id": "bc-pension-income-amount",
+  "name": {
+    "en": "B.C. pension income amount",
+    "fr": "Montant pour revenu de pension de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.eligiblePensionIncome",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.eligiblePensionIncome",
+    "person.isResidentForTax",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who receives the pension. A spouse or partner can use the part they do not need.",
+    "fr": "La personne qui reçoit la pension. Son époux ou conjoint peut utiliser la partie dont elle n’a pas besoin."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 5600,
+    "duration": {
+      "en": "5.6% of up to $1,000 of eligible pension income. It lowers your B.C. income tax. It is not paid out if you owe no B.C. tax.",
+      "fr": "5,6 % d’un maximum de 1 000 $ de revenu de pension admissible. Il réduit votre impôt de la Colombie-Britannique. Il n’est pas remboursé si vous ne devez pas d’impôt provincial."
+    }
+  },
+  "amountsUntil": "2026-12-31",
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Claim it on line 58360 of Form BC428.",
+        "fr": "Demandez-le à la ligne 58360 du formulaire BC428."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous le demandez dans votre déclaration de revenus. Il n’est pas accordé sans demande."
+    },
+    "forms": [
+      {
+        "number": "5010-C",
+        "title": {
+          "en": "BC428, British Columbia Tax",
+          "fr": "BC428, Impôt de la Colombie-Britannique"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-c.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can usually ask CRA to change returns for the 10 previous calendar years.",
+    "fr": "Vous pouvez habituellement demander à l’ARC de modifier les déclarations des 10 années civiles précédentes."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic",
+      "checkedOn": "2026-12-31",
+      "supports": "Pension amount $1,000; transfer to a spouse",
+      "fields": [
+        "status",
+        "amount",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/tax-rates",
+      "checkedOn": "2026-12-31",
+      "supports": "The lowest B.C. rate, used for the basic credits, is 5.60% for the 2026 tax year",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-pc.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Line 58360: the amount on federal line 31400 or $1,000, whichever is less; B.C. residents only",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-31",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

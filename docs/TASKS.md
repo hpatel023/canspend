@@ -109,9 +109,9 @@ Count: 11 done, 12 partly done, 3 not started, 1 blocked, 2 waiting on owner.
 ## 7. Benefits for the other provinces and territories
 
 **Asked:** Implied by "the best possible project for anything available in Canada".
-**Status:** Not started.
-**Where:** Nowhere yet. Only federal, Ontario and Quebec programs are recorded.
-**Left:** Research and double-check ten more provinces and territories. This is the largest piece of missing content.
+**Status:** Started with British Columbia on 2026-12-31 (the owner said "keep going with British Columbia until it's done").
+**Where:** All programs, filter "British Columbia"; and in a B.C. resident's own results. Batch 1 (19 records) is the family benefit, sales tax credit, renter's tax credit, home renovation credit and the credits on Form BC428.
+**Left:** The rest of British Columbia (assistance, health, housing, child care, student aid, energy), then nine more provinces and territories. This is the largest piece of missing content.
 
 ## 8. Always reading official pages and updating
 

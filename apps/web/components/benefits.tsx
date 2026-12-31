@@ -111,7 +111,7 @@ function Plan() {
           </section>
         );
       })}
-      <p className="note">{saved.province === 'on' ? b.inOntario : saved.province === 'qc' ? b.inQuebec : b.otherProvince}</p>
+      <p className="note">{saved.province === 'on' ? b.inOntario : saved.province === 'qc' ? b.inQuebec : saved.province === 'bc' ? b.inBc : b.otherProvince}</p>
       <section>
         <h2>{t.owed.title}</h2>
         <p>{t.owed.note}</p>

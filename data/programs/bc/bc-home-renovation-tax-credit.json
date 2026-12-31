@@ -1,0 +1,230 @@
+{
+  "id": "bc-home-renovation-tax-credit",
+  "name": {
+    "en": "B.C. home renovation tax credit for seniors and persons with disabilities",
+    "fr": "Crédit d’impôt pour la rénovation domiciliaire pour les personnes âgées et les personnes handicapées (Colombie-Britannique)"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.homeAccessibilityExpenses",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      },
+      {
+        "input": "household.renovationForPersonAged65OrWithDisabilityCredit",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.renovationForPersonAged65OrWithDisabilityCredit",
+    "person.homeAccessibilityExpenses",
+    "person.isResidentForTax",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The senior or person with a disability, or a family member who lives with them. The home’s total can be shared.",
+    "fr": "La personne âgée ou handicapée, ou un membre de la famille qui vit avec elle. Le total du logement peut être partagé."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "duration": {
+      "en": "10% of up to $10,000 of permanent changes a year that improve access or safety at home. You get it even if you owe no tax.",
+      "fr": "10 % d’un maximum de 10 000 $ par année de modifications permanentes qui améliorent l’accès ou la sécurité à la maison. Vous le recevez même sans impôt à payer."
+    },
+    "highestCents": 100000,
+    "formula": {
+      "times": {
+        "min": [
+          {
+            "cents": 1000000
+          },
+          {
+            "input": "person.homeAccessibilityExpenses"
+          }
+        ]
+      },
+      "rate": "0.1"
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "The work must be to the home you mainly live in, in B.C. Appliances, repairs, maintenance and home care services do not count.",
+        "fr": "Les travaux doivent viser le logement que vous habitez principalement, en Colombie-Britannique. Les électroménagers, les réparations, l’entretien et les services à domicile ne comptent pas."
+      },
+      {
+        "en": "Fill out Schedule BC(S12) and Form BC479 with your tax return. Subtract any government help you got for the same work.",
+        "fr": "Remplissez l’annexe BC(S12) et le formulaire BC479 avec votre déclaration. Soustrayez toute aide gouvernementale reçue pour les mêmes travaux."
+      },
+      {
+        "en": "A cost that is also a medical expense can be claimed for both credits.",
+        "fr": "Une dépense qui est aussi un frais médical peut être demandée pour les deux crédits."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/seniors-renovation",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous le demandez dans votre déclaration de revenus. Il n’est pas accordé sans demande."
+    },
+    "forms": [
+      {
+        "number": "5010-TC",
+        "title": {
+          "en": "BC479, British Columbia Credits",
+          "fr": "BC479, Crédits de la Colombie-Britannique"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-tc.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "5010-S12",
+        "title": {
+          "en": "Schedule BC(S12), British Columbia Home Renovation Tax Credit for Seniors and Persons with Disabilities",
+          "fr": "Annexe BC(S12), Crédit d’impôt pour la rénovation domiciliaire pour les personnes âgées et les personnes handicapées de la Colombie-Britannique"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-s12.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Receipts from the suppliers and contractors",
+          "fr": "Reçus des fournisseurs et entrepreneurs"
+        },
+        "whereToGet": {
+          "en": "The business that did the work",
+          "fr": "L’entreprise qui a fait les travaux"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can usually ask CRA to change returns for the 10 previous calendar years.",
+    "fr": "Vous pouvez habituellement demander à l’ARC de modifier les déclarations des 10 années civiles précédentes."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/seniors-renovation",
+      "checkedOn": "2026-12-31",
+      "supports": "Who can claim, 10% of up to $10,000, $1,000 a year, refundable, and what work qualifies",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-pc.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Schedule BC(S12), government assistance, sharing between family members and medical expenses",
+      "fields": [
+        "claim",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-31",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

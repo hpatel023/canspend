@@ -219,6 +219,17 @@ The program list searches names, agencies and amounts, and filters by government
 - Ma place au soleil rests on a page last updated in February 2024.
 - Still missing for Quebec: everything on the refused sites, including the solidarity credit, work premium, parental insurance, prescription drug insurance and housing programs, and the Quebec income tax engine. Quebec is not complete until the owner's downloads are read.
 
+**British Columbia batch 1 (19 records), 2026-12-31.** The B.C. family benefit, sales tax credit, renter's tax credit, home renovation credit for seniors and persons with disabilities, the tax reduction credit and 14 non-refundable credits on Form BC428. The catalogue now names a fourth government; the status line, FAQ, filter and results note say what is and is not included for B.C.
+
+- Method: three searches (by person, by ministry, by tax form) with a new text-only reader (`gettxt.py` in the session's scratch folder) that accepts official hosts only, obeys each site's robots file and never saves web pages or PDFs. The form search is in `docs/research/bc-by-form.json`.
+- Sources are the Province's pages on gov.bc.ca and CRA's 2025 guide for B.C. The 2026 amounts come from the Province; CRA has not published its 2026 forms, so line numbers are those of the 2025 forms.
+- The blind check matched every amount, threshold and line. The family benefit, sales tax, renter's, renovation and political contribution formulas were tested against worked examples.
+- Non-refundable credits show "up to" amounts or a rate in words, not a figure for the person: the tax estimate for B.C. counts only the basic amounts, so the site cannot yet cap a credit at the B.C. tax owed.
+- The age amount's reduction rate is not on any page that could be read (it is on the PDF worksheet), so the record gives only the income where it starts to fall.
+- Not confirmed: royal assent of Bill 2 (Budget Measures Implementation Act, 2026), which sets the 5.60% rate and the $690 tax reduction for 2026. The Province's rate and credit pages state them as the 2026 figures, and CRA's 2027 payroll guide uses them, but the B.C. laws site refuses automated reading. Listed in `docs/manual-checks.md`.
+- Held back: the B.C. children and youth disability supplement (July 2027), which the Province still calls proposed.
+- Still to record for B.C.: everything from the searches by person and by ministry (income and disability assistance, health, housing, child care, student aid, energy), and the remaining lines of the tax forms.
+
 **Online, 2026-12-30.** The owner created https://github.com/hpatel023/canspend and approved publishing. The site is at https://hpatel023.github.io/canspend/. Uploads use GitHub's official command line tool in `~/.local/gh`, signed in by the owner. The raw search lists in `docs/research/` stay on the owner's computer and are no longer uploaded. Secret scanning, push protection and vulnerability alerts are on.
 
 **New look, 2026-12-30.** At the owner's request the green design was replaced with navy and royal blue; gold marks money to claim. Decisions:

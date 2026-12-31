@@ -119,3 +119,13 @@ These sites answered 403 or did not answer on 2026-12-30. The programs are not i
 | https://www.justice.gouv.qc.ca/ | Legal aid and family mediation |
 | https://saaq.gouv.qc.ca/ | Vehicle adaptation, disabled parking permit, compensation after a road accident (sends a robot check) |
 | https://transitionenergetique.gouv.qc.ca/ | Home energy renovation and electric vehicle rebates (no answer) |
+
+## British Columbia (Phase 3)
+
+Checked 2026-12-31.
+
+| Page | Why it matters |
+|---|---|
+| https://www.bclaws.gov.bc.ca/civix/document/id/bills/billscurrent/2nd43rd:gov02-3 (Bill 2, Budget Measures Implementation Act, 2026) | The site asks robots not to read it. Please confirm the bill received royal assent: it sets the 5.60% lowest rate and the $690 tax reduction credit used in the B.C. records for 2026 |
+| CRA's PDF forms BC428, BC479, Worksheet BC428 and Schedules BC(S2), BC(S11), BC(S12) | CRA asks robots not to open its form files. The worksheet holds the rate at which the B.C. age amount falls with income; the 2026 versions will also confirm the line numbers |
+

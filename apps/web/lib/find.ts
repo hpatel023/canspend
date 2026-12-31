@@ -1,7 +1,7 @@
 import type { TopicId } from '@charles/eligibility';
 
 /** The governments whose programs are in the list so far. */
-export const GOVERNMENTS = ['ca', 'on', 'qc'] as const;
+export const GOVERNMENTS = ['ca', 'on', 'qc', 'bc'] as const;
 export type Government = (typeof GOVERNMENTS)[number];
 
 export interface Listed { id: string; name: string; also: string; type: string; from: Government; topics: TopicId[] }

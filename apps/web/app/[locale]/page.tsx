@@ -84,7 +84,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         <TryPay locale={locale} first={first} curve={curve} />
       </div>
       <dl className="facts">
-        {h.facts(count('ca'), count('on') + count('qc'), checked).map(([value, label], i) => <div key={label}><Icon name={FACT_ICONS[i] ?? 'check'} /><dt>{label}</dt><dd className="num">{value}</dd></div>)}
+        {h.facts(count('ca'), programs.length - count('ca'), checked).map(([value, label], i) => <div key={label}><Icon name={FACT_ICONS[i] ?? 'check'} /><dt>{label}</dt><dd className="num">{value}</dd></div>)}
       </dl>
       <section className="band warm">
         <h2>{b.title(year)}</h2>

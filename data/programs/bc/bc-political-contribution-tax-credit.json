@@ -1,0 +1,246 @@
+{
+  "id": "bc-political-contribution-tax-credit",
+  "name": {
+    "en": "B.C. political contribution tax credit",
+    "fr": "Crédit d’impôt pour contributions politiques de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.bcPoliticalContributions",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.bcPoliticalContributions",
+    "person.isResidentForTax",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "You or your spouse or partner",
+    "fr": "Vous ou votre époux ou conjoint"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "duration": {
+      "en": "It lowers your B.C. income tax. It is not paid out if you owe no B.C. tax.",
+      "fr": "Il réduit votre impôt de la Colombie-Britannique. Il n’est pas remboursé si vous ne devez pas d’impôt provincial."
+    },
+    "highestCents": 50000,
+    "formula": {
+      "min": [
+        {
+          "cents": 50000
+        },
+        {
+          "add": [
+            {
+              "times": {
+                "min": [
+                  {
+                    "cents": 10000
+                  },
+                  {
+                    "input": "person.bcPoliticalContributions"
+                  }
+                ]
+              },
+              "rate": "0.75"
+            },
+            {
+              "times": {
+                "min": [
+                  {
+                    "cents": 45000
+                  },
+                  {
+                    "max": [
+                      {
+                        "cents": 0
+                      },
+                      {
+                        "subtract": [
+                          {
+                            "input": "person.bcPoliticalContributions"
+                          },
+                          {
+                            "cents": 10000
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rate": "0.5"
+            },
+            {
+              "times": {
+                "max": [
+                  {
+                    "cents": 0
+                  },
+                  {
+                    "subtract": [
+                      {
+                        "input": "person.bcPoliticalContributions"
+                      },
+                      {
+                        "cents": 55000
+                      }
+                    ]
+                  }
+                ]
+              },
+              "rate": "0.333333"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": "current",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Enter your contributions on line 60400 of Form BC428. For more than $1,150 the credit is $500; for less, use Worksheet BC428.",
+        "fr": "Inscrivez vos contributions à la ligne 60400 du formulaire BC428. Au-delà de 1 150 $, le crédit est de 500 $; sinon, utilisez la feuille de travail BC428."
+      },
+      {
+        "en": "Keep the official receipt signed by the party’s or candidate’s agent.",
+        "fr": "Conservez le reçu officiel signé par l’agent du parti ou du candidat."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/political-contribution",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous le demandez dans votre déclaration de revenus. Il n’est pas accordé sans demande."
+    },
+    "forms": [
+      {
+        "number": "5010-C",
+        "title": {
+          "en": "BC428, British Columbia Tax",
+          "fr": "BC428, Impôt de la Colombie-Britannique"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-c.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can usually ask CRA to change returns for the 10 previous calendar years.",
+    "fr": "Vous pouvez habituellement demander à l’ARC de modifier les déclarations des 10 années civiles précédentes."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/political-contribution",
+      "checkedOn": "2026-12-31",
+      "supports": "Who can claim, 75% of the first $100, 50% up to $550, one third above, $500 maximum, non-refundable, no carry-forward",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-pc.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Line 60400, $500 for contributions over $1,150, worksheet and receipts",
+      "fields": [
+        "claim",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-31",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

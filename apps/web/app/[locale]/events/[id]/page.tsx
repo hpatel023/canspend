@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { PageTop } from '../../../../components/page-top.tsx';
 import { publicAmount } from '../../../../lib/describe.ts';
 import { EVENTS } from '../../../../lib/events.ts';
+import { GOVERNMENTS } from '../../../../lib/find.ts';
 import { MESSAGES } from '../../../../lib/i18n.ts';
 import { shownPrograms } from '../../../../lib/programs.ts';
 import { localeOf } from '../../../../lib/titled.ts';
@@ -47,7 +48,7 @@ export default async function Page(props: Props) {
         </section>
         <section className="card">
           <h2>{e.programs}</h2>
-          {(['ca', 'on', 'qc'] as const).map((place) => {
+          {GOVERNMENTS.map((place) => {
             const here = programs.filter((p) => p.jurisdiction === place);
             return here.length === 0 ? null : (
               <details key={place} open={place === 'ca'}>
