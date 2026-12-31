@@ -1,0 +1,137 @@
+{
+  "id": "quebec-perspective-scholarship",
+  "name": {
+    "en": "Québec Perspective Scholarship",
+    "fr": "Bourse Perspective Québec"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Student Financial Assistance (Aide financière aux études)",
+    "fr": "Aide financière aux études"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "eq",
+        "value": "full-time"
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "input": "person.alreadyReceivedPerspectiveScholarship",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must keep studying in the same eligible program, finish each term and have received it at least once a year since 2025-2026. There is a limit on terms.",
+          "fr": "Vous devez poursuivre le même programme admissible, réussir chaque trimestre et l’avoir reçue au moins une fois par année depuis 2025-2026. Le nombre de trimestres est limité."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.alreadyReceivedPerspectiveScholarship",
+    "person.immigrationStatus",
+    "person.province",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A student already in this scholarship program",
+    "fr": "Un étudiant déjà inscrit à ce programme de bourses"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 150000,
+    "maxCents": 250000,
+    "duration": {
+      "en": "For each full-time term you complete: $1,500 in college or $2,500 in university. It is taxable. It is closed to new students.",
+      "fr": "Pour chaque trimestre à temps plein réussi : 1 500 $ au collégial ou 2 500 $ à l’université. Elle est imposable. Elle n’accepte plus de nouveaux étudiants."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online, or with form 1800 from your school, after each completed term. It does not renew by itself.",
+        "fr": "Faites la demande en ligne, ou avec le formulaire 1800 de votre établissement, après chaque trimestre réussi. Elle ne se renouvelle pas d’elle-même."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/education/student-financial-assistance/quebec-perspective-scholarship/applying-scholarship",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your online student file, on Québec.ca",
+      "fr": "Votre dossier étudiant en ligne, sur Québec.ca"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact Student Financial Assistance. Its page explains appeals.",
+      "fr": "Communiquez avec l’Aide financière aux études. Sa page explique les recours."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "February 28 for the fall term, July 31 for the winter term and October 31 for the summer term",
+    "fr": "Le 28 février pour le trimestre d’automne, le 31 juillet pour l’hiver et le 31 octobre pour l’été"
+  },
+  "lookback": null,
+  "excludes": [
+    "quebec-intern-success-scholarship"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/quebec-perspective-scholarship/eligibility-requirements",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can still get it and the limit on terms",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/quebec-perspective-scholarship/eligible-programs-study",
+      "checkedOn": "2026-12-30",
+      "supports": "$1,500 or $2,500 a term, and that it is income",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/quebec-perspective-scholarship/applying-scholarship",
+      "checkedOn": "2026-12-30",
+      "supports": "A new application after each term, and the dates",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

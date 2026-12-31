@@ -1,0 +1,183 @@
+{
+  "id": "quebec-school-supplies-supplement",
+  "name": {
+    "en": "Supplement for the Purchase of School Supplies",
+    "fr": "Supplément pour l’achat de fournitures scolaires"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Retraite Québec",
+    "fr": "Retraite Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "child.age",
+        "is": "lt",
+        "value": 18
+      },
+      {
+        "input": "person.livesWithChildAtLeast40Percent",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.immigrationStatus",
+            "is": "in",
+            "value": [
+              "citizen",
+              "permanent-resident",
+              "protected-person",
+              "temporary-resident-18-months"
+            ]
+          },
+          {
+            "input": "partner.immigrationStatus",
+            "is": "in",
+            "value": [
+              "citizen",
+              "permanent-resident",
+              "protected-person",
+              "temporary-resident-18-months"
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.immigrationStatus",
+                "is": "eq",
+                "value": "registered-indian"
+              },
+              {
+                "discretionary": {
+                  "en": "Ask first: the official page does not mention people registered under the Indian Act who are not citizens.",
+                  "fr": "Demandez d’abord : la page officielle ne mentionne pas les personnes inscrites selon la Loi sur les Indiens sans citoyenneté."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input": "child.age",
+        "is": "gte",
+        "value": 4
+      },
+      {
+        "any": [
+          {
+            "input": "child.age",
+            "is": "lt",
+            "value": 17
+          },
+          {
+            "input": "child.needsExtraHelpDueToDisability",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.age",
+    "child.needsExtraHelpDueToDisability",
+    "partner.immigrationStatus",
+    "person.immigrationStatus",
+    "person.livesWithChildAtLeast40Percent",
+    "person.province"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "The parent who gets Family Allowance",
+    "fr": "Le parent qui reçoit l’Allocation famille"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 6550,
+    "maxCents": 13100,
+    "duration": {
+      "en": "For each child aged 4 to 16 on September 30, paid in July, whatever your income. Age 17 counts too with the Supplement for Handicapped Children. $131 is the 2027 amount. Each parent gets half in shared custody.",
+      "fr": "Par enfant âgé de 4 à 16 ans le 30 septembre, versé en juillet, peu importe le revenu. L’âge de 17 ans compte aussi avec le Supplément pour enfant handicapé. Le montant de 2027 est de 131 $. Chaque parent reçoit la moitié en garde partagée."
+    }
+  },
+  "amountsUntil": "2027-12-31",
+  "incomeYearUsed": null,
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "You do not need to apply. It is added to your July Family Allowance payment.",
+        "fr": "Vous n’avez pas à faire de demande. Il s’ajoute à votre versement de juillet de l’Allocation famille."
+      }
+    ],
+    "applyUrl": "https://www.retraitequebec.gouv.qc.ca/en/citizens/children/supplement-purchase-school-supplies",
+    "automaticTrigger": {
+      "en": "Family Allowance for the child",
+      "fr": "L’Allocation famille pour l’enfant"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Automatic with Family Allowance",
+      "fr": "Automatique avec l’Allocation famille"
+    },
+    "phone": "1-800-667-9625",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call Retraite Québec at 1-800-667-9625 and ask how to contest the decision.",
+      "fr": "Appelez Retraite Québec au 1 800 667-9625 et demandez comment contester la décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/how-reach-us/telephone",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/citizens/children/supplement-purchase-school-supplies",
+      "checkedOn": "2026-12-30",
+      "supports": "Ages, no income test, automatic payment in July and half each in shared custody",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/benefits-amounts-key-data",
+      "checkedOn": "2026-12-30",
+      "supports": "$131 for 2027",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

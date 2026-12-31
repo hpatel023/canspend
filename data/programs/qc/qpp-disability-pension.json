@@ -1,0 +1,211 @@
+{
+  "id": "qpp-disability-pension",
+  "name": {
+    "en": "Québec Pension Plan disability pension",
+    "fr": "Rente d’invalidité du Régime de rentes du Québec"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Retraite Québec",
+    "fr": "Retraite Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.age",
+        "is": "lt",
+        "value": 66
+      },
+      {
+        "input": "person.hasWorkedInQuebec",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "person.disabilityPreventsAnyRegularWork",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "person.disabilityLongTermOrLikelyFatal",
+                "is": "eq",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.age",
+                "is": "gte",
+                "value": 60
+              },
+              {
+                "discretionary": {
+                  "en": "From 60, being unable to do your usual job can be enough.",
+                  "fr": "Dès 60 ans, être incapable de faire votre travail habituel peut suffire."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "Retraite Québec’s doctors decide, the disability must start before you turn 65, and you must have paid in for enough recent years: for example two of the last three. You cannot also get full CNESST income replacement or a CPP pension.",
+          "fr": "Les médecins de Retraite Québec décident, l’invalidité doit commencer avant vos 65 ans, et vous devez avoir cotisé assez d’années récentes, par exemple deux des trois dernières. Vous ne pouvez pas recevoir aussi l’indemnité complète de la CNESST ou une pension du RPC."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.disabilityLongTermOrLikelyFatal",
+    "person.disabilityPreventsAnyRegularWork",
+    "person.hasWorkedInQuebec",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The worker with the disability",
+    "fr": "Le travailleur invalide"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 62691,
+    "maxCents": 180711,
+    "duration": {
+      "en": "In 2027. Until 65, when the full retirement pension replaces it. From 60, it is $626.91 plus your retirement pension.",
+      "fr": "En 2027. Jusqu’à 65 ans, où la pleine rente de retraite la remplace. Dès 60 ans, elle est de 626,91 $, plus votre rente de retraite."
+    }
+  },
+  "amountsUntil": "2027-12-31",
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Send the application and the signed consent right away. Do not wait for the medical report.",
+        "fr": "Envoyez tout de suite la demande et le consentement signé. N’attendez pas le rapport médical."
+      },
+      {
+        "en": "Fill out section 1 of the medical report and give the rest to your doctor. You pay the doctor’s fee.",
+        "fr": "Remplissez la section 1 du rapport médical et remettez le reste à votre médecin. Les frais du médecin sont à votre charge."
+      },
+      {
+        "en": "The first payment usually comes in the fourth month after the disability is recognized.",
+        "fr": "Le premier versement arrive habituellement le quatrième mois suivant la reconnaissance de l’invalidité."
+      }
+    ],
+    "applyUrl": "https://www.retraitequebec.gouv.qc.ca/en/citizens/disability/disability-benefits-quebec-pension-plan/filing-application-disability-benefits",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Retraite Québec, online or by mail",
+      "fr": "Retraite Québec, en ligne ou par la poste"
+    },
+    "phone": "1-800-463-5185",
+    "processingTime": {
+      "en": "145 to 175 days",
+      "fr": "De 145 à 175 jours"
+    },
+    "ifRefused": {
+      "en": "Ask Retraite Québec for a review within 90 days of the date the decision was sent. If you still disagree, you have 60 days to appeal to the Tribunal administratif du Québec.",
+      "fr": "Demandez une révision à Retraite Québec dans les 90 jours suivant l’envoi de la décision. Si vous êtes toujours en désaccord, vous avez 60 jours pour contester devant le Tribunal administratif du Québec."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Get the form at a Services Québec office or your CLSC, and mail it.",
+          "fr": "Procurez-vous le formulaire à un bureau de Services Québec ou à votre CLSC, et postez-le."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "Up to 12 months before Retraite Québec receives your application",
+    "fr": "Jusqu’à 12 mois avant la réception de votre demande par Retraite Québec"
+  },
+  "excludes": [
+    "cpp-disability-benefit"
+  ],
+  "reduces": [
+    "allowance",
+    "allowance-for-the-survivor"
+  ],
+  "unlocks": [
+    "qpp-disabled-contributors-child-pension"
+  ],
+  "sources": [
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/citizens/disability/disability-benefits-quebec-pension-plan/disability-pension",
+      "checkedOn": "2026-12-30",
+      "supports": "Medical and contribution rules, ages, waiting period and what ends it",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/citizens/disability/disability-benefits-quebec-pension-plan/filing-application-disability-benefits",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply, the 12-month limit and processing time",
+      "fields": [
+        "claim",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/benefits-amounts-key-data",
+      "checkedOn": "2026-12-30",
+      "supports": "2027: maximum $1,807.11, or $626.91 from age 60",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/programs/quebec-pension-plan/question-contest-decision",
+      "checkedOn": "2026-12-30",
+      "supports": "Review within 90 days, then an appeal within 60 days",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/how-reach-us/telephone",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

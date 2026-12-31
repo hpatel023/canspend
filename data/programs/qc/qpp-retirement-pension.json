@@ -1,0 +1,140 @@
+{
+  "id": "qpp-retirement-pension",
+  "name": {
+    "en": "Québec Pension Plan retirement pension",
+    "fr": "Rente de retraite du Régime de rentes du Québec"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Retraite Québec",
+    "fr": "Retraite Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 60
+      },
+      {
+        "input": "person.hasWorkedInQuebec",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.hasWorkedInQuebec",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who paid into the plan",
+    "fr": "La personne qui a cotisé au régime"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Paid monthly for life. The most you can get when you start in 2027 is $1,010.19 at 60, $1,578.42 at 65 or $2,506.53 at 72. Most people get less.",
+      "fr": "Versée chaque mois, à vie. Si elle commence en 2027, le maximum est de 1 010,19 $ à 60 ans, 1 578,42 $ à 65 ans ou 2 506,53 $ à 72 ans. La plupart des gens reçoivent moins."
+    }
+  },
+  "amountsUntil": "2027-12-31",
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Look up your own estimate in My Account on the Retraite Québec site.",
+        "fr": "Consultez votre propre estimation dans Mon dossier, sur le site de Retraite Québec."
+      },
+      {
+        "en": "Choose when to start. It is lower for life before 65, and higher for life after 65, up to 72.",
+        "fr": "Choisissez quand commencer. Elle est réduite à vie avant 65 ans et augmentée à vie après 65 ans, jusqu’à 72 ans."
+      },
+      {
+        "en": "Apply online. You can cancel within six months of the first payment.",
+        "fr": "Faites la demande en ligne. Vous pouvez l’annuler dans les six mois suivant le premier versement."
+      }
+    ],
+    "applyUrl": "https://www.retraitequebec.gouv.qc.ca/en/citizens/retirement-planning/applying-your-retirement-pension/retirement-pension-quebec-pension-plan",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Retraite Québec",
+      "fr": "Retraite Québec"
+    },
+    "phone": "1-800-463-5185",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Retraite Québec for a review within 90 days of the date the decision was sent. If you still disagree, you have 60 days to appeal to the Tribunal administratif du Québec.",
+      "fr": "Demandez une révision à Retraite Québec dans les 90 jours suivant l’envoi de la décision. Si vous êtes toujours en désaccord, vous avez 60 jours pour contester devant le Tribunal administratif du Québec."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [
+    "cpp-retirement-pension"
+  ],
+  "reduces": [
+    "guaranteed-income-supplement",
+    "allowance",
+    "allowance-for-the-survivor"
+  ],
+  "unlocks": [
+    "qpp-retirement-pension-supplement"
+  ],
+  "sources": [
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/citizens/retirement-planning/applying-your-retirement-pension/retirement-pension-quebec-pension-plan",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can get it, start ages from 60 to 72 and the six months to cancel",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/benefits-amounts-key-data",
+      "checkedOn": "2026-12-30",
+      "supports": "2027 maximums at 60, 65 and 72",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/programs/quebec-pension-plan/question-contest-decision",
+      "checkedOn": "2026-12-30",
+      "supports": "Review within 90 days, then an appeal within 60 days",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/how-reach-us/telephone",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

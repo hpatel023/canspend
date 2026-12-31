@@ -35,7 +35,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         <TryPay locale={locale} first={first} />
       </div>
       <dl className="facts">
-        {h.facts(count('ca'), count('on'), longDate(checked, locale)).map(([value, label]) => <div key={label}><dt>{label}</dt><dd className="num">{value}</dd></div>)}
+        {h.facts(count('ca'), count('on') + count('qc'), longDate(checked, locale)).map(([value, label]) => <div key={label}><dt>{label}</dt><dd className="num">{value}</dd></div>)}
       </dl>
       <section>
         <h2>{t.questionsTitle}</h2>

@@ -1,0 +1,229 @@
+{
+  "id": "quebec-supplement-for-handicapped-children",
+  "name": {
+    "en": "Supplement for Handicapped Children (Quebec)",
+    "fr": "Supplément pour enfant handicapé"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Retraite Québec",
+    "fr": "Retraite Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "child.age",
+        "is": "lt",
+        "value": 18
+      },
+      {
+        "input": "person.livesWithChildAtLeast40Percent",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.immigrationStatus",
+            "is": "in",
+            "value": [
+              "citizen",
+              "permanent-resident",
+              "protected-person",
+              "temporary-resident-18-months"
+            ]
+          },
+          {
+            "input": "partner.immigrationStatus",
+            "is": "in",
+            "value": [
+              "citizen",
+              "permanent-resident",
+              "protected-person",
+              "temporary-resident-18-months"
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.immigrationStatus",
+                "is": "eq",
+                "value": "registered-indian"
+              },
+              {
+                "discretionary": {
+                  "en": "Ask first: the official page does not mention people registered under the Indian Act who are not citizens.",
+                  "fr": "Demandez d’abord : la page officielle ne mentionne pas les personnes inscrites selon la Loi sur les Indiens sans citoyenneté."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input": "child.needsExtraHelpDueToDisability",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Retraite Québec’s health team decides if the disability greatly limits daily life for at least a year. Its rules differ from the federal ones, so apply even if CRA said no.",
+          "fr": "L’équipe de santé de Retraite Québec décide si le handicap limite de façon importante la vie quotidienne pendant au moins un an. Ses règles diffèrent de celles du fédéral : faites la demande même si l’ARC a refusé."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.age",
+    "child.needsExtraHelpDueToDisability",
+    "partner.immigrationStatus",
+    "person.immigrationStatus",
+    "person.livesWithChildAtLeast40Percent",
+    "person.province"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "The parent who gets Family Allowance",
+    "fr": "Le parent qui reçoit l’Allocation famille"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 298800,
+    "maxCents": 298800,
+    "duration": {
+      "en": "For each child in 2027, whatever your income. It is not taxed.",
+      "fr": "Par enfant en 2027, peu importe le revenu. Il n’est pas imposable."
+    }
+  },
+  "amountsUntil": "2027-12-31",
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out the parent’s part of the form.",
+        "fr": "Remplissez la partie du parent dans le formulaire."
+      },
+      {
+        "en": "Ask a health professional who saw your child in the last 12 months to fill out theirs, and the school or daycare to fill out the report.",
+        "fr": "Demandez à un professionnel de la santé qui a vu votre enfant dans les 12 derniers mois de remplir la sienne, et à l’école ou à la garderie de remplir le rapport."
+      },
+      {
+        "en": "If you do not get Family Allowance yet, send both applications together.",
+        "fr": "Si vous ne recevez pas encore l’Allocation famille, envoyez les deux demandes ensemble."
+      }
+    ],
+    "applyUrl": "https://www.retraitequebec.gouv.qc.ca/en/forms/forms-concerning-family-allowance/forms-handicapped-children/application-supplement-handicapped-children",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "LPF-824-825",
+        "title": {
+          "en": "Application for the Supplement for Handicapped Children",
+          "fr": "Demande de supplément pour enfant handicapé"
+        },
+        "pageUrl": "https://www.retraitequebec.gouv.qc.ca/en/forms/forms-concerning-family-allowance/forms-handicapped-children/application-supplement-handicapped-children",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "Parent’s part and consent",
+              "fr": "Partie du parent et consentement"
+            }
+          },
+          {
+            "who": "doctor",
+            "part": {
+              "en": "Professional’s part",
+              "fr": "Partie du professionnel"
+            }
+          },
+          {
+            "who": "school",
+            "part": {
+              "en": "School or daycare report",
+              "fr": "Rapport de l’école ou de la garderie"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Retraite Québec",
+      "fr": "Retraite Québec"
+    },
+    "phone": "1-800-667-9625",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call Retraite Québec at 1-800-667-9625 and ask how to contest the decision.",
+      "fr": "Appelez Retraite Québec au 1 800 667-9625 et demandez comment contester la décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "quebec-supplement-for-exceptional-care"
+  ],
+  "sources": [
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/how-reach-us/telephone",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/citizens/children/handicapped-child/supplement-handicapped-children",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, the one-year rule and the health team",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/forms/forms-concerning-family-allowance/forms-handicapped-children/application-supplement-handicapped-children",
+      "checkedOn": "2026-12-30",
+      "supports": "The form and who fills out each part",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/benefits-amounts-key-data",
+      "checkedOn": "2026-12-30",
+      "supports": "$2,988 for 2027",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/programs/family-allowance-measure",
+      "checkedOn": "2026-12-30",
+      "supports": "Same amount whatever the income, and not taxable",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

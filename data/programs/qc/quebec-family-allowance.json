@@ -1,0 +1,187 @@
+{
+  "id": "quebec-family-allowance",
+  "name": {
+    "en": "Family Allowance (Quebec)",
+    "fr": "Allocation famille"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Retraite Québec",
+    "fr": "Retraite Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "child.age",
+        "is": "lt",
+        "value": 18
+      },
+      {
+        "input": "person.livesWithChildAtLeast40Percent",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.immigrationStatus",
+            "is": "in",
+            "value": [
+              "citizen",
+              "permanent-resident",
+              "protected-person",
+              "temporary-resident-18-months"
+            ]
+          },
+          {
+            "input": "partner.immigrationStatus",
+            "is": "in",
+            "value": [
+              "citizen",
+              "permanent-resident",
+              "protected-person",
+              "temporary-resident-18-months"
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.immigrationStatus",
+                "is": "eq",
+                "value": "registered-indian"
+              },
+              {
+                "discretionary": {
+                  "en": "Ask first: the official page does not mention people registered under the Indian Act who are not citizens.",
+                  "fr": "Demandez d’abord : la page officielle ne mentionne pas les personnes inscrites selon la Loi sur les Indiens sans citoyenneté."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.age",
+    "partner.immigrationStatus",
+    "person.immigrationStatus",
+    "person.livesWithChildAtLeast40Percent",
+    "person.province"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "One parent for the whole family",
+    "fr": "Un seul parent pour toute la famille"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 125900,
+    "maxCents": 316500,
+    "duration": {
+      "en": "For each child in 2027. The top amount goes to lower incomes and the bottom amount to higher ones. It can be lower in shared custody. A single parent also gets $444 to $1,111 for the family.",
+      "fr": "Par enfant en 2027. Le montant le plus élevé va aux revenus modestes et le plus bas aux revenus élevés. Il peut être réduit en garde partagée. Une famille monoparentale reçoit aussi de 444 $ à 1 111 $."
+    }
+  },
+  "amountsUntil": "2027-12-31",
+  "incomeYearUsed": "benefit-year",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "If your child was born in Quebec, you are signed up when you register the birth. In other cases, such as a move or a separation, apply online.",
+        "fr": "Si votre enfant est né au Québec, vous êtes inscrit lorsque vous déclarez la naissance. Dans les autres cas, comme un déménagement ou une séparation, faites la demande en ligne."
+      },
+      {
+        "en": "File a Quebec tax return every year, even with no income. Your spouse must file too, or payments stop.",
+        "fr": "Produisez une déclaration de revenus du Québec chaque année, même sans revenu. Votre conjoint doit aussi produire la sienne, sinon les versements cessent."
+      }
+    ],
+    "applyUrl": "https://www.retraitequebec.gouv.qc.ca/en/online-services-tools/application-family-allowance",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Retraite Québec, online in My Account or with the form",
+      "fr": "Retraite Québec, en ligne dans Mon dossier ou avec le formulaire"
+    },
+    "phone": "1-800-667-9625",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call Retraite Québec at 1-800-667-9625 and ask how to contest the decision.",
+      "fr": "Appelez Retraite Québec au 1 800 667-9625 et demandez comment contester la décision."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call and ask for the paper form.",
+          "fr": "Appelez et demandez le formulaire papier."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "Up to 11 months before Retraite Québec receives your application",
+    "fr": "Jusqu’à 11 mois avant la réception de votre demande par Retraite Québec"
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "quebec-school-supplies-supplement",
+    "quebec-supplement-for-handicapped-children"
+  ],
+  "sources": [
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/how-reach-us/telephone",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/citizens/children/family-allowance",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can receive it, how it is worked out, payment dates, late applications and tax returns",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/benefits-amounts-key-data",
+      "checkedOn": "2026-12-30",
+      "supports": "2027 amounts: $1,259 to $3,165 a child, plus $444 to $1,111 for a single parent",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/online-services-tools/application-family-allowance",
+      "checkedOn": "2026-12-30",
+      "supports": "When an application is needed and how to send it",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

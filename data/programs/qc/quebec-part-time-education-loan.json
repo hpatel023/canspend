@@ -1,0 +1,141 @@
+{
+  "id": "quebec-part-time-education-loan",
+  "name": {
+    "en": "Loans for Part-Time Studies (Quebec)",
+    "fr": "Prêts pour les études à temps partiel"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Student Financial Assistance (Aide financière aux études)",
+    "fr": "Aide financière aux études"
+  },
+  "type": "loan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "eq",
+        "value": "part-time"
+      },
+      {
+        "any": [
+          {
+            "input": "person.immigrationStatus",
+            "is": "in",
+            "value": [
+              "citizen",
+              "permanent-resident",
+              "protected-person"
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.immigrationStatus",
+                "is": "eq",
+                "value": "registered-indian"
+              },
+              {
+                "discretionary": {
+                  "en": "Ask first: the official page does not mention people registered under the Indian Act who are not citizens.",
+                  "fr": "Demandez d’abord : la page officielle ne mentionne pas les personnes inscrites selon la Loi sur les Indiens sans citoyenneté."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "You must count as a Quebec resident.",
+          "fr": "Vous devez être considéré comme résident du Québec."
+        }
+      },
+      {
+        "discretionary": {
+          "en": "You must study in Quebec, take 76 to 179 hours in vocational training or college, or 6 to 11 university credits, and be under an income limit.",
+          "fr": "Vous devez étudier au Québec, suivre de 76 à 179 heures en formation professionnelle ou au collégial, ou de 6 à 11 crédits universitaires, et respecter une limite de revenu."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.immigrationStatus",
+    "person.province",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A part-time student",
+    "fr": "Un étudiant à temps partiel"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A loan for each term, which you pay back. You can owe at most $8,000 under this program.",
+      "fr": "Un prêt par trimestre, à rembourser. Vous pouvez devoir au plus 8 000 $ dans ce programme."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online each year. A parent, sponsor or partner may need to fill out a schedule.",
+        "fr": "Faites la demande en ligne chaque année. Un parent, un répondant ou un conjoint peut devoir remplir une annexe."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/education/student-financial-assistance/loan-part-time/application",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your online student file, on Québec.ca",
+      "fr": "Votre dossier étudiant en ligne, sur Québec.ca"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact Student Financial Assistance. Its page explains appeals.",
+      "fr": "Communiquez avec l’Aide financière aux études. Sa page explique les recours."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/loan-part-time/eligibility-requirements",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, hours and credits, $8,000 debt limit",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/loan-part-time/application",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,160 @@
+{
+  "id": "quebec-loans-and-bursaries",
+  "name": {
+    "en": "Loans and Bursaries Program (Quebec)",
+    "fr": "Programme de prêts et bourses"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Student Financial Assistance (Aide financière aux études)",
+    "fr": "Aide financière aux études"
+  },
+  "type": "loan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "eq",
+        "value": "full-time"
+      },
+      {
+        "any": [
+          {
+            "input": "person.immigrationStatus",
+            "is": "in",
+            "value": [
+              "citizen",
+              "permanent-resident",
+              "protected-person"
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.immigrationStatus",
+                "is": "eq",
+                "value": "registered-indian"
+              },
+              {
+                "discretionary": {
+                  "en": "Ask first: the official page does not mention people registered under the Indian Act who are not citizens.",
+                  "fr": "Demandez d’abord : la page officielle ne mentionne pas les personnes inscrites selon la Loi sur les Indiens sans citoyenneté."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "You must count as a Quebec resident.",
+          "fr": "Vous devez être considéré comme résident du Québec."
+        }
+      },
+      {
+        "discretionary": {
+          "en": "Your school and program must be recognized, and there are limits on months of aid and total debt.",
+          "fr": "Votre établissement et votre programme doivent être reconnus, et il y a des limites de mois d’aide et de dette."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.immigrationStatus",
+    "person.province",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A full-time vocational, college or university student",
+    "fr": "Un étudiant à temps plein en formation professionnelle, au collégial ou à l’université"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A loan, plus a bursary that you keep if the loan does not cover your needs. It depends on your costs, your income and that of your parents or partner. No payments or interest during full-time studies.",
+      "fr": "Un prêt, plus une bourse que vous gardez si le prêt ne couvre pas vos besoins. L’aide dépend de vos dépenses, de votre revenu et de celui de vos parents ou de votre conjoint. Aucun paiement ni intérêt pendant les études à temps plein."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Try the assessment simulator to see what you could get.",
+        "fr": "Essayez le simulateur de calcul pour voir ce que vous pourriez recevoir."
+      },
+      {
+        "en": "Apply online every year. Your parents, sponsor or partner fill out their own declaration.",
+        "fr": "Faites la demande en ligne chaque année. Vos parents, votre répondant ou votre conjoint remplissent leur propre déclaration."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/education/student-financial-assistance/loans-bursaries-full-time-studies/application",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your online student file, on Québec.ca",
+      "fr": "Votre dossier étudiant en ligne, sur Québec.ca"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact Student Financial Assistance. Its page explains appeals.",
+      "fr": "Communiquez avec l’Aide financière aux études. Sa page explique les recours."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/loans-bursaries-full-time-studies/eligibility-requirements",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/loans-bursaries-full-time-studies/program",
+      "checkedOn": "2026-12-30",
+      "supports": "How the loan and bursary work, interest and repayment",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/loans-bursaries-full-time-studies/assessment",
+      "checkedOn": "2026-12-30",
+      "supports": "Whose income and which costs count",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/loans-bursaries-full-time-studies/application",
+      "checkedOn": "2026-12-30",
+      "supports": "Online application and declarations",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

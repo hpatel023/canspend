@@ -1,0 +1,147 @@
+{
+  "id": "quebec-social-assistance",
+  "name": {
+    "en": "Social Assistance Program (Quebec)",
+    "fr": "Programme d’aide sociale"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère du Travail, de l’Emploi et de la Solidarité sociale",
+    "fr": "Ministère du Travail, de l’Emploi et de la Solidarité sociale"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.cannotPayForFoodOrHousing",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "An officer looks at your income, cash, property, family and housing. If you are under 18, you must be or have been married, or have a child.",
+          "fr": "Un agent examine votre revenu, votre argent, vos biens, votre famille et votre logement. Si vous avez moins de 18 ans, vous devez être ou avoir été marié, ou avoir un enfant."
+        }
+      },
+      {
+        "discretionary": {
+          "en": "Your parents’ income can count if you are not yet independent.",
+          "fr": "Le revenu de vos parents peut compter si vous n’êtes pas encore autonome."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.cannotPayForFoodOrHousing",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "One application for the couple or family",
+    "fr": "Une seule demande pour le couple ou la famille"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to $870 a month for one adult or $1,322 for two. It is more with children, or $174 more for one adult whose health limits work for a time. You can earn $200 a month ($300 for a couple) before it drops. Amounts change each January 1.",
+      "fr": "Jusqu’à 870 $ par mois pour un adulte ou 1 322 $ pour deux. C’est plus avec des enfants, ou 174 $ de plus pour un adulte dont la santé limite temporairement le travail. Vous pouvez gagner 200 $ par mois (300 $ pour un couple) avant toute réduction. Les montants changent chaque 1er janvier."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out the forms online, by mail or at a Services Québec office. Bring photo ID if you go in person.",
+        "fr": "Remplissez les formulaires en ligne, par la poste ou à un bureau de Services Québec. Apportez une pièce d’identité avec photo si vous y allez."
+      },
+      {
+        "en": "Apply soon. Money counts from the day the office gets your forms.",
+        "fr": "Faites vite la demande. L’aide se calcule à partir du jour où le bureau reçoit vos formulaires."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/family-and-support-for-individuals/social-assistance-programs-financial-assistance/applying-last-resort-financial-assistance",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "A Services Québec office, online or by mail",
+      "fr": "Un bureau de Services Québec, en ligne ou par la poste"
+    },
+    "phone": "1-877-767-8773",
+    "processingTime": {
+      "en": "A decision is mailed within five business days after all documents arrive",
+      "fr": "La décision est postée dans les cinq jours ouvrables suivant la réception de tous les documents"
+    },
+    "ifRefused": {
+      "en": "The letter gives the reasons. If you disagree, apply for a review.",
+      "fr": "La lettre donne les raisons. Si vous n’êtes pas d’accord, demandez une révision."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Go to a Services Québec office or apply by mail.",
+          "fr": "Allez à un bureau de Services Québec ou faites la demande par la poste."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [
+    "quebec-social-solidarity",
+    "quebec-basic-income"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/family-and-support-for-individuals/social-assistance-programs-financial-assistance/overview-social-assistance-programs/social-assistance-social-solidarity-programs",
+      "checkedOn": "2026-12-30",
+      "supports": "Who the program is for, conditions and how family situation counts",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/family-and-support-for-individuals/social-assistance-programs-financial-assistance/applying-last-resort-financial-assistance",
+      "checkedOn": "2026-12-30",
+      "supports": "Basic conditions, how to apply, when money starts and the five-day decision",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/family-and-support-for-individuals/social-assistance-programs-financial-assistance/benefit-amounts-and-payment-dates/regular-benefit-amounts/social-assistance-program-benefit-amounts",
+      "checkedOn": "2026-12-30",
+      "supports": "$870, $1,322, $174 and work income that can be kept",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/family-and-support-for-individuals/social-assistance-programs-financial-assistance/benefit-amounts-and-payment-dates/calculation-benefits",
+      "checkedOn": "2026-12-30",
+      "supports": "Cash, property and parents’ income, and changes each January 1",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

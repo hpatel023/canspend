@@ -227,9 +227,24 @@ export const PERSONAS: Persona[] = [
   {
     who: 'Quebec family of four',
     profile: home([adult('1990-03-03', 40000, { net: 38237 }), adult('1991-04-04', 0, { net: 0 })], { province: 'qc', children: [child('2019-06-15'), child('2017-01-20')] }),
-    likely: ['canada-child-benefit', 'spouse-or-partner-credit', 'canada-workers-benefit'],
-    not: ['canada-student-loans'],
-    amounts: { 'canada-child-benefit': $(13766) }, // 2 x 6,883, at the income where the reduction starts
+    likely: ['canada-child-benefit', 'spouse-or-partner-credit', 'canada-workers-benefit', 'quebec-family-allowance', 'quebec-school-supplies-supplement'],
+    not: ['canada-student-loans', 'quebec-loans-and-bursaries', 'quebec-social-assistance', 'ontario-child-benefit'],
+    // 2 x 6,883, at the income where the reduction starts. Family Allowance is shown for each child.
+    amounts: { 'canada-child-benefit': $(13766), 'quebec-family-allowance': [$(1259), $(3165)] },
+  },
+  {
+    who: 'CEGEP student in Quebec living with parents',
+    profile: home([adult('2008-09-01', 6000, { net: 6000, on: ['studies'], answers: { 'person.studentStatus': 'full-time', 'person.isHighSchoolStudent': false, 'person.alreadyReceivedPerspectiveScholarship': false, 'person.inFinalMandatoryInternshipInQuebec': false } })], { province: 'qc' }),
+    likely: [],
+    needsInfo: ['quebec-loans-and-bursaries'],
+    not: ['canada-student-loans', 'canada-student-grant-full-time', 'ontario-student-assistance-program', 'quebec-part-time-education-loan', 'quebec-perspective-scholarship', 'quebec-intern-success-scholarship'],
+  },
+  {
+    who: 'widowed retiree in Quebec who worked there',
+    profile: home([adult('1959-05-01', 0, { net: 18000, on: ['retirement', 'loss'], answers: { ...RETIRED, 'person.hasWorkedInQuebec': true, 'person.hasValidCppContribution': false, 'person.worksWhileReceivingQppPension': false, 'person.partnerDied': true, 'person.deceasedPaidIntoQpp': true } })], { province: 'qc' }),
+    likely: ['qpp-retirement-pension', 'old-age-security-pension'],
+    needsInfo: ['qpp-surviving-spouses-pension'],
+    not: ['cpp-retirement-pension', 'qpp-disability-pension', 'qpp-retirement-pension-supplement', 'ontario-guaranteed-annual-income-system'],
   },
   {
     who: 'self-employed parent with an EI agreement',

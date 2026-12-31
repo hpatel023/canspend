@@ -147,6 +147,8 @@ yes('household.livedInStudentResidenceLastYear', 'Did you live in a university o
 const TIME: [string, string, string][] = [['full-time', 'Full-time', 'À temps plein'], ['part-time', 'Part-time', 'À temps partiel'], ['none', 'Not studying', 'Je n’étudie pas']];
 add('person.studentStatus', 'choice', 'Are you studying full-time or part-time?', 'Étudiez-vous à temps plein ou à temps partiel?', TIME);
 yes('person.isHighSchoolStudent', 'Are you still in high school?', 'Êtes-vous encore à l’école secondaire?');
+yes('person.alreadyReceivedPerspectiveScholarship', 'Did you already receive a Québec Perspective Scholarship for this program of study?', 'Avez-vous déjà reçu une bourse Perspective Québec pour ce programme d’études?');
+yes('person.inFinalMandatoryInternshipInQuebec', 'Are you in the last required internship of a program in education, health or social services in Quebec?', 'Faites-vous le dernier stage obligatoire d’un programme en éducation, en santé ou en services sociaux au Québec?');
 yes('person.isUndergraduate', 'Is it an undergraduate, college or trades program?', 'S’agit-il d’un programme de premier cycle, collégial ou de métier?');
 yes('person.studentAidCountsParents', 'Does your student aid application count your parents’ income?', 'Votre demande d’aide aux études tient-elle compte du revenu de vos parents?');
 money('person.parentsGrossIncome', 'What did your parents earn together last year, before tax? Enter 0 if it is not counted.', 'Combien vos parents ont-ils gagné ensemble l’an dernier, avant impôt? Inscrivez 0 si ce revenu ne compte pas.');
@@ -261,6 +263,7 @@ yes('person.hasDisabilityRecognizedForStudentAid', 'Has student aid recognized y
 count('person.cppContributionYearsInLast6', 'In how many of the last 6 years did you pay into the CPP or QPP?', 'Pendant combien des 6 dernières années avez-vous cotisé au RPC ou au RRQ?');
 count('person.cppContributionYearsTotal', 'For how many years in total have you paid into the CPP or QPP?', 'Pendant combien d’années au total avez-vous cotisé au RPC ou au RRQ?');
 yes('person.hasWorkedInQuebec', 'Have you worked in Quebec?', 'Avez-vous travaillé au Québec?');
+yes('child.parentReceivesQppDisabilityPension', 'Does a parent of this child receive a disability pension from the Québec Pension Plan (QPP)?', 'Un parent de cet enfant reçoit-il une rente d’invalidité du Régime de rentes du Québec (RRQ)?');
 yes('person.hasRdsp', 'Do you have a registered disability savings plan (RDSP)?', 'Avez-vous un régime enregistré d’épargne-invalidité (REEI)?');
 money('person.rdspContributionsThisYear', 'How much will go into your RDSP this year?', 'Combien sera versé dans votre REEI cette année?');
 money('person.unreimbursedDisabilitySupportExpenses', 'How much do you spend on disability supports, such as an attendant or devices?', 'Combien dépensez-vous en mesures de soutien, comme un préposé ou des appareils?');
@@ -324,6 +327,7 @@ yes('person.hasValidCppContribution', 'Have you ever paid into the Canada Pensio
 yes('person.receivesCppRetirementPension', 'Do you receive a CPP retirement pension?', 'Recevez-vous une pension de retraite du RPC?');
 count('person.monthsReceivingCppRetirementPension', 'For how many months have you received it?', 'Depuis combien de mois la recevez-vous?');
 yes('person.contributesToCppWhileReceivingPension', 'Do you still work and pay into the CPP while receiving it?', 'Travaillez-vous et cotisez-vous encore au RPC tout en la recevant?');
+yes('person.worksWhileReceivingQppPension', 'Do you work in Quebec while receiving a retirement pension from the QPP or CPP?', 'Travaillez-vous au Québec tout en recevant une rente de retraite du RRQ ou du RPC?');
 money('person.cppMonthlyEstimateAt65', 'What does your CPP statement say you would get each month at 65?', 'Selon votre relevé du RPC, combien recevriez-vous par mois à 65 ans?');
 count('person.cppStartMonthsBefore65', 'How many months before 65 would you start the CPP? Enter 0 if not early.', 'Combien de mois avant 65 ans commenceriez-vous le RPC? Inscrivez 0 si ce n’est pas plus tôt.');
 count('person.cppStartMonthsAfter65', 'How many months after 65 would you start the CPP? Enter 0 if not later.', 'Combien de mois après 65 ans commenceriez-vous le RPC? Inscrivez 0 si ce n’est pas plus tard.');
@@ -344,11 +348,13 @@ yes('person.deceasedHadCommonLawPartner', 'If you were separated, did they live 
 yes('person.creditSplitApprovedSince2025', 'Was a CPP credit split approved since 2025 after your separation?', 'Un partage des crédits du RPC a-t-il été approuvé depuis 2025 après votre séparation?');
 yes('person.isExecutorFuneralPayerOrNextOfKin', 'Are you the executor, the person who paid the funeral, or the next of kin?', 'Êtes-vous l’exécuteur testamentaire, la personne qui a payé les funérailles ou le plus proche parent?');
 yes('person.deceasedMetCppContributionRule', 'Did the person who died pay into the CPP for at least 3 to 10 years?', 'La personne décédée a-t-elle cotisé au RPC pendant au moins 3 à 10 ans?');
+yes('person.deceasedPaidIntoQpp', 'Did the person who died ever work in Quebec?', 'La personne décédée a-t-elle déjà travaillé au Québec?');
 yes('person.deceasedLastLivedInQuebec', 'Did they last live in Quebec?', 'Habitait-elle au Québec au moment du décès?');
 yes('person.deceasedDiedIn2025OrLater', 'Did they die in 2025 or later?', 'Est-elle décédée en 2025 ou après?');
 yes('person.deceasedReceivedCppOrQppPension', 'Had they ever received a CPP or QPP pension?', 'Avait-elle déjà reçu une pension du RPC ou du RRQ?');
 yes('person.deceasedHasEligibleSurvivor', 'Is anyone entitled to a CPP survivor’s pension?', 'Quelqu’un a-t-il droit à une pension de survivant du RPC?');
 count('child.cppContributorParents', 'How many of this child’s parents have died, or receive a CPP disability pension, after paying into the CPP?', 'Combien de parents de cet enfant sont décédés, ou reçoivent une pension d’invalidité du RPC, après y avoir cotisé?');
+yes('child.parentDiedAfterPayingIntoQpp', 'Has a parent of this child died after working in Quebec?', 'Un parent de cet enfant est-il décédé après avoir travaillé au Québec?');
 add('child.studentStatus', 'choice', 'Is this child studying?', 'Cet enfant étudie-t-il?', TIME);
 yes('person.childDiedOrMissingFromCrime', 'Did a child under 25 in your care die, or go missing for over a week, because of a probable crime in Canada since September 30, 2018?', 'Un enfant de moins de 25 ans dont vous aviez la charge est-il décédé, ou disparu depuis plus d’une semaine, à la suite d’un crime probable au Canada depuis le 30 septembre 2018?');
 yes('person.crimeWithinLast3Years', 'Did that happen within the last 3 years?', 'Est-ce arrivé au cours des 3 dernières années?');
@@ -556,6 +562,7 @@ topic = 'assistance';
 yes('person.cannotPayForFoodOrHousing', 'Do you have trouble paying for food or housing now?', 'Avez-vous actuellement de la difficulté à payer la nourriture ou le logement?');
 money('household.countedAssets', 'How much do you and your partner have in savings, investments and other property? Leave out your home, main vehicle, RESPs and RDSPs.', 'Combien possédez-vous, vous et votre conjoint, en épargne, placements et autres biens? Ne comptez pas votre maison, votre véhicule principal, vos REEE ni vos REEI.');
 yes('person.receivesOntarioWorksOrOdsp', 'Do you receive Ontario Works or the Ontario Disability Support Program?', 'Recevez-vous Ontario au travail ou le Programme ontarien de soutien aux personnes handicapées?');
+yes('person.hadLongTermDisabilitySupportInQuebec', 'For at least 66 of the last 72 months, did you receive Social Solidarity in Quebec, or a QPP or CPP disability pension?', 'Pendant au moins 66 des 72 derniers mois, avez-vous reçu la solidarité sociale au Québec, ou une pension d’invalidité du RRQ ou du RPC?');
 yes('household.missingFullOntarioChildBenefit', 'Are you waiting for the Ontario Child Benefit, or getting less than the full amount?', 'Attendez-vous la Prestation ontarienne pour enfants, ou recevez-vous moins que le plein montant?');
 yes('person.receivesSocialAssistanceOrWorkersCompensation', 'Do you receive social assistance or workers’ compensation?', 'Recevez-vous de l’aide sociale ou des indemnités pour accident du travail?');
 yes('household.behindOnEnergyBill', 'Are you behind on an electricity or gas bill?', 'Avez-vous une facture d’électricité ou de gaz en retard?');
@@ -606,6 +613,7 @@ yes('person.taxExemptForeignOfficial', 'Are you, or is your partner, a foreign d
 
 const OFF_WORK: TopicId[] = ['jobloss', 'leave', 'baby'];
 const SHARED: Record<string, TopicId[] | undefined> = {
+  'person.hasWorkedInQuebec': ['retirement'],
   'child.adoptedFromOntarioSocietyCare': ['baby', 'caregiver'],
   'person.isIndigenousStudentInOntario': ['studies', 'indigenous'],
   'person.hurtOrSickFromWorkInOntario': ['leave', 'disability', 'assistance'],
@@ -645,7 +653,7 @@ export function topicState(question: Question, topics: Partial<Record<TopicId, b
 
 /** Topics and questions about health, disability, prison and immigration. They are asked only after a separate yes. */
 export const SENSITIVE_TOPICS: ReadonlySet<TopicId> = new Set<TopicId>(['leave', 'disability', 'health', 'caregiver', 'assistance', 'newcomer', 'indigenous', 'custody']);
-const SENSITIVE_INPUTS = new Set(['person.hurtOrSickFromWorkInOntario', 'person.lostPayFromWorkInjury', 'person.permanentHarmFromWorkInjury', 'child.adoptedFromOntarioSocietyCare', 'person.wantsFertilityTreatment', 'person.isOrWasInExtendedSocietyCare', 'person.isIndigenousStudentInOntario', 'person.isDeafAndStudiesInSignLanguageAbroad', 'person.paidForEmergencyCareOutsideCanada', 'child.needsExtraHelpDueToDisability', 'child.hasAutismDiagnosis', 'person.wasInCareAtAge18', 'household.needsHomeOrVehicleChangesForMobility', 'child.hasSevereDisabilityWithExtraCosts', 'family.fertilityCostsInCanada', 'person.becamePermanentResidentWithin4YearsOfPurchase', 'household.ownedHomeAdaptedToAvoidCareHome', 'person.immigrationStatus', 'person.sponsorshipAgreementActive', 'child.hasDisabilityTaxCredit',
+const SENSITIVE_INPUTS = new Set(['person.hurtOrSickFromWorkInOntario', 'person.lostPayFromWorkInjury', 'person.permanentHarmFromWorkInjury', 'child.adoptedFromOntarioSocietyCare', 'person.wantsFertilityTreatment', 'person.isOrWasInExtendedSocietyCare', 'person.isIndigenousStudentInOntario', 'person.isDeafAndStudiesInSignLanguageAbroad', 'person.paidForEmergencyCareOutsideCanada', 'child.needsExtraHelpDueToDisability', 'child.parentReceivesQppDisabilityPension', 'child.hasAutismDiagnosis', 'person.wasInCareAtAge18', 'household.needsHomeOrVehicleChangesForMobility', 'child.hasSevereDisabilityWithExtraCosts', 'family.fertilityCostsInCanada', 'person.becamePermanentResidentWithin4YearsOfPurchase', 'household.ownedHomeAdaptedToAvoidCareHome', 'person.immigrationStatus', 'person.sponsorshipAgreementActive', 'child.hasDisabilityTaxCredit',
   'person.experiencedMilitarySexualMisconduct', 'person.childDiedOrMissingFromCrime', 'person.crimeWithinLast3Years', 'person.legallyResponsibleForThatChild', 'person.earned5000BeforeIncident', 'person.offWorkOrAtMostHalfTimeSinceIncident']);
 export const isSensitive = (q: Question): boolean => SENSITIVE_TOPICS.has(q.topic) || SENSITIVE_INPUTS.has(q.input);
 

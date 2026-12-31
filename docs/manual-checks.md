@@ -104,3 +104,17 @@ On 2026-12-30 we found that canada.ca's `robots.txt` asks automated readers to s
 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/qpip-01-26e.csv | tax/2026/ca.json |
 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-26e.csv | tax/2026/ca.json, tax/2026/on.json |
 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-26e.csv | tax/2026/ca.json |
+
+## Quebec programs on sites that refuse automated access (Phase 3)
+
+These sites answered 403 or did not answer on 2026-12-30. The programs are not in the catalogue unless another official site describes them fully. Please open each site in your browser and save the program pages as PDFs in `docs/owner-files/quebec/`.
+
+| Site | Programs waiting |
+|---|---|
+| https://www.revenuquebec.ca/ | Solidarity credit, work premium and its supplement, senior support, home support for seniors, child care credit, caregiver credit, Shelter Allowance, and the TP-1 return |
+| https://www.ramq.gouv.qc.ca/ | Health card, public prescription drug insurance, dental and eye care for children, devices, hearing and visual aids |
+| https://www.rqap.gouv.qc.ca/ | Quebec Parental Insurance Plan |
+| https://www.cnesst.gouv.qc.ca/ | Workplace injury benefits and the safe maternity program |
+| https://www.habitation.gouv.qc.ca/ | Low-rental housing, Rent Supplement, RénoRégion, home adaptation |
+| https://www.justice.gouv.qc.ca/ | Legal aid and family mediation |
+| https://transitionenergetique.gouv.qc.ca/ | Home energy renovation and electric vehicle rebates (no answer) |

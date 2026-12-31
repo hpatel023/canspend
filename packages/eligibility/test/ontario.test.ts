@@ -60,10 +60,14 @@ describe('Ontario amounts against figures the government publishes', () => {
 
 describe('provincial programs stay in their province', () => {
   const home = (province: Profile['province']): Profile => ({ province, relationship: 'single', adults: [{ birthDate: '1950-05-01', topics: {}, answers: {} }], children: [] });
-  const open = (province: Profile['province']): string[] => assessHousehold(PROGRAMS, situationOn(home(province), TODAY, TABLES)).filter((a) => a.program.jurisdiction === 'on' && a.outcome !== 'not-eligible' && a.outcome !== 'not-available').map((a) => a.program.id);
+  const open = (province: Profile['province'], from = 'on'): string[] => assessHousehold(PROGRAMS, situationOn(home(province), TODAY, TABLES)).filter((a) => a.program.jurisdiction === from && a.outcome !== 'not-eligible' && a.outcome !== 'not-available').map((a) => a.program.id);
   it('never offers an Ontario program to someone in another province', () => {
     expect(open('bc')).toEqual([]);
     expect(open('on')).toContain('ontario-drug-benefit');
+  });
+  it('never offers a Quebec program to someone in another province', () => {
+    expect(open('on', 'qc')).toEqual([]);
+    expect(open('qc', 'qc')).toContain('qpp-retirement-pension');
   });
 });
 

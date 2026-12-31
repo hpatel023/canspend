@@ -1,0 +1,171 @@
+{
+  "id": "qpp-death-benefit",
+  "name": {
+    "en": "Québec Pension Plan death benefit",
+    "fr": "Prestation de décès du Régime de rentes du Québec"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Retraite Québec",
+    "fr": "Retraite Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.isExecutorFuneralPayerOrNextOfKin",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.deceasedPaidIntoQpp",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The person must have paid in long enough. For the first 60 days, whoever paid for the funeral comes first.",
+          "fr": "La personne doit avoir cotisé assez longtemps. Pendant les 60 premiers jours, la priorité va à qui a payé les funérailles."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.deceasedPaidIntoQpp",
+    "person.isExecutorFuneralPayerOrNextOfKin",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who paid for the funeral, or the heirs",
+    "fr": "La personne qui a payé les funérailles, ou les héritiers"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 250000,
+    "duration": {
+      "en": "It is taxed as income of the estate.",
+      "fr": "Elle est imposable comme revenu de la succession."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online. One application covers the death benefit, the spouse’s pension and the orphan’s pension.",
+        "fr": "Faites la demande en ligne. Une seule demande couvre la prestation de décès, la rente de conjoint survivant et la rente d’orphelin."
+      },
+      {
+        "en": "If you paid for the funeral, add the receipts and apply within 60 days of the death.",
+        "fr": "Si vous avez payé les funérailles, joignez les reçus et faites la demande dans les 60 jours suivant le décès."
+      }
+    ],
+    "applyUrl": "https://www.retraitequebec.gouv.qc.ca/en/citizens/death/event-death-online-services-forms",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Attestation of death",
+          "fr": "Attestation de décès"
+        },
+        "whereToGet": {
+          "en": "The funeral home",
+          "fr": "L’entreprise funéraire"
+        }
+      },
+      {
+        "item": {
+          "en": "Paid funeral bill or receipt",
+          "fr": "Facture ou reçu des funérailles payées"
+        },
+        "whereToGet": {
+          "en": "The funeral home",
+          "fr": "L’entreprise funéraire"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Retraite Québec",
+      "fr": "Retraite Québec"
+    },
+    "phone": "1-800-463-5185",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Retraite Québec for a review within 90 days of the date the decision was sent. If you still disagree, you have 60 days to appeal to the Tribunal administratif du Québec.",
+      "fr": "Demandez une révision à Retraite Québec dans les 90 jours suivant l’envoi de la décision. Si vous êtes toujours en désaccord, vous avez 60 jours pour contester devant le Tribunal administratif du Québec."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Five years after the death. Whoever paid for the funeral has priority for the first 60 days.",
+    "fr": "Cinq ans après le décès. La personne qui a payé les funérailles a priorité pendant les 60 premiers jours."
+  },
+  "lookback": null,
+  "excludes": [
+    "cpp-death-benefit"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/citizens/death/pensions-benefits-spouses-children-heirs/death-benefit-quebec-pension-plan",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can get it, the 60-day priority, the five-year limit, costs covered and tax",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/benefits-amounts-key-data",
+      "checkedOn": "2026-12-30",
+      "supports": "Maximum of $2,500",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/citizens/death/event-death-online-services-forms",
+      "checkedOn": "2026-12-30",
+      "supports": "One online application for all three benefits, and proof of death",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/programs/quebec-pension-plan/question-contest-decision",
+      "checkedOn": "2026-12-30",
+      "supports": "Review within 90 days, then an appeal within 60 days",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/how-reach-us/telephone",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

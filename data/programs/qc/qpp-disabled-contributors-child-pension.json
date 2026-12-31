@@ -1,0 +1,127 @@
+{
+  "id": "qpp-disabled-contributors-child-pension",
+  "name": {
+    "en": "Québec Pension Plan pension for a disabled contributor’s child",
+    "fr": "Rente d’enfant de personne invalide du Régime de rentes du Québec"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Retraite Québec",
+    "fr": "Retraite Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "child.age",
+        "is": "lt",
+        "value": 18
+      },
+      {
+        "input": "child.parentReceivesQppDisabilityPension",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.age",
+    "child.parentReceivesQppDisabilityPension",
+    "person.province"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "The person who takes care of the child",
+    "fr": "La personne qui subvient aux besoins de l’enfant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 10038,
+    "maxCents": 10038,
+    "duration": {
+      "en": "For each child in 2027, until 18. It counts as the child’s own taxable income.",
+      "fr": "Par enfant en 2027, jusqu’à 18 ans. Elle compte comme un revenu imposable de l’enfant."
+    }
+  },
+  "amountsUntil": "2027-12-31",
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask for it on the same form as the disability pension. It is not automatic.",
+        "fr": "Demandez-la dans le même formulaire que la rente d’invalidité. Elle n’est pas automatique."
+      }
+    ],
+    "applyUrl": "https://www.retraitequebec.gouv.qc.ca/en/citizens/disability/disability-benefits-quebec-pension-plan/filing-application-disability-benefits",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Retraite Québec",
+      "fr": "Retraite Québec"
+    },
+    "phone": "1-800-463-5185",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Retraite Québec for a review within 90 days of the date the decision was sent. If you still disagree, you have 60 days to appeal to the Tribunal administratif du Québec.",
+      "fr": "Demandez une révision à Retraite Québec dans les 90 jours suivant l’envoi de la décision. Si vous êtes toujours en désaccord, vous avez 60 jours pour contester devant le Tribunal administratif du Québec."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/citizens/disability/disability-benefits-quebec-pension-plan/pension-disabled-contributor-child",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, on request only, taxed as the child’s income and when it ends",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/benefits-amounts-key-data",
+      "checkedOn": "2026-12-30",
+      "supports": "$100.38 for 2027",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/programs/quebec-pension-plan/question-contest-decision",
+      "checkedOn": "2026-12-30",
+      "supports": "Review within 90 days, then an appeal within 60 days",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/how-reach-us/telephone",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

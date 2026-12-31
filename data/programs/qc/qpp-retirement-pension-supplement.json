@@ -1,0 +1,128 @@
+{
+  "id": "qpp-retirement-pension-supplement",
+  "name": {
+    "en": "Québec Pension Plan retirement pension supplement",
+    "fr": "Supplément à la rente de retraite du Régime de rentes du Québec"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Retraite Québec",
+    "fr": "Retraite Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 60
+      },
+      {
+        "input": "person.hasWorkedInQuebec",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.worksWhileReceivingQppPension",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.hasWorkedInQuebec",
+    "person.province",
+    "person.worksWhileReceivingQppPension"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A person who works and gets the retirement pension",
+    "fr": "Une personne qui travaille et reçoit la rente de retraite"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Each year of work adds 0.66% of the earnings you paid contributions on, for life. For example, $40,000 of earnings adds $241 a year.",
+      "fr": "Chaque année de travail ajoute à vie 0,66 % des gains sur lesquels vous avez cotisé. Par exemple, 40 000 $ de gains ajoutent 241 $ par année."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "You do not need to apply. It is added the year after you work, once your tax return is in.",
+        "fr": "Vous n’avez pas à faire de demande. Il s’ajoute l’année suivant celle du travail, après votre déclaration de revenus."
+      },
+      {
+        "en": "From 65, you can choose to stop paying into the plan.",
+        "fr": "Dès 65 ans, vous pouvez choisir de cesser de cotiser."
+      }
+    ],
+    "applyUrl": "https://www.retraitequebec.gouv.qc.ca/en/citizens/retirement-planning/applying-your-retirement-pension/retirement-pension-quebec-pension-plan/retirement-pension-supplement",
+    "automaticTrigger": {
+      "en": "Your Quebec tax return shows earnings above $3,500",
+      "fr": "Votre déclaration du Québec montre des gains de plus de 3 500 $"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Automatic",
+      "fr": "Automatique"
+    },
+    "phone": "1-800-463-5185",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Retraite Québec for a review within 90 days of the date the decision was sent. If you still disagree, you have 60 days to appeal to the Tribunal administratif du Québec.",
+      "fr": "Demandez une révision à Retraite Québec dans les 90 jours suivant l’envoi de la décision. Si vous êtes toujours en désaccord, vous avez 60 jours pour contester devant le Tribunal administratif du Québec."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/citizens/retirement-planning/applying-your-retirement-pension/retirement-pension-quebec-pension-plan/retirement-pension-supplement",
+      "checkedOn": "2026-12-30",
+      "supports": "Automatic payment, 0.66% rate, worked examples and the choice at 65",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/programs/quebec-pension-plan/question-contest-decision",
+      "checkedOn": "2026-12-30",
+      "supports": "Review within 90 days, then an appeal within 60 days",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/how-reach-us/telephone",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

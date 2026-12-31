@@ -1,6 +1,17 @@
 import type { TopicId } from '@charles/eligibility';
 
-export interface Listed { id: string; name: string; also: string; type: string; from: 'ca' | 'on'; topics: TopicId[] }
+/** The governments whose programs are in the list so far. */
+export const GOVERNMENTS = ['ca', 'on', 'qc'] as const;
+export type Government = (typeof GOVERNMENTS)[number];
+
+export interface Listed { id: string; name: string; also: string; type: string; from: Government; topics: TopicId[] }
+
+/** Stops the build if a government's programs are published before the site can name it. */
+export function governmentOf(jurisdiction: string): Government {
+  const found = GOVERNMENTS.find((g) => g === jurisdiction);
+  if (!found) throw new Error(`Add ${jurisdiction} to GOVERNMENTS`);
+  return found;
+}
 
 const plain = (text: string): string => text.normalize('NFD').replaceAll(/\p{M}/gu, '').replaceAll('’', "'").toLowerCase();
 

@@ -186,6 +186,13 @@ The program list searches names, agencies and amounts, and filters by government
 - Found and fixed: 94 records had a note about the amount, such as "Up to 26 weeks" or "This is a loan that you pay back", that the site never showed. Program pages and results now show it.
 - Tax credit records keep their 2026 amounts, because the return people file in early 2027 is for 2026.
 
+**Quebec batch 1 (18 records).** Family Allowance and its three supplements, seven Québec Pension Plan benefits, Social Assistance, Social Solidarity and Basic Income, and four student aid programs. The catalogue now handles three governments: the filter, home page, results note and tests cover Quebec, and the site will not build if a government's records are published without a name for it.
+
+- Sources are Retraite Québec and Québec.ca. Revenu Québec, RAMQ, CNESST, RQAP, Habitation and Justice refuse automated access; see `docs/manual-checks.md`.
+- Social Assistance and Social Solidarity amounts have no `amountsUntil`: the page does not say which year they cover. Recheck after January 1.
+- Quebec retirement pension: the amount is text only, because the most anyone can get would distort the yearly total.
+- Québec Perspective Scholarship is closed to new students, so it is only offered to students who already received it.
+
 ## Owner tasks
 
 1. Create a GitHub repository for the code and turn on GitHub Pages with "GitHub Actions" as the source. The free plan needs a public repository for Pages. Also allow Actions to open pull requests, for the weekly page reading.

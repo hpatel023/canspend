@@ -1,0 +1,112 @@
+{
+  "id": "quebec-basic-income",
+  "name": {
+    "en": "Basic Income Program (Quebec)",
+    "fr": "Programme de revenu de base"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère du Travail, de l’Emploi et de la Solidarité sociale",
+    "fr": "Ministère du Travail, de l’Emploi et de la Solidarité sociale"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.hadLongTermDisabilitySupportInQuebec",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hadLongTermDisabilitySupportInQuebec",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each adult on their own",
+    "fr": "Chaque adulte individuellement"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "$1,378 a month in 2027, plus $383 if you are single, and more with children. It drops if you earn more than $16,536 a year or have more than $20,000 in cash.",
+      "fr": "1 378 $ par mois en 2027, plus 383 $ si vous vivez seul, et plus avec des enfants. Il diminue si vous gagnez plus de 16 536 $ par année ou avez plus de 20 000 $ d’avoirs liquides."
+    }
+  },
+  "amountsUntil": "2027-12-31",
+  "incomeYearUsed": null,
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "You do not need to apply. A letter comes a few weeks before the first payment.",
+        "fr": "Vous n’avez pas à faire de demande. Une lettre arrive quelques semaines avant le premier versement."
+      },
+      {
+        "en": "If you think you meet the conditions and got no letter, call.",
+        "fr": "Si vous croyez remplir les conditions et n’avez reçu aucune lettre, appelez."
+      },
+      {
+        "en": "File your Quebec tax return each year. It sets your amount.",
+        "fr": "Produisez votre déclaration du Québec chaque année. Elle sert à fixer le montant."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/family-and-support-for-individuals/social-assistance-programs-financial-assistance/overview-social-assistance-programs/basic-income-program",
+    "automaticTrigger": {
+      "en": "66 of the last 72 months on Social Solidarity or a similar disability benefit, as shown in the government’s files",
+      "fr": "66 des 72 derniers mois à la solidarité sociale ou à une prestation d’invalidité semblable, selon les dossiers du gouvernement"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Automatic",
+      "fr": "Automatique"
+    },
+    "phone": "1-877-767-8773",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call and ask how to contest the decision.",
+      "fr": "Appelez et demandez comment contester la décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/family-and-support-for-individuals/social-assistance-programs-financial-assistance/overview-social-assistance-programs/basic-income-program",
+      "checkedOn": "2026-12-30",
+      "supports": "66 of the last 72 months, situations that count, automatic admission and readmission",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/family-and-support-for-individuals/social-assistance-programs-financial-assistance/benefit-amounts-and-payment-dates/regular-benefit-amounts/basic-income-program-benefit-amounts",
+      "checkedOn": "2026-12-30",
+      "supports": "2027 amounts, work income and cash limits",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

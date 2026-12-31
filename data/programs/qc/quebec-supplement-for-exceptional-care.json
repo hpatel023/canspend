@@ -1,0 +1,205 @@
+{
+  "id": "quebec-supplement-for-exceptional-care",
+  "name": {
+    "en": "Supplement for Handicapped Children Requiring Exceptional Care",
+    "fr": "Supplément pour enfant handicapé nécessitant des soins exceptionnels"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Retraite Québec",
+    "fr": "Retraite Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "child.age",
+        "is": "lt",
+        "value": 18
+      },
+      {
+        "input": "person.livesWithChildAtLeast40Percent",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.immigrationStatus",
+            "is": "in",
+            "value": [
+              "citizen",
+              "permanent-resident",
+              "protected-person",
+              "temporary-resident-18-months"
+            ]
+          },
+          {
+            "input": "partner.immigrationStatus",
+            "is": "in",
+            "value": [
+              "citizen",
+              "permanent-resident",
+              "protected-person",
+              "temporary-resident-18-months"
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.immigrationStatus",
+                "is": "eq",
+                "value": "registered-indian"
+              },
+              {
+                "discretionary": {
+                  "en": "Ask first: the official page does not mention people registered under the Indian Act who are not citizens.",
+                  "fr": "Demandez d’abord : la page officielle ne mentionne pas les personnes inscrites selon la Loi sur les Indiens sans citoyenneté."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input": "child.needsExtraHelpDueToDisability",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Retraite Québec’s health team decides. Your child must have severe and multiple disabilities, or need complex medical care that you give at home, for at least a year.",
+          "fr": "L’équipe de santé de Retraite Québec décide. Votre enfant doit avoir des incapacités graves et multiples, ou avoir besoin de soins médicaux complexes que vous donnez à la maison, pendant au moins un an."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.age",
+    "child.needsExtraHelpDueToDisability",
+    "partner.immigrationStatus",
+    "person.immigrationStatus",
+    "person.livesWithChildAtLeast40Percent",
+    "person.province"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "The parent who gets the Supplement for Handicapped Children",
+    "fr": "Le parent qui reçoit le Supplément pour enfant handicapé"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 999600,
+    "maxCents": 1503600,
+    "duration": {
+      "en": "For each child in 2027: $15,036 for tier 1 or $9,996 for tier 2. It is added to the Supplement for Handicapped Children and is not taxed.",
+      "fr": "Par enfant en 2027 : 15 036 $ au palier 1 ou 9 996 $ au palier 2. Il s’ajoute au Supplément pour enfant handicapé et n’est pas imposable."
+    }
+  },
+  "amountsUntil": "2027-12-31",
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out the application and the consent form. You can send it with the application for the Supplement for Handicapped Children.",
+        "fr": "Remplissez la demande et le consentement. Vous pouvez l’envoyer avec la demande de Supplément pour enfant handicapé."
+      }
+    ],
+    "applyUrl": "https://www.retraitequebec.gouv.qc.ca/en/forms/forms-concerning-family-allowance/forms-handicapped-children/application-supplement-handicapped-children-requiring-exceptional-care",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "LPF-827A",
+        "title": {
+          "en": "Application for the Supplement for Handicapped Children Requiring Exceptional Care",
+          "fr": "Demande de supplément pour enfant handicapé nécessitant des soins exceptionnels"
+        },
+        "pageUrl": "https://www.retraitequebec.gouv.qc.ca/en/forms/forms-concerning-family-allowance/forms-handicapped-children/application-supplement-handicapped-children-requiring-exceptional-care",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Retraite Québec",
+      "fr": "Retraite Québec"
+    },
+    "phone": "1-800-667-9625",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call Retraite Québec at 1-800-667-9625 and ask how to contest the decision.",
+      "fr": "Appelez Retraite Québec au 1 800 667-9625 et demandez comment contester la décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/how-reach-us/telephone",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/citizens/children/handicapped-child/supplement-handicapped-children-requiring-exceptional-care",
+      "checkedOn": "2026-12-30",
+      "supports": "The three situations, the two tiers and the order of applications",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/forms/forms-concerning-family-allowance/forms-handicapped-children/application-supplement-handicapped-children-requiring-exceptional-care",
+      "checkedOn": "2026-12-30",
+      "supports": "The form and what it includes",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/benefits-amounts-key-data",
+      "checkedOn": "2026-12-30",
+      "supports": "2027: $15,036 for tier 1 and $9,996 for tier 2",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/programs/family-allowance-measure",
+      "checkedOn": "2026-12-30",
+      "supports": "Same amount whatever the income, and not taxable",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

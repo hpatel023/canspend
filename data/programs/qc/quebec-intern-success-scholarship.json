@@ -1,0 +1,141 @@
+{
+  "id": "quebec-intern-success-scholarship",
+  "name": {
+    "en": "Intern Perseverance and Success Scholarship",
+    "fr": "Bourse de soutien à la persévérance et à la réussite des stagiaires"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Student Financial Assistance (Aide financière aux études)",
+    "fr": "Aide financière aux études"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.inFinalMandatoryInternshipInQuebec",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Your program must be on the list, and the internship must be in a public, subsidized or community workplace. You cannot also qualify for the Québec Perspective Scholarship or be paid another amount for the internship.",
+          "fr": "Votre programme doit figurer dans la liste, et le stage doit se faire dans un milieu public, subventionné ou communautaire. Vous ne pouvez pas être aussi admissible à la bourse Perspective Québec ni recevoir un autre montant pour le stage."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.inFinalMandatoryInternshipInQuebec",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A student in the last required internship of a listed program",
+    "fr": "Un étudiant au dernier stage obligatoire d’un programme de la liste"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 90000,
+    "maxCents": 400000,
+    "duration": {
+      "en": "By program: for example $900 to $1,000 in vocational training, $2,200 to $2,500 in college and $2,500 to $4,000 in university. Fields are education, health and social services.",
+      "fr": "Selon le programme : par exemple de 900 $ à 1 000 $ en formation professionnelle, de 2 200 $ à 2 500 $ au collégial et de 2 500 $ à 4 000 $ à l’université. Les domaines sont l’éducation, la santé et les services sociaux."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Check that your program is on the list, then fill out the application online or by mail.",
+        "fr": "Vérifiez que votre programme figure dans la liste, puis remplissez la demande en ligne ou par la poste."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/education/student-financial-assistance/intern-success-scholarship/application",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "1700",
+        "title": {
+          "en": "Application for a Bursary to Support the Success of Internships",
+          "fr": "Demande de bourse de soutien à la réussite des stages"
+        },
+        "pageUrl": "https://www.quebec.ca/en/education/student-financial-assistance/intern-success-scholarship/application",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Ministère de l’Enseignement supérieur, online or by mail",
+      "fr": "Ministère de l’Enseignement supérieur, en ligne ou par la poste"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Fill out the request for review form on the application page.",
+      "fr": "Remplissez le formulaire de demande de révision dans la page de la demande."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "For an internship in 2026-2027, 210 days after it begins",
+    "fr": "Pour un stage en 2026-2027, 210 jours après son début"
+  },
+  "lookback": null,
+  "excludes": [
+    "quebec-perspective-scholarship"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/intern-success-scholarship/eligibility-requirements",
+      "checkedOn": "2026-12-30",
+      "supports": "Workplace, award year and who is not eligible",
+      "fields": [
+        "status",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/intern-success-scholarship/eligible-training-programs",
+      "checkedOn": "2026-12-30",
+      "supports": "Programs and amounts from $900 to $4,000",
+      "fields": [
+        "amount",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/intern-success-scholarship/application",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply, the 210 days and how to ask for a review",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

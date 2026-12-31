@@ -1,0 +1,162 @@
+{
+  "id": "qpp-orphans-pension",
+  "name": {
+    "en": "Québec Pension Plan orphan’s pension",
+    "fr": "Rente d’orphelin du Régime de rentes du Québec"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Retraite Québec",
+    "fr": "Retraite Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "child.age",
+        "is": "lt",
+        "value": 18
+      },
+      {
+        "input": "child.parentDiedAfterPayingIntoQpp",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The parent must have paid in long enough.",
+          "fr": "Le parent doit avoir cotisé assez longtemps."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.age",
+    "child.parentDiedAfterPayingIntoQpp",
+    "person.province"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "The person who takes care of the child",
+    "fr": "La personne qui subvient aux besoins de l’enfant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 31612,
+    "maxCents": 31612,
+    "duration": {
+      "en": "For each child in 2027, until 18. It counts as the child’s own taxable income. A child gets only one, even if both parents died.",
+      "fr": "Par enfant en 2027, jusqu’à 18 ans. Elle compte comme un revenu imposable de l’enfant. Un enfant n’en reçoit qu’une, même si ses deux parents sont décédés."
+    }
+  },
+  "amountsUntil": "2027-12-31",
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online. One application covers the death benefit, the spouse’s pension and the orphan’s pension.",
+        "fr": "Faites la demande en ligne. Une seule demande couvre la prestation de décès, la rente de conjoint survivant et la rente d’orphelin."
+      },
+      {
+        "en": "Apply soon. Late payments go back at most 12 months.",
+        "fr": "Faites vite la demande. Les versements rétroactifs couvrent au plus 12 mois."
+      }
+    ],
+    "applyUrl": "https://www.retraitequebec.gouv.qc.ca/en/citizens/death/event-death-online-services-forms",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Attestation of death",
+          "fr": "Attestation de décès"
+        },
+        "whereToGet": {
+          "en": "The funeral home",
+          "fr": "L’entreprise funéraire"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Retraite Québec",
+      "fr": "Retraite Québec"
+    },
+    "phone": "1-800-463-5185",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask Retraite Québec for a review within 90 days of the date the decision was sent. If you still disagree, you have 60 days to appeal to the Tribunal administratif du Québec.",
+      "fr": "Demandez une révision à Retraite Québec dans les 90 jours suivant l’envoi de la décision. Si vous êtes toujours en désaccord, vous avez 60 jours pour contester devant le Tribunal administratif du Québec."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "Up to 12 months, or more in special circumstances",
+    "fr": "Jusqu’à 12 mois, ou plus dans des circonstances particulières"
+  },
+  "excludes": [
+    "qpp-disabled-contributors-child-pension"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/citizens/death/orphan-pension",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, one pension a child, taxed as the child’s income and 12 months of late payments",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/benefits-amounts-key-data",
+      "checkedOn": "2026-12-30",
+      "supports": "$316.12 for 2027",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/citizens/death/event-death-online-services-forms",
+      "checkedOn": "2026-12-30",
+      "supports": "One online application for all three benefits, and proof of death",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/programs/quebec-pension-plan/question-contest-decision",
+      "checkedOn": "2026-12-30",
+      "supports": "Review within 90 days, then an appeal within 60 days",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/how-reach-us/telephone",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone number",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

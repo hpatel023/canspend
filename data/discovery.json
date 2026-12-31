@@ -10,5 +10,11 @@
   { "url": "https://www.ontario.ca/page/support-youth-child-welfare-system", "jurisdiction": "on", "covers": "Youth leaving care" },
   { "url": "https://www.ontario.ca/page/what-ohip-covers", "jurisdiction": "on", "covers": "Health coverage" },
   { "url": "https://www.ontario.ca/page/ministry-labour-immigration-training-skills-development", "jurisdiction": "on", "covers": "Work and training programs" },
-  { "url": "https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits", "jurisdiction": "on", "covers": "Extra health benefits with ODSP" }
+  { "url": "https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits", "jurisdiction": "on", "covers": "Extra health benefits with ODSP" },
+  { "url": "https://www.quebec.ca/en/education/student-financial-assistance", "jurisdiction": "qc", "covers": "Student aid" },
+  { "url": "https://www.quebec.ca/en/family-and-support-for-individuals/social-assistance-programs-financial-assistance/overview-social-assistance-programs", "jurisdiction": "qc", "covers": "Social assistance programs" },
+  { "url": "https://www.quebec.ca/en/housing-territory/renting/financial-assistance-for-housing", "jurisdiction": "qc", "covers": "Help with rent" },
+  { "url": "https://www.quebec.ca/en/finance-income-and-other-taxes/tax-credits-deductions", "jurisdiction": "qc", "covers": "Quebec tax credits and deductions" },
+  { "url": "https://www.quebec.ca/en/family-and-support-for-individuals/pregnancy-parenthood/financial-support-pregnant-women-families", "jurisdiction": "qc", "covers": "Money for expecting parents and families" },
+  { "url": "https://www.quebec.ca/en/people-with-disabilities/tax-measures-and-pensions", "jurisdiction": "qc", "covers": "Money for people with disabilities" }
 ]
