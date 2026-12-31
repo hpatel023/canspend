@@ -116,3 +116,25 @@ describe('an Ontario credit is never worth more than the Ontario tax it can remo
     expect(worth(45_000, 'ontario-age-amount')).toBe(32_027);
   });
 });
+
+describe('Ontario programs with published income limits', () => {
+  const eligible = (id: string, answers: Answers): unknown => {
+    const program = PROGRAMS.find((p) => p.id === id);
+    if (!program) throw new Error(id);
+    return assess(program, { 'person.province': 'on', 'person.receivesOntarioWorksOrOdsp': false, ...answers }, TODAY).outcome;
+  };
+  it('Healthy Smiles: the limit is $29,065 for one child, $2,200 more for each other child', () => {
+    const at = (children: number, income: number) => eligible('healthy-smiles-ontario', { 'family.childrenUnder18': children, 'family.adjustedNetIncome': dollars(income) });
+    const [yes, no] = [at(1, 29065), at(1, 29066)];
+    expect(yes).not.toBe(no);
+    expect([at(2, 31265), at(3, 33465), at(10, 48865)]).toEqual([yes, yes, yes]);
+    expect([at(0, 0), at(2, 31266), at(3, 33466), at(10, 48866)]).toEqual([no, no, no, no]);
+  });
+  it('seniors dental: $25,480 alone, $42,290 for a couple, from age 65 and without other coverage', () => {
+    const at = (age: number, partner: boolean, income: number, insured = false) =>
+      eligible('ontario-seniors-dental-care-program', { 'person.age': age, 'household.hasPartner': partner, 'family.adjustedNetIncome': dollars(income), 'person.hasAccessToPrivateDentalInsurance': insured });
+    const [yes, no] = [at(65, false, 25480), at(65, false, 25481)];
+    expect(yes).not.toBe(no);
+    expect([at(65, true, 42290), at(65, true, 42291), at(64, false, 0), at(65, false, 0, true)]).toEqual([yes, no, no, no]);
+  });
+});

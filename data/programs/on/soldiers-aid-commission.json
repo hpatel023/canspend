@@ -1,0 +1,136 @@
+{
+  "id": "soldiers-aid-commission",
+  "name": {
+    "en": "Soldiers’ Aid Commission financial assistance",
+    "fr": "Aide financière de la Commission d’aide aux anciens combattants"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Soldiers’ Aid Commission",
+    "fr": "Commission d’aide aux anciens combattants"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "any": [
+          {
+            "input": "person.veteranStatus",
+            "is": "eq",
+            "value": "caf-veteran"
+          },
+          {
+            "input": "person.partnerOfVeteran",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.relationshipToDeceasedMilitary",
+            "is": "in",
+            "value": [
+              "partner",
+              "child"
+            ]
+          }
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "You must show that you cannot pay the cost and that you tried federal Veterans programs first.",
+          "fr": "Vous devez démontrer que vous ne pouvez pas payer la dépense et que vous avez d’abord essayé les programmes fédéraux pour vétérans."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.partnerOfVeteran",
+    "person.province",
+    "person.relationshipToDeceasedMilitary",
+    "person.veteranStatus"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The Veteran, their spouse, or a dependent child if both parents have died",
+    "fr": "Le vétéran, son conjoint, ou un enfant à charge si les deux parents sont décédés"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 300000,
+    "duration": {
+      "en": "For costs such as rent deposits, furniture, glasses, dental care or work clothes.",
+      "fr": "Pour des dépenses comme un dépôt de loyer, des meubles, des lunettes, des soins dentaires ou des vêtements de travail."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get a quote for what you need and a recent bank statement.",
+        "fr": "Obtenez un devis pour ce dont vous avez besoin et un relevé bancaire récent."
+      },
+      {
+        "en": "Call the Legion at 1-888-207-0939. You do not need to be a member. Or call Veterans Affairs Canada at 1-866-522-2122.",
+        "fr": "Appelez la Légion au 1-888-207-0939. Il n’est pas nécessaire d’en être membre. Ou appelez Anciens Combattants Canada au 1-866-522-2122."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/soldiers-aid-commission",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Quote and bank statement",
+          "fr": "Devis et relevé bancaire"
+        },
+        "whereToGet": {
+          "en": "The seller and your bank",
+          "fr": "Le vendeur et votre banque"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "The Royal Canadian Legion or Veterans Affairs Canada",
+      "fr": "La Légion royale canadienne ou Anciens Combattants Canada"
+    },
+    "phone": "1-888-207-0939",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "The decision is final. You can apply again if your situation changes.",
+      "fr": "La décision est définitive. Vous pouvez refaire une demande si votre situation change."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/soldiers-aid-commission",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, $3,000 limit and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

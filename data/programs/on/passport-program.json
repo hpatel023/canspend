@@ -1,0 +1,117 @@
+{
+  "id": "passport-program",
+  "name": {
+    "en": "Passport program for adults with a developmental disability",
+    "fr": "Programme Passeport pour adultes ayant une déficience intellectuelle"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.hasDevelopmentalDisability",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.hasDevelopmentalDisability",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The adult, or a trusted person who manages the money",
+    "fr": "L’adulte, ou une personne de confiance qui gère l’argent"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 566500,
+    "maxCents": 4560400,
+    "duration": {
+      "en": "Everyone approved gets at least $5,665 a year. More depends on needs and available money.",
+      "fr": "Toute personne approuvée reçoit au moins 5 665 $ par année. Le reste dépend des besoins et des fonds disponibles."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Contact your local Developmental Services Ontario office. It confirms that you are eligible.",
+        "fr": "Communiquez avec votre bureau local des Services de l’Ontario pour les personnes ayant une déficience intellectuelle. Il confirme votre admissibilité."
+      },
+      {
+        "en": "Then pay for support, classes or respite and send your receipts.",
+        "fr": "Payez ensuite du soutien, des cours ou du répit et envoyez vos reçus."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/passport-program-adults-developmental-disability",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Assessment by a psychologist",
+          "fr": "Évaluation d’un psychologue"
+        },
+        "whereToGet": {
+          "en": "A registered psychologist or psychological associate",
+          "fr": "Un psychologue ou un associé en psychologie inscrit"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Developmental Services Ontario",
+      "fr": "Services de l’Ontario pour les personnes ayant une déficience intellectuelle"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your Passport agency to explain its decision.",
+      "fr": "Demandez à votre organisme Passeport d’expliquer sa décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/passport-program-adults-developmental-disability",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, $5,665 minimum, $45,604 maximum and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

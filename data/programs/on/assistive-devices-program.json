@@ -1,0 +1,109 @@
+{
+  "id": "assistive-devices-program",
+  "name": {
+    "en": "Assistive Devices Program",
+    "fr": "Programme d’appareils et accessoires fonctionnels"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Health",
+    "fr": "Ministère de la Santé de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hasOntarioHealthCard",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.needsDeviceForPhysicalDisability",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must also meet the medical rules for that device. It is not for equipment that WSIB or Veterans Affairs pays for.",
+          "fr": "Vous devez aussi répondre aux critères médicaux de l’appareil. L’équipement payé par la CSPAAT ou Anciens Combattants n’est pas couvert."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasOntarioHealthCard",
+    "person.needsDeviceForPhysicalDisability",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A person of any age and income",
+    "fr": "Une personne de tout âge et de tout revenu"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Usually up to 75% of the approved price. People on Ontario Works or ODSP can get 100%.",
+      "fr": "Habituellement jusqu’à 75 % du prix approuvé. Les personnes qui reçoivent Ontario au travail ou le POSPH peuvent obtenir 100 %."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Choose your type of equipment on the page: hearing aids, mobility aids, diabetes supplies, oxygen, breathing equipment, visual aids and more.",
+        "fr": "Choisissez votre type d’équipement dans la page : appareils auditifs, aides à la mobilité, fournitures pour le diabète, oxygène, appareils respiratoires, aides visuelles et autres."
+      },
+      {
+        "en": "Follow its steps before you buy. Each type has its own health professional and list of sellers.",
+        "fr": "Suivez les étapes avant d’acheter. Chaque type a ses professionnels de la santé et sa liste de vendeurs."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/assistive-devices-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The program, usually through your health professional or seller",
+      "fr": "Le programme, habituellement par votre professionnel de la santé ou le vendeur"
+    },
+    "phone": "1-800-268-6021",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Write to adp@ontario.ca or call 1-800-268-6021.",
+      "fr": "Écrivez à adp@ontario.ca ou appelez au 1-800-268-6021."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/assistive-devices-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, 75% coverage and list of equipment",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

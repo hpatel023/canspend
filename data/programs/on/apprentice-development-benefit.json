@@ -1,0 +1,99 @@
+{
+  "id": "apprentice-development-benefit",
+  "name": {
+    "en": "Apprentice Development Benefit",
+    "fr": "Prestation de perfectionnement pour apprentis"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Labour, Immigration, Training and Skills Development",
+    "fr": "Ministère du Travail, de l’Immigration, de la Formation et du Développement des compétences de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.inTechnicalTraining",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.isRegisteredOntarioApprentice",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.inTechnicalTraining",
+    "person.isRegisteredOntarioApprentice",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "An apprentice in full-time classes",
+    "fr": "Un apprenti en classe à temps plein"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Money for living costs, child care, travel and staying away from home during classes.",
+      "fr": "De l’argent pour la subsistance, la garde d’enfants, les déplacements et le logement loin de chez vous pendant les cours."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out the application in the package you get when classes start. If you did not get one, contact Employment Ontario.",
+        "fr": "Remplissez la demande dans la trousse remise au début des cours. Si vous ne l’avez pas reçue, communiquez avec Emploi Ontario."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/financial-supports-apprentices-and-sponsors",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Employment Ontario",
+      "fr": "Emploi Ontario"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact Employment Ontario.",
+      "fr": "Communiquez avec Emploi Ontario."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/financial-supports-apprentices-and-sponsors",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, what it covers and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,107 @@
+{
+  "id": "apprenticeship-completion-bonus",
+  "name": {
+    "en": "Ontario Apprenticeship Completion Bonus",
+    "fr": "Prime de fin d’apprentissage de l’Ontario"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Labour, Immigration, Training and Skills Development",
+    "fr": "Ministère du Travail, de l’Immigration, de la Formation et du Développement des compétences de l’Ontario"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.certifiedInNonRedSealTradeWithin180Days",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.isHighSchoolStudent",
+        "is": "eq",
+        "value": false
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.certifiedInNonRedSealTradeWithin180Days",
+    "person.isHighSchoolStudent",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A new tradesperson in a trade that is not Red Seal",
+    "fr": "Une personne nouvellement certifiée dans un métier non désigné Sceau rouge"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "once",
+    "formula": {
+      "cents": 200000
+    },
+    "duration": {
+      "en": "It is taxable.",
+      "fr": "Elle est imposable."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Skilled Trades Ontario sends you the application when you can apply.",
+        "fr": "Métiers spécialisés Ontario vous envoie la demande lorsque vous pouvez la présenter."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/financial-supports-apprentices-and-sponsors",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Employment Ontario",
+      "fr": "Emploi Ontario"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact Employment Ontario.",
+      "fr": "Communiquez avec Emploi Ontario."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "180 days after your certificate was issued",
+    "fr": "180 jours après la délivrance de votre certificat"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/financial-supports-apprentices-and-sponsors",
+      "checkedOn": "2026-12-30",
+      "supports": "$2,000 bonus, who qualifies and the 180-day limit",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

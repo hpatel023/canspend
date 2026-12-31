@@ -1,0 +1,110 @@
+{
+  "id": "aftercare-benefits-initiative",
+  "name": {
+    "en": "Aftercare Benefits Initiative",
+    "fr": "Initiative de prestations après la prise en charge"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.age",
+        "is": "lte",
+        "value": 25
+      },
+      {
+        "input": "person.wasInCareAtAge18",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Most people join from age 21 to 24. It starts after the Ready, Set, Go program ends. If you were adopted from care on or after June 1, 2016, you can join from age 18 to 25.",
+          "fr": "La plupart des gens y adhèrent de 21 à 24 ans. Elle commence après la fin du programme Prêts, à vos marques, partez. Si vous avez été adopté depuis le 1er juin 2016, vous pouvez y adhérer de 18 à 25 ans."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.province",
+    "person.wasInCareAtAge18"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The young person",
+    "fr": "Le jeune"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Free drug, dental, vision and extra health coverage, and counselling until age 29.",
+      "fr": "Médicaments, soins dentaires, soins de la vue et autres soins de santé gratuits, et counseling jusqu’à 29 ans."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply through the Ontario Association of Children’s Aid Societies. The page links to it.",
+        "fr": "Faites la demande auprès de l’Association ontarienne des sociétés de l’aide à l’enfance. La page y mène."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/support-youth-child-welfare-system",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Ontario Association of Children’s Aid Societies",
+      "fr": "Association ontarienne des sociétés de l’aide à l’enfance"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your children’s aid society for help.",
+      "fr": "Demandez de l’aide à votre société d’aide à l’enfance."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/support-youth-child-welfare-system",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and what is covered",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

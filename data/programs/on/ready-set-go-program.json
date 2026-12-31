@@ -1,0 +1,107 @@
+{
+  "id": "ready-set-go-program",
+  "name": {
+    "en": "Ready, Set, Go Program for youth leaving care",
+    "fr": "Programme Prêts, à vos marques, partez pour les jeunes qui quittent la prise en charge"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.age",
+        "is": "lte",
+        "value": 22
+      },
+      {
+        "input": "person.wasInCareAtAge18",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.province",
+    "person.wasInCareAtAge18"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The young person",
+    "fr": "Le jeune"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 50000,
+    "maxCents": 180000,
+    "duration": {
+      "en": "$1,800 at age 18, $1,500 at 19, $1,000 at 20 and 21, and $500 at 22. Add $500 from age 20 if you study or train in a trade.",
+      "fr": "1 800 $ à 18 ans, 1 500 $ à 19 ans, 1 000 $ à 20 et 21 ans, et 500 $ à 22 ans. S’ajoutent 500 $ à partir de 20 ans si vous étudiez ou suivez une formation dans un métier."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your children’s aid society for a Ready, Set, Go agreement. It can last until you turn 23.",
+        "fr": "Demandez à votre société d’aide à l’enfance une entente dans le cadre du programme. Elle peut durer jusqu’à vos 23 ans."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/support-youth-child-welfare-system",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your children’s aid society",
+      "fr": "Votre société d’aide à l’enfance"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can also ask the Ontario Ombudsman for help.",
+      "fr": "Vous pouvez aussi demander l’aide de l’Ombudsman de l’Ontario."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/support-youth-child-welfare-system",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and monthly amounts by age",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

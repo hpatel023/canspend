@@ -9,7 +9,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
     <main id="main" className="home">
       <h1>{t.title}</h1>
       <p className="intro">{t.intro}</p>
-      <p><Link className="button" href={`/${locale}/start`}>{t.start}</Link> <Link className="button second" href={`/${locale}/ages`}>{t.footer.ages}</Link></p>
+      <p className="actions"><Link className="button" href={`/${locale}/start`}>{t.start}</Link> <Link className="button second" href={`/${locale}/ages`}>{t.footer.ages}</Link></p>
       <p className="hint">{t.startNote} {t.never}</p>
       <h2>{t.questionsTitle}</h2>
       <dl className="answers">

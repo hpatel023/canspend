@@ -1,0 +1,96 @@
+{
+  "id": "ontario-apprentice-tools-grant",
+  "name": {
+    "en": "Ontario tools grant for apprentices",
+    "fr": "Subvention de l’Ontario pour l’achat d’outils (apprentis)"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Labour, Immigration, Training and Skills Development",
+    "fr": "Ministère du Travail, de l’Immigration, de la Formation et du Développement des compétences de l’Ontario"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.ontarioApprentice12MonthsWithLevel1",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.ontarioApprentice12MonthsWithLevel1",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The apprentice",
+    "fr": "L’apprenti"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 40000,
+    "maxCents": 100000,
+    "duration": {
+      "en": "$1,000 for motive power trades, $600 for construction and industrial trades, $400 for service trades. It is taxable.",
+      "fr": "1 000 $ pour les métiers de la force motrice, 600 $ pour la construction et le secteur industriel, 400 $ pour les services. Elle est imposable."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Look for an email with the application link, or apply online if you think you qualify.",
+        "fr": "Surveillez le courriel contenant le lien de demande, ou faites la demande en ligne si vous croyez être admissible."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/financial-supports-apprentices-and-sponsors",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Ontario, online",
+      "fr": "Ontario, en ligne"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact Employment Ontario.",
+      "fr": "Communiquez avec Emploi Ontario."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/financial-supports-apprentices-and-sponsors",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and amount for each trade",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

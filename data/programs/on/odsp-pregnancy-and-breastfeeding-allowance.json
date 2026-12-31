@@ -1,0 +1,108 @@
+{
+  "id": "odsp-pregnancy-and-breastfeeding-allowance",
+  "name": {
+    "en": "ODSP Pregnancy and Breastfeeding Nutritional Allowance",
+    "fr": "Allocation nutritionnelle de grossesse et d’allaitement du POSPH"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.receivesOntarioWorksOrOdsp",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.pregnantOrRecentlyGaveBirth",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "This page is about ODSP. If you receive Ontario Works, ask your caseworker.",
+          "fr": "Cette page porte sur le POSPH. Si vous recevez Ontario au travail, demandez à votre agent."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.pregnantOrRecentlyGaveBirth",
+    "person.province",
+    "person.receivesOntarioWorksOrOdsp"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person on ODSP, for themselves or a family member",
+    "fr": "La personne qui reçoit le POSPH, pour elle-même ou un membre de sa famille"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 4000,
+    "maxCents": 5000,
+    "duration": {
+      "en": "$50 if you need a diet without dairy. It can last until the baby is 12 months old.",
+      "fr": "50 $ si vous avez besoin d’un régime sans produits laitiers. Elle peut durer jusqu’aux 12 mois du bébé."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your ODSP office for the form and have a doctor, nurse practitioner, dietitian or midwife fill it out.",
+        "fr": "Demandez le formulaire à votre bureau du POSPH et faites-le remplir par un médecin, une infirmière praticienne, une diététiste ou une sage-femme."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your ODSP office",
+      "fr": "Votre bureau du POSPH"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your ODSP office for an internal review.",
+      "fr": "Demandez une révision interne à votre bureau du POSPH."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/ontario-disability-support-program-health-and-disability-benefits",
+      "checkedOn": "2026-12-30",
+      "supports": "$40 or $50 a month, how long and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,99 @@
+{
+  "id": "ontario-child-care-fee-subsidy",
+  "name": {
+    "en": "Ontario child care fee subsidy",
+    "fr": "Subvention pour frais de garde d’enfants de l’Ontario"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Your local service manager, for the Ministry of Education",
+    "fr": "Votre gestionnaire de services local, pour le ministère de l’Éducation"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "child.age",
+        "is": "lt",
+        "value": 13
+      },
+      {
+        "input": "person.usesOrNeedsLicensedChildCareOrCamp",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.age",
+    "person.province",
+    "person.usesOrNeedsLicensedChildCareOrCamp"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "A parent",
+    "fr": "Un parent"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You pay less for licensed care, camps and school board programs. What you pay depends on your family’s net income.",
+      "fr": "Vous payez moins pour les services de garde agréés, les camps et les programmes des conseils scolaires. Le montant dépend du revenu net de votre famille."
+    }
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Contact your local service manager to apply. In a First Nation, contact the band office.",
+        "fr": "Communiquez avec votre gestionnaire de services local. Dans une Première Nation, communiquez avec le bureau de la bande."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/child-care-subsidies",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your local service manager, or the band office in a First Nation",
+      "fr": "Votre gestionnaire de services local, ou le bureau de la bande dans une Première Nation"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your service manager to explain its decision.",
+      "fr": "Demandez à votre gestionnaire de services d’expliquer sa décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/child-care-subsidies",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can apply, types of care and where to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

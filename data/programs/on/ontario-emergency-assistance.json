@@ -1,0 +1,120 @@
+{
+  "id": "ontario-emergency-assistance",
+  "name": {
+    "en": "Emergency assistance",
+    "fr": "Aide d’urgence"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.cannotPayForFoodOrHousing",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.receivesOntarioWorksOrOdsp",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "discretionary": {
+          "en": "You must be in a crisis, such as an eviction or leaving abuse.",
+          "fr": "Vous devez être en situation de crise, comme une expulsion ou la fuite d’un milieu violent."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.cannotPayForFoodOrHousing",
+    "person.province",
+    "person.receivesOntarioWorksOrOdsp"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "One application for you and your immediate family",
+    "fr": "Une seule demande pour vous et votre famille immédiate"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "About $733 for a month for a single person, and more with children. It can last up to 48 days, and longer in some cases.",
+      "fr": "Environ 733 $ pour un mois pour une personne seule, et plus avec des enfants. Elle peut durer jusqu’à 48 jours, et plus dans certains cas."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online in about 20 minutes, or contact your local Ontario Works office. A worker calls within four business days.",
+        "fr": "Faites la demande en ligne en 20 minutes environ, ou communiquez avec votre bureau local d’Ontario au travail. Un agent vous appelle dans les quatre jours ouvrables."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/apply-emergency-assistance",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your local Ontario Works office",
+      "fr": "Votre bureau local d’Ontario au travail"
+    },
+    "phone": "1-888-789-4199",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call 1-888-789-4199.",
+      "fr": "Appelez au 1-888-789-4199."
+    },
+    "barriers": [
+      {
+        "barrier": "no-standard-id",
+        "alternative": {
+          "en": "With no SIN, contact your local Ontario Works office.",
+          "fr": "Sans NAS, communiquez avec votre bureau local d’Ontario au travail."
+        }
+      },
+      {
+        "barrier": "no-bank-account",
+        "alternative": {
+          "en": "You can be paid by cheque.",
+          "fr": "Vous pouvez être payé par chèque."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/apply-emergency-assistance",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, about $733 a month, 48 days and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

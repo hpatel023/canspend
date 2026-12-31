@@ -1,0 +1,128 @@
+{
+  "id": "ontario-student-assistance-program",
+  "name": {
+    "en": "Ontario Student Assistance Program (OSAP)",
+    "fr": "Régime d’aide financière aux étudiantes et étudiants de l’Ontario (RAFEO)"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Student Assistance Program (OSAP)",
+    "fr": "Régime d’aide financière aux étudiantes et étudiants de l’Ontario (RAFEO)"
+  },
+  "type": "loan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "full-time",
+          "part-time"
+        ]
+      },
+      {
+        "input": "person.isHighSchoolStudent",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person"
+        ]
+      },
+      {
+        "input": "person.restrictedFromStudentAid",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.inDesignatedProgram",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.immigrationStatus",
+    "person.inDesignatedProgram",
+    "person.isHighSchoolStudent",
+    "person.province",
+    "person.restrictedFromStudentAid",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Grants that you keep and loans that you repay. For programs that start on or after August 1, 2026, more of Ontario’s part is loans.",
+      "fr": "Des subventions que vous gardez et des prêts que vous remboursez. Pour les programmes qui commencent le 1er août 2026 ou après, une plus grande part de l’aide de l’Ontario est en prêts."
+    }
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online each school year. One application also covers the federal grants and loans.",
+        "fr": "Faites la demande en ligne chaque année scolaire. Une seule demande couvre aussi les bourses et prêts fédéraux."
+      },
+      {
+        "en": "You can turn down the loan and keep the grant. Money from an RESP does not lower your aid.",
+        "fr": "Vous pouvez refuser le prêt et garder la subvention. L’argent d’un REEE ne réduit pas votre aide."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/learn-about-osap",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "OSAP, online",
+      "fr": "RAFEO, en ligne"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your school’s financial aid office for a review.",
+      "fr": "Demandez une révision au bureau d’aide financière de votre école."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/learn-about-osap",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can get it, what it covers and changes from August 1, 2026. Paused at private schools for 2025-26 and 2026-27",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

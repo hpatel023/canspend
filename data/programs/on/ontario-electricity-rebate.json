@@ -1,0 +1,96 @@
+{
+  "id": "ontario-electricity-rebate",
+  "name": {
+    "en": "Ontario Electricity Rebate",
+    "fr": "Remise de l’Ontario pour l’électricité"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Energy and Mines",
+    "fr": "Ministère de l’Énergie et des Mines de l’Ontario"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.paysElectricityBill",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.paysElectricityBill",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "Your household. It is automatic for most homes.",
+    "fr": "Votre ménage. Elle est automatique pour la plupart des logements."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "15.7% off the subtotal of your electricity bill, since November 1, 2026.",
+      "fr": "15,7 % de moins sur le sous-total de votre facture d’électricité, depuis le 1er novembre 2026."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Look for the rebate line on your bill. If it is missing, call your electricity company.",
+        "fr": "Cherchez la ligne de la remise sur votre facture. Si elle n’y est pas, appelez votre distributeur."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/manage-energy-costs-your-home",
+    "automaticTrigger": {
+      "en": "It is taken off your electricity bill.",
+      "fr": "Elle est déduite de votre facture d’électricité."
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Nobody: it is on your bill",
+      "fr": "Personne : elle figure sur votre facture"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact your electricity company or the Ontario Energy Board.",
+      "fr": "Communiquez avec votre distributeur d’électricité ou la Commission de l’énergie de l’Ontario."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/manage-energy-costs-your-home",
+      "checkedOn": "2026-12-30",
+      "supports": "15.7% from November 1, 2026 and who gets it",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

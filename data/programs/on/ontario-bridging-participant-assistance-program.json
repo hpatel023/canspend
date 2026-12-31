@@ -1,0 +1,112 @@
+{
+  "id": "ontario-bridging-participant-assistance-program",
+  "name": {
+    "en": "Ontario Bridging Participant Assistance Program",
+    "fr": "Programme d’aide aux participants des formations relais de l’Ontario"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Labour, Immigration, Training and Skills Development",
+    "fr": "Ministère du Travail, de l’Immigration, de la Formation et du Développement des compétences de l’Ontario"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.inApprovedBridgeTrainingProgram",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.restrictedFromStudentAid",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "discretionary": {
+          "en": "Your status in Canada must be on the page’s list. You cannot also get OSAP or Better Jobs Ontario money.",
+          "fr": "Votre statut au Canada doit figurer dans la liste de la page. Vous ne pouvez pas recevoir aussi le RAFEO ou Meilleurs emplois Ontario."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.inApprovedBridgeTrainingProgram",
+    "person.province",
+    "person.restrictedFromStudentAid"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A professional trained outside Canada",
+    "fr": "Un professionnel formé à l’étranger"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 500000,
+    "duration": {
+      "en": "For tuition, books and equipment",
+      "fr": "Pour les droits de scolarité, les livres et l’équipement"
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply at the financial aid office of your college or university while you are in the program.",
+        "fr": "Faites la demande au bureau d’aide financière de votre collège ou université pendant le programme."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/ontario-bridging-participant-assistance-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your school’s financial aid office",
+      "fr": "Le bureau d’aide financière de votre école"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your school’s financial aid office for a review.",
+      "fr": "Demandez une révision au bureau d’aide financière de votre école."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "While you are enrolled in the program",
+    "fr": "Pendant que vous êtes inscrit au programme"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/ontario-bridging-participant-assistance-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can apply, $5,000 maximum and how",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

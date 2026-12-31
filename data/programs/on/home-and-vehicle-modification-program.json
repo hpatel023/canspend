@@ -1,0 +1,99 @@
+{
+  "id": "home-and-vehicle-modification-program",
+  "name": {
+    "en": "Home and Vehicle Modification Program",
+    "fr": "Programme de modification des habitations et des véhicules"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.needsHomeOrVehicleChangesForMobility",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Income limits apply. With household income over $38,000 you may have to pay part. You must try other sources of money first.",
+          "fr": "Des limites de revenu s’appliquent. Si le revenu du ménage dépasse 38 000 $, vous pourriez devoir payer une partie. Vous devez d’abord essayer les autres sources d’aide."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.needsHomeOrVehicleChangesForMobility",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "A person of any age whose disability limits movement",
+    "fr": "Une personne de tout âge dont le handicap limite la mobilité"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It pays for approved ramps, lifts, wider doors, bathroom changes or vehicle controls.",
+      "fr": "Il paie les rampes, monte-charges, portes élargies, modifications de salle de bain ou commandes de véhicule approuvés."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply through Disability Can, formerly March of Dimes Canada. The page links to it.",
+        "fr": "Faites la demande auprès de Disability Can, anciennement La Marche des dix sous du Canada. La page y mène."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/home-and-vehicle-modification-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Disability Can",
+      "fr": "Disability Can"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the program’s service coordinator to explain.",
+      "fr": "Demandez des explications au coordonnateur du programme."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/home-and-vehicle-modification-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, $38,000 income mark, eligible changes and who runs it",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

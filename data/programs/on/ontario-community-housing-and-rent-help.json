@@ -1,0 +1,99 @@
+{
+  "id": "ontario-community-housing-and-rent-help",
+  "name": {
+    "en": "Community housing and help with rent",
+    "fr": "Logement communautaire et aide au loyer"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Your local service manager, for the Ministry of Municipal Affairs and Housing",
+    "fr": "Votre gestionnaire de services local, pour le ministère des Affaires municipales et du Logement"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.cannotPayForFoodOrHousing",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Each area sets its own rules. Survivors of abuse or trafficking can get priority.",
+          "fr": "Chaque région fixe ses propres règles. Les survivants de violence ou de traite peuvent avoir la priorité."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.cannotPayForFoodOrHousing",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The household",
+    "fr": "Le ménage"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A home with rent based on your income, or a monthly benefit toward your rent such as the Canada-Ontario Housing Benefit.",
+      "fr": "Un logement dont le loyer dépend de votre revenu, ou une aide mensuelle pour le loyer comme la Prestation Canada-Ontario pour le logement."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Find your service manager on the page and ask which housing programs you can join.",
+        "fr": "Trouvez votre gestionnaire de services dans la page et demandez quels programmes de logement vous conviennent."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/housing-in-ontario",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your local service manager",
+      "fr": "Votre gestionnaire de services local"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your service manager how to have the decision reviewed.",
+      "fr": "Demandez à votre gestionnaire de services comment faire réviser la décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/housing-in-ontario",
+      "checkedOn": "2026-12-30",
+      "supports": "Types of housing help and who runs them",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,126 @@
+{
+  "id": "living-and-learning-grant",
+  "name": {
+    "en": "Living and Learning Grant for former youth in care",
+    "fr": "Subvention de subsistance et d’apprentissage pour anciens jeunes pris en charge"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Student Assistance Program (OSAP)",
+    "fr": "Régime d’aide financière aux étudiantes et étudiants de l’Ontario (RAFEO)"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.age",
+        "is": "lte",
+        "value": 26
+      },
+      {
+        "input": "person.wasInCareAtAge18",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "full-time"
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "From age 23 it is for people who had Ready, Set, Go money. Before that, it is for those who do not get it.",
+          "fr": "À partir de 23 ans, elle vise les personnes qui ont reçu l’aide de Prêts, à vos marques, partez. Avant, elle vise celles qui ne la reçoivent pas."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.province",
+    "person.studentStatus",
+    "person.wasInCareAtAge18"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to $2,000 a semester for living costs.",
+      "fr": "Jusqu’à 2 000 $ par semestre pour les frais de subsistance."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply for full-time OSAP. You are considered automatically.",
+        "fr": "Faites une demande au RAFEO à temps plein. Votre dossier est examiné automatiquement."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/osap-for-under-represented-learners",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "OSAP, online",
+      "fr": "RAFEO, en ligne"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your school’s financial aid office for a review.",
+      "fr": "Demandez une révision au bureau d’aide financière de votre école."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/osap-for-under-represented-learners",
+      "checkedOn": "2026-12-30",
+      "supports": "Ages 18 to 26, who qualifies and automatic review with OSAP",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.ontario.ca/page/support-youth-child-welfare-system",
+      "checkedOn": "2026-12-30",
+      "supports": "Up to $2,000 a semester",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

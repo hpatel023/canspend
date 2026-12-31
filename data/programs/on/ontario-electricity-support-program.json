@@ -1,0 +1,102 @@
+{
+  "id": "ontario-electricity-support-program",
+  "name": {
+    "en": "Ontario Electricity Support Program",
+    "fr": "Programme ontarien d’aide relative aux frais d’électricité"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Energy and Mines",
+    "fr": "Ministère de l’Énergie et des Mines de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.paysElectricityBill",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Income limits depend on how many people live in the home. They are on the program’s own site.",
+          "fr": "Les limites de revenu dépendent du nombre de personnes dans le logement. Elles figurent sur le site du programme."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.paysElectricityBill",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The person named on the electricity bill",
+    "fr": "La personne dont le nom figure sur la facture d’électricité"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 3500,
+    "maxCents": 11300,
+    "duration": {
+      "en": "$35 to $75 off each bill. $52 to $113 with electric heating, some medical devices, or an Indigenous person in the home.",
+      "fr": "De 35 $ à 75 $ de moins par facture. De 52 $ à 113 $ avec le chauffage électrique, certains appareils médicaux ou une personne autochtone dans le logement."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online through the link on the page. The credit then appears on your bill.",
+        "fr": "Faites la demande en ligne à partir du lien dans la page. Le crédit figure ensuite sur votre facture."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/manage-energy-costs-your-home",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The program, online",
+      "fr": "Le programme, en ligne"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact your electricity company or the Ontario Energy Board.",
+      "fr": "Communiquez avec votre distributeur d’électricité ou la Commission de l’énergie de l’Ontario."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/manage-energy-costs-your-home",
+      "checkedOn": "2026-12-30",
+      "supports": "Monthly credits and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

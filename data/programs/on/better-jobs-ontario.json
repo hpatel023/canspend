@@ -1,0 +1,117 @@
+{
+  "id": "better-jobs-ontario",
+  "name": {
+    "en": "Better Jobs Ontario",
+    "fr": "Meilleurs emplois Ontario"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Labour, Immigration, Training and Skills Development",
+    "fr": "Ministère du Travail, de l’Immigration, de la Formation et du Développement des compétences de l’Ontario"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.laidOffOrLongUnemployedAndWantsTraining",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The amount depends on your income, your needs and the money available.",
+          "fr": "Le montant dépend de votre revenu, de vos besoins et des fonds disponibles."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.laidOffOrLongUnemployedAndWantsTraining",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who wants training. You can receive EI, Ontario Works or ODSP.",
+    "fr": "La personne qui veut une formation. Vous pouvez recevoir l’AE, Ontario au travail ou le POSPH."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 3500000,
+    "duration": {
+      "en": "Up to $28,000 for a program of one year or less, or $35,000 for up to two years. It can include up to $500 a week for living costs.",
+      "fr": "Jusqu’à 28 000 $ pour un programme d’un an ou moins, ou 35 000 $ pour un programme d’au plus deux ans. Cela peut inclure jusqu’à 500 $ par semaine pour les frais de subsistance."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Meet an Employment Ontario service provider before you sign up for a course.",
+        "fr": "Rencontrez un fournisseur de services d’Emploi Ontario avant de vous inscrire à un cours."
+      },
+      {
+        "en": "Compare at least three schools, including one public college and one career college.",
+        "fr": "Comparez au moins trois écoles, dont un collège public et un collège privé d’enseignement professionnel."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/better-jobs-ontario",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Proof of income, layoff and past jobs",
+          "fr": "Preuve de revenu, de mise à pied et d’emplois antérieurs"
+        },
+        "whereToGet": {
+          "en": "Your employer and tax records",
+          "fr": "Votre employeur et vos dossiers fiscaux"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "An Employment Ontario service provider",
+      "fr": "Un fournisseur de services d’Emploi Ontario"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the service provider to explain the decision.",
+      "fr": "Demandez au fournisseur d’expliquer la décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/better-jobs-ontario",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, $28,000 and $35,000 limits and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

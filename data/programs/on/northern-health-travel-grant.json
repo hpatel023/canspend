@@ -1,0 +1,130 @@
+{
+  "id": "northern-health-travel-grant",
+  "name": {
+    "en": "Northern Health Travel Grant",
+    "fr": "Subvention pour frais de transport aux résidents du nord de l’Ontario"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Health",
+    "fr": "Ministère de la Santé de l’Ontario"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.livesInNorthernOntario",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.hasOntarioHealthCard",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.travelled100KmForSpecialistCare",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Your doctor must refer you to the nearest specialist or facility. It is not for trips that WSIB, an employer, an insurer or another program pays for.",
+          "fr": "Votre médecin doit vous diriger vers le spécialiste ou l’établissement le plus proche. Les voyages payés par la CSPAAT, un employeur, un assureur ou un autre programme sont exclus."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasOntarioHealthCard",
+    "person.livesInNorthernOntario",
+    "person.province",
+    "person.travelled100KmForSpecialistCare"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The patient. A companion aged 16 or older may also be covered.",
+    "fr": "Le patient. Un accompagnateur de 16 ans ou plus peut aussi être couvert."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "41 cents a kilometre, both ways. Add $175 for one night of lodging, up to $1,150 for eight nights or more.",
+      "fr": "41 cents le kilomètre, aller-retour. S’ajoutent 175 $ pour une nuit d’hébergement, jusqu’à 1 150 $ pour huit nuits ou plus."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Keep the original receipts for lodging, bus, train or plane.",
+        "fr": "Gardez les reçus originaux d’hébergement, d’autobus, de train ou d’avion."
+      },
+      {
+        "en": "Have the specialist’s office complete its part, then apply online or by mail. Send one application for each trip.",
+        "fr": "Faites remplir la partie du spécialiste, puis faites la demande en ligne ou par la poste. Présentez une demande par voyage."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/northern-health-travel-grant-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Original lodging and ticket receipts",
+          "fr": "Reçus originaux d’hébergement et billets"
+        },
+        "whereToGet": {
+          "en": "The hotel or carrier",
+          "fr": "L’hôtel ou le transporteur"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Ministry of Health, online or by mail",
+      "fr": "Ministère de la Santé, en ligne ou par la poste"
+    },
+    "phone": "1-800-262-6524",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask for a review within 12 months of the refusal letter. Call 1-800-262-6524 for help.",
+      "fr": "Demandez une révision dans les 12 mois suivant la lettre de refus. Appelez au 1-800-262-6524 pour obtenir de l’aide."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "12 months after the treatment",
+    "fr": "12 mois après le traitement"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/northern-health-travel-grant-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Districts, 100 km rule, 41 cents a kilometre, lodging amounts and the 12-month limit",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

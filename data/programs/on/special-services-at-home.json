@@ -1,0 +1,120 @@
+{
+  "id": "special-services-at-home",
+  "name": {
+    "en": "Special Services at Home",
+    "fr": "Services particuliers à domicile"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "child.age",
+        "is": "lt",
+        "value": 18
+      },
+      {
+        "input": "child.needsExtraHelpDueToDisability",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The child must live at home, or apart from you without other government-funded residential services.",
+          "fr": "L’enfant doit vivre à la maison, ou séparément de vous sans autres services en établissement payés par le gouvernement."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.age",
+    "child.needsExtraHelpDueToDisability",
+    "person.province"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "A parent or main caregiver",
+    "fr": "Un parent ou le principal aidant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It pays you back for respite, camps, tutoring and other support. The amount depends on the child’s needs.",
+      "fr": "Il vous rembourse du répit, des camps, du tutorat et d’autres formes de soutien. Le montant dépend des besoins de l’enfant."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get a health professional’s letter that describes how the disability limits the child.",
+        "fr": "Obtenez une lettre d’un professionnel de la santé qui décrit les limites causées par le handicap."
+      },
+      {
+        "en": "Send the application with proof of age and address. Send your receipts each year.",
+        "fr": "Envoyez la demande avec une preuve d’âge et d’adresse. Envoyez vos reçus chaque année."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/special-services-home",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Letter from a health professional",
+          "fr": "Lettre d’un professionnel de la santé"
+        },
+        "whereToGet": {
+          "en": "A doctor, nurse, therapist or similar",
+          "fr": "Un médecin, une infirmière, un thérapeute ou autre"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Ontario Ministry of Children, Community and Social Services",
+      "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Write to the ministry’s regional office director within 20 business days of the decision letter.",
+      "fr": "Écrivez au directeur du bureau régional du ministère dans les 20 jours ouvrables suivant la lettre de décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/special-services-home",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, documents and what is covered",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

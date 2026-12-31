@@ -1,0 +1,130 @@
+{
+  "id": "ontario-court-fee-waiver",
+  "name": {
+    "en": "Court fee waiver",
+    "fr": "Dispense des frais judiciaires"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of the Attorney General",
+    "fr": "Ministère du Procureur général de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.goingToCivilOrFamilyCourt",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.receivesOntarioWorksOrOdsp",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesGuaranteedIncomeSupplement",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "discretionary": {
+              "en": "Household income must be below $33,100 for one person, $49,600 for two, $57,300 for three, $68,700 for four or $80,200 for five or more, with less than $2,800 in cash or investments and a net worth below $11,100. It also counts if your main income is CPP or the War Veterans Allowance, or Legal Aid pays your lawyer. A judge can also decide.",
+              "fr": "Le revenu du ménage doit être inférieur à 33 100 $ pour une personne, 49 600 $ pour deux, 57 300 $ pour trois, 68 700 $ pour quatre ou 80 200 $ pour cinq ou plus, avec moins de 2 800 $ en argent ou placements et une valeur nette inférieure à 11 100 $. Vous répondez aussi aux critères si votre revenu principal est le RPC ou l’allocation aux anciens combattants, ou si l’aide juridique paie votre avocat. Un juge peut aussi décider."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.goingToCivilOrFamilyCourt",
+    "person.province",
+    "person.receivesGuaranteedIncomeSupplement",
+    "person.receivesOntarioWorksOrOdsp"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A person, not a business",
+    "fr": "Une personne, et non une entreprise"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You do not pay most court fees in a family, civil or small claims case. Fees already paid are not returned.",
+      "fr": "Vous ne payez pas la plupart des frais judiciaires dans une affaire familiale, civile ou de petites créances. Les frais déjà payés ne sont pas remboursés."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out form FW-A-3, or FW-A-4 if you are over the limits.",
+        "fr": "Remplissez le formulaire FW-A-3, ou FW-A-4 si vous dépassez les limites."
+      },
+      {
+        "en": "Swear or affirm it for free at the court office, then hand it in, mail it or send it online.",
+        "fr": "Faites la déclaration sous serment gratuitement au greffe, puis remettez-le, postez-le ou envoyez-le en ligne."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/have-your-court-fees-waived",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Proof of household income",
+          "fr": "Preuve du revenu du ménage"
+        },
+        "whereToGet": {
+          "en": "Tax return, pay stubs or benefit statements",
+          "fr": "Déclaration de revenus, talons de paie ou relevés de prestations"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "The court office for your case",
+      "fr": "Le greffe du tribunal saisi de votre affaire"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "If court staff say no, a judge can review your request.",
+      "fr": "Si le personnel du greffe refuse, un juge peut examiner votre demande."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/have-your-court-fees-waived",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, income and asset limits, and forms",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

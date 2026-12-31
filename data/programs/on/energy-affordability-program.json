@@ -1,0 +1,99 @@
+{
+  "id": "energy-affordability-program",
+  "name": {
+    "en": "Energy Affordability Program (free energy upgrades)",
+    "fr": "Programme d’abordabilité énergétique (améliorations gratuites)"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Energy and Mines",
+    "fr": "Ministère de l’Énergie et des Mines de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.paysElectricityBill",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Income limits depend on how many people live in the home. They are on the program’s own site.",
+          "fr": "Les limites de revenu dépendent du nombre de personnes dans le logement. Elles figurent sur le site du programme."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.paysElectricityBill",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "An owner, or a tenant with the landlord’s consent",
+    "fr": "Un propriétaire, ou un locataire avec le consentement du propriétaire"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A free energy kit or free upgrades such as appliances, weather stripping or a heat pump. They can cut your bills by $100 to $750 a year.",
+      "fr": "Une trousse d’énergie ou des améliorations gratuites, comme des électroménagers, des coupe-froid ou une thermopompe. Elles peuvent réduire vos factures de 100 $ à 750 $ par année."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply through the link on the page.",
+        "fr": "Faites la demande à partir du lien dans la page."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/manage-energy-costs-your-home",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Save on Energy, online",
+      "fr": "Économisez l’énergie, en ligne"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact your electricity company or the Ontario Energy Board.",
+      "fr": "Communiquez avec votre distributeur d’électricité ou la Commission de l’énergie de l’Ontario."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/manage-energy-costs-your-home",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can join, what is free and yearly savings",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,117 @@
+{
+  "id": "ontario-learn-and-stay-grant",
+  "name": {
+    "en": "Ontario Learn and Stay Grant",
+    "fr": "Subvention ontarienne Apprendre et rester"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Student Assistance Program (OSAP)",
+    "fr": "Régime d’aide financière aux étudiantes et étudiants de l’Ontario (RAFEO)"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.inOntarioHealthProgramForLearnAndStay",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person"
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "You must work in the region where you studied for at least six months for each full year paid. For family medicine it is five years anywhere in Ontario.",
+          "fr": "Vous devez travailler dans la région où vous avez étudié pendant au moins six mois par année complète financée. En médecine familiale, c’est cinq ans n’importe où en Ontario."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.immigrationStatus",
+    "person.inOntarioHealthProgramForLearnAndStay",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It pays for tuition, books, required fees and other study costs. If you do not work the time you agreed to, it becomes a loan.",
+      "fr": "Elle paie les droits de scolarité, les livres, les frais obligatoires et d’autres frais d’études. Si vous ne travaillez pas la période promise, elle devient un prêt."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Check that your school and program are on the list.",
+        "fr": "Vérifiez que votre école et votre programme figurent sur la liste."
+      },
+      {
+        "en": "Apply with an OSAP account. You can also get OSAP for living costs.",
+        "fr": "Faites la demande avec un compte RAFEO. Vous pouvez aussi recevoir le RAFEO pour les frais de subsistance."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/ontario-learn-and-stay-grant",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "OSAP, online",
+      "fr": "RAFEO, en ligne"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your school’s financial aid office for a review.",
+      "fr": "Demandez une révision au bureau d’aide financière de votre école."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Up to 60 days before your study period ends",
+    "fr": "Jusqu’à 60 jours avant la fin de votre période d’études"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/ontario-learn-and-stay-grant",
+      "checkedOn": "2026-12-30",
+      "supports": "Eligible programs, service commitment and how to apply for 2026-27",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

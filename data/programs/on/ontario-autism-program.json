@@ -1,0 +1,119 @@
+{
+  "id": "ontario-autism-program",
+  "name": {
+    "en": "Ontario Autism Program",
+    "fr": "Programme ontarien des services en matière d’autisme"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "child.age",
+        "is": "lt",
+        "value": 18
+      },
+      {
+        "input": "child.hasAutismDiagnosis",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.age",
+    "child.hasAutismDiagnosis",
+    "person.province"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "A parent or guardian",
+    "fr": "Un parent ou tuteur"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Free family services and early years programs. Money for therapy comes later, by invitation, in order of registration.",
+      "fr": "Services gratuits pour la famille et programmes pour la petite enfance. L’argent pour les thérapies vient plus tard, sur invitation, selon l’ordre d’inscription."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Register with AccessOAP as soon as you have the written diagnosis. Your place in line starts then.",
+        "fr": "Inscrivez-vous auprès d’AccessOAP dès que vous avez le diagnostic écrit. Votre rang est fixé à ce moment."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/ontario-autism-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Written autism diagnosis",
+          "fr": "Diagnostic écrit d’autisme"
+        },
+        "whereToGet": {
+          "en": "The professional who assessed your child",
+          "fr": "Le professionnel qui a évalué votre enfant"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "AccessOAP",
+      "fr": "AccessOAP"
+    },
+    "phone": "1-833-425-2445",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call AccessOAP at 1-833-425-2445.",
+      "fr": "Appelez AccessOAP au 1-833-425-2445."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/ontario-autism-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can register, services and contacts",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.ontario.ca/page/ontario-autism-program-core-clinical-services",
+      "checkedOn": "2026-12-30",
+      "supports": "Invitations follow the order of registration",
+      "fields": [
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

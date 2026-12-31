@@ -16,6 +16,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "academic-and-career-entrance-ace",
+    "name": "Academic and Career Entrance (ACE)",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/adult-learning-academic-career-entrance",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "accessibility-complaints-about-transportation-services",
     "name": "Accessibility complaints about transportation services",
     "jurisdiction": "ca",
@@ -29,6 +37,14 @@
     "jurisdiction": "ca",
     "reason": "Information or a service. No money is paid to the person.",
     "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "accessible-parking-permit",
+    "name": "Accessible Parking Permit",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/get-accessible-parking-permit",
     "checkedOn": "2026-12-30"
   },
   {
@@ -72,6 +88,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "adult-literacy-and-basic-skills-get-set",
+    "name": "Adult literacy and basic skills (Get SET)",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/adult-learning-literacy-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "agriinnovate-program",
     "name": "AgriInnovate Program",
     "jurisdiction": "ca",
@@ -85,6 +109,14 @@
     "jurisdiction": "ca",
     "reason": "Information or a service. No money is paid to the person.",
     "url": "https://agriculture.canada.ca/en/programs/agrimarketing",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "anti-human-trafficking-services",
+    "name": "Anti-human trafficking services",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/anti-human-trafficking-services-and-supports",
     "checkedOn": "2026-12-30"
   },
   {
@@ -173,6 +205,38 @@
     "jurisdiction": "ca",
     "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "benefits-and-programs-finder",
+    "name": "Benefits and programs finder",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/find-benefits-and-programs",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "black-youth-action-plan-programs",
+    "name": "Black Youth Action Plan programs",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/black-youth-action-plan",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "blind-low-vision-early-intervention-program",
+    "name": "Blind-Low Vision Early Intervention Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/blind-low-vision-early-intervention-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "breast-cancer-screening",
+    "name": "Breast cancer screening",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/breast-cancer-testing-and-prevention",
     "checkedOn": "2026-12-30"
   },
   {
@@ -424,6 +488,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "canadian-adult-education-credential",
+    "name": "Canadian Adult Education Credential",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/adult-learning-canadian-adult-education-credential-caec",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "canadian-armed-forces-caf-summer-training-programs",
     "name": "Canadian Armed Forces (CAF) summer training programs",
     "jurisdiction": "ca",
@@ -576,6 +648,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "child-and-parent-resource-institute",
+    "name": "Child and Parent Resource Institute",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/child-and-parent-resource-institute-cpri",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "child-care-calculation-form-t778",
     "name": "Child care calculation (Form T778)",
     "jurisdiction": "ca",
@@ -584,11 +664,27 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "child-victim-witness-program",
+    "name": "Child Victim Witness Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/child-victim-witness-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "childrens-education-management",
     "name": "Children’s Education Management",
     "jurisdiction": "ca",
     "reason": "A term of military employment that the member’s unit or pay office arranges.",
     "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/children-education-management/about-childrens-education-management.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "childrens-rehabilitation-services",
+    "name": "Children’s rehabilitation services",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/childrens-rehabilitation-services",
     "checkedOn": "2026-12-30"
   },
   {
@@ -608,11 +704,35 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "colon-cancer-screening",
+    "name": "Colon cancer screening",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/colon-cancer-testing-and-prevention",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "commissions",
     "name": "Commissions",
     "jurisdiction": "ca",
     "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "community-programs-for-at-risk-children-and-youth",
+    "name": "Community programs for at-risk children and youth",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/community-programs-risk-and-high-risk-children-and-youth",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "community-support-services",
+    "name": "Community support services",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/community-support-services",
     "checkedOn": "2026-12-30"
   },
   {
@@ -776,6 +896,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "diabetes-education-program",
+    "name": "Diabetes Education Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/diabetes-education-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "digital-news-subscription-expenses",
     "name": "Digital news subscription expenses",
     "jurisdiction": "ca",
@@ -816,6 +944,22 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "dual-credit-programs",
+    "name": "Dual credit programs",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/dual-credit-programs",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "earlyon-child-and-family-centres",
+    "name": "EarlyON Child and Family Centres",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/find-earlyon-child-and-family-centre",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "eccc-meteorology-awards",
     "name": "ECCC Meteorology Awards",
     "jurisdiction": "ca",
@@ -829,6 +973,22 @@
     "jurisdiction": "ca",
     "reason": "A term of military employment that the member’s unit or pay office arranges.",
     "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/education-training/reimbursements-allowances/education.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "education-supports-for-students-who-are-blind-have-low-vision-or-are-deafblind",
+    "name": "Education supports for students who are blind, have low vision or are deafblind",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/education-supports-students-who-are-blind-have-low-vision-or-are-deafblind",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "education-supports-for-students-who-are-deaf-or-hard-of-hearing",
+    "name": "Education supports for students who are Deaf or hard of hearing",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/education-supports-students-who-are-deaf-or-hard-hearing",
     "checkedOn": "2026-12-30"
   },
   {
@@ -869,6 +1029,14 @@
     "jurisdiction": "ca",
     "reason": "Information or a service. No money is paid to the person.",
     "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "electricity-price-plan-choice-including-ultra-low-overnight-rates",
+    "name": "Electricity price plan choice, including ultra-low overnight rates",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/electricity-price-plans",
     "checkedOn": "2026-12-30"
   },
   {
@@ -936,11 +1104,27 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "employment-ontario",
+    "name": "Employment Ontario",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/employment-ontario",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "enabling-accessibility-fund-small-projects",
     "name": "Enabling Accessibility Fund - Small Projects",
     "jurisdiction": "ca",
     "reason": "Pays organizations or businesses, not households.",
     "url": "https://www.canada.ca/en/employment-social-development/services/funding/enabling-accessibility-fund-small-projects.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "enhanced-18-month-well-baby-visit",
+    "name": "Enhanced 18-month well-baby visit",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/enhanced-18-month-well-baby-visit",
     "checkedOn": "2026-12-30"
   },
   {
@@ -973,6 +1157,54 @@
     "jurisdiction": "ca",
     "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22400-exploration-development-expenses.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "family-court-support-workers",
+    "name": "Family Court Support Workers",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/family-court-support-workers",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "family-information-liaison-units",
+    "name": "Family Information Liaison Units",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/family-information-liaison-units",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "family-law-information-centres",
+    "name": "Family Law Information Centres",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/family-law-information-centres",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "family-mediation",
+    "name": "Family mediation",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/family-mediation",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "family-responsibility-office",
+    "name": "Family Responsibility Office",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/child-and-spousal-support",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "family-support-and-respite-for-children-with-special-needs",
+    "name": "Family support and respite for children with special needs",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/family-support-and-respite-children-and-youth-special-needs",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1048,6 +1280,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "fetal-alcohol-spectrum-disorder-programs",
+    "name": "Fetal Alcohol Spectrum Disorder programs",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/fetal-alcohol-spectrum-disorder-fasd-programs-and-services",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "fhsa-contributions-and-transfers-schedule-15",
     "name": "FHSA contributions and transfers (Schedule 15)",
     "jurisdiction": "ca",
@@ -1093,6 +1333,62 @@
     "jurisdiction": "ca",
     "reason": "Not open yet, or free admission rather than money. Check again in spring 2027.",
     "url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/minister-miller-announces-permanent-free-admission-to-national-museums-for-children-and-youth-under-25.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "free-adult-english-and-french-classes",
+    "name": "Free adult English and French classes",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/improve-your-english-and-french",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "free-exercise-and-falls-prevention-classes",
+    "name": "Free exercise and falls prevention classes",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/exercise-and-falls-prevention-programs",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "free-help-with-workplace-insurance-claims",
+    "name": "Free help with workplace insurance claims",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.owa.gov.on.ca/en/welcome/",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "free-high-school-credits-for-adults",
+    "name": "Free high school credits for adults",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/adult-learning-ontario-high-school-diploma",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "free-legal-advice-hotline",
+    "name": "Free legal advice hotline",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/find-lawyer-or-paralegal",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "free-legal-support-for-survivors-of-human-trafficking",
+    "name": "Free legal support for survivors of human trafficking",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/free-legal-support-survivors-human-trafficking",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "free-naloxone-kits",
+    "name": "Free naloxone kits",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/where-get-free-naloxone-kit",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1216,6 +1512,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "guide-to-programs-and-services-for-seniors",
+    "name": "Guide to programs and services for seniors",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/document/guide-programs-and-services-seniors",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "h-l-holmes-award-for-post-doctoral-studies",
     "name": "H.L. Holmes Award for Post-Doctoral Studies",
     "jurisdiction": "ca",
@@ -1232,11 +1536,43 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "health-care-connect",
+    "name": "Health Care Connect",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/health-care-connect-find-family-doctor-or-nurse-practitioner",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "healthy-babies-healthy-children",
+    "name": "Healthy Babies Healthy Children",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/healthy-babies-healthy-children-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "home-and-community-care",
+    "name": "Home and community care",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/home-community-care",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "home-child-care-provider-pilot-and-home-support-worker-pilot",
     "name": "Home Child Care Provider Pilot and Home Support Worker Pilot",
     "jurisdiction": "ca",
     "reason": "Information or a service. No money is paid to the person.",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/caregivers/child-care-home-support-worker.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "homelessness-prevention-program",
+    "name": "Homelessness Prevention Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/addressing-homelessness",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1280,6 +1616,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "independent-legal-advice-program",
+    "name": "Independent Legal Advice Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/independent-legal-advice-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "indian-residential-schools-day-scholars-gottfriedson-settlement",
     "name": "Indian Residential Schools Day Scholars (Gottfriedson) settlement",
     "jurisdiction": "ca",
@@ -1296,11 +1640,51 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "indigenous-children-and-youth-programs",
+    "name": "Indigenous children and youth programs",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/indigenous-children-and-youth-programs",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "indigenous-healing-and-wellness-strategy",
+    "name": "Indigenous Healing and Wellness Strategy",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/indigenous-healing-and-wellness-strategy",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "indigenous-leadership-opportunity-year-iloy",
     "name": "Indigenous Leadership Opportunity Year (ILOY)",
     "jurisdiction": "ca",
     "reason": "Information or a service. No money is paid to the person.",
     "url": "https://www.canada.ca/en/services/benefits/finder.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "indigenous-youth-work-exchange-program",
+    "name": "Indigenous Youth Work Exchange Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/indigenous-youth-work-exchange-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "infant-and-child-development-program",
+    "name": "Infant and Child Development Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/infant-child-development-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "infant-hearing-program",
+    "name": "Infant Hearing Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/infant-hearing-program",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1328,11 +1712,35 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "internet-child-exploitation-counselling-program",
+    "name": "Internet Child Exploitation Counselling Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/internet-child-exploitation-ice-counselling-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "interpreters-for-victims-of-violence",
     "name": "Interpreters for victims of violence",
     "jurisdiction": "on",
     "reason": "Booked by community agencies, not by the person.",
     "url": "https://www.ontario.ca/page/interpreters-domestic-violence-sexual-violence-and-human-trafficking-victims",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "interpreting-and-intervenor-services-for-people-who-are-deaf-or-deafblind",
+    "name": "Interpreting and intervenor services for people who are Deaf or deafblind",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/services-people-who-are-deaf-or-deafblind",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "investing-in-womens-futures",
+    "name": "Investing in Women’s Futures",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/investing-womens-futures-iwf",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1365,6 +1773,22 @@
     "jurisdiction": "on",
     "reason": "Regular recruitment, not a benefit.",
     "url": "https://www.ontario.ca/page/law-student-programs",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "learning-supports-for-preschoolers-who-are-blind-or-have-low-vision",
+    "name": "Learning supports for preschoolers who are blind or have low vision",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/learning-supports-preschoolers-who-are-blind-or-have-low-vision",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "learning-supports-for-preschoolers-who-are-deaf-or-hard-of-hearing",
+    "name": "Learning supports for preschoolers who are Deaf or hard of hearing",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/learning-supports-preschoolers-who-are-deaf-or-hard-hearing",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1413,6 +1837,30 @@
     "jurisdiction": "ca",
     "reason": "A term of military employment that the member’s unit or pay office arranges.",
     "url": "https://www.canada.ca/en/department-national-defence/services/benefits-military/pay-pension-benefits/benefits/medical-dental.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "medscheck",
+    "name": "MedsCheck",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/take-your-medication-safely",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "mental-health-and-addictions-support-for-adults",
+    "name": "Mental health and addictions support for adults",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/find-mental-health-support",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "mental-health-services-for-children-and-youth",
+    "name": "Mental health services for children and youth",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/mental-health-services-children-and-youth",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1469,6 +1917,14 @@
     "jurisdiction": "ca",
     "reason": "A narrow tax rule that few households use, or one that tax software applies by itself. Ask a tax professional.",
     "url": "https://budget.canada.ca/2026/report-rapport/tm-mf-en.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "minors-funds-program",
+    "name": "Minors’ Funds Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/minors-funds-program",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1608,11 +2064,35 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "nurse-practitioner-led-clinics",
+    "name": "Nurse practitioner-led clinics",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/nurse-practitioner-led-clinics",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "odsp-employment-supports-and-work-benefits",
+    "name": "ODSP employment supports and work benefits",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/working-and-earning-ontario-disability-support-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "odyssey-language-assistant-program",
     "name": "Odyssey - Language Assistant Program",
     "jurisdiction": "ca",
     "reason": "A paid job or volunteer placement, not a benefit.",
     "url": "https://www.canada.ca/en/canadian-heritage/services/funding/odyssey.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "office-of-the-childrens-lawyer",
+    "name": "Office of the Children’s Lawyer",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/office-childrens-lawyer",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1629,6 +2109,14 @@
     "jurisdiction": "on",
     "reason": "Moves unused Ontario credits between partners; each credit has its own record.",
     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-pc.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-bridge-training-program",
+    "name": "Ontario Bridge Training Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/adult-learning-ontario-bridge-training-program",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1653,6 +2141,14 @@
     "jurisdiction": "ca",
     "reason": "Run by each province. It is recorded with the province.",
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/housing-rebates/ontario-enhanced-new-housing.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontario-fertility-program",
+    "name": "Ontario Fertility Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/get-fertility-treatments",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1744,6 +2240,22 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "ontario-youth-apprenticeship-program",
+    "name": "Ontario Youth Apprenticeship Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/ontario-youth-apprenticeship-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "ontarios-after-school-program",
+    "name": "Ontario’s After School Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/ontarios-after-school-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "other-employment-income",
     "name": "Other employment income",
     "jurisdiction": "ca",
@@ -1824,6 +2336,22 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "pharmacist-care-for-minor-ailments",
+    "name": "Pharmacist care for minor ailments",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/pharmacies",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "power-centres-for-laid-off-workers",
+    "name": "POWER Centres for laid-off workers",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/protect-ontario-workers-employment-response-centres-power-centres",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "ppip-premiums-payable-on-employment-income",
     "name": "PPIP premiums payable on employment income",
     "jurisdiction": "ca",
@@ -1837,6 +2365,46 @@
     "jurisdiction": "ca",
     "reason": "Worked out from pay slips on every return. The tax calculator includes it.",
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31215-ppip-premiums-payable-on-self-employment-income.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "pre-apprenticeship-training",
+    "name": "Pre-apprenticeship training",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/pre-apprenticeship-training",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "prenatal-and-early-years-support-for-indigenous-families",
+    "name": "Prenatal and early years support for Indigenous families",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/prenatal-postnatal-and-early-years-support-indigenous-women-children-and-families",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "preschool-speech-and-language-program",
+    "name": "Preschool Speech and Language Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/preschool-speech-and-language-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "programs-that-support-a-childs-success-at-school",
+    "name": "Programs that support a child’s success at school",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/programs-that-support-your-childs-success",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "protection-services-for-16-and-17-year-olds",
+    "name": "Protection services for 16- and 17-year-olds",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/protection-services-16-and-17-year-olds",
     "checkedOn": "2026-12-30"
   },
   {
@@ -1920,11 +2488,35 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "publicly-funded-physiotherapy",
+    "name": "Publicly funded physiotherapy",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/get-physiotherapy",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "publicly-funded-vaccines",
+    "name": "Publicly funded vaccines",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/vaccines",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "purpose-built-rental-housing-rebate",
     "name": "Purpose-built Rental Housing Rebate",
     "jurisdiction": "ca",
     "reason": "For landlords and builders of rental housing, not households.",
     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/19-3-9/purpose-built-rental-housing-rebate.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "quit-smoking-support",
+    "name": "Quit-smoking support",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/support-quit-smoking",
     "checkedOn": "2026-12-30"
   },
   {
@@ -2032,6 +2624,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "respite-care",
+    "name": "Respite care",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/respite-care",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "return-of-fuel-charge-proceeds-to-farmers-tax-credit",
     "name": "Return of fuel charge proceeds to farmers tax credit",
     "jurisdiction": "ca",
@@ -2045,6 +2645,14 @@
     "jurisdiction": "ca",
     "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "rsv-prevention-programs",
+    "name": "RSV prevention programs",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/respiratory-syncytial-virus-rsv-prevention-programs",
     "checkedOn": "2026-12-30"
   },
   {
@@ -2072,11 +2680,43 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "schools-and-supports-for-students-with-severe-learning-disabilities",
+    "name": "Schools and supports for students with severe learning disabilities",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/schools-and-education-supports-students-who-have-severe-learning-disability",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "self-employment-income",
     "name": "Self-employment income",
     "jurisdiction": "ca",
     "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "seniors-active-living-centres",
+    "name": "Seniors Active Living Centres",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/find-seniors-active-living-centre-program-near-you",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "services-for-adults-with-developmental-disabilities-developmental-services-ontario",
+    "name": "Services for adults with developmental disabilities (Developmental Services Ontario)",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/programs-and-services-adults-developmental-disabilities-ontario",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "settlement-services-for-newcomers",
+    "name": "Settlement services for newcomers",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/getting-settled-ontario",
     "checkedOn": "2026-12-30"
   },
   {
@@ -2152,6 +2792,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "special-priority-policy-for-survivors",
+    "name": "Special Priority Policy for survivors",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/priority-access-housing-survivors-abuse-and-trafficking",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "special-taxes",
     "name": "Special taxes",
     "jurisdiction": "ca",
@@ -2184,6 +2832,46 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "stewardship-youth-ranger-program",
+    "name": "Stewardship Youth Ranger Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/stewardship-youth-ranger-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "student-and-family-advocates-initiative",
+    "name": "Student and Family Advocates Initiative",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/student-and-family-advocates-initiative",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "student-nutrition-program",
+    "name": "Student Nutrition Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/student-nutrition-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "summer-work-for-geoscience-students-ontario-geological-survey",
+    "name": "Summer work for geoscience students (Ontario Geological Survey)",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/summer-work-experience-geoscience-students",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "supervised-access-program",
+    "name": "Supervised Access Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/parenting-time-decision-making-responsibility-and-contact",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "supplementary-death-benefit-caf",
     "name": "Supplementary death benefit (CAF)",
     "jurisdiction": "ca",
@@ -2197,6 +2885,14 @@
     "jurisdiction": "ca",
     "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "supports-for-survivors-of-violence",
+    "name": "Supports for survivors of violence",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/connect-supports-survivors-violence",
     "checkedOn": "2026-12-30"
   },
   {
@@ -2384,6 +3080,14 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "tuition-free-personal-support-worker-training",
+    "name": "Tuition-free personal support worker training",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/become-personal-support-worker",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "uccb",
     "name": "UCCB",
     "jurisdiction": "ca",
@@ -2453,6 +3157,14 @@
     "jurisdiction": "ca",
     "reason": "Information or a service. No money is paid to the person.",
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-21300-universal-child-care-benefit-uccb-repayment.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "universal-influenza-immunization-program",
+    "name": "Universal Influenza Immunization Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/universal-influenza-immunization-program",
     "checkedOn": "2026-12-30"
   },
   {
@@ -2568,6 +3280,30 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "victim-notification-service",
+    "name": "Victim Notification Service",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/victim-notification-services",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "victim-services-ontario-and-victim-support-line",
+    "name": "Victim Services Ontario and Victim Support Line",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/victim-services-ontario",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "victim-witness-assistance-program",
+    "name": "Victim/Witness Assistance Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/victimwitness-assistance-program",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "victims-services-directory-vsd",
     "name": "Victims Services Directory (VSD)",
     "jurisdiction": "ca",
@@ -2597,6 +3333,14 @@
     "jurisdiction": "on",
     "reason": "Project funding for organizations.",
     "url": "https://www.ontario.ca/page/womens-economic-leadership-and-legacy-well-fund",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "womens-economic-security-program",
+    "name": "Women’s Economic Security Program",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/womens-economic-security-program-wesp",
     "checkedOn": "2026-12-30"
   },
   {
@@ -2632,11 +3376,35 @@
     "checkedOn": "2026-12-30"
   },
   {
+    "id": "young-parent-services",
+    "name": "Young parent services",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/young-parent-services",
+    "checkedOn": "2026-12-30"
+  },
+  {
     "id": "youth-employment-and-skills-strategy-programs",
     "name": "Youth Employment and Skills Strategy programs",
     "jurisdiction": "ca",
     "reason": "A paid job or volunteer placement, not a benefit.",
     "url": "https://www.canada.ca/en/employment-social-development/services/funding/youth-employment-strategy.html",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "youth-jobs-and-paid-experience-summer-jobs-ontario-public-service",
+    "name": "Youth jobs and paid experience (summer jobs, Ontario Public Service)",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/summer-jobs-students",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "youth-wellness-hubs",
+    "name": "Youth Wellness Hubs",
+    "jurisdiction": "on",
+    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
+    "url": "https://www.ontario.ca/page/youth-ontario",
     "checkedOn": "2026-12-30"
   },
   {

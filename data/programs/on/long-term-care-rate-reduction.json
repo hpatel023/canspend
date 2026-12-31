@@ -1,0 +1,118 @@
+{
+  "id": "long-term-care-rate-reduction",
+  "name": {
+    "en": "Long-Term Care Rate Reduction Program",
+    "fr": "Programme de réduction des tarifs pour les soins de longue durée"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Long-Term Care",
+    "fr": "Ministère des Soins de longue durée de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.livesInLongTermCare",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must live in a basic room. There is no fixed income limit, but a person with no dependants likely qualifies with income below $27,338.",
+          "fr": "Vous devez occuper une chambre avec services de base. Il n’y a pas de limite fixe de revenu, mais une personne sans personne à charge est probablement admissible avec un revenu inférieur à 27 338 $."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.livesInLongTermCare",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The resident or their legal representative",
+    "fr": "Le résident ou son représentant légal"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Your monthly fee becomes about one-twelfth of your yearly income after tax, less $149 for personal needs. The full basic fee is $2,129.17. A home you own is not counted.",
+      "fr": "Vos frais mensuels deviennent environ un douzième de votre revenu annuel après impôt, moins 149 $ pour vos besoins personnels. Le tarif de base complet est de 2 129,17 $. Une maison dont vous êtes propriétaire ne compte pas."
+    }
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask the home for the form and hand it back with your notice of assessment.",
+        "fr": "Demandez le formulaire à l’établissement et remettez-le avec votre avis de cotisation."
+      },
+      {
+        "en": "Apply again every year.",
+        "fr": "Refaites la demande chaque année."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/paying-long-term-care",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Notice of assessment",
+          "fr": "Avis de cotisation"
+        },
+        "whereToGet": {
+          "en": "Canada Revenue Agency",
+          "fr": "Agence du revenu du Canada"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Your long-term care home",
+      "fr": "Votre foyer de soins de longue durée"
+    },
+    "phone": "1-866-434-0144",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call 1-866-434-0144 or write to LTC.RateReduction@ontario.ca.",
+      "fr": "Appelez au 1-866-434-0144 ou écrivez à LTC.RateReduction@ontario.ca."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Within 90 days of moving in, then between July 1 and September 28 each year",
+    "fr": "Dans les 90 jours suivant l’emménagement, puis entre le 1er juillet et le 28 septembre chaque année"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/paying-long-term-care",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, formula, $2,129.17 basic fee from July 1, 2026 and dates",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

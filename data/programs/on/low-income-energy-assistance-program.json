@@ -1,0 +1,99 @@
+{
+  "id": "low-income-energy-assistance-program",
+  "name": {
+    "en": "Low-income Energy Assistance Program (emergency help with bills)",
+    "fr": "Programme d’aide aux impayés d’énergie (aide d’urgence)"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Energy and Mines",
+    "fr": "Ministère de l’Énergie et des Mines de l’Ontario"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.behindOnEnergyBill",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Income limits depend on how many people live in the home. They are on the program’s own site.",
+          "fr": "Les limites de revenu dépendent du nombre de personnes dans le logement. Elles figurent sur le site du programme."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.behindOnEnergyBill",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "A low-income household that may be disconnected",
+    "fr": "Un ménage à faible revenu qui risque un débranchement"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Emergency money toward an overdue electricity or gas bill, and easier payment rules.",
+      "fr": "Une aide d’urgence pour une facture d’électricité ou de gaz en retard, et des modalités de paiement plus souples."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Call your electricity or gas company today and ask which agency takes applications.",
+        "fr": "Appelez dès aujourd’hui votre distributeur d’électricité ou de gaz et demandez quel organisme reçoit les demandes."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/manage-energy-costs-your-home",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "A local agency chosen by your utility",
+      "fr": "Un organisme local choisi par votre distributeur"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact your electricity company or the Ontario Energy Board.",
+      "fr": "Communiquez avec votre distributeur d’électricité ou la Commission de l’énergie de l’Ontario."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/manage-energy-costs-your-home",
+      "checkedOn": "2026-12-30",
+      "supports": "Who it is for and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}
