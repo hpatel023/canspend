@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Icon } from '../../../components/icon.tsx';
+import { PageTop } from '../../../components/page-top.tsx';
 import { EVENTS } from '../../../lib/events.ts';
 import { MESSAGES } from '../../../lib/i18n.ts';
 import { localeOf, titled } from '../../../lib/titled.ts';
@@ -11,8 +12,7 @@ export default async function Page(props: { params: Promise<{ locale: string }> 
   const t = MESSAGES[locale];
   return (
     <main id="main">
-      <h1>{t.events.title}</h1>
-      <p className="intro">{t.events.intro}</p>
+      <PageTop locale={locale} page="events" title={t.events.title} intro={t.events.intro} />
       <ul className="picks">{EVENTS.map((x) => <li key={x.id}><Link href={`/${locale}/events/${x.id}`}><Icon name={x.icon} />{t.events.list[x.id][0]}</Link></li>)}</ul>
     </main>
   );

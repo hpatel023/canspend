@@ -73,6 +73,18 @@ for (const locale of ['en', 'fr'] as const) {
   });
 }
 
+test('a public page shows where it sits in the site, with a way back', async ({ page }) => {
+  const m = MESSAGES.en.menu;
+  await page.goto('/en/programs/canada-child-benefit');
+  const trail = page.getByRole('navigation', { name: m.trail });
+  await expect(trail.getByRole('listitem')).toHaveText([m.home, m.groups.find, MESSAGES.en.footer.programs]);
+  await trail.getByRole('link', { name: MESSAGES.en.footer.programs }).click();
+  await expect(page.getByRole('heading', { level: 1, name: MESSAGES.en.programs.title })).toBeVisible();
+  await expect(trail.getByRole('listitem')).toHaveText([m.home, m.groups.find]);
+  await trail.getByRole('link', { name: m.home }).click();
+  await expect(page).toHaveURL(/\/en\/?$/);
+});
+
 test('the first page follows the browser language', async ({ request }) => {
   const visit = async (language: string) =>
     (await request.get('/', { headers: { 'accept-language': language }, maxRedirects: 0 })).headers().location;

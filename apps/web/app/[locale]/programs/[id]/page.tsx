@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ClaimRecord } from '../../../../components/claim.tsx';
+import { PageTop } from '../../../../components/page-top.tsx';
 import { ShortCheck } from '../../../../components/short-check.tsx';
 import { type Line, amountNotes, outline, publicAmount } from '../../../../lib/describe.ts';
 import { longDate } from '../../../../lib/format.ts';
@@ -47,9 +48,9 @@ export default async function Page(props: Props) {
   const unlocks = programs.filter((p) => program.unlocks.includes(p.id));
   return (
     <main id="main">
-      <p><Link href={`/${locale}/programs`}>{t.programs.back}</Link></p>
-      <h1>{program.name[locale]}</h1>
-      <p className="tags"><span className="tag">{t.types[program.type]}</span> <span className="hint">{program.agency[locale]}</span></p>
+      <PageTop locale={locale} page="programs" under title={program.name[locale]}>
+        <p className="tags"><span className="tag">{t.types[program.type]}</span> <span>{program.agency[locale]}</span></p>
+      </PageTop>
       <div className="program">
         <aside className="card" aria-label={t.programs.amount}>
           <h2>{t.programs.amount}</h2>

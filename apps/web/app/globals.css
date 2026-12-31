@@ -233,6 +233,47 @@ main ul.stages, main ul.trust { display: grid; gap: 1rem; max-width: none; margi
 .last :focus-visible { outline-color: #ffc14d; }
 .home > .note { max-width: none; margin-top: 2rem; }
 
+/* The top of a public page: the trail, the name and one line */
+main:has(> .top) { padding-top: 0; }
+.top { margin: 0 calc(-1 * var(--edge-x)) 2rem; padding: 1.25rem var(--edge-x) 2rem; background: radial-gradient(48rem 20rem at 92% -45%, #5067ea59, transparent 62%), var(--night); color: #ffffff; }
+.top :focus-visible { outline-color: #ffc14d; }
+main ol.trail { display: flex; flex-wrap: wrap; max-width: none; margin: 0 0 1.25rem; padding: 0; list-style: none; color: #c9d1f5; font-size: 0.875rem; }
+.trail li { display: flex; align-items: center; margin: 0; }
+.trail li + li::before { content: ''; width: 0.375rem; height: 0.375rem; margin: 0 0.75rem 0 0.5rem; border: solid #8f9ad0; border-width: 1.5px 1.5px 0 0; rotate: 45deg; }
+.trail a { padding: 0.375rem 0; color: #ffffff; }
+.top-name { display: flex; align-items: center; gap: 1rem; }
+.top-name .icon { width: 3.5rem; height: 3.5rem; padding: 0.875rem; background: #ffffff1f; color: #ffd27a; border-radius: 16px; }
+.top h1 { margin: 0; font-size: clamp(2.25rem, 8.5vw, 3.5rem); line-height: 1.02; }
+.top .intro { max-width: 42rem; margin: 0.875rem 0 0; color: #dfe4fb; }
+.top .tags { margin: 0.875rem 0 0; color: #dfe4fb; }
+.top .tag { border-color: #ffd27a; color: #ffd27a; font-weight: 600; }
+
+/* Reading pages: numbered points, the glossary and the ages */
+main ol.points { display: grid; gap: 2rem; max-width: none; margin: 0; padding: 0; list-style: none; counter-reset: point; }
+.points li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: 1rem; align-content: start; margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--line); counter-increment: point; }
+.points li::before { content: counter(point, decimal-leading-zero); grid-row: span 2; color: var(--accent); font-family: var(--display); font-size: 2.5rem; line-height: 1; }
+.points h2 { margin: 0 0 0.375rem; font-size: 1.25rem; }
+.points p { max-width: 40rem; margin: 0; color: var(--muted); }
+.callout { max-width: 48rem; margin: 0 0 2rem; padding: 1.25rem 1.5rem; background: var(--claim); border-left: 4px solid var(--claim-edge); border-radius: 0 16px 16px 0; }
+.callout h2 { margin: 0 0 0.375rem; font-size: 1.125rem; }
+.callout p { margin: 0; }
+.terms { display: grid; gap: 0 3rem; margin: 0; }
+.terms > div { padding: 1rem 0; border-top: 1px solid var(--line); }
+.terms dd { margin: 0.25rem 0 0; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; }
+.chips a { padding: 0.5rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.chips a:hover { border-color: var(--accent); color: var(--accent); }
+.stage { display: grid; gap: 0.5rem 3rem; padding: 2rem 0; border-top: 1px solid var(--line); }
+.stage > * { min-width: 0; }
+.stage h2 { margin: 0; font-size: 1.25rem; }
+.stage h2 .range { font-size: clamp(2.5rem, 9vw, 3.5rem); line-height: 1; }
+.what:empty { display: none; }
+.lessons { display: grid; gap: 1rem; margin: 1.5rem 0 2rem; }
+.lessons section { min-width: 0; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.lessons h2 { margin: 0 0 0.5rem; font-size: 1.125rem; }
+.lessons ul { margin: 0; }
+.stage > details { margin: 0; }
+
 /* Household questions by part of life */
 .parts { display: grid; gap: 1rem; align-items: start; }
 .parts > .card { min-width: 0; margin: 0; }
@@ -323,7 +364,11 @@ main ul.tiles { display: grid; gap: 0.75rem; }
 .program { display: grid; gap: 1rem; margin-top: 1rem; }
 .program > * { min-width: 0; }
 .program > div > h2:first-child { margin-top: 0; }
-.program aside { margin: 0; }
+.program aside { margin: 0; border-top: 4px solid var(--claim-edge); }
+.program aside h2 { margin: 0 0 0.25rem; color: var(--muted); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.program aside h2 + p { font-family: var(--display); font-size: 1.75rem; line-height: 1.15; }
+.program > div > h2 { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-family: var(--display); font-size: 1.875rem; font-weight: 400; line-height: 1.1; }
+.program > div > h2:first-child { padding-top: 0; border: 0; }
 
 /* Where a year's pay goes */
 .split { margin: 0.75rem 0 1rem; }
@@ -627,7 +672,7 @@ button:disabled { background: transparent; color: var(--muted); border-color: va
 
 /* The foot of every page is dark in both themes, so the tokens inside it take their dark values. */
 /* Tokens are worked out once, at the top of the page, so the dark parts name their own. */
-footer, .band.dark, .last { --paper: #0c1120; --surface: #151b2e; --sunk: #1c2438; --ink: #e8ebf6; --muted: #a9b2cc; --line: #2a3350; --edge: #7a85a6; --accent: #9db2ff; --on-accent: #0d1330; --tint: #222b47; }
+footer, .band.dark, .last, .top { --paper: #0c1120; --surface: #151b2e; --sunk: #1c2438; --ink: #e8ebf6; --muted: #a9b2cc; --line: #2a3350; --edge: #7a85a6; --accent: #9db2ff; --on-accent: #0d1330; --tint: #222b47; }
 footer { color-scheme: dark; padding: 3rem var(--edge-x) 5rem; background: #0a0f26; color: var(--muted); font-size: 0.9375rem; }
 .foot { display: grid; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
 .foot .name { margin: 0 0 0.75rem; color: #ffffff; }
@@ -675,6 +720,7 @@ header .short { display: none; }
   .last { padding: 4rem 2rem; }
   main ul.stages, main ul.tiles { grid-template-columns: 1fr 1fr; }
   main ol.how { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .terms, .lessons { grid-template-columns: 1fr 1fr; }
   .filters { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 0 1.25rem; align-items: end; }
   .filters .field { margin: 0; }
   .facts { grid-template-columns: repeat(4, auto); justify-content: space-between; }
@@ -716,6 +762,12 @@ header .short { display: none; }
   .show { padding: 2.75rem; }
   .facts dd { font-size: 2.5rem; }
   .foot { grid-template-columns: 1fr 2fr; gap: 4rem; }
+  .top { margin-bottom: 2.5rem; padding-block: 1.75rem 3rem; }
+  main ol.points { grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; }
+  .lessons { grid-template-columns: repeat(3, 1fr); }
+  .stage { grid-template-columns: 15rem minmax(0, 1fr); }
+  .stage > h2 { grid-row: 1 / span 4; }
+  .stage > :not(h2) { grid-column: 2; }
   main ul.answers, main ul.stages { grid-template-columns: repeat(4, 1fr); }
   main ul.tiles { grid-template-columns: repeat(3, 1fr); }
   main ul.picks { grid-template-columns: repeat(4, 1fr); }

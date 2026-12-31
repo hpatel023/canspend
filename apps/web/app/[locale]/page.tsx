@@ -6,7 +6,7 @@ import { Icon } from '../../components/icon.tsx';
 import { Samples } from '../../components/samples.tsx';
 import { TryPay } from '../../components/try-pay.tsx';
 import { Welcome } from '../../components/welcome.tsx';
-import { STAGES } from '../../lib/ages.ts';
+import { STAGES, stageName } from '../../lib/ages.ts';
 import { EVENTS } from '../../lib/events.ts';
 import { longDate, money } from '../../lib/format.ts';
 import { MESSAGES } from '../../lib/i18n.ts';
@@ -143,8 +143,8 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
         <ul className="stages">
           {STAGES.map((s) => {
             const [name, goal] = t.ages.stages[s.id];
-            const cut = /\s*:\s+/.exec(name);
-            return <li key={s.id}><Link href={`/${locale}/ages#${s.id}`}><span className="range">{cut ? name.slice(0, cut.index) : name}</span>{cut ? <> <span className="what">{name.slice(cut.index + cut[0].length)}</span></> : null}</Link><p>{goal}</p></li>;
+            const [range, what] = stageName(name);
+            return <li key={s.id}><Link href={`/${locale}/ages#${s.id}`}><span className="range">{range}</span>{what ? <> <span className="what">{what}</span></> : null}</Link><p>{goal}</p></li>;
           })}
         </ul>
       </section>

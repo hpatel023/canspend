@@ -111,7 +111,7 @@ const en = {
     } as Record<'likely' | 'no' | 'unsure' | 'decides', [string, string]>,
   },
   menu: {
-    groups: { find: 'Find money', plan: 'Your plan', learn: 'Learn' }, footer: 'Footer', tagline: 'Free, independent help to find benefits and plan your money in Canada.',
+    groups: { find: 'Find money', plan: 'Your plan', learn: 'Learn' }, footer: 'Footer', trail: 'You are here', home: 'Home', tagline: 'Free, independent help to find benefits and plan your money in Canada.',
     startTitle: 'Not sure where to start?', startNote: 'Answer a few questions and see which programs fit your household.',
     notes: {
       search: 'Programs, words and pages in one box', programs: 'Every program we have checked, in plain words', events: 'A baby, a lost job, a move: what to do first', ages: 'What matters at each stage of life',
@@ -478,7 +478,7 @@ const fr: typeof en = {
     },
   },
   menu: {
-    groups: { find: 'Trouver de l’argent', plan: 'Votre plan', learn: 'Apprendre' }, footer: 'Pied de page', tagline: 'Une aide gratuite et indépendante pour trouver des prestations et planifier votre argent au Canada.',
+    groups: { find: 'Trouver de l’argent', plan: 'Votre plan', learn: 'Apprendre' }, footer: 'Pied de page', trail: 'Vous êtes ici', home: 'Accueil', tagline: 'Une aide gratuite et indépendante pour trouver des prestations et planifier votre argent au Canada.',
     startTitle: 'Vous ne savez pas par où commencer?', startNote: 'Répondez à quelques questions et voyez quels programmes conviennent à votre ménage.',
     notes: {
       search: 'Programmes, mots et pages au même endroit', programs: 'Tous les programmes vérifiés, en mots simples', events: 'Un bébé, un emploi perdu, un déménagement : quoi faire d’abord', ages: 'Ce qui compte à chaque étape de la vie',

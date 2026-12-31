@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Icon } from '../../../../components/icon.tsx';
+import { PageTop } from '../../../../components/page-top.tsx';
 import { publicAmount } from '../../../../lib/describe.ts';
 import { EVENTS } from '../../../../lib/events.ts';
 import { MESSAGES } from '../../../../lib/i18n.ts';
@@ -37,8 +37,7 @@ export default async function Page(props: Props) {
   const programs = event.programs.flatMap((id) => all.get(id) ?? []);
   return (
     <main id="main">
-      <p><Link href={`/${locale}/events`}>{e.all}</Link></p>
-      <div className="pagehead"><Icon name={event.icon} /><div><h1>{name}</h1></div></div>
+      <PageTop locale={locale} page="events" under title={name} icon={event.icon} />
       <div className="event">
         <section className="card first">
           <h2>{e.first}</h2>

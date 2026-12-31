@@ -1,14 +1,16 @@
+import { PageTop } from '../../../components/page-top.tsx';
 import { MESSAGES } from '../../../lib/i18n.ts';
 import { localeOf, titled } from '../../../lib/titled.ts';
 
 export const generateMetadata = titled((t) => t.how.title);
 
 export default async function Page(props: { params: Promise<{ locale: string }> }) {
-  const t = MESSAGES[await localeOf(props)].how;
+  const locale = await localeOf(props);
+  const t = MESSAGES[locale];
   return (
     <main id="main">
-      <h1>{t.title}</h1>
-      {t.parts.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
+      <PageTop locale={locale} page="how" title={t.how.title} intro={t.search.pages.how} />
+      <ol className="points">{t.how.parts.map(([title, text]) => <li key={title}><h2>{title}</h2><p>{text}</p></li>)}</ol>
     </main>
   );
 }

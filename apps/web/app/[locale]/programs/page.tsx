@@ -1,3 +1,4 @@
+import { PageTop } from '../../../components/page-top.tsx';
 import { ProgramList } from '../../../components/program-list.tsx';
 import { publicAmount } from '../../../lib/describe.ts';
 import { governmentOf } from '../../../lib/find.ts';
@@ -17,8 +18,7 @@ export default async function Page(props: { params: Promise<{ locale: string }> 
   programs.sort((a, b) => a.name.localeCompare(b.name, locale));
   return (
     <main id="main">
-      <h1>{t.programs.title}</h1>
-      <p>{t.programs.intro}</p>
+      <PageTop locale={locale} page="programs" title={t.programs.title} intro={t.programs.intro} />
       <ProgramList locale={locale} programs={programs} />
     </main>
   );

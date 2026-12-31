@@ -11,3 +11,9 @@ export const STAGES = [
 ] as const;
 export type StageId = (typeof STAGES)[number]['id'];
 export type StageTool = (typeof STAGES)[number]['tools'][number];
+
+/** "18 to 24: starting out" as its two parts: the ages, and what they are called. A name with no colon is all ages. */
+export function stageName(name: string): [string, string] {
+  const cut = /\s*:\s+/.exec(name);
+  return cut ? [name.slice(0, cut.index), name.slice(cut.index + cut[0].length)] : [name, ''];
+}

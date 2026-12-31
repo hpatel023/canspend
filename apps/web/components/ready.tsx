@@ -3,6 +3,7 @@ import { useId, useState } from 'react';
 import { project } from '@charles/budget';
 import { centsText, money, typedCents } from '../lib/format.ts';
 import { type Locale, MESSAGES, type Messages } from '../lib/i18n.ts';
+import { PageTop } from './page-top.tsx';
 
 /** For ages 11 to 18. Everything typed stays in this component: it is not saved, sent or shared with the rest of the site. */
 export function Ready({ locale }: { locale: Locale }) {
@@ -10,13 +11,12 @@ export function Ready({ locale }: { locale: Locale }) {
   const [round, setRound] = useState(0);
   return (
     <main id="main">
-      <h1>{t.title}</h1>
-      <p>{t.intro}</p>
+      <PageTop locale={locale} page="ready" title={t.title} intro={t.intro} />
       <div className="actions">
         <button type="button" className="second" onClick={() => { setRound(round + 1); }}>{t.clear}</button>
         <button type="button" className="quiet" onClick={() => { window.print(); }}>{t.print}</button>
       </div>
-      {t.lessons.map(([title, points]) => <section key={title}><h2>{title}</h2><ul>{points.map((p) => <li key={p}>{p}</li>)}</ul></section>)}
+      <div className="lessons">{t.lessons.map(([title, points]) => <section key={title}><h2>{title}</h2><ul>{points.map((p) => <li key={p}>{p}</li>)}</ul></section>)}</div>
       <Tools key={round} t={t} locale={locale} />
     </main>
   );

@@ -244,7 +244,7 @@ Redesign, asked for by the owner the same night (easier questions, sections, a t
 8. [x] A short check on public program pages that stores nothing (spec, Phase 11). It is offered where up to nine plain questions settle the rules. Programs that depend on the whole household, such as the Canada Child Benefit, link to the full questions instead.
 9. [ ] Third design, asked for by the owner at 00:35 on 2026-12-31 ("very visually strong", "a lot more of a comprehensive structure", "easy to navigate", like a bank's site). In three stages, each tested and put online:
    - [x] Stage 1: typeface and colours, grouped menus, column footer, and a home page with pictures of a real sample plan. Put online 2026-12-31.
-   - [ ] Stage 2: one template for the public pages (a trail, a page band, clearer program pages).
+   - [x] Stage 2: one template for the public pages (a trail, a page band, clearer program pages). Put online 2026-12-31.
    - [ ] Stage 3: the plan pages (grouped side menu, charts, one consistent look).
 10. [ ] A separate reviewer reads the finished site against the spec, and the findings are fixed.
 

@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { STAGES } from '../../../lib/ages.ts';
+import { PageTop } from '../../../components/page-top.tsx';
+import { STAGES, stageName } from '../../../lib/ages.ts';
 import { publicAmount } from '../../../lib/describe.ts';
 import { MESSAGES } from '../../../lib/i18n.ts';
 import { shownPrograms } from '../../../lib/programs.ts';
@@ -13,17 +14,16 @@ export default async function Page(props: { params: Promise<{ locale: string }> 
   const shown = new Map((await shownPrograms()).map((p) => [p.id, p]));
   return (
     <main id="main">
-      <h1>{t.ages.title}</h1>
-      <p className="intro">{t.ages.intro}</p>
-      <nav aria-label={t.ages.pick} className="actions">
-        {STAGES.map((s) => <a key={s.id} className="button second" href={`#${s.id}`}>{t.ages.stages[s.id][0]}</a>)}
+      <PageTop locale={locale} page="ages" title={t.ages.title} intro={t.ages.intro} />
+      <nav aria-label={t.ages.pick} className="chips">
+        {STAGES.map((s) => <a key={s.id} href={`#${s.id}`}>{stageName(t.ages.stages[s.id][0])[0]}</a>)}
       </nav>
       {STAGES.map((s) => {
         const [name, goal, steps] = t.ages.stages[s.id];
         return (
-          <section key={s.id} id={s.id} className="card">
-            <h2>{name}</h2>
-            <p>{goal}</p>
+          <section key={s.id} id={s.id} className="stage">
+            <h2><span className="range">{stageName(name)[0]}</span> <span className="what">{stageName(name)[1]}</span></h2>
+            <p className="intro">{goal}</p>
             <ul>{steps.map((step) => <li key={step}>{step}</li>)}</ul>
             <p className="actions">{s.tools.map((tool, i) => <Link key={tool} className={i === 0 ? 'button' : 'button second'} href={`/${locale}/${tool}`}>{t.ages.tools[tool]}</Link>)}</p>
             <details>

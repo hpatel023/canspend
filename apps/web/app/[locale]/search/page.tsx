@@ -1,3 +1,4 @@
+import { PageTop } from '../../../components/page-top.tsx';
 import { SearchBox } from '../../../components/search.tsx';
 import { EVENTS } from '../../../lib/events.ts';
 import { MESSAGES } from '../../../lib/i18n.ts';
@@ -27,7 +28,7 @@ export default async function Page(props: { params: Promise<{ locale: string }> 
   ];
   return (
     <main id="main">
-      <h1>{t.search.title}</h1>
+      <PageTop locale={locale} page="search" title={t.search.title} intro={t.menu.notes.search} />
       <SearchBox locale={locale} entries={entries} />
     </main>
   );
