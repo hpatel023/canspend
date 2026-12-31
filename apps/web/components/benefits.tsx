@@ -3,7 +3,7 @@ import { type Claim, type HouseholdAssessment, type Period, QUESTIONS, amountsOu
 import Link from 'next/link';
 import { type ReactNode, useState } from 'react';
 import { amountNotes, describe, wordsFor } from '../lib/describe.ts';
-import { money } from '../lib/format.ts';
+import { longDate, money } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { adultNames, kidName, patch, without } from '../lib/people.ts';
 import { type Group, claimFrom, groupOf } from '../lib/results.ts';
@@ -153,7 +153,7 @@ function Card({ a, group, onTrack }: { a: HouseholdAssessment; group: Group; onT
             {tracked.status === 'received' ? <Received claimKey={a.key} cents={tracked.receivedCents ?? 0} onChange={(receivedCents) => { track({ receivedCents }); }} /> : null}
           </div>
         ) : null}
-        <p className="hint"><Link href={`/${locale}/programs/${p.id}`}>{b.person}</Link> · {b.verified} {p.verifiedOn}</p>
+        <p className="hint"><Link href={`/${locale}/programs/${p.id}`}>{b.person}</Link> · {b.verified} {p.verifiedOn ? longDate(p.verifiedOn, locale) : null}</p>
       </details>
       <Select label={b.mark} value={a.claim ?? ''} options={[['', t.common.choose], ['receiving', b.receiving], ['claimed', b.claimed], ['not-receiving', b.notReceiving], ['not-for-me', b.notForMe]]} onChange={(v) => { setClaim(v); }} />
     </article>
