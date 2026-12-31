@@ -89,7 +89,7 @@ header summary::-webkit-details-marker { display: none; }
 .tabs li { margin: 0; }
 .tabs a, .tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.125rem; width: 100%; min-height: 3.25rem; padding: 0.25rem 0; background: none; border: 0; border-radius: 10px; color: var(--muted); font-size: 0.75rem; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
 .tabs [aria-current] { color: var(--accent); background: var(--tint); }
-.tabs .extra { display: none; }
+.tabs .extra, .tabs-title { display: none; }
 .tabs.open .extra { display: block; }
 .app:not(.asking) main { padding-bottom: 6rem; }
 body:has(.tabs) footer { padding-bottom: 7rem; }
@@ -112,8 +112,10 @@ small { font-size: 0.9375rem; font-weight: 400; }
 .hint { color: var(--muted); font-size: 0.9375rem; font-weight: 400; }
 .wait { color: var(--muted); }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.big { margin: 0; font-size: 1.875rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
-.big small { letter-spacing: 0; }
+/* Headline amounts use the display typeface; the words beside them do not. */
+.big, .lead, .stats dd { font-family: var(--display); font-weight: 400; font-synthesis: none; }
+.big { margin: 0; font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.01em; }
+.big small, .lead small { font-family: system-ui, sans-serif; font-size: 1rem; letter-spacing: 0; }
 
 /* Home */
 h1, .home h2, .feature h3 { font-family: var(--display); font-weight: 400; font-synthesis: none; }
@@ -200,7 +202,7 @@ main ul.bars { display: grid; gap: 0.75rem; max-width: none; margin: 1rem 0 0; p
 .try { padding: 1.25rem; background: var(--surface); color: var(--ink); border-radius: 20px; box-shadow: var(--shadow-lg); }
 .home .try h2 { margin-bottom: 0.75rem; font-family: inherit; font-size: 1.25rem; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
 .try label { font-weight: 600; }
-.try .big { margin-top: 0.5rem; font-size: 2.375rem; }
+.try .big { margin-top: 0.5rem; font-size: 3rem; }
 .try .big small { font-size: 1rem; }
 .try > :last-child { margin-bottom: 0; }
 
@@ -335,7 +337,8 @@ main ul.samples { display: grid; gap: 1rem; max-width: none; margin: 1.5rem 0 0;
 .sample-note { margin: 0 0 1.25rem; padding: 0.875rem 1.125rem; background: var(--surface); border: 1px dashed var(--accent); border-radius: 12px; }
 .sample-note p { margin: 0; max-width: none; }
 .sample-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
-.sample-note .actions { flex-wrap: nowrap; margin: 0; }
+.sample-note .actions { margin: 0; }
+.sample-note .actions > * { white-space: nowrap; }
 .sample-note .quiet { margin: 0; }
 .sample-note .button { min-height: 2.5rem; padding-block: 0.3125rem; }
 @media (max-width: 43.99rem) { .sample-note .more-room { display: none; } }
@@ -387,9 +390,9 @@ main .split ul { display: grid; gap: 0.25rem 1.5rem; max-width: none; margin: 0.
 .split .bar span { background: var(--part); }
 
 /* The household's own plan */
-.hello { margin: 0 0 1.25rem; padding: 1.25rem; background: linear-gradient(120deg, var(--band) 35%, var(--band-end)); color: #ffffff; border-radius: 14px; }
+.hello { margin: 0 0 1.25rem; padding: 1.5rem; background: radial-gradient(36rem 16rem at 95% -40%, #5067ea66, transparent 62%), var(--night); color: #ffffff; border-radius: 20px; }
 .hello p { margin: 0; }
-.hello .hi { margin-bottom: 0.25rem; font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.hello .hi { margin-bottom: 0.375rem; font-family: var(--display); font-size: clamp(2rem, 7.5vw, 2.75rem); line-height: 1.05; letter-spacing: -0.01em; }
 .plan { display: grid; gap: 1rem; margin-bottom: 1rem; }
 .plan .card { margin: 0; }
 .plan progress { max-width: none; }
@@ -405,16 +408,17 @@ main ol.steps { margin: 0; padding: 0; list-style: none; }
 .tick .icon { width: 1rem; height: 1rem; stroke-width: 3; }
 
 /* The four numbers at the top */
-.hello h1 { margin: 0 0 0.375rem; font-family: inherit; color: #cdd6ff; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; }
+.hello h1 { margin: 0 0 0.5rem; font-family: inherit; color: #ffd27a; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
 .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
-.stat { position: relative; min-width: 0; padding: 0.875rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.stat { position: relative; min-width: 0; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
 .stat:hover { border-color: var(--accent); }
 .stat h2 { margin: 0 0 0.375rem; font-size: 0.9375rem; line-height: 1.3; }
-.stat h2 .icon { display: block; margin-bottom: 0.375rem; color: var(--accent); }
+.stat h2 .icon { display: block; width: 2.25rem; height: 2.25rem; margin-bottom: 0.625rem; padding: 0.4375rem; background: var(--tint); color: var(--accent); border-radius: 10px; }
+.stat.gold h2 .icon { background: var(--surface); }
 .stat a { color: var(--ink); text-decoration: none; }
-.stat a::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
+.stat a::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
 .stat p { margin: 0; font-size: 0.9375rem; }
-.stat .big { font-size: clamp(1.375rem, 6vw, 1.875rem); }
+.stat .big { font-size: clamp(1.875rem, 8vw, 2.5rem); }
 .stat .big small { display: block; font-size: 0.9375rem; }
 .stat progress { margin: 0.375rem 0; }
 .stat.gold { background: var(--claim); border-color: var(--claim-edge); }
@@ -576,7 +580,7 @@ main ol.chapters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.
 .stats { display: grid; gap: 0.75rem; margin: 0 0 1rem; }
 .stats > div { padding: 0.875rem 1rem; background: var(--sunk); border-radius: 12px; }
 .stats dt { color: var(--muted); font-size: 0.9375rem; font-weight: 400; }
-.stats dd { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stats dd { margin: 0; font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.01em; }
 .stats .money-found { background: var(--claim); box-shadow: inset 0 0 0 1px var(--claim-edge); }
 .stats .money-found dt { color: var(--ink); }
 
@@ -783,7 +787,12 @@ header .short { display: none; }
   body:has(.tabs) footer { padding-bottom: 5rem; }
   body:has(.tabs) .toast { bottom: 1rem; }
   .tabs { position: sticky; inset: calc(var(--bar) + 1rem) auto auto; margin-top: 1.75rem; padding: 0.5rem; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+  .tabs { padding: 0.75rem; border-radius: 18px; }
+  .tabs-title { display: block; margin: 0.25rem 0.75rem 0.5rem; color: var(--muted); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
   .tabs ul { grid-template-columns: 1fr; gap: 0.125rem; }
+  .tabs li:first-child { margin-bottom: 0.375rem; padding-bottom: 0.375rem; border-bottom: 1px solid var(--line); }
+  .tabs li:last-child { margin-top: 0.375rem; padding-top: 0.375rem; border-top: 1px solid var(--line); }
+  .tabs a[aria-current] { box-shadow: inset 3px 0 var(--accent); }
   .tabs .more { display: none; }
   .tabs .extra { display: block; }
   .tabs a { flex-direction: row; justify-content: flex-start; gap: 0.75rem; min-height: 2.75rem; padding: 0.5rem 0.75rem; font-size: 1.0625rem; text-align: left; }

@@ -65,6 +65,7 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
       <div className={asking ? 'app asking' : 'app'}>
         {asking ? null : (
           <nav className={more ? 'tabs open' : 'tabs'} aria-label={t.nav.label}>
+            <p className="tabs-title" aria-hidden="true">{t.menu.groups.plan}</p>
             <ul>
               {TABS.slice(0, FIRST).map((tab) => link(tab, false))}
               <li className="more"><button type="button" aria-expanded={more} aria-current={underMore ? 'true' : undefined} onClick={() => { setOpen(more ? null : path); }}><Icon name="more" />{t.common.more}</button></li>
