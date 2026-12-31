@@ -5,10 +5,10 @@ import { useState } from 'react';
 import { longDate, money } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { kidName, newId, patch } from '../lib/people.ts';
-import type { SchoolChoice, SchoolMoney } from '../lib/saved.ts';
-import { schoolCost } from '../lib/school.ts';
+import { AWARD_KINDS, AWARD_STATUSES, type Award, type SchoolChoice, type SchoolMoney } from '../lib/saved.ts';
+import { awardsWon, daysLeft, schoolCost, sortAwards } from '../lib/school.ts';
 import { useStore } from './store.tsx';
-import { Cents, DateField, MoneyField, NumberField, Out, TextField } from './ui.tsx';
+import { Cents, Check, DateField, MoneyField, NumberField, Out, Select, TextField } from './ui.tsx';
 
 const COSTS = ['tuitionCents', 'housingCents', 'foodCents', 'booksCents', 'travelCents'] as const;
 
@@ -20,6 +20,7 @@ export function School() {
     <section>
       <Saving />
       <Choices />
+      <Awards />
       <Weekly />
       <h2>{x.aid}</h2>
       <ul>{x.aidNotes.map((n) => <li key={n}>{n}</li>)}</ul>
@@ -87,6 +88,41 @@ function Choices() {
       })}</ul>
       <button type="button" className="second" onClick={() => { update((s) => ({ ...s, schools: [...s.schools, { id: newId(), name: t.ready.option(s.schools.length + 1), tuitionCents: 0, housingCents: 0, foodCents: 0, booksCents: 0, travelCents: 0, grantsCents: 0, earnedCents: 0, years: 4 }] })); }}>{x.addChoice}</button>
       <p className="hint">{t.ready.loanNote} {x.paymentNote}</p>
+    </>
+  );
+}
+
+function Awards() {
+  const { t, locale, saved, update, today } = useStore();
+  const x = t.school.awards;
+  // The order is fixed when the page opens, so a card does not jump away while someone types a date.
+  const [order] = useState(() => sortAwards(saved.awards).map((a) => a.id));
+  const rows = [...saved.awards].sort((a, b) => (order.indexOf(a.id) + 1 || 999) - (order.indexOf(b.id) + 1 || 999));
+  const change = (id: string, next: Partial<Award>): void => { update((s) => ({ ...s, awards: patch(s.awards, id, next) })); };
+  const won = awardsWon(saved.awards);
+  return (
+    <>
+      <h2>{x.title}</h2>
+      <p>{x.note}</p>
+      <ul className="cards">{rows.map((a) => {
+        const days = daysLeft(a, today);
+        return (
+          <li key={a.id} className="card">
+            {days === null ? null : <p className={days <= 14 ? 'note warn' : 'note'}>{days < 0 ? x.passed : days === 0 ? x.today : x.days(days, longDate(a.due, locale))}</p>}
+            <TextField label={t.common.name} value={a.name} onChange={(name) => { change(a.id, { name }); }} />
+            <Select label={x.kind} value={a.kind} options={AWARD_KINDS.map((k) => [k, x.kinds[k]] as const)} onChange={(kind) => { change(a.id, { kind }); }} />
+            <DateField label={x.due} value={a.due} onChange={(due) => { change(a.id, { due }); }} />
+            {a.kind === 'award' ? <MoneyField label={t.common.amount} value={a.cents} onChange={(cents) => { change(a.id, { cents }); }} /> : null}
+            <TextField label={x.papers} hint={x.papersHint} max={200} value={a.papers} onChange={(papers) => { change(a.id, { papers }); }} />
+            <Select label={x.status} value={a.status} options={AWARD_STATUSES.map((k) => [k, x.statuses[k]] as const)} onChange={(status) => { change(a.id, { status }); }} />
+            {a.kind === 'award' ? <Check label={x.fee} checked={a.asksFee} onChange={(asksFee) => { change(a.id, { asksFee }); }} /> : null}
+            {a.kind === 'award' && a.asksFee ? <p role="status" className="note warn">{x.feeWarning}</p> : null}
+            <button type="button" className="quiet" onClick={() => { update((s) => ({ ...s, awards: s.awards.filter((y) => y.id !== a.id) }), t.common.removed(a.name)); }}>{t.common.remove}</button>
+          </li>
+        );
+      })}</ul>
+      {won > 0 ? <p role="status">{x.won}: <strong><Cents value={won} /></strong></p> : null}
+      <button type="button" className="second" onClick={() => { update((s) => ({ ...s, awards: [...s.awards, { id: newId(), name: x.newName, kind: 'award', due: '', cents: 0, status: 'to-do', papers: '', asksFee: false }] })); }}>{x.add}</button>
     </>
   );
 }

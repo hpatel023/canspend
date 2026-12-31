@@ -10,7 +10,7 @@
 | 4. Eligibility engine | Built for federal programs; spec review done and its bugs fixed |
 | 5. Design and onboarding | Built in the browser. Accounts wait for the owner's hosting decision |
 | 6 to 9, 11. Budget, bills, plans, tax time, results | First version built in the browser; spec review done, its bugs fixed and missing features built |
-| 10. Kids and students | Teen page and School planner built. Still to do: tuition transfer comparison, awards and deadline tracker, provincial aid, handover at 18, sample families |
+| 10. Kids and students | Teen page and School planner built. Awards and deadline tracker built. Still to do: tuition transfer comparison, provincial aid, handover at 18, sample families |
 | 12 to 14 | Not started, except the page watcher of Phase 13 |
 
 ## Decisions
@@ -166,7 +166,9 @@ Browser tests need spare CPU. On a busy computer use `npx playwright test --work
 
 ### School planner (Phase 10, 2026-12-30)
 
-Under Plans, School: savings for each child with a range, a warning before the age-15 grant rule closes (rule read on canada.ca), comparison of school choices, weekly money until the end of the school year, and official aid and repayment links. Monthly repayment leaves out interest until the lender's rates are recorded.
+Under Plans, School: savings for each child with a range, a warning before the age-15 grant rule closes (rule read on canada.ca), comparison of school choices, weekly money until the end of the school year, and official aid and repayment links. Monthly repayment leaves out interest until the lender's rates are recorded. The awards tracker holds awards, school applications, aid forms and housing dates. It sorts by date, warns 14 days before, warns about fees to apply, counts only awards that were won, and adds coming dates to the overview and calendar file. It stays in the browser like the rest.
+
+The program list searches names, agencies and amounts, and filters by government and by what applies to the visitor.
 
 **Order of work.** The product (phases 5 to 11) is built next on the verified federal data. The rest of Phase 3 (remaining federal programs, Ontario, Quebec) follows.
 

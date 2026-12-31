@@ -215,6 +215,25 @@ test('the school planner warns before age 15 and before money runs out', async (
   expect(results.violations).toEqual([]);
 });
 
+test('an award deadline is tracked, warned about and shown on the overview', async ({ page }) => {
+  await begin(page, SINGLE);
+  await page.goto('/en/plans');
+  await page.getByRole('button', { name: MESSAGES.en.plans.tabs.school, exact: true }).click();
+  const a = MESSAGES.en.school.awards;
+  await page.getByRole('button', { name: a.add, exact: true }).click();
+  const card = page.locator('li.card').filter({ hasText: a.papers });
+  await card.getByLabel(MESSAGES.en.common.name).fill('Town scholarship');
+  const soon = new Date(Date.now() + 40 * 86_400_000).toISOString().slice(0, 10);
+  await card.getByLabel(a.due).fill(soon);
+  await expect(card.getByText(/days left, until/)).toBeVisible();
+  await card.getByRole('checkbox', { name: a.fee }).check();
+  await expect(card.getByText(a.feeWarning)).toBeVisible();
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(results.violations).toEqual([]);
+  await page.goto('/en/overview');
+  await expect(page.locator('ul.rows li').filter({ hasText: 'Town scholarship' })).toHaveCount(1);
+});
+
 test('choosing single by mistake does not delete the partner', async ({ page }) => {
   await begin(page, COUPLE);
   await page.goto('/en/start');

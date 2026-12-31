@@ -4,6 +4,7 @@ import { householdQuestions, householdTotal, yearAhead } from '@charles/eligibil
 import Link from 'next/link';
 import { type ReactNode, useMemo, useState } from 'react';
 import { type CalendarEvent, calendarFile, datesFor } from '../lib/calendar.ts';
+import { awardDates } from '../lib/school.ts';
 import { longDate, money, save } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { adultNames } from '../lib/people.ts';
@@ -59,7 +60,7 @@ function Answers() {
     return { id: `${c.key.replaceAll(':', '-')}-${c.date}`, date: c.date, title: `${nameOf(c.id)}${adult !== undefined && names.length > 1 ? ` (${names[Number(adult)] ?? ''})` : ''}`, note: o.change[to] };
   });
   const checks = waiting.filter((w) => w.on > today).map(({ a, on }): CalendarEvent => ({ id: `check-${a.key.replaceAll(':', '-')}`, date: on, title: o.checkOn(a.program.name[locale]), note: o.checkOnNote }));
-  const events = [...official, ...changes, ...checks].sort((a, b) => a.date.localeCompare(b.date));
+  const events = [...official, ...changes, ...checks, ...awardDates(saved.awards, today)].sort((a, b) => a.date.localeCompare(b.date));
   const row = (e: CalendarEvent) => (
     <li key={e.id}>
       <strong>{longDate(e.date, locale)}</strong><br />{e.title}

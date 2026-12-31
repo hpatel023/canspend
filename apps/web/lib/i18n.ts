@@ -1,5 +1,5 @@
 import type { StageId, StageTool } from './ages.ts';
-import type { ClaimStatus, LogKind } from './saved.ts';
+import type { Award, ClaimStatus, LogKind } from './saved.ts';
 import type { Frequency, PaymentPlan } from '@charles/budget';
 import type { Custody, Outcome, Relationship } from '@charles/eligibility';
 import type { IncomeKind, Omission, Province } from '@charles/tax-engine';
@@ -161,6 +161,11 @@ const en = {
     costs: { tuitionCents: 'Tuition and fees', housingCents: 'Housing', foodCents: 'Food', booksCents: 'Books and supplies', travelCents: 'Travel' }, grants: 'Grants and awards in a year', earned: 'Savings and work in a year', full: 'Full cost to the end', debt: 'Possible debt', payment: 'To repay it in 10 years, each month', paymentNote: 'The monthly figure leaves out interest, which depends on the lender.',
     weeklyNote: 'Aid and summer pay arrive in lumps. This spreads them to the end of the school year.', end: 'Last day of the school year', have: 'Money you have now', bills: 'Rent and bills each month', week: 'What you spend each week now', arrives: 'Date it arrives', addMoney: 'Add money that is coming', moneyName: 'Student aid',
     short: (amount: string) => `Bills are ${amount} more than your money at one point. Talk to your school’s financial aid office now.`, runsOut: (date: string) => `At your current spending, money runs out in the week of ${date}.`,
+    awards: {
+      title: 'Awards and deadlines', note: 'Keep every award, school application, aid form and housing date in one place. Coming dates also show on your overview and in the calendar file.', add: 'Add a deadline', newName: 'New award', kind: 'What is it?', kinds: { award: 'Award or bursary', admission: 'School application', aid: 'Student aid form', housing: 'Housing' } satisfies Record<Award['kind'], string>,
+      due: 'Due date', papers: 'Papers to gather', papersHint: 'For example: transcript, reference letter, essay.', status: 'Where are you?', statuses: { 'to-do': 'Still to send', sent: 'Sent', won: 'Accepted', 'not-won': 'Not this time' } satisfies Record<Award['status'], string>,
+      days: (n: number, date: string) => `${String(n)} ${n === 1 ? 'day' : 'days'} left, until ${date}.`, today: 'It is due today.', passed: 'This date has passed. Ask if they still accept it.', fee: 'It asks for money to apply', feeWarning: 'Be careful. Real awards rarely ask you to pay to apply, and a fee is a common sign of a scam. Ask your guidance counsellor or the school’s aid office before you pay or share your details.', won: 'Awards you won',
+    },
     aid: 'Student aid', aidNotes: ['You apply once, through your province or territory.', 'Grants are not repaid. Loans are, so we never count a loan as money gained.', 'Before you drop out or cut your courses, ask the aid office what happens to your grants.', 'If payments are too high after school, ask about repayment assistance. You must reapply every 6 months.'], aidLink: 'Student aid (canada.ca)', repayLink: 'Repaying a student loan (canada.ca)',
   },
   taxes: {
@@ -379,6 +384,11 @@ const fr: typeof en = {
     costs: { tuitionCents: 'Droits de scolarité et frais', housingCents: 'Logement', foodCents: 'Nourriture', booksCents: 'Livres et fournitures', travelCents: 'Déplacements' }, grants: 'Bourses par année', earned: 'Épargne et travail par année', full: 'Coût total jusqu’à la fin', debt: 'Dette possible', payment: 'Pour la rembourser en 10 ans, chaque mois', paymentNote: 'Le montant mensuel exclut les intérêts, qui dépendent du prêteur.',
     weeklyNote: 'L’aide et les paies d’été arrivent d’un coup. Ceci les répartit jusqu’à la fin de l’année scolaire.', end: 'Dernier jour de l’année scolaire', have: 'Argent que vous avez maintenant', bills: 'Loyer et factures chaque mois', week: 'Vos dépenses par semaine actuellement', arrives: 'Date d’arrivée', addMoney: 'Ajouter de l’argent à venir', moneyName: 'Aide financière aux études',
     short: (amount) => `À un moment, les factures dépassent votre argent de ${amount}. Parlez dès maintenant au bureau d’aide financière de votre école.`, runsOut: (date) => `À votre rythme actuel, l’argent manquera dans la semaine du ${date}.`,
+    awards: {
+      title: 'Bourses et dates limites', note: 'Gardez au même endroit chaque bourse, demande d’admission, formulaire d’aide et date pour le logement. Les dates à venir figurent aussi dans votre aperçu et dans le fichier de calendrier.', add: 'Ajouter une date limite', newName: 'Nouvelle bourse', kind: 'De quoi s’agit-il?', kinds: { award: 'Bourse', admission: 'Demande d’admission', aid: 'Formulaire d’aide aux études', housing: 'Logement' },
+      due: 'Date limite', papers: 'Documents à réunir', papersHint: 'Par exemple : relevé de notes, lettre de recommandation, rédaction.', status: 'Où en êtes-vous?', statuses: { 'to-do': 'À envoyer', sent: 'Envoyé', won: 'Accepté', 'not-won': 'Pas cette fois' },
+      days: (n, date) => `Il reste ${String(n)} ${n === 1 ? 'jour' : 'jours'}, jusqu’au ${date}.`, today: 'C’est aujourd’hui la date limite.', passed: 'Cette date est passée. Demandez si on accepte encore les demandes.', fee: 'On demande de l’argent pour postuler', feeWarning: 'Attention. Les vraies bourses demandent rarement de payer pour postuler, et des frais sont souvent le signe d’une fraude. Consultez votre conseiller d’orientation ou le bureau d’aide de l’école avant de payer ou de donner vos renseignements.', won: 'Bourses obtenues',
+    },
     aid: 'Aide aux études', aidNotes: ['Vous faites une seule demande, auprès de votre province ou territoire.', 'Les bourses ne se remboursent pas. Les prêts, oui : nous ne comptons jamais un prêt comme un gain.', 'Avant d’abandonner ou de réduire vos cours, demandez au bureau d’aide ce qui arrivera à vos bourses.', 'Si les paiements sont trop élevés après les études, informez-vous sur l’aide au remboursement. Il faut refaire la demande tous les 6 mois.'], aidLink: 'Aide aux étudiants (canada.ca)', repayLink: 'Rembourser un prêt étudiant (canada.ca)',
   },
   taxes: {

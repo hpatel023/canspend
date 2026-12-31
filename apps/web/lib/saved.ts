@@ -82,6 +82,22 @@ export interface SchoolMoney {
   cents: number;
   date: string;
 }
+export const AWARD_KINDS = ['award', 'admission', 'aid', 'housing'] as const;
+export const AWARD_STATUSES = ['to-do', 'sent', 'won', 'not-won'] as const;
+/** An award, application or other school deadline to track. */
+export interface Award {
+  id: string;
+  name: string;
+  kind: (typeof AWARD_KINDS)[number];
+  /** Empty: not known yet. */
+  due: string;
+  cents: number;
+  status: (typeof AWARD_STATUSES)[number];
+  /** Papers still to gather, in the student's own words. */
+  papers: string;
+  /** It asks for money to apply. */
+  asksFee: boolean;
+}
 export type RoomPlan = 'tfsa' | 'rrsp' | 'fhsa' | 'resp';
 /** Contribution room copied from an official statement, and what was added since. */
 export interface Room {
@@ -121,6 +137,7 @@ export interface Saved {
   properties: Property[];
   room: Room[];
   schools: SchoolChoice[];
+  awards: Award[];
   schoolYear: { end: string; haveCents: number; billsCents: number; weekCents: number; money: SchoolMoney[] };
   /** Overview sections the user hid. */
   hiddenSections: string[];
@@ -135,7 +152,7 @@ export const newPerson = (): Person => ({
 });
 export const EMPTY: Saved = {
   version: 1, province: 'on', relationship: 'single', relationshipSince: '', partnerAgreed: false, people: [newPerson()], kids: [], answers: {}, ready: false, claims: {}, tracked: {}, items: [], goals: [], split: { by: 'equal' },
-  transactions: [], corrections: {}, subscriptions: [], debts: [], things: [], worth: [], properties: [], room: [], schools: [], schoolYear: { end: '', haveCents: 0, billsCents: 0, weekCents: 0, money: [] }, hiddenSections: [], log: [], bankCents: 0, checkedIn: '',
+  transactions: [], corrections: {}, subscriptions: [], debts: [], things: [], worth: [], properties: [], room: [], schools: [], awards: [], schoolYear: { end: '', haveCents: 0, billsCents: 0, weekCents: 0, money: [] }, hiddenSections: [], log: [], bankCents: 0, checkedIn: '',
 };
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
