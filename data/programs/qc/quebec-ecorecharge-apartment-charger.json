@@ -1,0 +1,124 @@
+{
+  "id": "quebec-ecorecharge-apartment-charger",
+  "name": {
+    "en": "Écorecharge grant for a charging station in an apartment or condo building",
+    "fr": "Écorecharge – borne individuelle en multilogement"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs",
+    "fr": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "household.installingElectricVehicleCharger",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.livesInBuildingWithThreeOrMoreHomes",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The building must have shared parking. Installation costs do not count in a triplex or fourplex built after October 1, 2018, or if the building already got this grant for wiring.",
+          "fr": "L’immeuble doit avoir un stationnement commun. L’installation ne compte pas dans un triplex ou quadruplex construit après le 1er octobre 2018, ou si l’immeuble a déjà reçu cette aide pour le câblage."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.installingElectricVehicleCharger",
+    "household.livesInBuildingWithThreeOrMoreHomes",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The owner or lessee of the electric vehicle",
+    "fr": "Le propriétaire ou locataire du véhicule électrique"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 60000,
+    "maxCents": 500000,
+    "duration": {
+      "en": "$600 for the charger plus half of the eligible installation cost, up to $5,000 in all.",
+      "fr": "600 $ pour la borne plus la moitié des frais d’installation admissibles, jusqu’à 5 000 $ au total."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your landlord or condo board about the wiring first.",
+        "fr": "Informez-vous d’abord du câblage auprès de votre propriétaire ou du syndicat de copropriété."
+      },
+      {
+        "en": "Pay at least $600 before tax for an eligible charger. Accessories and delivery do not count, and a promotion that pays part of the cost may rule you out.",
+        "fr": "Payez au moins 600 $ avant taxes pour une borne admissible. Les accessoires et la livraison ne comptent pas, et une promotion qui paie une partie du coût peut vous exclure."
+      },
+      {
+        "en": "Have an electrician do the work, then apply online.",
+        "fr": "Faites faire les travaux par un électricien, puis faites la demande en ligne."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/transports/electric-transportation/ecorecharge-grant-charging-station/individual-charging-station-multiple-dwelling",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Écorecharge, online",
+      "fr": "Écorecharge, en ligne"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact Écorecharge customer service.",
+      "fr": "Communiquez avec le service à la clientèle d’Écorecharge."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/transports/transport-electrique/aide-financiere-ecorecharge/borne-individuelle-multilogement/montant-subvention",
+      "checkedOn": "2026-12-30",
+      "supports": "$600, half of the installation cost, $5,000 maximum and building dates",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/transports/electric-transportation/ecorecharge-grant-charging-station/individual-charging-station-multiple-dwelling/eligible-applicants",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can apply and which buildings",
+      "fields": [
+        "eligibility"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

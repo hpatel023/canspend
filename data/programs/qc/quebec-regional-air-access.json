@@ -1,0 +1,107 @@
+{
+  "id": "quebec-regional-air-access",
+  "name": {
+    "en": "Regional Air Access Program (discounted flights)",
+    "fr": "Programme d’accès aérien aux régions (billets à rabais)"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère des Transports et de la Mobilité durable",
+    "fr": "Ministère des Transports et de la Mobilité durable"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": "2027-03-31",
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.fliesWithinQuebecForPersonalTravel",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.fliesWithinQuebecForPersonalTravel",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each passenger, for personal travel",
+    "fr": "Chaque passager, pour un voyage personnel"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "50% to 85% off, by airport. The program ends March 31, 2027. Up to three round trips a year from April 1 to March 31, but no limit if you live in one of the listed regions, or study full-time and your parent lives there.",
+      "fr": "De 50 % à 85 % de rabais, selon l’aéroport. Le programme prend fin le 31 mars 2027. Jusqu’à trois allers-retours par année du 1er avril au 31 mars, sans limite si vous habitez une des régions visées, ou si vous étudiez à temps plein et que votre parent y habite."
+    }
+  },
+  "amountsUntil": "2027-03-31",
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Check that your airport is on the list. Flights to Nunavik and between Québec and Montréal do not count.",
+        "fr": "Vérifiez que votre aéroport figure dans la liste. Les vols vers le Nunavik et entre Québec et Montréal sont exclus."
+      },
+      {
+        "en": "Buy the RAAP fare from a listed airline. Price comparison sites and the Air Canada app do not sell it.",
+        "fr": "Achetez le tarif PAAR auprès d’un transporteur de la liste. Les sites de comparaison et l’application d’Air Canada ne le vendent pas."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/transports/financial-assistance/air-sea-rail/regional-air-access/travel-qc-discounted-prices",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The airline, when you buy the ticket",
+      "fr": "Le transporteur, à l’achat du billet"
+    },
+    "phone": "1-888-717-8082",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Write to transport.aerien@transports.gouv.qc.ca or call 1-888-717-8082, option 1.",
+      "fr": "Écrivez à transport.aerien@transports.gouv.qc.ca ou appelez au 1-888-717-8082, option 1."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/transports/financial-assistance/air-sea-rail/regional-air-access/travel-qc-discounted-prices",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can use it, discounts by airport, ticket limit and airlines",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/transports/aide-financiere/aerien-maritime-ferroviaire/acces-aerien-regions/voyager-qc-meilleur-prix",
+      "checkedOn": "2026-12-30",
+      "supports": "End date of March 31, 2027, on the French page only",
+      "fields": [
+        "status",
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

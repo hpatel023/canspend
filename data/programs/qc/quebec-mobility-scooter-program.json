@@ -1,0 +1,105 @@
+{
+  "id": "quebec-mobility-scooter-program",
+  "name": {
+    "en": "Mobility scooter program (Quebec)",
+    "fr": "Programme d’attribution des triporteurs et des quadriporteurs"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Santé Québec",
+    "fr": "Santé Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.hasPermanentMobilityImpairment",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.livesInLongTermCare",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "discretionary": {
+          "en": "You must be unable to walk about 30 metres and have a safe place to keep it. You cannot already have a wheelchair or similar aid from the government.",
+          "fr": "Vous devez être incapable de marcher environ 30 mètres et avoir un endroit sûr pour le ranger. Vous ne pouvez pas avoir déjà un fauteuil roulant ou une aide semblable du gouvernement."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasPermanentMobilityImpairment",
+    "person.livesInLongTermCare",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who needs it",
+    "fr": "La personne qui en a besoin"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A scooter on loan, with nothing to pay. You must insure it and return it when you stop using it.",
+      "fr": "Un quadriporteur prêté, sans frais. Vous devez l’assurer et le rendre quand vous ne l’utilisez plus."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Contact the health and social services facility for your area. Add the certificate a doctor or nurse practitioner fills out.",
+        "fr": "Communiquez avec l’établissement de santé et de services sociaux de votre territoire. Ajoutez l’attestation remplie par un médecin ou une infirmière praticienne."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/health/health-system-and-services/assistive-devices-disabilities-and-handicaps/mobility-scooter-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your area’s health and social services facility",
+      "fr": "L’établissement de santé et de services sociaux de votre territoire"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the Office des personnes handicapées du Québec for help.",
+      "fr": "Demandez l’aide de l’Office des personnes handicapées du Québec."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/health/health-system-and-services/assistive-devices-disabilities-and-handicaps/mobility-scooter-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, no fees and the loan rules",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

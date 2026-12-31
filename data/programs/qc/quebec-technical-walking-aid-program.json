@@ -1,0 +1,111 @@
+{
+  "id": "quebec-technical-walking-aid-program",
+  "name": {
+    "en": "Technical Walking Aid Program (walkers)",
+    "fr": "Programme d’attribution des ambulateurs"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Santé Québec",
+    "fr": "Santé Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.hasPermanentMobilityImpairment",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.livesInLongTermCare",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "discretionary": {
+          "en": "You must be able to use a walker safely alone, without severe balance problems. You cannot already have a wheelchair or similar aid from the government.",
+          "fr": "Vous devez pouvoir utiliser un ambulateur seul et sans danger, sans trouble grave d’équilibre. Vous ne pouvez pas avoir déjà un fauteuil roulant ou une aide semblable du gouvernement."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.hasPermanentMobilityImpairment",
+    "person.livesInLongTermCare",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who needs it",
+    "fr": "La personne qui en a besoin"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A four-wheel walker on loan, with nothing to pay. You must insure it and return it when you stop using it.",
+      "fr": "Un ambulateur à quatre roues prêté, sans frais. Vous devez l’assurer et le rendre quand vous ne l’utilisez plus."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Contact the health and social services facility for your area. Add the certificate a doctor or nurse practitioner fills out.",
+        "fr": "Communiquez avec l’établissement de santé et de services sociaux de votre territoire. Ajoutez l’attestation remplie par un médecin ou une infirmière praticienne."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/health/health-system-and-services/assistive-devices-disabilities-and-handicaps/technical-walking-aid-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your area’s health and social services facility",
+      "fr": "L’établissement de santé et de services sociaux de votre territoire"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the Office des personnes handicapées du Québec for help.",
+      "fr": "Demandez l’aide de l’Office des personnes handicapées du Québec."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/health/health-system-and-services/assistive-devices-disabilities-and-handicaps/technical-walking-aid-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, no fees and the loan rules",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

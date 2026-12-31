@@ -1,0 +1,105 @@
+{
+  "id": "quebec-orthotic-shoes-program",
+  "name": {
+    "en": "Orthotic shoes and devices program",
+    "fr": "Programme d’attribution de chaussures orthétiques et d’appareillage de chaussures"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Santé Québec",
+    "fr": "Santé Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.hasPermanentMobilityImpairment",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.livesInLongTermCare",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "discretionary": {
+          "en": "You must be unable to walk without them, because of a lasting foot or ankle problem. You cannot get it if another program already gives you the same help. If you have insurance, ask whether this can pay the rest.",
+          "fr": "Vous devez être incapable de marcher sans elles, en raison d’un problème durable du pied ou de la cheville. Il est exclu si un autre programme vous donne déjà la même aide. Si vous avez une assurance, demandez si le programme peut payer le reste."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasPermanentMobilityImpairment",
+    "person.livesInLongTermCare",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who needs it",
+    "fr": "La personne qui en a besoin"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Custom shoes and devices. You get two pairs the first time and pay $75 for custom-made shoes.",
+      "fr": "Chaussures et appareils sur mesure. Vous recevez deux paires la première fois et payez 75 $ pour des chaussures sur mesure."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Contact the health and social services facility for your area. Add the certificate a doctor or nurse practitioner fills out.",
+        "fr": "Communiquez avec l’établissement de santé et de services sociaux de votre territoire. Ajoutez l’attestation remplie par un médecin ou une infirmière praticienne."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/health/health-system-and-services/assistive-devices-disabilities-and-handicaps/orthotic-shoes-and-devices-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your area’s health and social services facility",
+      "fr": "L’établissement de santé et de services sociaux de votre territoire"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the Office des personnes handicapées du Québec for help.",
+      "fr": "Demandez l’aide de l’Office des personnes handicapées du Québec."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/health/health-system-and-services/assistive-devices-disabilities-and-handicaps/orthotic-shoes-and-devices-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, two pairs and the $75 you pay",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

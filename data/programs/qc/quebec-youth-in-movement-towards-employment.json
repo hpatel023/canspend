@@ -1,0 +1,121 @@
+{
+  "id": "quebec-youth-in-movement-towards-employment",
+  "name": {
+    "en": "Youth in Movement Towards Employment",
+    "fr": "Jeunes en mouvement vers l’emploi"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère du Travail, de l’Emploi et de la Solidarité sociale",
+    "fr": "Ministère du Travail, de l’Emploi et de la Solidarité sociale"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 16
+      },
+      {
+        "input": "person.age",
+        "is": "lte",
+        "value": 30
+      },
+      {
+        "input": "person.availableAndLookingForWork",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "not": {
+          "input": "person.studentStatus",
+          "is": "eq",
+          "value": "full-time"
+        }
+      },
+      {
+        "discretionary": {
+          "en": "You must have trouble finding a job, and an agent assesses your needs first.",
+          "fr": "Vous devez avoir de la difficulté à trouver un emploi, et un agent évalue d’abord vos besoins."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.availableAndLookingForWork",
+    "person.province",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A person aged 16 to 30",
+    "fr": "Une personne de 16 à 30 ans"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "week",
+    "minCents": 37000,
+    "maxCents": 37000,
+    "duration": {
+      "en": "For up to 20 weeks of skills training, plus child care and travel in some cases. Then an employer pays you a wage for up to 20 weeks.",
+      "fr": "Pendant au plus 20 semaines de formation, plus les frais de garde et de transport dans certains cas. Un employeur vous verse ensuite un salaire pendant au plus 20 semaines."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask online for employment assistance services, or visit a Services Québec office.",
+        "fr": "Demandez en ligne des services d’aide à l’emploi, ou allez à un bureau de Services Québec."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/employment/find-job-internship/employment-assistance-programs/young-people/youth-movement-employment",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "A Services Québec office",
+      "fr": "Un bureau de Services Québec"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your agent at Services Québec.",
+      "fr": "Adressez-vous à votre agent de Services Québec."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/employment/find-job-internship/employment-assistance-programs/young-people/youth-movement-employment",
+      "checkedOn": "2026-12-30",
+      "supports": "Ages, $370 a week, both phases and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

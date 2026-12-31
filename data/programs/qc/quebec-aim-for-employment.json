@@ -1,0 +1,125 @@
+{
+  "id": "quebec-aim-for-employment",
+  "name": {
+    "en": "Aim for Employment Program",
+    "fr": "Programme objectif emploi"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère du Travail, de l’Emploi et de la Solidarité sociale",
+    "fr": "Ministère du Travail, de l’Emploi et de la Solidarité sociale"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.cannotPayForFoodOrHousing",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.receivesQuebecSocialAssistance",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "discretionary": {
+          "en": "It is for people approved for Social Assistance for the first time as an adult. Joining is required, not a choice.",
+          "fr": "Il vise les personnes acceptées à l’aide sociale pour la première fois comme adultes. La participation est obligatoire."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.cannotPayForFoodOrHousing",
+    "person.province",
+    "person.receivesQuebecSocialAssistance"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "An adult applying for Social Assistance for the first time",
+    "fr": "Un adulte qui demande l’aide sociale pour la première fois"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "The same basic benefit as Social Assistance, plus $70 to $400 a week for some activities, such as an intensive job search or training. It lasts 12 months, and up to 24.",
+      "fr": "La même prestation de base que l’aide sociale, plus de 70 $ à 400 $ par semaine pour certaines activités, comme la recherche intensive d’emploi ou une formation. Il dure 12 mois, et jusqu’à 24."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply for Social Assistance. An agent then contacts you to plan your activities.",
+        "fr": "Demandez l’aide sociale. Un agent communique ensuite avec vous pour planifier vos activités."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/employment/find-job-internship/employment-assistance-programs/help-finding-job/finding-job-becoming-financially-independent",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "3003-01A",
+        "title": {
+          "en": "Application for Services",
+          "fr": "Demande de services"
+        },
+        "pageUrl": "https://www.quebec.ca/en/employment/find-job-internship/employment-assistance-programs/help-finding-job/finding-job-becoming-financially-independent",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "A Services Québec office",
+      "fr": "Un bureau de Services Québec"
+    },
+    "phone": "1-877-767-8773",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call 1-877-767-8773.",
+      "fr": "Appelez au 1-877-767-8773."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [
+    "quebec-social-assistance"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/employment/find-job-internship/employment-assistance-programs/help-finding-job/finding-job-becoming-financially-independent",
+      "checkedOn": "2026-12-30",
+      "supports": "Who must take part, length, weekly amounts and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

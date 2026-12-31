@@ -1,0 +1,99 @@
+{
+  "id": "quebec-medical-travel-assistance",
+  "name": {
+    "en": "Help with travel to health care (Quebec)",
+    "fr": "Aide pour le transport vers un établissement de santé"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Santé Québec",
+    "fr": "Santé Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.travelsForHealthCareInQuebec",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Each region has its own policy. It can cover people over 65, in cancer or end-of-life care, waiting for or after a transplant, from an Indigenous community, or more than 200 km away.",
+          "fr": "Chaque région a sa politique. Elle peut couvrir les personnes de plus de 65 ans, en oncologie ou en fin de vie, en attente ou à la suite d’une greffe, d’une communauté autochtone, ou à plus de 200 km."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.travelsForHealthCareInQuebec"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The patient",
+    "fr": "Le patient"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "The amount depends on your region’s policy.",
+      "fr": "Le montant dépend de la politique de votre région."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Open your region’s travel policy on the page and follow its steps. Keep your receipts.",
+        "fr": "Ouvrez la politique de déplacement de votre région dans la page et suivez ses étapes. Gardez vos reçus."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/health/health-system-and-services/medical-transportation/financial-assistance-medical-transportation",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your area’s health and social services facility",
+      "fr": "L’établissement de santé et de services sociaux de votre territoire"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the health facility for your area.",
+      "fr": "Adressez-vous à l’établissement de santé de votre territoire."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/health/health-system-and-services/medical-transportation/financial-assistance-medical-transportation",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can get help and the list of regional policies",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

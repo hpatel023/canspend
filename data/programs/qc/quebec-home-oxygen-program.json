@@ -1,0 +1,105 @@
+{
+  "id": "quebec-home-oxygen-program",
+  "name": {
+    "en": "National Program for Home Oxygen Therapy (Quebec)",
+    "fr": "Programme national d’oxygénothérapie à domicile"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Santé Québec",
+    "fr": "Santé Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.needsOxygenAtHome",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.livesInLongTermCare",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "discretionary": {
+          "en": "A specialist must confirm the medical need. You cannot smoke.",
+          "fr": "Un spécialiste doit confirmer le besoin médical. Vous ne pouvez pas fumer."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.livesInLongTermCare",
+    "person.needsOxygenAtHome",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who needs it",
+    "fr": "La personne qui en a besoin"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Free loan of oxygen equipment and supplies, with professional support.",
+      "fr": "Prêt gratuit d’équipement et de fournitures d’oxygène, avec un soutien professionnel."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your doctor to refer you to a lung specialist, who does the assessment and the application.",
+        "fr": "Demandez à votre médecin de vous diriger vers un pneumologue, qui fait l’évaluation et la demande."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/health/health-system-and-services/assistive-devices-disabilities-and-handicaps/national-program-for-home-oxygen-therapy-nphot",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your area’s health and social services facility",
+      "fr": "L’établissement de santé et de services sociaux de votre territoire"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the Office des personnes handicapées du Québec for help.",
+      "fr": "Demandez l’aide de l’Office des personnes handicapées du Québec."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/health/health-system-and-services/assistive-devices-disabilities-and-handicaps/national-program-for-home-oxygen-therapy-nphot",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, no fees and the medical assessment",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

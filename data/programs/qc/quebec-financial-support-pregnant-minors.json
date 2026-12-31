@@ -1,0 +1,153 @@
+{
+  "id": "quebec-financial-support-pregnant-minors",
+  "name": {
+    "en": "Financial Support for Pregnant Minors",
+    "fr": "Soutien financier aux mineures enceintes"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère du Travail, de l’Emploi et de la Solidarité sociale",
+    "fr": "Ministère du Travail, de l’Emploi et de la Solidarité sociale"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.age",
+        "is": "lt",
+        "value": 18
+      },
+      {
+        "input": "person.pregnantOrRecentlyGaveBirth",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must be at least 20 weeks pregnant, have no money to live on, have a referral from a CLSC, and not live with a parent, a guardian or in a foster or group home.",
+          "fr": "Vous devez être enceinte d’au moins 20 semaines, être sans ressources financières, être dirigée par un CLSC et ne pas habiter avec un parent, un tuteur, ou en famille ou foyer d’accueil."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.pregnantOrRecentlyGaveBirth",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The pregnant young person",
+    "fr": "La jeune personne enceinte"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to $978 a month until the birth, or $333 if a non-profit gives you room and board. Other income lowers it. The page was last updated in 2023, so ask for today’s amount.",
+      "fr": "Jusqu’à 978 $ par mois jusqu’à la naissance, ou 333 $ si un organisme sans but lucratif vous loge et vous nourrit. Vos autres revenus la réduisent. La page date de 2023 : demandez le montant actuel."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Meet a CLSC worker and get the signed follow-up sheet.",
+        "fr": "Rencontrez un intervenant du CLSC et obtenez la fiche de suivi signée."
+      },
+      {
+        "en": "Bring the application and proof to a Services Québec office.",
+        "fr": "Apportez la demande et les preuves à un bureau de Services Québec."
+      },
+      {
+        "en": "After the birth, ask about Social Assistance.",
+        "fr": "Après la naissance, informez-vous sur l’aide sociale."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/family-and-support-for-individuals/pregnancy-parenthood/financial-support-pregnant-women-families/assistance-pregnant-minors",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "SR-2437A",
+        "title": {
+          "en": "Application for Financial Assistance",
+          "fr": "Demande d’aide financière"
+        },
+        "pageUrl": "https://www.quebec.ca/en/family-and-support-for-individuals/pregnancy-parenthood/financial-support-pregnant-women-families/assistance-pregnant-minors",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "SR-2438A",
+        "title": {
+          "en": "CLSC Follow-Up Sheet",
+          "fr": "Fiche de suivi du CLSC"
+        },
+        "pageUrl": "https://www.quebec.ca/en/family-and-support-for-individuals/pregnancy-parenthood/financial-support-pregnant-women-families/assistance-pregnant-minors",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "A Services Québec office",
+      "fr": "Un bureau de Services Québec"
+    },
+    "phone": "1-877-767-8773",
+    "processingTime": {
+      "en": "Five business days after all documents arrive",
+      "fr": "Cinq jours ouvrables après la réception de tous les documents"
+    },
+    "ifRefused": {
+      "en": "Ask for a review with form SR-2543A.",
+      "fr": "Demandez une révision avec le formulaire SR-2543A."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "quebec-social-assistance"
+  ],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/family-and-support-for-individuals/pregnancy-parenthood/financial-support-pregnant-women-families/assistance-pregnant-minors",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, amounts, forms and decision",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

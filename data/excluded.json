@@ -3406,5 +3406,69 @@
     "reason": "A line of the tax form for income, a total or a calculation, not something to claim.",
     "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-r.html",
     "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "quebec-chauffez-vert-oil-propane",
+    "name": "Chauffez vert – oil and propane",
+    "jurisdiction": "qc",
+    "reason": "Ended. No application received after March 31, 2026 is accepted. The gas conversion part is in the catalogue as quebec-dual-energy-conversion.",
+    "url": "https://www.quebec.ca/en/housing-territory/heating-energy-consumption/financial-assistance-retrofits/chauffez-vert-oil-propane",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "quebec-ipop",
+    "name": "Integration of foreign-trained persons referred by a professional order (IPOP)",
+    "jurisdiction": "qc",
+    "reason": "Ended on September 20, 2024.",
+    "url": "https://www.quebec.ca/en/employment/find-job-internship/employment-assistance-programs/immigrants-visible-minorities/formation-abroad",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "quebec-priime",
+    "name": "Employment Integration Program for Immigrants and Visible Minorities (PRIIME)",
+    "jurisdiction": "qc",
+    "reason": "Pays the employer, not the person. Kept for a later guide to job services.",
+    "url": "https://www.quebec.ca/en/employment/find-job-internship/employment-assistance-programs/immigrants-visible-minorities/employment-integration",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "quebec-premier-emploi-pour-toi",
+    "name": "Un premier emploi pour toi!",
+    "jurisdiction": "qc",
+    "reason": "A wage subsidy paid to the employer, not the person. Kept for a later guide to job services.",
+    "url": "https://www.quebec.ca/en/employment/find-job-internship/employment-assistance-programs/young-people/help-finding-first-job",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "quebec-ukrainian-assistance",
+    "name": "Specific Assistance Program for Ukrainians (Quebec)",
+    "jurisdiction": "qc",
+    "reason": "Closed to people who arrived in Canada after May 31, 2024.",
+    "url": "https://www.quebec.ca/en/family-and-support-for-individuals/social-assistance-programs-financial-assistance/overview-social-assistance-programs/financial-assistance-for-ukrainian-nationals",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "quebec-suburethral-sling-program",
+    "name": "Radical suburethral sling removal surgery outside Quebec",
+    "jurisdiction": "qc",
+    "reason": "Only for surgery between October 1, 2018 and early 2021.",
+    "url": "https://www.quebec.ca/en/health/health-system-and-services/insurance-schemes/program-for-radical-suburethral-sling-removal-surgery-services-provided-outside-quebec",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "quebec-international-merit-scholarships",
+    "name": "Merit scholarships for international students (Quebec)",
+    "jurisdiction": "qc",
+    "reason": "Awarded through a university, college or training centre that chooses the candidates. Aimed at recruiting students from abroad.",
+    "url": "https://www.quebec.ca/en/education/study-quebec/financial-assistance-international-students/merit-scholarships",
+    "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "quebec-finances-cheque-replacement",
+    "name": "Replace a lost, stolen or expired Finances Québec cheque",
+    "jurisdiction": "qc",
+    "reason": "A service, not a program. The first three digits on the cheque show who must replace it. Kept for the guide to money already owed.",
+    "url": "https://www.quebec.ca/en/finance-income-and-other-taxes/government-cheques/verify-cash-replace-cheque-ministere-finances",
+    "checkedOn": "2026-12-30"
   }
 ]

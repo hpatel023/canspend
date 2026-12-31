@@ -1,0 +1,178 @@
+{
+  "id": "quebec-special-needs-allowance-adults",
+  "name": {
+    "en": "Allowance for Special Needs – Adults",
+    "fr": "Allocation pour des besoins particuliers – Adultes"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Student Financial Assistance (Aide financière aux études)",
+    "fr": "Aide financière aux études"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "full-time",
+          "part-time"
+        ]
+      },
+      {
+        "input": "person.impairmentRestrictsDailyLifeOver1Year",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person"
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "You must count as a Quebec resident and a doctor or specialized nurse practitioner must recognize the impairment. With fewer than 6 credits or 76 hours, only some services are paid.",
+          "fr": "Vous devez être considéré comme résident du Québec et un médecin ou une infirmière praticienne spécialisée doit reconnaître la déficience. Avec moins de 6 crédits ou de 76 heures, seuls certains services sont payés."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.immigrationStatus",
+    "person.impairmentRestrictsDailyLifeOver1Year",
+    "person.province",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Pays for services such as note taking, interpreting and tutoring, for equipment, and for paratransit and housing your school recommends. It does not pay for what another program covers.",
+      "fr": "Paie des services comme la prise de notes, l’interprétation et le tutorat, de l’équipement, ainsi que le transport adapté et le logement recommandés par votre établissement. Ce qu’un autre programme couvre est exclu."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Meet the person in charge of students with disabilities at your school.",
+        "fr": "Rencontrez la personne responsable des étudiants handicapés à votre établissement."
+      },
+      {
+        "en": "Apply in your online student file each year. Then send the school’s recommendation and the medical certificate.",
+        "fr": "Faites la demande dans votre dossier étudiant en ligne chaque année. Envoyez ensuite la recommandation de l’établissement et le certificat médical."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/education/student-financial-assistance/allowance-special-needs-adults/submitting-application",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "1015",
+        "title": {
+          "en": "Medical Certificate",
+          "fr": "Certificat médical"
+        },
+        "pageUrl": "https://www.quebec.ca/en/education/student-financial-assistance/allowance-special-needs-adults/submitting-application",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "1088",
+        "title": {
+          "en": "Recommendation on Types of Assistance Required",
+          "fr": "Recommandation sur les types d’aide requis"
+        },
+        "pageUrl": "https://www.quebec.ca/en/education/student-financial-assistance/allowance-special-needs-adults/submitting-application",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Your online student file, on Québec.ca",
+      "fr": "Votre dossier étudiant en ligne, sur Québec.ca"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact Student Financial Assistance. Its page explains appeals.",
+      "fr": "Communiquez avec l’Aide financière aux études. Sa page explique les recours."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Apply and send all documents within 60 days after your last month of study in the school year",
+    "fr": "Faites la demande et envoyez tous les documents dans les 60 jours suivant votre dernier mois d’études de l’année scolaire"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/allowance-special-needs-adults/program-eligibility",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/allowance-special-needs-adults/types-assistance",
+      "checkedOn": "2026-12-30",
+      "supports": "What it pays for",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/allowance-special-needs-adults/submitting-application",
+      "checkedOn": "2026-12-30",
+      "supports": "Steps, forms and the 60 days for documents",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

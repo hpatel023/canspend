@@ -1,0 +1,159 @@
+{
+  "id": "quebec-renoclimat",
+  "name": {
+    "en": "Rénoclimat (home energy grants)",
+    "fr": "Rénoclimat (aide pour rénovations écoénergétiques)"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs",
+    "fr": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "household.wantsEnergyRetrofit",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The home and the work must be eligible, and a contractor with the right licence must do the work.",
+          "fr": "L’habitation et les travaux doivent être admissibles, et un entrepreneur détenant la bonne licence doit faire les travaux."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.wantsEnergyRetrofit",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The homeowner",
+    "fr": "Le propriétaire"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "For a house, up to $7,000 for outside walls, $4,500 for windows ($300 each), $2,500 for foundations, $2,000 for the roof and $500 for an energy evaluation. For a main home, up to $4,000 for a battery. Duplexes and larger buildings can get more.",
+      "fr": "Pour une maison, jusqu’à 7 000 $ pour les murs extérieurs, 4 500 $ pour les fenêtres (300 $ chacune), 2 500 $ pour les fondations, 2 000 $ pour le toit et 500 $ pour une évaluation énergétique. Pour une résidence principale, jusqu’à 4 000 $ pour une batterie. Les duplex et immeubles plus grands peuvent recevoir plus."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "An energy evaluation before the work is recommended, but no longer required since October 1, 2026.",
+        "fr": "Une évaluation énergétique avant les travaux est recommandée, mais n’est plus obligatoire depuis le 1er octobre 2026."
+      },
+      {
+        "en": "Have the work done, then send the online form with your proof.",
+        "fr": "Faites faire les travaux, puis envoyez le formulaire en ligne avec vos preuves."
+      },
+      {
+        "en": "If your home was already evaluated under the old rules, finish the work and the second evaluation by March 31, 2027.",
+        "fr": "Si votre habitation a déjà été évaluée selon les anciennes règles, terminez les travaux et la seconde évaluation d’ici le 31 mars 2027."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Municipal assessment of the home",
+          "fr": "Rôle d’évaluation foncière"
+        },
+        "whereToGet": {
+          "en": "Your municipality",
+          "fr": "Votre municipalité"
+        }
+      },
+      {
+        "item": {
+          "en": "Detailed invoice",
+          "fr": "Facture détaillée"
+        },
+        "whereToGet": {
+          "en": "Your contractor",
+          "fr": "Votre entrepreneur"
+        }
+      },
+      {
+        "item": {
+          "en": "Certificate that the work meets the rules",
+          "fr": "Attestation de conformité des travaux"
+        },
+        "whereToGet": {
+          "en": "Your contractor signs it",
+          "fr": "Votre entrepreneur la signe"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Rénoclimat, online form",
+      "fr": "Rénoclimat, formulaire en ligne"
+    },
+    "phone": "1-866-266-0008",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Write to renoclimat@environnement.gouv.qc.ca or call 1-877-727-6655.",
+      "fr": "Écrivez à renoclimat@environnement.gouv.qc.ca ou appelez au 1-877-727-6655."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "March 31, 2027, only for work under the old rules",
+    "fr": "Le 31 mars 2027, seulement pour les travaux selon les anciennes règles"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/nouveautes-adaptation-inondations",
+      "checkedOn": "2026-12-30",
+      "supports": "Rules since October 1, 2026, maximum amounts, proof and the end of the old rules",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/service-clientele",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone numbers, documents and complaints",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat",
+      "checkedOn": "2026-12-30",
+      "supports": "Program is open, and links to the form",
+      "fields": [
+        "status",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

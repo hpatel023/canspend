@@ -1,0 +1,108 @@
+{
+  "id": "quebec-elimination-supplies-program",
+  "name": {
+    "en": "Free supplies for incontinence or a tracheostomy",
+    "fr": "Programme d’aides matérielles pour les fonctions d’élimination"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Santé Québec",
+    "fr": "Santé Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.needsDailyIncontinenceSupplies",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.livesInLongTermCare",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "discretionary": {
+          "en": "It must come from a physical or intellectual disability or autism, not only from aging. A child must be at least 5, or 4 for bowel problems.",
+          "fr": "Le besoin doit venir d’une déficience physique ou intellectuelle ou de l’autisme, et non seulement du vieillissement. Un enfant doit avoir au moins 5 ans, ou 4 ans pour l’incontinence fécale."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.livesInLongTermCare",
+    "person.needsDailyIncontinenceSupplies",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who needs it",
+    "fr": "La personne qui en a besoin"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Free briefs, catheters, urine bags, gloves and other supplies, sent to or near your home.",
+      "fr": "Culottes, cathéters, sacs à urine, gants et autres fournitures gratuits, livrés chez vous ou tout près."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Contact the health and social services facility for your area. Add the certificate a doctor or nurse practitioner fills out.",
+        "fr": "Communiquez avec l’établissement de santé et de services sociaux de votre territoire. Ajoutez l’attestation remplie par un médecin ou une infirmière praticienne."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/health/health-system-and-services/assistive-devices-disabilities-and-handicaps/material-assistance-program-for-elimination-functions",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your area’s health and social services facility",
+      "fr": "L’établissement de santé et de services sociaux de votre territoire"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the Office des personnes handicapées du Québec for help.",
+      "fr": "Demandez l’aide de l’Office des personnes handicapées du Québec."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "No back payment",
+    "fr": "Aucun paiement rétroactif"
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/health/health-system-and-services/assistive-devices-disabilities-and-handicaps/material-assistance-program-for-elimination-functions",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, what is supplied and no fees",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

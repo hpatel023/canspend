@@ -1,0 +1,200 @@
+{
+  "id": "quebec-econologis",
+  "name": {
+    "en": "Éconologis (free home energy visit)",
+    "fr": "Éconologis (visite énergétique gratuite)"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs",
+    "fr": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "family.size",
+                "is": "eq",
+                "value": 1
+              },
+              {
+                "input": "family.grossIncome",
+                "is": "lte",
+                "value": {
+                  "cents": 5907600
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "family.size",
+                "is": "eq",
+                "value": 2
+              },
+              {
+                "input": "family.grossIncome",
+                "is": "lte",
+                "value": {
+                  "cents": 8354100
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "family.size",
+                "is": "eq",
+                "value": 3
+              },
+              {
+                "input": "family.grossIncome",
+                "is": "lte",
+                "value": {
+                  "cents": 10231800
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "family.size",
+                "is": "eq",
+                "value": 4
+              },
+              {
+                "input": "family.grossIncome",
+                "is": "lte",
+                "value": {
+                  "cents": 11814800
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "family.size",
+                "is": "eq",
+                "value": 5
+              },
+              {
+                "input": "family.grossIncome",
+                "is": "lte",
+                "value": {
+                  "cents": 13209400
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "family.size",
+                "is": "gte",
+                "value": 6
+              },
+              {
+                "input": "family.grossIncome",
+                "is": "lte",
+                "value": {
+                  "cents": 14470500
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "Sign-up for 2026-2027 is closed. Check the page for the next season. You cannot have used it in the last five years, or three years if you moved.",
+          "fr": "Les inscriptions pour 2026-2027 sont terminées. Consultez la page pour la prochaine saison. Il ne faut pas l’avoir utilisé depuis cinq ans, ou trois ans si vous avez déménagé."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.grossIncome",
+    "family.size",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "An owner or a tenant. Count the income of everyone in the home.",
+    "fr": "Un propriétaire ou un locataire. Comptez le revenu de tous les occupants."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A free visit, advice and small work such as caulking windows, weatherstripping and low-flow showerheads. It runs from October 1 to March 31.",
+      "fr": "Une visite gratuite, des conseils et de petits travaux comme le calfeutrage des fenêtres, les coupe-froid et les pommes de douche à débit réduit. Le programme a lieu du 1er octobre au 31 mars."
+    }
+  },
+  "amountsUntil": "2027-03-31",
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Watch the page for the next sign-up period, then register online.",
+        "fr": "Surveillez la page pour la prochaine période d’inscription, puis inscrivez-vous en ligne."
+      },
+      {
+        "en": "Only Expertbâtiment Services-Conseils makes these visits. Refuse anyone else.",
+        "fr": "Seul Expertbâtiment Services-Conseils fait ces visites. Refusez toute autre personne."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/housing-territory/heating-energy-consumption/financial-assistance-retrofits/free-services-econologis",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Éconologis, online",
+      "fr": "Éconologis, en ligne"
+    },
+    "phone": "1-866-266-0008",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call 1-866-266-0008.",
+      "fr": "Appelez au 1-866-266-0008."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/housing-territory/heating-energy-consumption/financial-assistance-retrofits/free-services-econologis",
+      "checkedOn": "2026-12-30",
+      "supports": "2026-2027 income limits, services, end of registration and re-registration rules",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

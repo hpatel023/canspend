@@ -1,0 +1,144 @@
+{
+  "id": "quebec-roulez-vert-new-vehicle",
+  "name": {
+    "en": "Roulez vert rebate for a new electric vehicle",
+    "fr": "Roulez vert – véhicule électrique neuf"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs",
+    "fr": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "household.buyingOrLeasingElectricVehicle",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The model must be on the official list, be registered for the first time in Quebec, and stay registered here for 12 months.",
+          "fr": "Le modèle doit figurer dans la liste officielle, être immatriculé pour la première fois au Québec et le rester pendant 12 mois."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.buyingOrLeasingElectricVehicle",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who buys or leases the vehicle",
+    "fr": "La personne qui achète ou loue le véhicule"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 50000,
+    "maxCents": 300000,
+    "duration": {
+      "en": "In 2027: $2,000 for a fully electric vehicle, plus up to $1,000 if its list price is under $40,000. A plug-in hybrid gets $500 or $1,000. A lease under 48 months gets part of it.",
+      "fr": "En 2027 : 2 000 $ pour un véhicule entièrement électrique, plus jusqu’à 1 000 $ si son prix de détail suggéré est inférieur à 40 000 $. Un hybride rechargeable donne 500 $ ou 1 000 $. Une location de moins de 48 mois en donne une partie."
+    }
+  },
+  "amountsUntil": "2028-12-31",
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Check the official list for your exact model.",
+        "fr": "Vérifiez votre modèle exact dans la liste officielle."
+      },
+      {
+        "en": "Ask the dealer to take the rebate off your contract. They should not charge a fee for it.",
+        "fr": "Demandez au concessionnaire d’appliquer le rabais au contrat. Il ne devrait pas exiger de frais."
+      },
+      {
+        "en": "If the dealer does not, apply online yourself.",
+        "fr": "Sinon, faites vous-même la demande en ligne."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/transports/electric-transportation/financial-assistance-electric-vehicle/new-vehicle",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Roulez vert, through your dealer or online",
+      "fr": "Roulez vert, par votre concessionnaire ou en ligne"
+    },
+    "phone": "1-866-266-0008",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Write to roulez.electrique@environnement.gouv.qc.ca or call 1-866-266-0008.",
+      "fr": "Écrivez à roulez.electrique@environnement.gouv.qc.ca ou appelez au 1-866-266-0008."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Ask for the paper form at 1-866-266-0008.",
+          "fr": "Demandez le formulaire papier au 1-866-266-0008."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/transports/transport-electrique/aide-financiere-vehicule-electrique/vehicule-neuf/montant-rabais",
+      "checkedOn": "2026-12-30",
+      "supports": "2027 amounts, the extra $1,000 and how it is paid",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/transports/transport-electrique/aide-financiere-vehicule-electrique/vehicule-neuf/conditions-requises",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can apply, 12 months of registration and lease percentages",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/transports/electric-transportation/financial-assistance-electric-vehicle/about-roulez-vert-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Amounts by registration date to 2030",
+      "fields": [
+        "amount",
+        "status"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/transports/electric-transportation/financial-assistance-electric-vehicle/customer-service",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone, email, mail and complaints",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

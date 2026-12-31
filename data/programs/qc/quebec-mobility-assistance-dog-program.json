@@ -1,0 +1,117 @@
+{
+  "id": "quebec-mobility-assistance-dog-program",
+  "name": {
+    "en": "Mobility assistance dog reimbursement program",
+    "fr": "Programme de remboursement de frais relatifs à l’utilisation d’un chien d’assistance à la motricité"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Santé Québec",
+    "fr": "Santé Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.hasPermanentMobilityImpairment",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.hasMobilityAssistanceDog",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.livesInLongTermCare",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "discretionary": {
+          "en": "The dog must come from a certified school and help you every day. Guide dogs are covered by RAMQ instead.",
+          "fr": "Le chien doit provenir d’une école certifiée et vous aider chaque jour. Les chiens-guides relèvent plutôt de la RAMQ."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasMobilityAssistanceDog",
+    "person.hasPermanentMobilityImpairment",
+    "person.livesInLongTermCare",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who needs it",
+    "fr": "La personne qui en a besoin"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 224000,
+    "maxCents": 224000,
+    "duration": {
+      "en": "For food, care and the vet. You also get $210 when you receive a new dog, at most once every two years.",
+      "fr": "Pour la nourriture, les soins et le vétérinaire. Vous recevez aussi 210 $ à l’arrivée d’un nouveau chien, au plus une fois tous les deux ans."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Send the Request for Assessment form to the centre for your region: Québec at 418-529-9141, extension 6505, or Montréal at 514-340-7058.",
+        "fr": "Envoyez le formulaire de demande d’évaluation au centre de votre région : Québec au 418-529-9141, poste 6505, ou Montréal au 514-340-7058."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/health/health-system-and-services/assistive-devices-disabilities-and-handicaps/mobility-assistance-dog-reimbursement-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your area’s health and social services facility",
+      "fr": "L’établissement de santé et de services sociaux de votre territoire"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can be assessed again once you fix the problems found, or if your health changes.",
+      "fr": "Vous pouvez être réévalué après avoir corrigé les problèmes relevés, ou si votre santé change."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "To the date the centre received all your documents",
+    "fr": "À la date où le centre a reçu tous vos documents"
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/health/health-system-and-services/assistive-devices-disabilities-and-handicaps/mobility-assistance-dog-reimbursement-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, $2,240 a year, $210 at the start and where to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

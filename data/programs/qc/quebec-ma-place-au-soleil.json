@@ -1,0 +1,111 @@
+{
+  "id": "quebec-ma-place-au-soleil",
+  "name": {
+    "en": "Ma place au soleil (finish school as a young parent)",
+    "fr": "Ma place au soleil (terminer ses études comme jeune parent)"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère du Travail, de l’Emploi et de la Solidarité sociale",
+    "fr": "Ministère du Travail, de l’Emploi et de la Solidarité sociale"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.age",
+        "is": "lt",
+        "value": 25
+      },
+      {
+        "input": "family.childrenUnder18",
+        "is": "gte",
+        "value": 1
+      },
+      {
+        "input": "person.wantsToFinishHighSchoolOrTrade",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must be out of work, and an agent must accept your plan. If you get parental insurance (QPIP), other rules apply.",
+          "fr": "Vous devez être sans emploi, et un agent doit accepter votre projet. D’autres règles s’appliquent si vous recevez l’assurance parentale (RQAP)."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.childrenUnder18",
+    "person.age",
+    "person.province",
+    "person.wantsToFinishHighSchoolOrTrade"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each young parent. Both can take part.",
+    "fr": "Chaque jeune parent. Les deux peuvent participer."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "An amount set for your training and situation, and possibly child care, travel, tuition and school supplies.",
+      "fr": "Un montant fixé selon votre formation et votre situation, et parfois les frais de garde, de transport, de scolarité et de matériel."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask online for employment assistance services, or visit a Services Québec office.",
+        "fr": "Demandez en ligne des services d’aide à l’emploi, ou allez à un bureau de Services Québec."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/employment/find-job-internship/employment-assistance-programs/young-people/high-school-young-parent",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "A Services Québec office",
+      "fr": "Un bureau de Services Québec"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your agent at Services Québec.",
+      "fr": "Adressez-vous à votre agent de Services Québec."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/employment/find-job-internship/employment-assistance-programs/young-people/high-school-young-parent",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, what is paid and how to ask",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

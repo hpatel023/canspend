@@ -1,0 +1,131 @@
+{
+  "id": "quebec-ecorecharge-home-charger",
+  "name": {
+    "en": "Écorecharge grant for a home charging station",
+    "fr": "Écorecharge – borne de recharge à domicile"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs",
+    "fr": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "household.installingElectricVehicleCharger",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must have the vehicle when you apply. It is not for a station bought before 2024 or in February or March 2025, or one you got for free.",
+          "fr": "Vous devez avoir le véhicule au moment de la demande. Une borne achetée avant 2024 ou en février ou mars 2025, ou reçue gratuitement, est exclue."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.installingElectricVehicleCharger",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The owner or lessee of the electric vehicle",
+    "fr": "Le propriétaire ou locataire du véhicule électrique"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 60000,
+    "maxCents": 60000,
+    "duration": {
+      "en": "Toward the charger itself, not the installation.",
+      "fr": "Pour la borne elle-même, et non l’installation."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Pay at least $600 before tax for an eligible charger. Accessories and delivery do not count, and a promotion that pays part of the cost may rule you out.",
+        "fr": "Payez au moins 600 $ avant taxes pour une borne admissible. Les accessoires et la livraison ne comptent pas, et une promotion qui paie une partie du coût peut vous exclure."
+      },
+      {
+        "en": "Have an electrician install it, and keep the invoices.",
+        "fr": "Faites-la installer par un électricien et gardez les factures."
+      },
+      {
+        "en": "Apply online once it is installed and you have the vehicle.",
+        "fr": "Faites la demande en ligne une fois la borne installée et le véhicule en votre possession."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/transports/electric-transportation/ecorecharge-grant-charging-station/home-charging-station",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Écorecharge, online",
+      "fr": "Écorecharge, en ligne"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact Écorecharge customer service.",
+      "fr": "Communiquez avec le service à la clientèle d’Écorecharge."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [
+    "quebec-ecorecharge-apartment-charger"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/transport-electrique/aide-financiere-recharge/borne-domicile/quand-demander-subvention",
+      "checkedOn": "2026-12-30",
+      "supports": "When to apply, the vehicle rule and excluded dates",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/transport-electrique/aide-financiere-recharge/borne-domicile/depenses-acquisition-borne",
+      "checkedOn": "2026-12-30",
+      "supports": "$600 minimum cost and what does not count",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/transports/electric-transportation/ecorecharge-grant-charging-station/home-charging-station",
+      "checkedOn": "2026-12-30",
+      "supports": "$600 grant and steps",
+      "fields": [
+        "status",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

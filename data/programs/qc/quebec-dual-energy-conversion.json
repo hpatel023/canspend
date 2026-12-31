@@ -1,0 +1,105 @@
+{
+  "id": "quebec-dual-energy-conversion",
+  "name": {
+    "en": "Help to convert gas heating to dual energy",
+    "fr": "Aide à la conversion du gaz naturel à la biénergie"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs",
+    "fr": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "household.wantsEnergyRetrofit",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.heatsWithNaturalGas",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You need a central gas system in an eligible home.",
+          "fr": "Il faut un système central au gaz dans une habitation admissible."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.heatsWithNaturalGas",
+    "household.wantsEnergyRetrofit",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The homeowner",
+    "fr": "Le propriétaire"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A grant toward a system that uses electricity most of the time and gas on very cold days. Your gas company gives the amount.",
+      "fr": "Une aide pour un système qui utilise surtout l’électricité, et le gaz par grand froid. Votre distributeur de gaz donne le montant."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Call your gas company before the work: Énergir at 1-888-664-1971 or Enbridge Gaz Québec at 819-771-8321.",
+        "fr": "Appelez votre distributeur avant les travaux : Énergir au 1-888-664-1971 ou Enbridge Gaz Québec au 819-771-8321."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/housing-territory/heating-energy-consumption/financial-assistance-retrofits/dual-energy-electricity-natural-gas",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your natural gas company",
+      "fr": "Votre distributeur de gaz naturel"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your gas company first.",
+      "fr": "Adressez-vous d’abord à votre distributeur de gaz."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/housing-territory/heating-energy-consumption/financial-assistance-retrofits/dual-energy-electricity-natural-gas",
+      "checkedOn": "2026-12-30",
+      "supports": "Eligible homes, how it works and who to call",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

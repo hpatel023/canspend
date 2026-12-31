@@ -192,6 +192,23 @@ The program list searches names, agencies and amounts, and filters by government
 - Social Assistance and Social Solidarity amounts have no `amountsUntil`: the page does not say which year they cover. Recheck after January 1.
 - Quebec retirement pension: the amount is text only, because the most anyone can get would distort the yearly total.
 - Québec Perspective Scholarship is closed to new students, so it is only offered to students who already received it.
+- The blind check matched every amount. It added the 60-day appeal to the Tribunal administratif, scholarship deadlines and the under-66 rule for the disability pension.
+
+**Quebec batch 2 (23 records).** Six home energy and flood grants, discounted flights, $9.95 child care, two student disability allowances, four social programs, seven programs for devices and supplies, medical travel and ambulance bills.
+
+- On Québec.ca the French page is often newer than the English one. The flight program's end on March 31, 2027 and the 2027 child care rate were found on the French pages. Read both languages.
+- The blind check matched every amount and date. It added missing conditions: the Duplessis program excludes people it paid between 2001 and 2003, the Rénoclimat battery grant, bicycles are on loan, and a doctor must confirm a child's disability.
+- The child care page gives no age limit for the reduced rate, so the record has none.
+- Some amounts are on old pages: ambulance (August 2024), and pregnant minors and assistance dogs (2023). The first two records say so.
+- Aim for Employment shows no basic amount, because its amounts page still has older figures than the Social Assistance page.
+- Recheck by March 31, 2027: Regional Air Access ends, the old Rénoclimat rules end, and Éconologis sign-up is closed for the season.
+
+**Quebec batch 3 (8 records).** Rebates for new and used electric vehicles, two charging station grants, help for crime victims (IVAC), free French courses with an allowance, Ma place au soleil and Youth in Movement Towards Employment. Quebec now has 49 records, and eight programs are listed in `data/excluded.json` with the reason.
+
+- The blind check matched every amount and date. It added the $25 weekly travel aid for French students and the warning about charger promotions. The pages on free courses and the travel aid were read again by the lead, because the checker was given the wrong page for the first.
+- Electric vehicle amounts are set by registration date: the used vehicle rebate ends after December 31, 2028.
+- Ma place au soleil rests on a page last updated in February 2024.
+- Still missing for Quebec: everything on the refused sites, including the solidarity credit, work premium, parental insurance, prescription drug insurance and housing programs, and the Quebec income tax engine. Quebec is not complete until the owner's downloads are read.
 
 ## Owner tasks
 

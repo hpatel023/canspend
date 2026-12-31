@@ -1,0 +1,112 @@
+{
+  "id": "quebec-duplessis-orphans-program",
+  "name": {
+    "en": "National Reconciliation Program for Duplessis Orphans",
+    "fr": "Programme national de réconciliation avec les orphelins et orphelines de Duplessis"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère du Travail, de l’Emploi et de la Solidarité sociale",
+    "fr": "Ministère du Travail, de l’Emploi et de la Solidarité sociale"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 60
+      },
+      {
+        "input": "person.isDuplessisOrphan",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The institution must be on the program’s list. You cannot have received money from this program between 2001 and 2003.",
+          "fr": "L’établissement doit figurer dans la liste du programme. Vous ne devez pas avoir reçu d’aide de ce programme entre 2001 et 2003."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.isDuplessisOrphan",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who lived in one of the institutions",
+    "fr": "La personne qui a vécu dans un des établissements"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 1500000,
+    "maxCents": 1500000,
+    "duration": {
+      "en": "It is not taxed and does not reduce social assistance.",
+      "fr": "Il n’est pas imposable et ne réduit pas l’aide sociale."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask for the Guide for Applicants at 1-866-225-0270, or print it.",
+        "fr": "Demandez le guide au 1-866-225-0270, ou imprimez-le."
+      },
+      {
+        "en": "Fill out the form at the end of the guide and mail it.",
+        "fr": "Remplissez le formulaire à la fin du guide et postez-le."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/family-and-support-for-individuals/program-for-duplessis-orphans",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The program secretariat, by mail",
+      "fr": "Le secrétariat du programme, par la poste"
+    },
+    "phone": "1-866-225-0270",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask for a review in writing within 30 days of the date on the letter.",
+      "fr": "Demandez une révision par écrit dans les 30 jours suivant la date de la lettre."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/family-and-support-for-individuals/program-for-duplessis-orphans",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, $15,000, how to apply and review within 30 days",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

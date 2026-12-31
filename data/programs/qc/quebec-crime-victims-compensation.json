@@ -1,0 +1,115 @@
+{
+  "id": "quebec-crime-victims-compensation",
+  "name": {
+    "en": "Help for victims of crime (IVAC)",
+    "fr": "Aide aux personnes victimes d’infractions criminelles (IVAC)"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Indemnisation des victimes d’actes criminels (IVAC)",
+    "fr": "Indemnisation des victimes d’actes criminels (IVAC)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.harmedByCrimeAgainstPerson",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The crime must be against a person, not only property. It must have happened in Quebec, or elsewhere with limits. Older rules apply to crimes before October 13, 2021.",
+          "fr": "L’infraction doit viser une personne, et non seulement des biens. Elle doit avoir eu lieu au Québec, ou ailleurs avec des restrictions. D’anciennes règles visent les crimes commis avant le 13 octobre 2021."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.harmedByCrimeAgainstPerson",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The victim, a witness, or a parent, child, spouse or close relation. You can apply on your own from age 14.",
+    "fr": "La victime, un témoin, ou un parent, enfant, conjoint ou proche. Vous pouvez faire la demande vous-même dès 14 ans."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It depends on the harm you suffered. IVAC decides.",
+      "fr": "Cela dépend du préjudice subi. L’IVAC décide."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "In danger, call 911.",
+        "fr": "En cas de danger, appelez le 911."
+      },
+      {
+        "en": "A Crime Victims Assistance Centre (CAVAC) gives free, private help, including with this application. You do not need to report the crime to the police.",
+        "fr": "Un centre d’aide aux victimes (CAVAC) offre une aide gratuite et confidentielle, y compris pour cette demande. Vous n’avez pas à dénoncer le crime à la police."
+      },
+      {
+        "en": "To leave violence quickly, ask a victim services worker or police officer to request emergency money for you.",
+        "fr": "Pour quitter rapidement une situation de violence, demandez à un intervenant ou à un policier de demander une aide d’urgence pour vous."
+      },
+      {
+        "en": "Send your application to IVAC.",
+        "fr": "Envoyez votre demande à l’IVAC."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/justice-and-civil-status/support-victims-crime/financial-assistance-leaves-of-absence-victims-of-crime",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "IVAC",
+      "fr": "IVAC"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask IVAC how to have the decision reviewed.",
+      "fr": "Demandez à l’IVAC comment faire réviser la décision."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Three years after you learn of the harm, or after a death. No limit for sexual or domestic violence, or violence in childhood.",
+    "fr": "Trois ans après avoir pris connaissance du préjudice, ou après un décès. Aucune limite pour la violence sexuelle ou conjugale, ou subie pendant l’enfance."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/justice-and-civil-status/support-victims-crime/financial-assistance-leaves-of-absence-victims-of-crime",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is a victim, age 14, time limits, emergency help and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

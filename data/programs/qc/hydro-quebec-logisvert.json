@@ -1,0 +1,134 @@
+{
+  "id": "hydro-quebec-logisvert",
+  "name": {
+    "en": "LogisVert Efficient Homes Program (Hydro-Québec)",
+    "fr": "Programme LogisVert (Hydro-Québec)"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Hydro-Québec",
+    "fr": "Hydro-Québec"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "any": [
+          {
+            "input": "household.wantsEnergyRetrofit",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "household.planningHomeEnergyUpgrade",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "The equipment or work must be on the program’s list.",
+          "fr": "L’équipement ou les travaux doivent figurer dans la liste du programme."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.planningHomeEnergyUpgrade",
+    "household.wantsEnergyRetrofit",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "An owner or a tenant who is a residential customer",
+    "fr": "Un propriétaire ou un locataire, client résidentiel"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A grant for each measure: heat pumps, heat storage, pool pumps, induction ranges, heat-pump dryers, roof insulation and caulking. The page for each gives the amount. The free heat pump for low-income homes needs an Éconologis visit first, and sign-up for that is closed for 2026-2027.",
+      "fr": "Une aide pour chaque mesure : thermopompes, accumulateurs de chaleur, pompes de piscine, cuisinières à induction, sécheuses à thermopompe, isolation du toit et calfeutrage. La page de chacune donne le montant. La thermopompe gratuite pour les ménages à revenu modeste exige d’abord une visite Éconologis, dont les inscriptions sont terminées pour 2026-2027."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Read the page for your measure before you buy.",
+        "fr": "Lisez la page de votre mesure avant d’acheter."
+      },
+      {
+        "en": "Apply and follow your file on the LogisVert portal. The portal is only in French.",
+        "fr": "Faites la demande et suivez votre dossier sur le portail LogisVert."
+      },
+      {
+        "en": "Hydro-Québec never sells this by phone or at the door.",
+        "fr": "Hydro-Québec ne fait jamais de vente par téléphone ni de porte-à-porte."
+      }
+    ],
+    "applyUrl": "https://www.hydroquebec.com/residential/energy-wise/financial-assistance/logisvert/",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Hydro-Québec, LogisVert portal",
+      "fr": "Hydro-Québec, portail LogisVert"
+    },
+    "phone": "1-833-396-1888",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Write to info@logisvert.ca or call 1-833-396-1888.",
+      "fr": "Écrivez à info@logisvert.ca ou appelez au 1-833-396-1888."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.hydroquebec.com/residential/energy-wise/financial-assistance/logisvert/",
+      "checkedOn": "2026-12-30",
+      "supports": "Open program, who can apply, measures and contact",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/housing-territory/heating-energy-consumption/financial-assistance-retrofits",
+      "checkedOn": "2026-12-30",
+      "supports": "The government’s description of the program",
+      "fields": [
+        "status",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/housing-territory/heating-energy-consumption/financial-assistance-retrofits/free-services-econologis",
+      "checkedOn": "2026-12-30",
+      "supports": "The visit comes before a free heat pump, and sign-up is closed",
+      "fields": [
+        "eligibility"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,142 @@
+{
+  "id": "quebec-renoclimat-flood-adaptation",
+  "name": {
+    "en": "Rénoclimat flood protection grants",
+    "fr": "Rénoclimat – Adaptation (protection contre les inondations)"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs",
+    "fr": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "household.wantsFloodProtection",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "It must be your main home or an eligible apartment building. The larger grants are only for homes in a flood zone.",
+          "fr": "Il doit s’agir de votre résidence principale ou d’un immeuble admissible. Les aides plus élevées visent seulement les habitations en zone inondable."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.wantsFloodProtection",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The homeowner",
+    "fr": "Le propriétaire"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to $1,000 for a sump pump with a battery, $700 for a backwater valve and $800 for a removable flood barrier. In a flood zone, up to $35,000 or 75% of the cost for larger work, and $1,000 for the required assessment.",
+      "fr": "Jusqu’à 1 000 $ pour une pompe submersible avec batterie, 700 $ pour un clapet antiretour et 800 $ pour un batardeau amovible. En zone inondable, jusqu’à 35 000 $ ou 75 % des dépenses pour des travaux plus importants, et 1 000 $ pour le diagnostic obligatoire."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "In a flood zone, get the climate resilience assessment first.",
+        "fr": "En zone inondable, obtenez d’abord le diagnostic de résilience climatique."
+      },
+      {
+        "en": "Have the work done, then send the online form with your proof and photos.",
+        "fr": "Faites faire les travaux, puis envoyez le formulaire en ligne avec vos preuves et photos."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Municipal assessment of the home",
+          "fr": "Rôle d’évaluation foncière"
+        },
+        "whereToGet": {
+          "en": "Your municipality",
+          "fr": "Votre municipalité"
+        }
+      },
+      {
+        "item": {
+          "en": "Detailed invoice",
+          "fr": "Facture détaillée"
+        },
+        "whereToGet": {
+          "en": "Your contractor",
+          "fr": "Votre entrepreneur"
+        }
+      },
+      {
+        "item": {
+          "en": "Certificate that the work meets the rules",
+          "fr": "Attestation de conformité des travaux"
+        },
+        "whereToGet": {
+          "en": "Your contractor signs it",
+          "fr": "Votre entrepreneur la signe"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Rénoclimat, online form",
+      "fr": "Rénoclimat, formulaire en ligne"
+    },
+    "phone": "1-866-266-0008",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Write to renoclimat@environnement.gouv.qc.ca or call 1-877-727-6655.",
+      "fr": "Écrivez à renoclimat@environnement.gouv.qc.ca ou appelez au 1-877-727-6655."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/nouveautes-adaptation-inondations",
+      "checkedOn": "2026-12-30",
+      "supports": "Both paths, maximum amounts and proof",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/service-clientele",
+      "checkedOn": "2026-12-30",
+      "supports": "Phone numbers, documents and complaints",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

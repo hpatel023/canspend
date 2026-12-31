@@ -1,0 +1,112 @@
+{
+  "id": "quebec-reduced-contribution-childcare",
+  "name": {
+    "en": "Subsidized child care (reduced contribution)",
+    "fr": "Services de garde subventionnés (contribution réduite)"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère de la Famille",
+    "fr": "Ministère de la Famille"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.usesOrNeedsLicensedChildCareOrCamp",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "A subsidized centre must have a place for your child. Temporary residents need a work permit, a Quebec scholarship or a Quebec selection certificate. Asylum claimants can qualify with proof of their claim.",
+          "fr": "Un service subventionné doit avoir une place pour votre enfant. Les résidents temporaires doivent avoir un permis de travail, une bourse du Québec ou un certificat de sélection du Québec. Les demandeurs d’asile peuvent être admissibles avec une preuve de leur demande."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.usesOrNeedsLicensedChildCareOrCamp"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A parent who lives in Quebec",
+    "fr": "Un parent qui habite au Québec"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You pay $9.95 a day in 2027, whatever your income. It can be free for a child who is under five on September 30 if you receive Social Assistance, Social Solidarity, Aim for Employment or Basic Income.",
+      "fr": "Vous payez 9,95 $ par jour en 2027, peu importe le revenu. C’est parfois gratuit pour un enfant de moins de cinq ans au 30 septembre si vous recevez l’aide sociale, la solidarité sociale, Objectif emploi ou le revenu de base."
+    }
+  },
+  "amountsUntil": "2027-12-31",
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Register your child on the Childcare Services Registration Portal once your child is born.",
+        "fr": "Inscrivez votre enfant au Portail d’inscription aux services de garde dès sa naissance."
+      },
+      {
+        "en": "When you get a place, fill out the reduced contribution form. Add proof of your program to ask for free care.",
+        "fr": "Quand vous obtenez une place, remplissez le formulaire de contribution réduite. Ajoutez la preuve de votre programme pour demander la gratuité."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/family-and-support-for-individuals/childhood/childcare-centres/registration-portal",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The portal, then your child care centre",
+      "fr": "Le portail, puis votre service de garde"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your child care centre first.",
+      "fr": "Adressez-vous d’abord à votre service de garde."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/garderies-et-services-de-garde/tarifs",
+      "checkedOn": "2026-12-30",
+      "supports": "$9.95 a day for 2027, who is eligible (asylum claimants included since 2026) and who pays nothing. The English page still shows 2026",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/family-and-support-for-individuals/childhood/childcare-centres/registration-portal",
+      "checkedOn": "2026-12-30",
+      "supports": "How to register",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,143 @@
+{
+  "id": "quebec-french-courses-allowance",
+  "name": {
+    "en": "Free French courses and allowance for newcomers (Quebec)",
+    "fr": "Cours de français gratuits et aide financière pour les personnes immigrantes"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère de l’Immigration et de l’Intégration",
+    "fr": "Ministère de l’Immigration et de l’Intégration"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 16
+      },
+      {
+        "input": "person.wantsFrenchCourseInQuebec",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The allowance is for people born outside Canada. It does not go to asylum claimants, or with EI, social assistance or similar payments. People on those payments can get $25 a week for travel to full-time classes in person.",
+          "fr": "L’allocation vise les personnes nées à l’étranger. Elle est exclue pour les demandeurs d’asile, ou avec l’assurance-emploi, l’aide sociale ou des paiements semblables. Avec ces paiements, vous pouvez recevoir 25 $ par semaine pour le transport vers des cours à temps complet en personne."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.province",
+    "person.wantsFrenchCourseInQuebec"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "week",
+    "minCents": 0,
+    "maxCents": 23000,
+    "duration": {
+      "en": "Courses are free. In a full-time course you can get $230 a week, plus up to $25 a day for each child in care. In a part-time course you can get $9 for each child when a class lasts 3 hours or more. It is taxable.",
+      "fr": "Les cours sont gratuits. À temps complet, vous pouvez recevoir 230 $ par semaine, plus jusqu’à 25 $ par jour pour chaque enfant en garde. À temps partiel, vous pouvez recevoir 9 $ par enfant pour un cours de 3 heures ou plus. L’aide est imposable."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out the course application online, and answer yes to the money questions.",
+        "fr": "Remplissez la demande d’admission en ligne et répondez oui aux questions sur l’aide financière."
+      },
+      {
+        "en": "For full-time child care costs, give form A-0593-CF to your school.",
+        "fr": "Pour les frais de garde à temps complet, remettez le formulaire A-0593-CF à votre établissement."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/education/learn-french",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The ministry, with your course application",
+      "fr": "Le ministère, avec votre demande d’admission"
+    },
+    "phone": "1-877-864-9191",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call 1-877-864-9191.",
+      "fr": "Appelez au 1-877-864-9191."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Within 60 days after your session starts",
+    "fr": "Dans les 60 jours suivant le début de votre session"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/education/apprendre-le-francais/cours-temps-complet/immigrant/aide-financiere",
+      "checkedOn": "2026-12-30",
+      "supports": "$230 a week, $25 a day for child care, who is excluded and 60 days",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/education/apprendre-le-francais/cours-temps-complet/immigrant/conditions-admission",
+      "checkedOn": "2026-12-30",
+      "supports": "Born outside Canada, 16 or older, living in Quebec",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/education/apprendre-le-francais/cours-temps-partiel/personnes-immigrantes/aide-financiere",
+      "checkedOn": "2026-12-30",
+      "supports": "$9 for each child in a part-time course",
+      "fields": [
+        "amount",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/education/learn-french",
+      "checkedOn": "2026-12-30",
+      "supports": "Free courses for anyone aged 16 or older living in Quebec",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

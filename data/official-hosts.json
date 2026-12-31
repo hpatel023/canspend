@@ -9,6 +9,11 @@
   ],
   "named": [
     {
+      "host": "hydroquebec.com",
+      "namedOn": "https://www.quebec.ca/en/housing-territory/heating-energy-consumption/financial-assistance-retrofits",
+      "checkedOn": "2026-12-30"
+    },
+    {
       "host": "pca-cal.ca",
       "namedOn": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/loan.html",
       "checkedOn": "2026-12-30"

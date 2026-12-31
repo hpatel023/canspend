@@ -1,0 +1,100 @@
+{
+  "id": "quebec-participation-sociale",
+  "name": {
+    "en": "Participation sociale (social support program)",
+    "fr": "Participation sociale"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère du Travail, de l’Emploi et de la Solidarité sociale",
+    "fr": "Ministère du Travail, de l’Emploi et de la Solidarité sociale"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.receivesQuebecSocialAssistance",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.receivesQuebecSocialAssistance"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A person on Social Assistance, Social Solidarity, Aim for Employment or Basic Income",
+    "fr": "Une personne qui reçoit l’aide sociale, la solidarité sociale, Objectif emploi ou le revenu de base"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 4300,
+    "maxCents": 8600,
+    "duration": {
+      "en": "$43 for 5 hours a week or $86 for 10 hours, plus travel or child care costs in some cases.",
+      "fr": "43 $ pour 5 heures par semaine ou 86 $ pour 10 heures, plus les frais de transport ou de garde dans certains cas."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask online in My Account, or at a Services Québec office.",
+        "fr": "Faites la demande en ligne dans Mon dossier, ou à un bureau de Services Québec."
+      },
+      {
+        "en": "Choose activities such as volunteering, art, sports or workshops.",
+        "fr": "Choisissez des activités comme le bénévolat, l’art, le sport ou des ateliers."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/family-and-support-for-individuals/social-assistance-programs-financial-assistance/overview-social-assistance-programs/break-social-isolation-participate-in-society",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "A Services Québec office",
+      "fr": "Un bureau de Services Québec"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your agent at Services Québec.",
+      "fr": "Adressez-vous à votre agent de Services Québec."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/family-and-support-for-individuals/social-assistance-programs-financial-assistance/overview-social-assistance-programs/break-social-isolation-participate-in-society",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible, $43 or $86 a month and how to ask",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "quebec-adapted-bicycles-program",
+  "name": {
+    "en": "Adapted Tricycles and Bicycles Program",
+    "fr": "Programme d’attribution des tricycles et des vélos adaptés"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Santé Québec",
+    "fr": "Santé Québec"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "child.age",
+        "is": "lt",
+        "value": 18
+      },
+      {
+        "input": "child.needsExtraHelpDueToDisability",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Your child must be unable to use a standard bicycle, but able to pedal and steer an adapted one. You cannot get it if another program already gives you the same help. If you have insurance, ask whether this can pay the rest.",
+          "fr": "Votre enfant doit être incapable d’utiliser un vélo ordinaire, mais pouvoir pédaler et diriger un vélo adapté. Il est exclu si un autre programme vous donne déjà la même aide. Si vous avez une assurance, demandez si le programme peut payer le reste."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.age",
+    "child.needsExtraHelpDueToDisability",
+    "person.province"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "A parent, for the child",
+    "fr": "Un parent, pour l’enfant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "An adapted tricycle or bicycle on loan. You pay $150, must insure it, and return it when your child stops using it.",
+      "fr": "Un tricycle ou un vélo adapté prêté. Vous payez 150 $, devez l’assurer et le rendre quand votre enfant ne l’utilise plus."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Contact the health and social services facility for your area. Add the certificate a doctor or nurse practitioner fills out.",
+        "fr": "Communiquez avec l’établissement de santé et de services sociaux de votre territoire. Ajoutez l’attestation remplie par un médecin ou une infirmière praticienne."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/health/health-system-and-services/assistive-devices-disabilities-and-handicaps/adapted-tricycles-and-bicycles-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your area’s health and social services facility",
+      "fr": "L’établissement de santé et de services sociaux de votre territoire"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the Office des personnes handicapées du Québec for help.",
+      "fr": "Demandez l’aide de l’Office des personnes handicapées du Québec."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/health/health-system-and-services/assistive-devices-disabilities-and-handicaps/adapted-tricycles-and-bicycles-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible and the $150 parents pay",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

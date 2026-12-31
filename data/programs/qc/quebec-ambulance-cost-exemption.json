@@ -1,0 +1,115 @@
+{
+  "id": "quebec-ambulance-cost-exemption",
+  "name": {
+    "en": "Free ambulance for seniors and people on social assistance",
+    "fr": "Ambulance gratuite pour les aînés et les prestataires d’aide sociale"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Santé Québec",
+    "fr": "Santé Québec"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "person.paidOrBilledForAmbulance",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.age",
+            "is": "gte",
+            "value": 65
+          },
+          {
+            "input": "person.receivesQuebecSocialAssistance",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "The doctor at the hospital must agree that you needed the ambulance.",
+          "fr": "Le médecin de l’hôpital doit confirmer que l’ambulance était nécessaire."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.paidOrBilledForAmbulance",
+    "person.province",
+    "person.receivesQuebecSocialAssistance"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who was transported",
+    "fr": "La personne transportée"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Covers the whole bill, which is otherwise $125 plus $1.75 a kilometre. The page dates from August 2024, so your bill may be higher.",
+      "fr": "Couvre toute la facture, qui est autrement de 125 $ plus 1,75 $ le kilomètre. La page date d’août 2024; votre facture peut être plus élevée."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "If you get a bill, call the ambulance company or hospital and ask for the exemption before you pay.",
+        "fr": "Si vous recevez une facture, appelez l’entreprise ambulancière ou l’hôpital et demandez l’exemption avant de payer."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/health/health-system-and-services/pre-hospital-emergency-services/cost-ambulance-transportation",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The hospital or the ambulance company",
+      "fr": "L’hôpital ou l’entreprise ambulancière"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the hospital where you were taken.",
+      "fr": "Adressez-vous à l’hôpital où vous avez été transporté."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/health/health-system-and-services/pre-hospital-emergency-services/cost-ambulance-transportation",
+      "checkedOn": "2026-12-30",
+      "supports": "Rates and who pays nothing",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

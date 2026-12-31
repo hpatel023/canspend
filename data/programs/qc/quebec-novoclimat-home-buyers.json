@@ -1,0 +1,125 @@
+{
+  "id": "quebec-novoclimat-home-buyers",
+  "name": {
+    "en": "Novoclimat grant for buyers of a new home",
+    "fr": "Novoclimat – aide à l’acheteur d’une maison neuve"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs",
+    "fr": "Ministère de l’Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "household.buyingNewHomeFromBuilder",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "A Novoclimat certified contractor must build the home and register it. It must be south of the 51st parallel and heated mainly with electricity or wood waste.",
+          "fr": "Un entrepreneur certifié Novoclimat doit construire la maison et l’inscrire. Elle doit être au sud du 51e parallèle et chauffée surtout à l’électricité ou à la biomasse forestière."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.buyingNewHomeFromBuilder",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The buyer of the home",
+    "fr": "L’acheteur de la maison"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 200000,
+    "maxCents": 400000,
+    "duration": {
+      "en": "$2,000, or $4,000 if you are a first-time buyer.",
+      "fr": "2 000 $, ou 4 000 $ pour un premier acheteur."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Choose a certified contractor, and make sure your contract includes Novoclimat.",
+        "fr": "Choisissez un entrepreneur certifié et assurez-vous que votre contrat inclut Novoclimat."
+      },
+      {
+        "en": "After certification, a form comes in the mail. Send it back to get your cheque.",
+        "fr": "Après la certification, un formulaire arrive par la poste. Renvoyez-le pour recevoir votre chèque."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/housing-territory/heating-energy-consumption/novoclimat-financial-assistance/novoclimat-home/purchase-procedure",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Novoclimat, with the form mailed to you",
+      "fr": "Novoclimat, avec le formulaire reçu par la poste"
+    },
+    "phone": null,
+    "processingTime": {
+      "en": "A cheque within 10 weeks of sending the form",
+      "fr": "Un chèque dans les 10 semaines suivant l’envoi du formulaire"
+    },
+    "ifRefused": {
+      "en": "Contact Novoclimat customer service.",
+      "fr": "Communiquez avec le service à la clientèle de Novoclimat."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/housing-territory/heating-energy-consumption/novoclimat-financial-assistance/novoclimat-home/financial-assistance",
+      "checkedOn": "2026-12-30",
+      "supports": "Amounts for buyers and how they are paid",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/housing-territory/heating-energy-consumption/novoclimat-financial-assistance/novoclimat-home/eligibility-criteria",
+      "checkedOn": "2026-12-30",
+      "supports": "Which homes are eligible",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/housing-territory/heating-energy-consumption/novoclimat-financial-assistance/novoclimat-home/purchase-procedure",
+      "checkedOn": "2026-12-30",
+      "supports": "Steps for buyers",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

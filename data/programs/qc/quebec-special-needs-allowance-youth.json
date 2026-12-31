@@ -1,0 +1,140 @@
+{
+  "id": "quebec-special-needs-allowance-youth",
+  "name": {
+    "en": "Allowance for Special Needs – Youth",
+    "fr": "Allocation pour des besoins particuliers – Jeunes"
+  },
+  "formerNames": [],
+  "jurisdiction": "qc",
+  "agency": {
+    "en": "Student Financial Assistance (Aide financière aux études)",
+    "fr": "Aide financière aux études"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "qc"
+      },
+      {
+        "input": "child.needsExtraHelpDueToDisability",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "child.attendsPrivateUnsubsidizedSchool",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person"
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "A doctor must confirm the disability, and no other program can cover the same need.",
+          "fr": "Un médecin doit confirmer le handicap, et aucun autre programme ne doit couvrir le même besoin."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.attendsPrivateUnsubsidizedSchool",
+    "child.needsExtraHelpDueToDisability",
+    "person.immigrationStatus",
+    "person.province"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "The parent, with the school",
+    "fr": "Le parent, avec l’école"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to $2,000 once for a computer, plus special devices such as a communication aid and some repairs.",
+      "fr": "Jusqu’à 2 000 $ une seule fois pour un ordinateur, plus des appareils spécialisés comme une aide à la communication, et certaines réparations."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Have your child assessed first.",
+        "fr": "Faites d’abord évaluer votre enfant."
+      },
+      {
+        "en": "Mail or fax the documents. The school gives you the cheque.",
+        "fr": "Envoyez les documents par la poste ou par télécopieur. L’école vous remet le chèque."
+      }
+    ],
+    "applyUrl": "https://www.quebec.ca/en/education/student-financial-assistance/allowance-special-needs-youth/submitting-application",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Ministère de l’Enseignement supérieur, by mail or fax",
+      "fr": "Ministère de l’Enseignement supérieur, par la poste ou par télécopieur"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact client services. The page explains appeals.",
+      "fr": "Communiquez avec le service à la clientèle. La page explique les recours."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Within 60 days after the last month of study in the school year",
+    "fr": "Dans les 60 jours suivant le dernier mois d’études de l’année scolaire"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/allowance-special-needs-youth/eligibility-requirements",
+      "checkedOn": "2026-12-30",
+      "supports": "Who is eligible: full-time study at a recognized private school that is not subsidized",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/allowance-special-needs-youth/eligible-material-resources",
+      "checkedOn": "2026-12-30",
+      "supports": "$2,000 limit, devices and repairs",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.quebec.ca/en/education/student-financial-assistance/allowance-special-needs-youth/submitting-application",
+      "checkedOn": "2026-12-30",
+      "supports": "How to apply and the 60 days",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

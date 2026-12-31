@@ -117,4 +117,5 @@ These sites answered 403 or did not answer on 2026-12-30. The programs are not i
 | https://www.cnesst.gouv.qc.ca/ | Workplace injury benefits and the safe maternity program |
 | https://www.habitation.gouv.qc.ca/ | Low-rental housing, Rent Supplement, RénoRégion, home adaptation |
 | https://www.justice.gouv.qc.ca/ | Legal aid and family mediation |
+| https://saaq.gouv.qc.ca/ | Vehicle adaptation, disabled parking permit, compensation after a road accident (sends a robot check) |
 | https://transitionenergetique.gouv.qc.ca/ | Home energy renovation and electric vehicle rebates (no answer) |
