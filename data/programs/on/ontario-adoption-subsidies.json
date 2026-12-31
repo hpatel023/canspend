@@ -1,0 +1,116 @@
+{
+  "id": "ontario-adoption-subsidies",
+  "name": {
+    "en": "Ontario adoption subsidies",
+    "fr": "Subventions à l’adoption de l’Ontario"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "child.age",
+        "is": "lt",
+        "value": 21
+      },
+      {
+        "input": "child.adoptedFromOntarioSocietyCare",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "family.adjustedNetIncome",
+        "is": "lte",
+        "value": {
+          "cents": 9785600
+        }
+      },
+      {
+        "discretionary": {
+          "en": "The subsidy for one child aged 7 or under stops at 18. A child with special needs may get other help.",
+          "fr": "La subvention pour un seul enfant de 7 ans ou moins prend fin à 18 ans. Un enfant ayant des besoins particuliers peut recevoir une autre aide."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "child.adoptedFromOntarioSocietyCare",
+    "child.age",
+    "family.adjustedNetIncome",
+    "person.province"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "The parents who adopted or took legal custody",
+    "fr": "Les parents qui ont adopté l’enfant ou en ont obtenu la garde légale"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 47500,
+    "maxCents": 103500,
+    "duration": {
+      "en": "For each child. $1,035 until age 21 for siblings, or a child aged 8 or older. $475 until age 18 for one child aged 7 or under.",
+      "fr": "Par enfant. 1 035 $ jusqu’à 21 ans pour des frères et sœurs, ou un enfant de 8 ans ou plus. 475 $ jusqu’à 18 ans pour un seul enfant de 7 ans ou moins."
+    }
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask the children’s aid society for the subsidy. It is not automatic.",
+        "fr": "Demandez la subvention à la société d’aide à l’enfance. Elle n’est pas automatique."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/adoption-services-and-supports",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your children’s aid society",
+      "fr": "Votre société d’aide à l’enfance"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your children’s aid society to explain its decision.",
+      "fr": "Demandez à votre société d’aide à l’enfance d’expliquer sa décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/adoption-services-and-supports",
+      "checkedOn": "2026-12-30",
+      "supports": "$1,035 and $475 a month, $97,856 income limit and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

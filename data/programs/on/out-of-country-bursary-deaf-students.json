@@ -1,0 +1,109 @@
+{
+  "id": "out-of-country-bursary-deaf-students",
+  "name": {
+    "en": "Bursary for Deaf or hard of hearing students outside Canada",
+    "fr": "Bourse pour étudiants sourds ou malentendants à l’étranger"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Student Assistance Program (OSAP)",
+    "fr": "Régime d’aide financière aux étudiantes et étudiants de l’Ontario (RAFEO)"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.isDeafAndStudiesInSignLanguageAbroad",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.hasDisabilityRecognizedForStudentAid",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must have applied for full-time OSAP, take at least 40% of a full course load, and have costs above the OSAP limit.",
+          "fr": "Vous devez avoir demandé le RAFEO à temps plein, suivre au moins 40 % d’une charge complète et avoir des coûts supérieurs à la limite du RAFEO."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasDisabilityRecognizedForStudentAid",
+    "person.isDeafAndStudiesInSignLanguageAbroad",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It helps with costs that OSAP does not cover: tuition, health insurance, books, travel home and living costs.",
+      "fr": "Elle aide à payer ce que le RAFEO ne couvre pas : droits de scolarité, assurance santé, livres, retour en Ontario et subsistance."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Send the bursary form with proof of hearing loss and your housing and insurance costs.",
+        "fr": "Envoyez le formulaire de bourse avec une preuve de perte auditive et vos coûts de logement et d’assurance."
+      }
+    ],
+    "applyUrl": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109291",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "OSAP’s Student Financial Assistance Branch",
+      "fr": "Direction de l’aide financière aux étudiants (RAFEO)"
+    },
+    "phone": "1-877-672-7411",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask for a review no later than 40 days before your study period ends. Write to TDD@ontario.ca.",
+      "fr": "Demandez une révision au plus tard 40 jours avant la fin de votre période d’études. Écrivez à TDD@ontario.ca."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "60 days before your study period ends",
+    "fr": "60 jours avant la fin de votre période d’études"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109291",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, costs covered, documents and deadline",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

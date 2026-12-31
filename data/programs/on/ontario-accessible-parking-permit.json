@@ -1,0 +1,108 @@
+{
+  "id": "ontario-accessible-parking-permit",
+  "name": {
+    "en": "Accessible Parking Permit",
+    "fr": "Permis de stationnement accessible"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "ServiceOntario",
+    "fr": "ServiceOntario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hasLimitedMobilityOrVeryLowVision",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasLimitedMobilityOrVeryLowVision",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The driver or passenger with the condition, of any age",
+    "fr": "Le conducteur ou le passager concerné, de tout âge"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A free permit to park in accessible spaces. It lasts five years, or up to 12 months for a short-term condition.",
+      "fr": "Un permis gratuit pour stationner dans les espaces accessibles. Il est valide cinq ans, ou jusqu’à 12 mois pour un problème temporaire."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Have a doctor, nurse practitioner, physiotherapist, occupational therapist, chiropractor or foot specialist fill out Part B of the form.",
+        "fr": "Faites remplir la partie B du formulaire par un médecin, une infirmière praticienne, un physiothérapeute, un ergothérapeute, un chiropraticien ou un podologue."
+      },
+      {
+        "en": "Apply online, by mail or at ServiceOntario with your identity documents.",
+        "fr": "Faites la demande en ligne, par la poste ou à ServiceOntario avec vos pièces d’identité."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/get-accessible-parking-permit",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Part B of the form",
+          "fr": "Partie B du formulaire"
+        },
+        "whereToGet": {
+          "en": "Your health professional",
+          "fr": "Votre professionnel de la santé"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "ServiceOntario",
+      "fr": "ServiceOntario"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask ServiceOntario to explain what is missing.",
+      "fr": "Demandez à ServiceOntario ce qui manque."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/get-accessible-parking-permit",
+      "checkedOn": "2026-12-30",
+      "supports": "No cost, health conditions, permit types and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

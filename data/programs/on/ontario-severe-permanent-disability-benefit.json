@@ -1,0 +1,111 @@
+{
+  "id": "ontario-severe-permanent-disability-benefit",
+  "name": {
+    "en": "Ontario student loan forgiveness for a severe permanent disability",
+    "fr": "Annulation du prêt étudiant de l’Ontario en cas d’invalidité grave et permanente"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Student Assistance Program (OSAP)",
+    "fr": "Régime d’aide financière aux étudiantes et étudiants de l’Ontario (RAFEO)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hasGovernmentStudentLoan",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.unableToRepayStudentLoan",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.studentLoanInRepayment",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The disability must be for life and stop you from studying, working or both.",
+          "fr": "L’invalidité doit durer toute la vie et vous empêcher d’étudier, de travailler ou les deux."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasGovernmentStudentLoan",
+    "person.province",
+    "person.studentLoanInRepayment",
+    "person.unableToRepayStudentLoan"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The borrower",
+    "fr": "L’emprunteur"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Your Ontario student loan balance could be cancelled.",
+      "fr": "Le solde de votre prêt étudiant de l’Ontario pourrait être annulé."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Send one application to the National Student Loans Service Centre. It covers both the Ontario and federal loans.",
+        "fr": "Envoyez une seule demande au Centre de service national de prêts aux étudiants. Elle couvre les prêts de l’Ontario et du fédéral."
+      }
+    ],
+    "applyUrl": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_110911",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "National Student Loans Service Centre",
+      "fr": "Centre de service national de prêts aux étudiants"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ontario and Canada decide separately. Ask the service centre to explain each decision.",
+      "fr": "L’Ontario et le Canada décident séparément. Demandez au centre de service d’expliquer chaque décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_110911",
+      "checkedOn": "2026-12-30",
+      "supports": "Ontario’s definition, who qualifies and the shared application",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

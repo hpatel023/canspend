@@ -1,0 +1,133 @@
+{
+  "id": "starter-company-plus",
+  "name": {
+    "en": "Starter Company Plus",
+    "fr": "Programme Entreprise de démarrage Plus"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Economic Development, Job Creation and Trade",
+    "fr": "Ministère du Développement économique, de la Création d’emplois et du Commerce de l’Ontario"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "input": "person.startingOrGrowingSmallBusiness",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "not": {
+          "input": "person.studentStatus",
+          "is": "in",
+          "value": [
+            "full-time"
+          ]
+        }
+      },
+      {
+        "input": "person.isHighSchoolStudent",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "discretionary": {
+          "en": "You must put in at least 25% of the grant amount, in money or in kind, and not be returning to school.",
+          "fr": "Vous devez fournir au moins 25 % du montant de la subvention, en argent ou en nature, et ne pas retourner aux études."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.immigrationStatus",
+    "person.isHighSchoolStudent",
+    "person.province",
+    "person.startingOrGrowingSmallBusiness",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The business owner",
+    "fr": "Le propriétaire de l’entreprise"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 500000,
+    "duration": {
+      "en": "Training and a mentor are free.",
+      "fr": "La formation et le mentorat sont gratuits."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Contact the small business centre nearest you to apply.",
+        "fr": "Communiquez avec le centre pour petites entreprises le plus proche pour faire la demande."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/starter-company-plus",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "An Ontario Small Business Advisory Centre",
+      "fr": "Un centre ontarien de conseils aux petites entreprises"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the centre to explain its decision.",
+      "fr": "Demandez au centre d’expliquer sa décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/starter-company-plus",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can apply, $5,000 grant and 25% share",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

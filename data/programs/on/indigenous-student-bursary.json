@@ -1,0 +1,112 @@
+{
+  "id": "indigenous-student-bursary",
+  "name": {
+    "en": "Indigenous Student Bursary",
+    "fr": "Bourse pour étudiantes et étudiants autochtones"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Student Assistance Program (OSAP)",
+    "fr": "Régime d’aide financière aux étudiantes et étudiants de l’Ontario (RAFEO)"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.isIndigenousStudentInOntario",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person"
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "Your school decides if you need the money. You do not need to apply for OSAP.",
+          "fr": "Votre école détermine si vous avez besoin d’argent. Il n’est pas nécessaire de demander le RAFEO."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.immigrationStatus",
+    "person.isIndigenousStudentInOntario",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A First Nations, Inuit or Métis student, including part-time students and apprentices",
+    "fr": "Un étudiant des Premières Nations, inuit ou métis, y compris à temps partiel ou en apprentissage"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 100000,
+    "maxCents": 650000,
+    "duration": {
+      "en": "Usually $1,000 to $3,500. Up to $6,500 with travel from a remote place.",
+      "fr": "Habituellement de 1 000 $ à 3 500 $. Jusqu’à 6 500 $ avec des déplacements depuis une région éloignée."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out your school’s own bursary form. The deadline is different at each school.",
+        "fr": "Remplissez le formulaire de bourse de votre école. La date limite varie selon l’école."
+      }
+    ],
+    "applyUrl": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109272",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your school’s financial aid office",
+      "fr": "Le bureau d’aide financière de votre école"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your school’s financial aid office for a review.",
+      "fr": "Demandez une révision au bureau d’aide financière de votre école."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109272",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, usual amounts and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

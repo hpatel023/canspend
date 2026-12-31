@@ -1,0 +1,99 @@
+{
+  "id": "temporary-care-assistance",
+  "name": {
+    "en": "Temporary Care Assistance",
+    "fr": "Aide pour soins temporaires"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.temporarilyCaresForSomeoneElsesChild",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The child must be in financial need.",
+          "fr": "L’enfant doit être dans le besoin financier."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.temporarilyCaresForSomeoneElsesChild"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "An adult who is responsible for the child for a time",
+    "fr": "Un adulte responsable de l’enfant pendant un certain temps"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Money to help with the cost of caring for the child. The page does not give the amount.",
+      "fr": "De l’argent pour aider à payer les besoins de l’enfant. La page n’indique pas le montant."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online, or contact your local Ontario Works office.",
+        "fr": "Faites la demande en ligne ou communiquez avec votre bureau local d’Ontario au travail."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/social-assistance",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your local Ontario Works office",
+      "fr": "Votre bureau local d’Ontario au travail"
+    },
+    "phone": "1-888-999-1142",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call 1-888-999-1142.",
+      "fr": "Appelez au 1-888-999-1142."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/social-assistance",
+      "checkedOn": "2026-12-30",
+      "supports": "Who it is for and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

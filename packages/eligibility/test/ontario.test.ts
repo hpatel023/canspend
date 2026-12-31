@@ -137,4 +137,26 @@ describe('Ontario programs with published income limits', () => {
     expect(yes).not.toBe(no);
     expect([at(65, true, 42290), at(65, true, 42291), at(64, false, 0), at(65, false, 0, true)]).toEqual([yes, no, no, no]);
   });
+  it('adoption subsidy: family income up to $97,856, and a child under 21', () => {
+    const at = (income: number, age = 9): unknown => eligible('ontario-adoption-subsidies', { 'child.age': age, 'child.adoptedFromOntarioSocietyCare': true, 'family.adjustedNetIncome': dollars(income) });
+    expect(at(97_856)).not.toBe('not-eligible');
+    expect([at(97_857), at(50_000, 21)]).toEqual(['not-eligible', 'not-eligible']);
+  });
+});
+
+describe('Ontario business money by age', () => {
+  const at = (id: string, age: number, more: Answers): unknown => {
+    const program = PROGRAMS.find((p) => p.id === id);
+    if (!program) throw new Error(id);
+    return assess(program, { 'person.province': 'on', 'person.age': age, 'person.immigrationStatus': 'citizen', 'person.startingOrGrowingSmallBusiness': true, 'person.isHighSchoolStudent': false, 'person.studentStatus': 'none', ...more }, TODAY).outcome;
+  };
+  it('Summer Company is for students aged 15 to 29, in high school or later', () => {
+    const pupil = { 'person.isHighSchoolStudent': true };
+    expect([at('summer-company', 15, pupil), at('summer-company', 29, { 'person.studentStatus': 'full-time' })]).not.toContain('not-eligible');
+    expect([at('summer-company', 14, pupil), at('summer-company', 30, { 'person.studentStatus': 'full-time' }), at('summer-company', 20, {})]).toEqual(['not-eligible', 'not-eligible', 'not-eligible']);
+  });
+  it('Starter Company Plus is for adults who are not in school', () => {
+    expect(at('starter-company-plus', 18, {})).not.toBe('not-eligible');
+    expect([at('starter-company-plus', 17, {}), at('starter-company-plus', 20, { 'person.studentStatus': 'full-time' }), at('starter-company-plus', 18, { 'person.isHighSchoolStudent': true })]).toEqual(['not-eligible', 'not-eligible', 'not-eligible']);
+  });
 });

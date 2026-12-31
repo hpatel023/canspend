@@ -1,0 +1,108 @@
+{
+  "id": "hospital-chronic-care-co-payment-reduction",
+  "name": {
+    "en": "Lower hospital fee for long stays (chronic care co-payment)",
+    "fr": "Réduction des frais d’hôpital pour long séjour (quote-part pour soins chroniques)"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Health",
+    "fr": "Ministère de la Santé de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.paysHospitalChronicCareCopayment",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.paysHospitalChronicCareCopayment",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The patient or someone who acts for them",
+    "fr": "Le patient ou la personne qui agit pour lui"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You may pay less than the full fee of $70.00 a day, or $2,129.17 a month. With one dependant, there is no fee if your joint monthly income is $4,708 or less. Your home and RRSP do not count.",
+      "fr": "Vous pourriez payer moins que le tarif complet de 70,00 $ par jour, ou 2 129,17 $ par mois. Avec une personne à charge, il n’y a aucuns frais si votre revenu mensuel commun est de 4 708 $ ou moins. Votre maison et vos REER ne comptent pas."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask the hospital for the co-payment form and fill in your income.",
+        "fr": "Demandez à l’hôpital le formulaire de quote-part et inscrivez votre revenu."
+      },
+      {
+        "en": "Tell the hospital if you received Ontario Works or ODSP the day before you went in, are under 18, or receive palliative care. Then there is no fee.",
+        "fr": "Avisez l’hôpital si vous receviez Ontario au travail ou le POSPH la veille de votre admission, avez moins de 18 ans ou recevez des soins palliatifs. Il n’y a alors aucuns frais."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/hospital-chronic-care-co-payment",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Notice of assessment or income worksheet",
+          "fr": "Avis de cotisation ou feuille de calcul du revenu"
+        },
+        "whereToGet": {
+          "en": "CRA, or the hospital’s form",
+          "fr": "L’ARC ou le formulaire de l’hôpital"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "The hospital",
+      "fr": "L’hôpital"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "If you do not fit the rules but cannot pay, ask the hospital to waive part of the fee.",
+      "fr": "Si vous ne répondez pas aux critères mais ne pouvez pas payer, demandez à l’hôpital d’annuler une partie des frais."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/hospital-chronic-care-co-payment",
+      "checkedOn": "2026-12-30",
+      "supports": "Fee from July 1, 2026, income table, exemptions and forms",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

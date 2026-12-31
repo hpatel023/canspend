@@ -1,0 +1,99 @@
+{
+  "id": "quest-for-gold",
+  "name": {
+    "en": "Quest for Gold (Ontario athletes)",
+    "fr": "En quête d’or (athlètes de l’Ontario)"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Sport",
+    "fr": "Ministère du Sport de l’Ontario"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.isNationalTeamAthlete",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must have lived in Ontario for one year before your nomination. Military families are excused from this rule.",
+          "fr": "Vous devez avoir habité en Ontario pendant un an avant votre mise en candidature. Les familles de militaires en sont dispensées."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.isNationalTeamAthlete",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The athlete",
+    "fr": "L’athlète"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "An athlete with a Sport Canada card can get up to 28% more on top of it. Provincial sport groups choose who gets other help.",
+      "fr": "Un athlète qui a un brevet de Sport Canada peut recevoir jusqu’à 28 % de plus. Les organismes provinciaux de sport choisissent qui reçoit une autre aide."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your provincial or national sport organization how it picks athletes.",
+        "fr": "Demandez à votre organisme provincial ou national de sport comment il choisit les athlètes."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/quest-gold",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your sport organization",
+      "fr": "Votre organisme de sport"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your sport organization to explain its choice.",
+      "fr": "Demandez à votre organisme de sport d’expliquer son choix."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/quest-gold",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and the 28% top-up",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

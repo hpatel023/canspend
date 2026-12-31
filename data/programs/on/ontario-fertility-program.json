@@ -1,0 +1,109 @@
+{
+  "id": "ontario-fertility-program",
+  "name": {
+    "en": "Ontario Fertility Program",
+    "fr": "Programme de fertilité de l’Ontario"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Health",
+    "fr": "Ministère de la Santé de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hasOntarioHealthCard",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.wantsFertilityTreatment",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "For IVF you must be under 43. For freezing eggs or sperm, you must be about to have medical treatment that may make you infertile.",
+          "fr": "Pour la FIV, vous devez avoir moins de 43 ans. Pour congeler des ovules ou du sperme, vous devez être sur le point de recevoir un traitement qui peut rendre infertile."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasOntarioHealthCard",
+    "person.province",
+    "person.wantsFertilityTreatment"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The patient. Family status and sexual orientation do not matter.",
+    "fr": "Le patient. La situation familiale et l’orientation sexuelle ne comptent pas."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "One paid IVF cycle, one cycle to freeze eggs or sperm, and any number of insemination cycles. You still pay for drugs: about $5,000 for an IVF cycle or $1,000 for insemination.",
+      "fr": "Un cycle de FIV payé, un cycle de congélation d’ovules ou de sperme, et un nombre illimité de cycles d’insémination. Vous payez quand même les médicaments : environ 5 000 $ par cycle de FIV ou 1 000 $ par insémination."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "See your doctor or contact a clinic on the list. Ask how long its waiting list is.",
+        "fr": "Consultez votre médecin ou communiquez avec une clinique de la liste. Demandez combien de temps dure l’attente."
+      },
+      {
+        "en": "Keep receipts for what you pay. Ontario’s fertility tax credit may give some back.",
+        "fr": "Gardez les reçus de ce que vous payez. Le crédit d’impôt de l’Ontario pour la fertilité peut en rembourser une partie."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/get-fertility-treatments",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "A clinic that takes part",
+      "fr": "Une clinique participante"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the clinic to explain, or contact another clinic on the list.",
+      "fr": "Demandez des explications à la clinique ou communiquez avec une autre clinique de la liste."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/get-fertility-treatments",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, cycles covered and costs not covered",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,118 @@
+{
+  "id": "disaster-recovery-assistance-for-ontarians",
+  "name": {
+    "en": "Disaster Recovery Assistance for Ontarians",
+    "fr": "Aide aux sinistrés de l’Ontario"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Municipal Affairs and Housing",
+    "fr": "Ministère des Affaires municipales et du Logement de l’Ontario"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "household.homeDamagedByNaturalDisaster",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Ontario must have opened the program for your area. The open ones now are for the April 2026 floods in parts of Billings, Minden Hills, Muskoka Lakes and North Bay. Homes with more than $275,000 in insurance coverage are not likely to get it. Only low-income homes can claim for a sewer backup.",
+          "fr": "L’Ontario doit avoir activé le programme dans votre région. Il est ouvert pour les inondations d’avril 2026 dans certaines parties de Billings, de Minden Hills, de Muskoka Lakes et de North Bay. Les propriétaires dont l’assurance dépasse 275 000 $ ne sont probablement pas admissibles. Seuls les ménages à faible revenu peuvent demander une aide pour un refoulement d’égout."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.homeDamagedByNaturalDisaster",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "A homeowner for a main home, or a tenant. Small businesses, farms and non-profits have their own form.",
+    "fr": "Un propriétaire pour sa résidence principale, ou un locataire. Les petites entreprises, les fermes et les organismes sans but lucratif ont leur propre formulaire."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to 90% of basic clean-up, repair and replacement costs that insurance does not pay, to a limit of $250,000. You pay the first $500, unless your income is low.",
+      "fr": "Jusqu’à 90 % des coûts de base de nettoyage, de réparation et de remplacement que l’assurance ne paie pas, jusqu’à 250 000 $. Vous payez les premiers 500 $, sauf si votre revenu est faible."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your insurer for a letter that says what it covers. Take photos and keep receipts.",
+        "fr": "Demandez à votre assureur une lettre indiquant ce qu’il couvre. Prenez des photos et gardez les reçus."
+      },
+      {
+        "en": "Email the form to DisasterAssistance@Ontario.ca or mail it. You can ask for money in advance if you cannot pay first.",
+        "fr": "Envoyez le formulaire à DisasterAssistance@Ontario.ca ou par la poste. Vous pouvez demander une avance si vous ne pouvez pas payer d’abord."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/apply-disaster-recovery-assistance",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Letter about your coverage",
+          "fr": "Lettre sur votre couverture"
+        },
+        "whereToGet": {
+          "en": "Your insurance company",
+          "fr": "Votre assureur"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Disaster Recovery Assistance Program",
+      "fr": "Programme d’aide aux sinistrés"
+    },
+    "phone": "1-877-822-0116",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask for a reconsideration within 45 days of the date on the decision letter.",
+      "fr": "Demandez un réexamen dans les 45 jours suivant la date de la lettre de décision."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "January 18, 2027 for the April 2026 floods",
+    "fr": "Le 18 janvier 2027 pour les inondations d’avril 2026"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/apply-disaster-recovery-assistance",
+      "checkedOn": "2026-12-30",
+      "supports": "Open areas, 90%, $250,000 and $500 limits, and deadlines",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

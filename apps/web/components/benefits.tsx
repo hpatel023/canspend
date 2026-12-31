@@ -55,7 +55,7 @@ function Plan() {
         ) : <p>{b.noTotal}</p>}
         {received > 0 ? <p>{b.receivedTotal}: <strong><Cents value={received} /></strong></p> : null}
       </section>
-      <p className="note">{b.federalOnly}</p>
+      <p className="note">{saved.province === 'on' ? b.inOntario : b.otherProvince}</p>
       <section className="card">
         <h2>{b.quick}</h2>
         <NextQuestion />

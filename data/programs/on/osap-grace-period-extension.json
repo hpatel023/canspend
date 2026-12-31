@@ -1,0 +1,130 @@
+{
+  "id": "osap-grace-period-extension",
+  "name": {
+    "en": "Six more months before you repay OSAP",
+    "fr": "Six mois de plus avant de rembourser le RAFEO"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Student Assistance Program (OSAP)",
+    "fr": "Régime d’aide financière aux étudiantes et étudiants de l’Ontario (RAFEO)"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hasGovernmentStudentLoan",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.leftFullTimeStudiesWithin6Months",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.works30HoursForOwnNewBusinessOrNonProfit",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Schools, hospitals and governments do not count as non-profits here.",
+          "fr": "Les écoles, les hôpitaux et les gouvernements ne comptent pas ici comme organismes sans but lucratif."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasGovernmentStudentLoan",
+    "person.leftFullTimeStudiesWithin6Months",
+    "person.province",
+    "person.works30HoursForOwnNewBusinessOrNonProfit"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The borrower",
+    "fr": "L’emprunteur"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "No payments on the Ontario part of your loan for six more months. Interest still adds up. The federal part is not included.",
+      "fr": "Aucun paiement sur la partie ontarienne de votre prêt pendant six mois de plus. Les intérêts s’accumulent. La partie fédérale n’est pas incluse."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Choose the form for business owners or for non-profit workers. Paid and volunteer work both count at a non-profit.",
+        "fr": "Choisissez le formulaire pour propriétaires d’entreprise ou pour travailleurs d’organismes sans but lucratif. Le travail payé et le bénévolat comptent dans un tel organisme."
+      },
+      {
+        "en": "Send it so that it arrives within six months of leaving school.",
+        "fr": "Envoyez-le pour qu’il arrive dans les six mois suivant la fin de vos études."
+      }
+    ],
+    "applyUrl": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109293",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "National Student Loans Service Centre",
+      "fr": "Centre de service national de prêts aux étudiants"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Contact the National Student Loans Service Centre.",
+      "fr": "Communiquez avec le Centre de service national de prêts aux étudiants."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Within six months of leaving full-time studies",
+    "fr": "Dans les six mois suivant la fin des études à temps plein"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109293",
+      "checkedOn": "2026-12-30",
+      "supports": "Rules for new business owners and deadline",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109295",
+      "checkedOn": "2026-12-30",
+      "supports": "Rules for non-profit workers and deadline",
+      "fields": [
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

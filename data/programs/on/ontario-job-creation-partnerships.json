@@ -1,0 +1,99 @@
+{
+  "id": "ontario-job-creation-partnerships",
+  "name": {
+    "en": "Ontario Job Creation Partnerships",
+    "fr": "Partenariats pour la création d’emplois de l’Ontario"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Labour, Immigration, Training and Skills Development",
+    "fr": "Ministère du Travail, de l’Immigration, de la Formation et du Développement des compétences de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.availableAndLookingForWork",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must be unemployed and allowed to work in Canada. You also need a link to EI: a claim now or in the last five years, or premiums paid in three of the last 10 years on earnings of $2,000 or more.",
+          "fr": "Vous devez être sans emploi et autorisé à travailler au Canada. Il faut aussi un lien avec l’AE : une demande active ou terminée depuis cinq ans ou moins, ou des cotisations payées pendant trois des 10 dernières années sur des gains de 2 000 $ ou plus."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.availableAndLookingForWork",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "An unemployed person",
+    "fr": "Une personne sans emploi"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You gain work experience on a project of up to 52 weeks while you receive EI or other financial help.",
+      "fr": "Vous acquérez de l’expérience dans un projet d’au plus 52 semaines tout en recevant l’AE ou une autre aide financière."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask Employment Ontario for an appointment. The service provider looks for a project near you.",
+        "fr": "Demandez un rendez-vous à Emploi Ontario. Le fournisseur de services cherche un projet près de chez vous."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/ontario-job-creation-partnerships",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "An Employment Ontario service provider",
+      "fr": "Un fournisseur de services d’Emploi Ontario"
+    },
+    "phone": "1-800-387-5656",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call Employment Ontario at 1-800-387-5656.",
+      "fr": "Appelez Emploi Ontario au 1-800-387-5656."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/ontario-job-creation-partnerships",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can join, how participants are paid and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

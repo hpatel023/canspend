@@ -1,0 +1,114 @@
+{
+  "id": "motor-vehicle-accident-claims-fund",
+  "name": {
+    "en": "Motor Vehicle Accident Claims Fund",
+    "fr": "Fonds d’indemnisation des victimes d’accidents de véhicules automobiles"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Public and Business Service Delivery and Procurement",
+    "fr": "Ministère des Services au public et aux entreprises et de l’Approvisionnement de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hurtOrPropertyDamagedInAccidentWithNoInsurance",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The accident must be in Ontario, with no car insurance to pay for it. A hit-and-run counts for injuries. For property, damage must be over $100, and the at-fault driver and owner must be known.",
+          "fr": "L’accident doit avoir eu lieu en Ontario, sans assurance automobile pour le couvrir. Un délit de fuite compte pour les blessures. Pour les biens, les dommages doivent dépasser 100 $, et le conducteur fautif et le propriétaire doivent être connus."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hurtOrPropertyDamagedInAccidentWithNoInsurance",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "An injured walker, cyclist or passenger, a property owner, or the family of someone who died",
+    "fr": "Un piéton, un cycliste ou un passager blessé, le propriétaire d’un bien, ou la famille d’une personne décédée"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Accident benefits for injuries, plus death and funeral benefits. Up to $10,000 for property, less $100, but not for vehicles. Up to $200,000 for each accident if you sue.",
+      "fr": "Des indemnités d’accident pour les blessures, et des prestations de décès et funéraires. Jusqu’à 10 000 $ pour les biens, moins 100 $, mais pas pour les véhicules. Jusqu’à 200 000 $ par accident en cas de poursuite."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get the police report.",
+        "fr": "Obtenez le rapport de police."
+      },
+      {
+        "en": "Send the forms listed on the page by email or mail. For property damage over $3,000, you must also sue.",
+        "fr": "Envoyez les formulaires indiqués dans la page par courriel ou par la poste. Pour des dommages matériels de plus de 3 000 $, vous devez aussi intenter une poursuite."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/motor-vehicle-accident-claims-fund",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Police report",
+          "fr": "Rapport de police"
+        },
+        "whereToGet": {
+          "en": "The police service",
+          "fr": "Le service de police"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Motor Vehicle Accident Claims Fund",
+      "fr": "Fonds d’indemnisation des victimes d’accidents de véhicules automobiles"
+    },
+    "phone": "1-800-268-7188",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call 1-800-268-7188. A lawyer can tell you about other options.",
+      "fr": "Appelez au 1-800-268-7188. Un avocat peut vous parler d’autres recours."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/motor-vehicle-accident-claims-fund",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can apply, limits, documents and contacts",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,101 @@
+{
+  "id": "land-titles-assurance-fund",
+  "name": {
+    "en": "Land Titles Assurance Fund",
+    "fr": "Caisse d’assurance des droits immobiliers"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "ServiceOntario",
+    "fr": "ServiceOntario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.lostMoneyToTitleFraudOrRegistryError",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.lostMoneyToTitleFraudOrRegistryError",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who lost money",
+    "fr": "La personne qui a perdu de l’argent"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It can pay back losses from real estate fraud or a land registry mistake, plus fair legal costs.",
+      "fr": "Elle peut rembourser les pertes dues à une fraude immobilière ou à une erreur du registre foncier, ainsi que des frais juridiques raisonnables."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out the application and affidavit and attach your proof.",
+        "fr": "Remplissez la demande et l’affidavit et joignez vos preuves."
+      },
+      {
+        "en": "Email or mail them to the Director of Titles.",
+        "fr": "Envoyez-les par courriel ou par la poste au directeur des droits immobiliers."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/compensation-loss-land-titles-assurance-fund",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Director of Titles, ServiceOntario",
+      "fr": "Directeur des droits immobiliers, ServiceOntario"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "If the claim is not paid in full, there may be a hearing where you can present your case.",
+      "fr": "Si la demande n’est pas payée en entier, une audience peut avoir lieu et vous pouvez y présenter votre dossier."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Within 6 years of the loss",
+    "fr": "Dans les 6 ans suivant la perte"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/compensation-loss-land-titles-assurance-fund",
+      "checkedOn": "2026-12-30",
+      "supports": "Losses covered, six-year limit and how to claim",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

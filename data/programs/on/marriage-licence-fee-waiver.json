@@ -1,0 +1,107 @@
+{
+  "id": "marriage-licence-fee-waiver",
+  "name": {
+    "en": "No provincial marriage licence fee for First Nations couples",
+    "fr": "Dispense des droits provinciaux de licence de mariage pour les couples des Premières Nations"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "ServiceOntario",
+    "fr": "ServiceOntario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.isGettingMarriedInOntario",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Both of you must be registered, or able to register, under the Indian Act, and live in Ontario on a reserve or Crown land.",
+          "fr": "Vous devez tous deux être inscrits, ou avoir le droit de l’être, selon la Loi sur les Indiens, et habiter en Ontario dans une réserve ou sur une terre de la Couronne."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.isGettingMarriedInOntario",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The couple",
+    "fr": "Le couple"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "once",
+    "formula": {
+      "cents": 7500
+    },
+    "duration": {
+      "en": "The town may still charge its own fee.",
+      "fr": "La municipalité peut quand même facturer ses propres frais."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "One of you swears or affirms the fee waiver form in front of a commissioner, such as city hall staff.",
+        "fr": "L’un de vous signe sous serment le formulaire de dispense devant un commissaire, comme un employé municipal."
+      },
+      {
+        "en": "Hand it in when you pick up the licence.",
+        "fr": "Remettez-le au moment d’obtenir la licence."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/getting-married",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your city or town",
+      "fr": "Votre municipalité"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the city or town clerk to explain.",
+      "fr": "Demandez des explications au greffier municipal."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/getting-married",
+      "checkedOn": "2026-12-30",
+      "supports": "$75 fee waiver and who qualifies",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

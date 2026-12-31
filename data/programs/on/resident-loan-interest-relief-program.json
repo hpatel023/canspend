@@ -1,0 +1,109 @@
+{
+  "id": "resident-loan-interest-relief-program",
+  "name": {
+    "en": "Resident Loan Interest Relief Program",
+    "fr": "Programme d’exonération des intérêts sur les prêts pour médecins résidents"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Health",
+    "fr": "Ministère de la Santé de l’Ontario"
+  },
+  "type": "loan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.isOntarioMedicalResident",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.hasGovernmentStudentLoan",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must agree to work as a doctor in Ontario for five years, and your loans must be in good standing.",
+          "fr": "Vous devez accepter de travailler comme médecin en Ontario pendant cinq ans, et vos prêts doivent être en règle."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasGovernmentStudentLoan",
+    "person.isOntarioMedicalResident",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A medical resident",
+    "fr": "Un médecin résident"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "No loan payments or interest during your residency. If you break the agreement, you repay the interest and may owe up to $4,000 in costs.",
+      "fr": "Aucun paiement ni intérêt pendant votre résidence. Si vous rompez l’entente, vous remboursez les intérêts et pourriez devoir jusqu’à 4 000 $ de frais."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply on the page between June 1 and September 30. Keep paying your loans until you are told they are paid out.",
+        "fr": "Faites la demande dans la page entre le 1er juin et le 30 septembre. Continuez de payer vos prêts jusqu’à ce qu’on vous confirme leur remboursement."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/resident-loan-interest-relief-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The program’s application centre, online",
+      "fr": "Le centre de demande du programme, en ligne"
+    },
+    "phone": "1-833-435-4151",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Call 1-833-435-4151 or write to rlirp@accerta.ca.",
+      "fr": "Appelez au 1-833-435-4151 ou écrivez à rlirp@accerta.ca."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "September 30 each year",
+    "fr": "Le 30 septembre de chaque année"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/resident-loan-interest-relief-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, five-year promise and yearly dates",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

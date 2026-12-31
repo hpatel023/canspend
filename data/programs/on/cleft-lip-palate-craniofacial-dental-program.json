@@ -1,0 +1,109 @@
+{
+  "id": "cleft-lip-palate-craniofacial-dental-program",
+  "name": {
+    "en": "Cleft Lip and Palate/Craniofacial Dental Program",
+    "fr": "Programme de soins dentaires pour fissure labio-palatine et anomalies craniofaciales"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Health",
+    "fr": "Ministère de la Santé de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hasOntarioHealthCard",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.someoneHasCleftOrCraniofacialCondition",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "It is for children and young adults who are still growing. A centre on the list must assess the patient first.",
+          "fr": "Il vise les enfants et les jeunes adultes en croissance. Un centre de la liste doit d’abord évaluer le patient."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.someoneHasCleftOrCraniofacialCondition",
+    "person.hasOntarioHealthCard",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The patient or a parent",
+    "fr": "Le patient ou un parent"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to 75% of approved specialist dental costs that private insurance does not pay.",
+      "fr": "Jusqu’à 75 % des frais approuvés de spécialistes dentaires que l’assurance privée ne paie pas."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Call a centre on the list for an assessment. You can call without a referral.",
+        "fr": "Appelez un centre de la liste pour une évaluation. Vous pouvez appeler sans recommandation."
+      },
+      {
+        "en": "Wait for the centre to approve the plan and cost before treatment starts.",
+        "fr": "Attendez que le centre approuve le plan et le coût avant le début du traitement."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/ontario-cleft-lip-and-palate-and-craniofacial-dental-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "One of the centres on the list",
+      "fr": "Un des centres de la liste"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the centre’s dental director to explain.",
+      "fr": "Demandez des explications au directeur dentaire du centre."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/ontario-cleft-lip-and-palate-and-craniofacial-dental-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, 75% coverage, approval and centres",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

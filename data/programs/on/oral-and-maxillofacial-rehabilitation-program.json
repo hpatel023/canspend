@@ -1,0 +1,111 @@
+{
+  "id": "oral-and-maxillofacial-rehabilitation-program",
+  "name": {
+    "en": "Oral and Maxillofacial Rehabilitation Program",
+    "fr": "Programme de réadaptation buccale et maxillo-faciale"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Health",
+    "fr": "Ministère de la Santé de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "input": "person.hasOntarioHealthCard",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.needsJawProsthesisWithImplants",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The Assistive Devices Program must fund the prosthesis, and a treatment centre must find that you need implants.",
+          "fr": "Le Programme d’appareils et accessoires fonctionnels doit financer la prothèse, et un centre de traitement doit juger que les implants sont nécessaires."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.hasOntarioHealthCard",
+    "person.needsJawProsthesisWithImplants",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The patient",
+    "fr": "Le patient"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "It pays the full cost of dental implants that hold a special mouth prosthesis, for example after cancer or a face injury.",
+      "fr": "Il paie le coût total des implants dentaires qui retiennent une prothèse spéciale de la bouche, par exemple après un cancer ou une blessure au visage."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your doctor or dentist to fill out the form. Only the five treatment centres on the page can do the work.",
+        "fr": "Demandez à votre médecin ou dentiste de remplir le formulaire. Seuls les cinq centres de traitement de la page peuvent faire le travail."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/oral-and-maxillofacial-rehabilitation-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "A treatment centre on the list",
+      "fr": "Un centre de traitement de la liste"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the treatment centre to explain.",
+      "fr": "Demandez des explications au centre de traitement."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/oral-and-maxillofacial-rehabilitation-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies and the five treatment centres",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

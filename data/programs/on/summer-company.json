@@ -1,0 +1,149 @@
+{
+  "id": "summer-company",
+  "name": {
+    "en": "Summer Company (students who start a summer business)",
+    "fr": "Entreprise d’été (étudiants qui lancent une entreprise d’été)"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Economic Development, Job Creation and Trade",
+    "fr": "Ministère du Développement économique, de la Création d’emplois et du Commerce de l’Ontario"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 15
+      },
+      {
+        "input": "person.age",
+        "is": "lte",
+        "value": 29
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "any": [
+          {
+            "input": "person.isHighSchoolStudent",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.studentStatus",
+            "is": "in",
+            "value": [
+              "full-time",
+              "part-time"
+            ]
+          }
+        ]
+      },
+      {
+        "input": "person.startingOrGrowingSmallBusiness",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must go back to school after the summer, not already run a business, and work or study no more than 12 hours a week elsewhere. You can get it once.",
+          "fr": "Vous devez retourner à l’école après l’été, ne pas déjà exploiter une entreprise, et travailler ou étudier ailleurs au plus 12 heures par semaine. Vous pouvez en bénéficier une seule fois."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.immigrationStatus",
+    "person.isHighSchoolStudent",
+    "person.province",
+    "person.startingOrGrowingSmallBusiness",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student. If you are under 18, a parent or guardian signs too.",
+    "fr": "L’étudiant. Si vous avez moins de 18 ans, un parent ou tuteur signe aussi."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 300000,
+    "duration": {
+      "en": "Up to $1,500 to start and up to $1,500 when you finish.",
+      "fr": "Jusqu’à 1 500 $ au départ et jusqu’à 1 500 $ à la fin."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Contact a small business centre early in the year. You need a business plan and a cash flow plan.",
+        "fr": "Communiquez avec un centre pour petites entreprises en début d’année. Il faut un plan d’affaires et un plan de trésorerie."
+      },
+      {
+        "en": "Plan for at least 280 hours in high school, or 420 hours in college or university.",
+        "fr": "Prévoyez au moins 280 heures au secondaire, ou 420 heures au collège ou à l’université."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/start-summer-company-students",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "An Ontario Small Business Advisory Centre",
+      "fr": "Un centre ontarien de conseils aux petites entreprises"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the centre to explain its decision.",
+      "fr": "Demandez au centre d’expliquer sa décision."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "It was May 15 in 2026. The 2027 date is not on the page yet.",
+    "fr": "C’était le 15 mai en 2026. La date de 2027 ne figure pas encore dans la page."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/start-summer-company-students",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can apply, $3,000 maximum, hours and 2026 deadline",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -63,3 +63,20 @@ test('security headers are set', async ({ request }) => {
 test('an unknown page returns 404', async ({ request }) => {
   expect((await request.get('/de')).status()).toBe(404);
 });
+
+test('a visitor can search every program and narrow the list', async ({ page }) => {
+  await page.goto('/en/programs');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('All programs');
+  const rows = page.locator('ul.rows > li');
+  const everything = await rows.count();
+  await page.getByLabel('Which government?').selectOption('on');
+  const ontario = await rows.count();
+  expect(ontario).toBeGreaterThan(0);
+  expect(ontario).toBeLessThan(everything);
+  await expect(rows.filter({ hasText: 'Canada ·' })).toHaveCount(0);
+  await page.getByLabel('What applies to you?').selectOption('retirement');
+  expect(await rows.count()).toBeLessThan(ontario);
+  await page.getByLabel('What applies to you?').selectOption('all');
+  await page.getByLabel('Search').fill('dental');
+  await expect(rows.first()).toContainText(/dental/i);
+});

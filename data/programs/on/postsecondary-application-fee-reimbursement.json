@@ -1,0 +1,114 @@
+{
+  "id": "postsecondary-application-fee-reimbursement",
+  "name": {
+    "en": "Application fees paid back for current and former youth in care",
+    "fr": "Remboursement des droits de demande d’admission pour les jeunes pris en charge"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Student Assistance Program (OSAP)",
+    "fr": "Régime d’aide financière aux étudiantes et étudiants de l’Ontario (RAFEO)"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.isOrWasInExtendedSocietyCare",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must not already have a degree, diploma or certificate, and your program must be approved for OSAP. Law, medicine, teacher’s college and rehabilitation programs do not count. Age, income and adoption do not matter.",
+          "fr": "Vous ne devez pas déjà avoir un grade, un diplôme ou un certificat, et votre programme doit être approuvé par le RAFEO. Les programmes de droit, de médecine, d’enseignement et de réadaptation sont exclus. L’âge, le revenu et l’adoption ne comptent pas."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.isOrWasInExtendedSocietyCare",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "All fees for up to five university choices and five college choices, or up to $100 at a private or out-of-province school. You can use two of these four types.",
+      "fr": "Tous les droits pour jusqu’à cinq choix universitaires et cinq choix collégiaux, ou jusqu’à 100 $ dans une école privée ou hors province. Vous pouvez utiliser deux de ces quatre catégories."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Pay the fees and keep the receipts.",
+        "fr": "Payez les droits et gardez les reçus."
+      },
+      {
+        "en": "Send the signed form and receipts to fab@ontario.ca or by mail. Do not send a court order.",
+        "fr": "Envoyez le formulaire signé et les reçus à fab@ontario.ca ou par la poste. N’envoyez pas d’ordonnance du tribunal."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/ontario-postsecondary-application-fee-reimbursement-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Receipts for application fees",
+          "fr": "Reçus des droits de demande"
+        },
+        "whereToGet": {
+          "en": "The application service or school",
+          "fr": "Le service de demande ou l’école"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Ministry of Colleges, Universities, Research Excellence and Security",
+      "fr": "Ministère des Collèges et Universités, de l’Excellence en recherche et de la Sécurité"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Write to fab@ontario.ca.",
+      "fr": "Écrivez à fab@ontario.ca."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/ontario-postsecondary-application-fee-reimbursement-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, limits for 2027–2028 and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -40,14 +40,6 @@
     "checkedOn": "2026-12-30"
   },
   {
-    "id": "accessible-parking-permit",
-    "name": "Accessible Parking Permit",
-    "jurisdiction": "on",
-    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
-    "url": "https://www.ontario.ca/page/get-accessible-parking-permit",
-    "checkedOn": "2026-12-30"
-  },
-  {
     "id": "achievement-incentive-for-apprentice-sponsors",
     "name": "Achievement Incentive for apprentice sponsors",
     "jurisdiction": "on",
@@ -2141,14 +2133,6 @@
     "jurisdiction": "ca",
     "reason": "Run by each province. It is recorded with the province.",
     "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/housing-rebates/ontario-enhanced-new-housing.html",
-    "checkedOn": "2026-12-30"
-  },
-  {
-    "id": "ontario-fertility-program",
-    "name": "Ontario Fertility Program",
-    "jurisdiction": "on",
-    "reason": "A public service, not money, a credit or a discount to claim. Kept for a later guide to free services.",
-    "url": "https://www.ontario.ca/page/get-fertility-treatments",
     "checkedOn": "2026-12-30"
   },
   {

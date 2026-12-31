@@ -1,6 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { Program } from '@charles/data-schema';
+import { type Program, inputsUsed } from '@charles/data-schema';
+import { QUESTIONS, type TopicId } from '@charles/eligibility';
 
 const DATA = join(process.cwd(), '..', '..', 'data');
 
@@ -13,4 +14,10 @@ export async function shownPrograms(): Promise<Program[]> {
   const names = (await listData('programs')).filter((n) => n.endsWith('.json'));
   const all = (await Promise.all(names.map((n) => readData(`programs/${n}`)))) as Program[];
   return all.filter((p) => p.reviewStatus === 'verified' || p.reviewStatus === 'published');
+}
+
+/** The life events a program is about, read from the questions its rules need. A program that only needs basic facts has none. */
+export function topicsOf(program: Program): TopicId[] {
+  const used = inputsUsed(program.eligibility);
+  return [...new Set(QUESTIONS.filter((q) => used.has(q.input)).flatMap((q) => [q.topic, ...(q.also ?? [])]))].filter((topic) => topic !== 'core');
 }

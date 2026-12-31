@@ -1,0 +1,102 @@
+{
+  "id": "ontario-graduate-scholarship",
+  "name": {
+    "en": "Ontario Graduate Scholarship",
+    "fr": "Bourse d’études supérieures de l’Ontario"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Student Assistance Program (OSAP)",
+    "fr": "Régime d’aide financière aux étudiantes et étudiants de l’Ontario (RAFEO)"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.isOrWillBeGraduateStudentInOntario",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "It is a competition based on merit. You must study full-time for at least two terms at a school on the list.",
+          "fr": "C’est un concours fondé sur le mérite. Vous devez étudier à temps plein pendant au moins deux trimestres dans une école de la liste."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.isOrWillBeGraduateStudentInOntario",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A master’s or doctoral student in any subject",
+    "fr": "Un étudiant à la maîtrise ou au doctorat, dans tous les domaines"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 1000000,
+    "maxCents": 1500000,
+    "duration": {
+      "en": "$10,000 for two terms in a row, or $15,000 for three. You can win it again, up to two years for a master’s and four for a doctorate.",
+      "fr": "10 000 $ pour deux trimestres consécutifs, ou 15 000 $ pour trois. Vous pouvez l’obtenir de nouveau, jusqu’à deux ans à la maîtrise et quatre au doctorat."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply through the graduate studies office of each school that you want to attend. Dates are different at each school.",
+        "fr": "Faites la demande au bureau des études supérieures de chaque école visée. Les dates varient selon l’école."
+      }
+    ],
+    "applyUrl": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_111288",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your school’s graduate studies office",
+      "fr": "Le bureau des études supérieures de votre école"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask the graduate studies office about the next competition.",
+      "fr": "Renseignez-vous sur le prochain concours au bureau des études supérieures."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_111288",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, amounts, limits and schools",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

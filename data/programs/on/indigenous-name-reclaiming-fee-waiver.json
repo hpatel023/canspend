@@ -1,0 +1,107 @@
+{
+  "id": "indigenous-name-reclaiming-fee-waiver",
+  "name": {
+    "en": "Free name change to reclaim a traditional Indigenous name",
+    "fr": "Changement de nom gratuit pour reprendre un nom autochtone traditionnel"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "ServiceOntario",
+    "fr": "ServiceOntario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.reclaimingTraditionalIndigenousName",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must have lived in Ontario for the last 12 months. At age 16 or 17, you need consent.",
+          "fr": "Vous devez avoir habité en Ontario au cours des 12 derniers mois. À 16 ou 17 ans, il faut un consentement."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.reclaimingTraditionalIndigenousName"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "A residential school Survivor or their family. Any Indigenous person who takes back a traditional name can also ask.",
+    "fr": "Un survivant d’un pensionnat ou sa famille. Toute personne autochtone qui reprend un nom traditionnel peut aussi le demander."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "once",
+    "formula": {
+      "cents": 13700
+    },
+    "duration": {
+      "en": "The usual fee for an adult name change, which you do not pay.",
+      "fr": "Les droits habituels pour le changement de nom d’un adulte, que vous ne payez pas."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out the fee waiver form and the name change form for an adult or child.",
+        "fr": "Remplissez le formulaire de dispense des droits et la demande de changement de nom pour adulte ou enfant."
+      },
+      {
+        "en": "Send them to ServiceOntario. You can ask that the change not be published.",
+        "fr": "Envoyez-les à ServiceOntario. Vous pouvez demander que le changement ne soit pas publié."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/change-name",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "ServiceOntario",
+      "fr": "ServiceOntario"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask ServiceOntario to explain what is missing.",
+      "fr": "Demandez à ServiceOntario ce qui manque."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/change-name",
+      "checkedOn": "2026-12-30",
+      "supports": "Who can reclaim a name, no fee and forms",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "inherited-metabolic-diseases-program",
+  "name": {
+    "en": "Inherited Metabolic Diseases Program",
+    "fr": "Programme pour les maladies métaboliques héréditaires"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Health",
+    "fr": "Ministère de la Santé de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hasOntarioHealthCard",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.someoneHasInheritedMetabolicDisease",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The disease must be on the program’s list, and private insurance must not already cover the products.",
+          "fr": "La maladie doit figurer dans la liste du programme, et une assurance privée ne doit pas déjà couvrir les produits."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.someoneHasInheritedMetabolicDisease",
+    "person.hasOntarioHealthCard",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The patient. A doctor applies.",
+    "fr": "Le patient. Un médecin fait la demande."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "The full cost of listed drugs, supplements, infant formula and low-protein foods.",
+      "fr": "Le coût complet des médicaments, suppléments, préparations pour nourrissons et aliments faibles en protéines de la liste."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your doctor to fill out and send the form.",
+        "fr": "Demandez à votre médecin de remplir et d’envoyer le formulaire."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/inherited-metabolic-diseases-program",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your doctor sends it to the Ministry of Health",
+      "fr": "Votre médecin l’envoie au ministère de la Santé"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your doctor to contact the program.",
+      "fr": "Demandez à votre médecin de communiquer avec le programme."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/inherited-metabolic-diseases-program",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, what is covered and how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

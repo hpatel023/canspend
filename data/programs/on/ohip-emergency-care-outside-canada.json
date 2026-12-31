@@ -1,0 +1,120 @@
+{
+  "id": "ohip-emergency-care-outside-canada",
+  "name": {
+    "en": "OHIP: money back for emergency care outside Canada",
+    "fr": "Assurance-santé : remboursement de soins d’urgence à l’étranger"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Health",
+    "fr": "Ministère de la Santé de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.hasOntarioHealthCard",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.paidForEmergencyCareOutsideCanada",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The problem must be sudden and must have started outside Canada. A licensed hospital or health facility must have treated you.",
+          "fr": "Le problème doit être soudain et avoir commencé à l’étranger. Un hôpital ou un établissement de santé autorisé doit vous avoir traité."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasOntarioHealthCard",
+    "person.paidForEmergencyCareOutsideCanada",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The patient",
+    "fr": "Le patient"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to $50 a day as an outpatient, and $200 or $400 a day for a hospital stay. Doctors are paid at Ontario rates. This is often much less than the bill, so buy travel insurance.",
+      "fr": "Jusqu’à 50 $ par jour en consultation externe, et 200 $ ou 400 $ par jour d’hospitalisation. Les médecins sont payés aux tarifs de l’Ontario. C’est souvent bien moins que la facture : souscrivez une assurance voyage."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get a detailed statement and original receipts from the hospital and doctor.",
+        "fr": "Obtenez un relevé détaillé et les reçus originaux de l’hôpital et du médecin."
+      },
+      {
+        "en": "Send them with the Out of Province/Country Claims Submission form.",
+        "fr": "Envoyez-les avec le formulaire de demande de règlement hors province ou hors pays."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/ohip-coverage-while-outside-canada",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Detailed statement and original receipts",
+          "fr": "Relevé détaillé et reçus originaux"
+        },
+        "whereToGet": {
+          "en": "The hospital and doctor",
+          "fr": "L’hôpital et le médecin"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Ministry of Health, by email to CSBOttawa@ontario.ca or by mail",
+      "fr": "Ministère de la Santé, par courriel à CSBOttawa@ontario.ca ou par la poste"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You have 30 days after you get the written decision to ask for a hearing at the Health Services Appeal and Review Board.",
+      "fr": "Vous avez 30 jours après la décision écrite pour demander une audience à la Commission d’appel et de révision des services de santé."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/ohip-coverage-while-outside-canada",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, daily limits, documents and appeals",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

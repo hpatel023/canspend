@@ -1,0 +1,125 @@
+{
+  "id": "bursary-for-students-with-disabilities",
+  "name": {
+    "en": "Ontario Bursary for Students with Disabilities",
+    "fr": "Bourse de l’Ontario pour étudiantes et étudiants handicapés"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Student Assistance Program (OSAP)",
+    "fr": "Régime d’aide financière aux étudiantes et étudiants de l’Ontario (RAFEO)"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "full-time",
+          "part-time"
+        ]
+      },
+      {
+        "input": "person.needsEducationServicesOrEquipment",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.hasDisabilityRecognizedForStudentAid",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must have at least $1 of provincial need under full-time OSAP, or receive an Ontario Part-Time Grant or your school’s special bursary.",
+          "fr": "Vous devez avoir au moins 1 $ de besoin provincial selon le RAFEO à temps plein, ou recevoir une subvention ontarienne à temps partiel ou la bourse spéciale de votre école."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasDisabilityRecognizedForStudentAid",
+    "person.needsEducationServicesOrEquipment",
+    "person.province",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 200000,
+    "duration": {
+      "en": "For note-takers, tutors or special technology. One form also covers a federal grant of up to $20,000.",
+      "fr": "Pour des preneurs de notes, des tuteurs ou des technologies adaptées. Un seul formulaire couvre aussi une bourse fédérale d’au plus 20 000 $."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out the form with your school’s accessibility office.",
+        "fr": "Remplissez le formulaire avec le bureau d’accessibilité de votre école."
+      },
+      {
+        "en": "Wait for approval before you buy. Then buy within your study period and hand in receipts.",
+        "fr": "Attendez l’approbation avant d’acheter. Achetez ensuite pendant votre période d’études et remettez les reçus."
+      }
+    ],
+    "applyUrl": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109289",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your school’s financial aid office",
+      "fr": "Le bureau d’aide financière de votre école"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your school’s financial aid office for a review.",
+      "fr": "Demandez une révision au bureau d’aide financière de votre école."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "60 days before your study period ends",
+    "fr": "60 jours avant la fin de votre période d’études"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_109289",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, $2,000 limit, deadlines and receipts",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

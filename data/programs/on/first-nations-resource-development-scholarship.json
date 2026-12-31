@@ -1,0 +1,99 @@
+{
+  "id": "first-nations-resource-development-scholarship",
+  "name": {
+    "en": "First Nations Resource Development Scholarship",
+    "fr": "Bourse des Premières Nations pour la mise en valeur des ressources"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Student Assistance Program (OSAP)",
+    "fr": "Régime d’aide financière aux étudiantes et étudiants de l’Ontario (RAFEO)"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.isIndigenousStudentInOntario",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must belong to, or be connected to, a First Nation in Ontario. Your school must confirm that your program is approved.",
+          "fr": "Vous devez être membre d’une Première Nation de l’Ontario ou y être lié. Votre école doit confirmer que votre programme est approuvé."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.isIndigenousStudentInOntario",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "The whole cost of the program: tuition, fees, books and equipment. For 2026-27 it adds $2,500 for travel, child care or housing.",
+      "fr": "Le coût total du programme : droits de scolarité, frais, livres et équipement. Pour 2026-2027, elle ajoute 2 500 $ pour les déplacements, la garde d’enfants ou le logement."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask your school’s financial aid office for the scholarship form. You do not need to apply for OSAP.",
+        "fr": "Demandez le formulaire de bourse au bureau d’aide financière de votre école. Il n’est pas nécessaire de demander le RAFEO."
+      }
+    ],
+    "applyUrl": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_110873",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your school’s financial aid office",
+      "fr": "Le bureau d’aide financière de votre école"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your school’s financial aid office for a review.",
+      "fr": "Demandez une révision au bureau d’aide financière de votre école."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/POCONT1_110873",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, costs covered and $2,500 for 2026-27",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}

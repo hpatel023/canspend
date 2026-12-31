@@ -1,0 +1,99 @@
+{
+  "id": "ontario-kinship-and-customary-care-funding",
+  "name": {
+    "en": "Money for relatives and communities caring for a child in need of protection",
+    "fr": "Aide financière aux proches et aux communautés qui prennent soin d’un enfant ayant besoin de protection"
+  },
+  "formerNames": [],
+  "jurisdiction": "on",
+  "agency": {
+    "en": "Ontario Ministry of Children, Community and Social Services",
+    "fr": "Ministère des Services à l’enfance et des Services sociaux et communautaires de l’Ontario"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "on"
+      },
+      {
+        "input": "person.caresForChildInNeedOfProtection",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "A children’s aid society must approve you. Customary care is for First Nations, Inuit and Métis children and needs a declaration and an agreement.",
+          "fr": "Une société d’aide à l’enfance doit vous approuver. Les soins conformes aux traditions visent les enfants des Premières Nations, inuits et métis et exigent une déclaration et une entente."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.caresForChildInNeedOfProtection",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who cares for the child",
+    "fr": "La personne qui prend soin de l’enfant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Relatives and friends can get money to set up and for the child’s needs. Customary caregivers can get up to $6,000 once for each child, plus a regular subsidy equal to foster care rates.",
+      "fr": "Les proches peuvent recevoir de l’argent pour l’accueil et les besoins de l’enfant. Les personnes qui offrent des soins conformes aux traditions peuvent recevoir jusqu’à 6 000 $ une fois par enfant, plus une aide régulière égale aux tarifs des familles d’accueil."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Talk to the caseworker at the children’s aid society.",
+        "fr": "Parlez à l’intervenant de la société d’aide à l’enfance."
+      }
+    ],
+    "applyUrl": "https://www.ontario.ca/page/funding-caregivers-children-need-protection",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Your children’s aid society",
+      "fr": "Votre société d’aide à l’enfance"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask your children’s aid society to explain its decision.",
+      "fr": "Demandez à votre société d’aide à l’enfance d’expliquer sa décision."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www.ontario.ca/page/funding-caregivers-children-need-protection",
+      "checkedOn": "2026-12-30",
+      "supports": "Who qualifies, types of funding and the $6,000 limit",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-30",
+  "reviewStatus": "verified"
+}
