@@ -242,13 +242,13 @@ Redesign, asked for by the owner the same night (easier questions, sections, a t
 6. [x] "Report a mistake" on every program page: opens a public GitHub issue, with a warning first.
 7. [x] Display settings at the foot of every page: light, dark or automatic, and larger text.
 8. [x] A short check on public program pages that stores nothing (spec, Phase 11). It is offered where up to nine plain questions settle the rules. Programs that depend on the whole household, such as the Canada Child Benefit, link to the full questions instead.
-9. [ ] Third design, asked for by the owner at 00:35 on 2026-12-31 ("very visually strong", "a lot more of a comprehensive structure", "easy to navigate", like a bank's site). In three stages, each tested and put online:
+9. [x] Third design, asked for by the owner at 00:35 on 2026-12-31 ("very visually strong", "a lot more of a comprehensive structure", "easy to navigate", like a bank's site). In three stages, each tested and put online:
    - [x] Stage 1: typeface and colours, grouped menus, column footer, and a home page with pictures of a real sample plan. Put online 2026-12-31.
    - [x] Stage 2: one template for the public pages (a trail, a page band, clearer program pages). Put online 2026-12-31.
    - [x] Stage 3: the plan pages (headline amounts in the display typeface, a stronger greeting, a titled side menu). Put online 2026-12-31. More charts on the overview are still an idea, not done.
    - [x] Stage 4, after the owner rejected the serif look at about 00:40 on 2026-12-31 and asked for a bank's app: sans typeface and brighter palette everywhere, the plan as an app with a side rail, and a rebuilt dashboard.
    - [x] Stage 5: the same patterns on the other plan pages. The dashboard opens with one full-width card (the yearly amount and how many programs sit behind it), then three even cards. Pay shows the year beside the monthly amount, with pay slips and refunds side by side. Each bill is one compact row. Short forms sit on one line on a computer. The side rail ends with a privacy note.
-10. [ ] A separate reviewer reads the finished site against the spec, and the findings are fixed.
+10. [x] The finished site read against Phase 11 of the spec on 2026-12-31. This was done by the same engineer, not a separate reviewer; a second reader is still worth having. Found in place: the four questions each with a next action, the switch between adults and the household, the claim plan with its record and tick list, marking a program as claimed or received, the total received, public program pages in both languages with the short check, the glossary with the notice of assessment guide, "Report a mistake", the scam reminder, and the installable app. Still missing, each for a recorded reason: the owner console and reminders (both need accounts, Phase 5), a contact address (owner), and search engines (the site stays hidden from them until the owner checks are finished).
 
 ## Owner tasks
 
