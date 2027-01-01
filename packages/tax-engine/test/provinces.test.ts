@@ -74,14 +74,14 @@ describe('every province and territory', () => {
 });
 
 describe('a year in another province', () => {
-  const household: Household = { residence: 'bc', adults: [{ birthDate: '1990-01-01', jobs: [{ province: 'bc', pay: dollars(60000) }] }] };
+  const household: Household = { residence: 'sk', adults: [{ birthDate: '1990-01-01', jobs: [{ province: 'sk', pay: dollars(60000) }] }] };
   it('uses the province’s rates, basic amount and the CPP and EI credits, and says what is left out', () => {
-    const result = calculateYear(household, federal, null, OTHERS.bc);
+    const result = calculateYear(household, federal, null, OTHERS.sk);
     const [adult] = result.adults;
     const line = (id: string): number => adult?.lines.find((l) => l.line === id)?.cents ?? 0;
-    const credits = dollars(13216) + line('30800') + line('31200');
+    const credits = dollars(21411) + line('30800') + line('31200');
     expect(line('30800')).toBeGreaterThan(0);
-    expect(adult?.provincialTax).toBe(Math.round((0.077 * (adult?.taxableIncome ?? 0) - dollars(1058) - 0.056 * credits)));
+    expect(adult?.provincialTax).toBe(Math.round((0.125 * (adult?.taxableIncome ?? 0) - dollars(1119) - 0.105 * credits)));
     expect(result.omissions).toContain('provincial-basic');
     expect(result.omissions).not.toContain('provincial-tax');
   });

@@ -3,8 +3,8 @@
   "jurisdiction": "bc",
   "status": "provisional",
   "provisionalReason": {
-    "en": "The 2027 tax forms are not published yet. These numbers are the ones employers use for 2027 paycheques. Only the rates, the basic personal amount and the credits for CPP and EI are counted.",
-    "fr": "Les formulaires d’impôt de 2027 ne sont pas encore publiés. Ces chiffres sont ceux que les employeurs utilisent pour les paies de 2027. Seuls les taux, le montant personnel de base et les crédits pour le RPC et l’assurance-emploi sont comptés."
+    "en": "The 2027 tax forms are not published yet. The rates are the ones employers use for 2027 paycheques. The credits are the 2026 amounts, which British Columbia has frozen for 2027 to 2030.",
+    "fr": "Les formulaires d’impôt de 2027 ne sont pas encore publiés. Les taux sont ceux que les employeurs utilisent pour les paies de 2027. Les crédits sont les montants de 2026, que la Colombie-Britannique a gelés de 2027 à 2030."
   },
   "sources": [
     {
@@ -12,6 +12,18 @@
       "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
       "checkedOn": "2026-12-31",
       "supports": "T4127, 124th edition, effective January 1, 2027: table 8.1 rates, thresholds and constants; table 8.2 basic amount; chapters 2 and 4 formulas for this province or territory"
+    },
+    {
+      "id": "bc-credits",
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic",
+      "checkedOn": "2026-12-31",
+      "supports": "Base amounts for 2026, with no indexing from 2027 to 2030; donation rates, dividend credit rates and the tax reduction"
+    },
+    {
+      "id": "bc428-guide",
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-pc.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Form BC428 line by line: who can claim each amount, the $5,000 tuition transfer, and the net income used for the tax reduction"
     }
   ],
   "brackets": [
@@ -62,6 +74,193 @@
         "cents": 1321600
       },
       "source": "t4127"
+    },
+    {
+      "id": "age",
+      "label": {
+        "en": "Age amount",
+        "fr": "Montant en raison de l’âge"
+      },
+      "value": {
+        "cents": 592700
+      },
+      "source": "bc-credits"
+    },
+    {
+      "id": "age-threshold",
+      "label": {
+        "en": "Net income where the age amount starts to fall",
+        "fr": "Revenu net à partir duquel le montant en raison de l’âge diminue"
+      },
+      "value": {
+        "cents": 4411900
+      },
+      "source": "bc-credits"
+    },
+    {
+      "id": "spouse",
+      "label": {
+        "en": "Spouse or partner amount, and amount for an eligible dependant",
+        "fr": "Montant pour époux ou conjoint de fait, et pour une personne à charge admissible"
+      },
+      "value": {
+        "cents": 1131700
+      },
+      "source": "bc-credits"
+    },
+    {
+      "id": "spouse-base",
+      "label": {
+        "en": "Net income where the spouse or dependant amount reaches zero",
+        "fr": "Revenu net à partir duquel le montant pour conjoint ou personne à charge est nul"
+      },
+      "value": {
+        "cents": 1244900
+      },
+      "source": "bc-credits"
+    },
+    {
+      "id": "caregiver",
+      "label": {
+        "en": "British Columbia caregiver amount",
+        "fr": "Montant pour aidant naturel de la Colombie-Britannique"
+      },
+      "value": {
+        "cents": 578400
+      },
+      "source": "bc-credits"
+    },
+    {
+      "id": "caregiver-base",
+      "label": {
+        "en": "Net income where the caregiver amount reaches zero",
+        "fr": "Revenu net à partir duquel le montant pour aidant naturel est nul"
+      },
+      "value": {
+        "cents": 2535600
+      },
+      "source": "bc-credits"
+    },
+    {
+      "id": "pension-income",
+      "label": {
+        "en": "Pension income amount",
+        "fr": "Montant pour revenu de pension"
+      },
+      "value": {
+        "cents": 100000
+      },
+      "source": "bc-credits"
+    },
+    {
+      "id": "disability",
+      "label": {
+        "en": "Disability amount",
+        "fr": "Montant pour personnes handicapées"
+      },
+      "value": {
+        "cents": 991300
+      },
+      "source": "bc-credits"
+    },
+    {
+      "id": "disability-child",
+      "label": {
+        "en": "Disability supplement for a child under 18",
+        "fr": "Supplément pour enfant handicapé de moins de 18 ans"
+      },
+      "value": {
+        "cents": 578300
+      },
+      "source": "bc-credits"
+    },
+    {
+      "id": "disability-care-threshold",
+      "label": {
+        "en": "Care costs above which the child supplement falls",
+        "fr": "Frais de garde au-delà desquels le supplément pour enfant diminue"
+      },
+      "value": {
+        "cents": 335800
+      },
+      "source": "bc-credits"
+    },
+    {
+      "id": "medical-threshold",
+      "label": {
+        "en": "Medical costs: the most that is taken off",
+        "fr": "Frais médicaux : réduction maximale"
+      },
+      "value": {
+        "cents": 274800
+      },
+      "source": "bc-credits"
+    },
+    {
+      "id": "medical-rate",
+      "label": {
+        "en": "Medical costs: share of net income taken off",
+        "fr": "Frais médicaux : part du revenu net retranchée"
+      },
+      "value": {
+        "rate": "0.03"
+      },
+      "source": "bc-credits"
+    },
+    {
+      "id": "tuition-transfer",
+      "label": {
+        "en": "Most tuition a student can transfer",
+        "fr": "Maximum de frais de scolarité qu’un étudiant peut transférer"
+      },
+      "value": {
+        "cents": 500000
+      },
+      "source": "bc428-guide"
+    },
+    {
+      "id": "donation-rate",
+      "label": {
+        "en": "Donations over $200",
+        "fr": "Dons au-delà de 200 $"
+      },
+      "value": {
+        "rate": "0.168"
+      },
+      "source": "bc-credits"
+    },
+    {
+      "id": "donation-top-rate",
+      "label": {
+        "en": "Donations over $200 covered by income in the top bracket",
+        "fr": "Dons au-delà de 200 $ couverts par le revenu de la tranche la plus élevée"
+      },
+      "value": {
+        "rate": "0.205"
+      },
+      "source": "bc-credits"
+    },
+    {
+      "id": "dividend-eligible-credit",
+      "label": {
+        "en": "Dividend tax credit, eligible dividends",
+        "fr": "Crédit d’impôt pour dividendes déterminés"
+      },
+      "value": {
+        "rate": "0.12"
+      },
+      "source": "bc-credits"
+    },
+    {
+      "id": "dividend-other-credit",
+      "label": {
+        "en": "Dividend tax credit, other dividends",
+        "fr": "Crédit d’impôt pour dividendes autres que déterminés"
+      },
+      "value": {
+        "rate": "0.0196"
+      },
+      "source": "bc-credits"
     }
   ],
   "contributions": [],

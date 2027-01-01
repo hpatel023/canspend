@@ -201,6 +201,8 @@ export class HouseholdCalculator {
   readonly #ontario: Table | null;
   /** Another province or territory's numbers, for the shorter calculation by the payroll formula. */
   readonly #other: Table | null;
+  /** British Columbia's numbers, when its own form can be filled in. */
+  readonly #britishColumbia: Table | null;
   readonly #facts: readonly Facts[];
   readonly #relatives: readonly Relative[];
   readonly omissions = new Set<Omission>();
@@ -210,6 +212,7 @@ export class HouseholdCalculator {
     this.#federal = federal;
     this.#ontario = household.residence === 'on' ? ontario : null;
     this.#other = other && other.jurisdiction === household.residence && !['on', 'qc'].includes(household.residence) ? other : null;
+    this.#britishColumbia = this.#other?.jurisdiction === 'bc' && this.#other.has('spouse') ? this.#other : null;
     this.#facts = household.adults.map((a) => gatherFacts(a, federal));
     this.#relatives = listRelatives(household, federal.year);
     this.#findOmissions();
@@ -223,11 +226,12 @@ export class HouseholdCalculator {
     const children = this.#h.children ?? [];
     const ontario = this.#ontario;
     add(!ontario && !this.#other, 'provincial-tax');
-    add(this.#other !== null, 'provincial-basic');
+    add(this.#other !== null && !this.#britishColumbia, 'provincial-basic');
+    add(this.#britishColumbia !== null && this.#h.adults.some((a) => (a.tuitionCarriedForward ?? 0) > 0), 'provincial-tuition-carried');
     add(this.#h.residence === 'qc' || this.#h.adults.some((a) => a.jobs?.some((j) => j.province === 'qc')), 'quebec-work');
     add(has('eiRegular') && !this.#federal.has('ei-repayment-threshold'), 'ei-repayment');
     add(has('foreign'), 'foreign-tax-credit');
-    add(children.some((c) => (c.childcare ?? 0) > 0), 'ontario-child-care-credit');
+    add(this.#h.residence === 'on' && children.some((c) => (c.childcare ?? 0) > 0), 'ontario-child-care-credit');
     for (const situation of this.#h.situations ?? []) this.omissions.add(situation);
     add(this.#h.adults.some((a) => (a.income?.eiRegular ?? 0) > 0 && a.noRegularEiInTenYears === undefined), 'ei-repayment-exemption');
     // A dependant's own credits come before a transfer. Only their basic amount is known here.
@@ -508,41 +512,67 @@ export class HouseholdCalculator {
       provincial: { offered: 0, tuition: 0, needed: 0 },
     };
     const tuitionLeft = (adult.tuition ?? 0) + (adult.tuitionCarriedForward ?? 0) - tuition;
-    if (!on && this.#other) {
+    const bc = this.#britishColumbia;
+    if (!on && !bc && this.#other) {
       // Other provinces and territories: the rates, the basic personal amount and the CPP and EI credits, as an employer works it out.
       const provincialTax = add('provincial-tax', formulaTax(this.#other, fed, Exact.of(income.taxable), undefined, Exact.of(cppCredit + eiCredit)).round());
       return { credits: { federalTax, provincialTax, ontarioReductionBase: null, lines, tuitionLeft, tuitionTaken }, transfer };
     }
-    if (!on) return { credits: { federalTax, provincialTax: null, ontarioReductionBase: null, lines, tuitionLeft, tuitionTaken }, transfer };
+    const p = on ?? bc;
+    if (!p) return { credits: { federalTax, provincialTax: null, ontarioReductionBase: null, lines, tuitionLeft, tuitionTaken }, transfer };
 
-    // Form ON428, part B.
-    const onAge = add('58080', reducedByIncome(on));
-    const claim = (net: number): number => Math.min(on.cents('spouse'), orZero(on.cents('spouse-base') - net));
-    const onSpouse = add('58120', !single && claims ? claim(partnerNet) : 0);
-    const onDependant = add('58160', claimed ? claim(claimed.netIncome) : 0);
-    const care = (net: number): number => Math.min(on.cents('caregiver'), orZero(on.cents('caregiver-base') - net));
-    // Form TD1ON lists the relatives this covers. A spouse is not one of them.
-    const onCare = add('58185', (claims ? sum(otherAdults.map((r) => care(r.netIncome))) : 0) + (claimedAdult ? orZero(care(claimedAdult.netIncome) - onDependant) : 0));
-    const onPension = add('58360', Math.min(on.cents('pension-income'), pensionIncome));
-    const onDisability = add('58440', adult.disability ? on.cents('disability') : 0);
-    const onChildDisability = add('58480', dependantDisability(on, () => on.cents('basic-personal')));
-    const onTransferred = add('58640', unused(fromPartner?.provincial));
-    const onMedical = add('58769', medicalFor(on));
-    const onBasic = on.cents('basic-personal');
-    const onAmounts = onBasic + onAge + onSpouse + onDependant + onCare + cppCredit + eiCredit + onPension + onDisability + onChildDisability + interest + onTransferred + onMedical;
-    const onCredits = part(onAmounts, on.lowestRate) + part(firstGifts, on.lowestRate) + part(moreGifts, on.rate('donation-rate'));
-    add('61500', onCredits);
-    const onBracketTax = on.bracketTax(income.taxable);
-    const onCovered = income.taxable <= on.threshold(1) ? income.taxable : Exact.of(onBracketTax).over(on.lowestRate).round();
-    transfer.provincial = { offered: onAge + onPension + onDisability, tuition: 0, needed: orZero(onCovered - onBasic - cppCredit - eiCredit) };
+    // Forms ON428 and BC428, part B. The two follow the same lines, with their own amounts.
+    if (senior && !p.has('age-reduction-rate') && income.net > p.cents('age-threshold')) this.omissions.add('age-credit-provincial');
+    const pAge = add('58080', p.has('age-reduction-rate') ? reducedByIncome(p) : senior && income.net <= p.cents('age-threshold') ? p.cents('age') : 0);
+    const claim = (net: number): number => Math.min(p.cents('spouse'), orZero(p.cents('spouse-base') - net));
+    const pSpouse = add('58120', !single && claims ? claim(partnerNet) : 0);
+    const pDependant = add('58160', claimed ? claim(claimed.netIncome) : 0);
+    const care = (net: number): number => Math.min(p.cents('caregiver'), orZero(p.cents('caregiver-base') - net));
+    // Form TD1ON lists the relatives Ontario covers, without a spouse. British Columbia covers a spouse too, like federal line 30425.
+    const pCare = add(
+      bc ? '58175' : '58185',
+      (claims ? sum(otherAdults.map((r) => care(r.netIncome))) : 0) + (claimedAdult ? orZero(care(claimedAdult.netIncome) - pDependant) : 0) + (bc && !single && claims && partnerInfirm ? orZero(care(partnerNet) - pSpouse) : 0),
+    );
+    const pPension = add('58360', Math.min(p.cents('pension-income'), pensionIncome));
+    const pDisability = add('58440', adult.disability ? p.cents('disability') : 0);
+    const pChildDisability = add('58480', dependantDisability(p, () => p.cents('basic-personal')));
+    const pBasic = p.cents('basic-personal');
+    const pBracketTax = p.bracketTax(income.taxable);
+    const pCovered = income.taxable <= p.threshold(1) ? income.taxable : Exact.of(pBracketTax).over(p.lowestRate).round();
+    const pMedical = add('58769', medicalFor(p));
+    const beforeTuition = pBasic + pAge + pSpouse + pDependant + pCare + cppCredit + eiCredit + pPension + pDisability + pChildDisability;
+    // Ontario ended its tuition credit. Schedule BC(S11) works like the federal one; amounts carried from earlier years are not known here.
+    const pTuition = add('58560', bc ? Math.min(adult.tuition ?? 0, orZero(pCovered - beforeTuition)) : 0);
+    const pSpare = fromPartner?.provincial;
+    const pOtherSpare = unused(pSpare);
+    const pSpareTuition = pSpare && claims ? orZero(pSpare.offered + pSpare.tuition - pSpare.needed) - pOtherSpare : 0;
+    const pTransferred = add('58640', pOtherSpare + Math.min(pSpareTuition, orZero(pCovered - beforeTuition - pTuition - interest - pMedical - pOtherSpare)));
+    const pAmounts = beforeTuition + pTuition + interest + pTransferred + pMedical;
+    const pTopGifts = bc ? Math.min(moreGifts, orZero(income.taxable - bc.threshold(6))) : 0;
+    const pCredits = part(pAmounts, p.lowestRate) + part(firstGifts, p.lowestRate) + (bc ? part(pTopGifts, bc.rate('donation-top-rate')) : 0) + part(moreGifts - pTopGifts, p.rate('donation-rate'));
+    add('61500', pCredits);
+    transfer.provincial = {
+      offered: pAge + pPension + pDisability,
+      tuition: bc ? orZero(Math.min(adult.tuition ?? 0, bc.cents('tuition-transfer')) - pTuition) : 0,
+      needed: orZero(pCovered - pBasic - cppCredit - eiCredit - pTuition),
+    };
+    const pDividends =
+      part(taxableEligible, p.rate('dividend-eligible-credit')) + (p.has('dividend-other-credit') ? part(taxableOther, p.rate('dividend-other-credit')) : 0);
+
+    if (bc) {
+      // Form BC428, part C: the dividend credit, then the tax reduction on net income.
+      const left = orZero(pBracketTax - pCredits - add('61520', pDividends));
+      const most = orZero(bc.cents('reduction-max') - part(orZero(income.net - bc.cents('reduction-from')), bc.rate('reduction-rate')));
+      const provincialTax = left - add('bc-tax-reduction', Math.min(left, most));
+      lines.push({ line: '42800', cents: provincialTax });
+      return { credits: { federalTax, provincialTax, ontarioReductionBase: null, lines, tuitionLeft, tuitionTaken }, transfer };
+    }
+    if (!on) throw new Error('Missing provincial table');
 
     // Part C.
-    const line61 = orZero(onBracketTax - onCredits);
+    const line61 = orZero(pBracketTax - pCredits);
     const surtax = add('surtax', ontarioSurtax(on, Exact.of(line61)).round());
-    const onDividends = add(
-      '61520',
-      part(taxableEligible, on.rate('dividend-eligible-credit')) + (on.has('dividend-other-credit') ? part(taxableOther, on.rate('dividend-other-credit')) : 0),
-    );
+    const onDividends = add('61520', pDividends);
     const line73 = orZero(line61 + surtax - onDividends);
     const young = children.filter((c) => ageAtYearEnd(c.birthDate, year) <= 18).length;
     const impaired = children.filter((c) => c.infirm || c.disability).length + (this.#h.dependants ?? []).length;

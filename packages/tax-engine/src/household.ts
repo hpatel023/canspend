@@ -103,7 +103,7 @@ export interface Household {
 /** Things this engine knows it left out, so the site can say so. */
 export type Omission =
   | Situation | 'childcare-study-weeks' | 'ei-repayment-exemption' | 'pension-split-withholding' | 'dependant-own-credits'
-  | 'provincial-tax' | 'provincial-basic' | 'quebec-work' | 'top-up-credit' | 'other-dividend-credit' | 'ei-repayment' | 'minimum-tax' | 'gis-high-income'
+  | 'provincial-tax' | 'provincial-basic' | 'provincial-tuition-carried' | 'age-credit-provincial' | 'quebec-work' | 'top-up-credit' | 'other-dividend-credit' | 'ei-repayment' | 'minimum-tax' | 'gis-high-income'
   | 'lift-credit' | 'medical-provincial' | 'disability-child-provincial' | 'ontario-child-care-credit' | 'foreign-tax-credit';
 
 export interface Line {

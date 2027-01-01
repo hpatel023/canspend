@@ -103,7 +103,7 @@ Count: 11 done, 12 partly done, 3 not started, 1 blocked, 2 waiting on owner.
 - Manitoba is recorded but not shown. Two official pages give different thresholds, so it stays hidden until that is explained.
 - Quebec provincial tax is blocked: Revenu Québec refuses automated reading (task 5).
 - 2026 for the other provinces cannot be recorded: CRA has no readable 2026 payroll guide, and its page of 2026 rates has no basic amounts.
-- Other provincial credits (age, spouse, low-income reductions) are not in. Only Ontario has the full return.
+- Other provincial credits (age, spouse, low-income reductions) are in for Ontario, and for British Columbia from 2027. The other provinces and territories still have the basic amounts only.
 - "All of Canadian tax law" is far larger than this. The engine covers a wage earner's and a retired person's usual return, not business, rental, capital gains detail or trusts.
 - Owner check: compare one paycheque per province with CRA's payroll calculator.
 

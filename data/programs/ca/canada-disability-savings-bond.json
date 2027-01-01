@@ -40,7 +40,7 @@
         "input": "family.adjustedNetIncome",
         "is": "lt",
         "value": {
-          "cents": 5852300
+          "cents": 6004400
         }
       }
     ]
@@ -64,11 +64,11 @@
     "minCents": 0,
     "maxCents": 100000,
     "duration": {
-      "en": "The full $1,000 applies up to $38,237 of family income. Paid until the year you turn 49, up to $20,000 in total.",
-      "fr": "Le montant complet de 1 000 $ s’applique jusqu’à 38 237 $ de revenu familial. Versé jusqu’à l’année de vos 49 ans, au plus 20 000 $ au total."
+      "en": "The full $1,000 applies up to $39,231 of family income in 2027. Paid until the year you turn 49, up to $20,000 in total.",
+      "fr": "Le montant complet de 1 000 $ s’applique jusqu’à 39 231 $ de revenu familial en 2027. Versé jusqu’à l’année de vos 49 ans, au plus 20 000 $ au total."
     }
   },
-  "amountsUntil": "2026-12-31",
+  "amountsUntil": "2027-12-31",
   "incomeYearUsed": "two-years-before",
   "delivery": "application",
   "claim": {
@@ -154,8 +154,8 @@
     },
     {
       "url": "https://www.canada.ca/en/employment-social-development/programs/disability/savings/how-much.html",
-      "checkedOn": "2026-12-30",
-      "supports": "2026 income levels (2024 income), matching rates, yearly and lifetime limits, and carry-forward",
+      "checkedOn": "2026-12-31",
+      "supports": "2027 income levels (2025 income), matching rates, yearly and lifetime limits, and carry-forward",
       "fields": [
         "status",
         "eligibility",
@@ -165,6 +165,6 @@
       ]
     }
   ],
-  "verifiedOn": "2026-12-30",
+  "verifiedOn": "2026-12-31",
   "reviewStatus": "verified"
 }

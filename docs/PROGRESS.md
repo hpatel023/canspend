@@ -5,7 +5,7 @@
 | Phase | Status |
 |---|---|
 | 1. Foundation | Built locally; waiting on owner accounts for CI and the preview deployment |
-| 2. Tax engine | Federal and Ontario built in full. For 2027, ten more provinces and territories have provincial tax from the payroll guide's formulas (rates, basic amount, CPP and EI credits, and the BC reduction, Alberta supplemental credit and Yukon rules). Manitoba is recorded but held back. Quebec waiting on owner checks (`docs/manual-checks.md`) |
+| 2. Tax engine | Federal and Ontario built in full, and British Columbia in full for 2027. For 2027, nine more provinces and territories have provincial tax from the payroll guide's formulas (rates, basic amount, CPP and EI credits, and the BC reduction, Alberta supplemental credit and Yukon rules). Manitoba is recorded but held back. Quebec waiting on owner checks (`docs/manual-checks.md`) |
 | 3. Benefits research | Federal: 177 programs recorded in eight batches, 173 verified. Nothing is published. 38 federal programs wait on pages that did not open. Ontario: 118 programs recorded in five batches, all verified |
 | 4. Eligibility engine | Built for federal programs; spec review done and its bugs fixed |
 | 5. Design and onboarding | Built in the browser. Accounts wait for the owner's hosting decision |
@@ -47,7 +47,7 @@ On 2026-12-30 the owner asked the lead engineer to make all decisions. Spending,
 | Tax years | 2025 (final forms, used to prove the annual calculation), 2026 and 2027 (provisional) | The 2026 forms are not out until early 2027 |
 | Missing numbers | The engine leaves the item out and names it in `omissions` | A missing number is better than a wrong one |
 | Take-home pay for Quebec work | Federal deductions only, no total | The provincial part needs Revenu Québec's guide |
-| Tax in the other provinces and territories, 2027 | Shown for AB, BC, NB, NL, NS, NT, NU, PE, SK and YT with the note that only the rates, the basic personal amount and the CPP and EI credits are counted | Source: CRA guide T4127, 124th edition, effective 2027-01-01, Table 8.1 and the basic amounts, read twice on 2026-12-31. Every constant in the table follows from its thresholds and rates. Other credits (age, spouse, low-income reductions other than BC's) are not in yet, so the result is labelled as a basic estimate |
+| Tax in the other provinces and territories, 2027 | Shown for AB, NB, NL, NS, NT, NU, PE, SK and YT with the note that only the rates, the basic personal amount and the CPP and EI credits are counted | Source: CRA guide T4127, 124th edition, effective 2027-01-01, Table 8.1 and the basic amounts, read twice on 2026-12-31. Every constant in the table follows from its thresholds and rates. Other credits (age, spouse, low-income reductions other than BC's) are not in yet, so the result is labelled as a basic estimate |
 | Manitoba tax, 2027 | Recorded in `data/tax/2027/mb.json` and tested, but not shown on the site (`HELD` in `apps/web/app/data/[file]/route.ts`) | T4127 for 2027 gives thresholds of $47,000 and $100,000. CRA's page of 2026 rates gives $47,564 and $101,200. Nothing official explains the difference, so Manitoba residents still see federal tax only |
 | Ontario tax reduction per dependant, 2026 | $554 | The Ontario Fall Statement says $554. CRA guide T4032-ON for 2026 says $575 |
 | OAS repayment threshold, 2025 | $93,454 | CRA's indexation page and the T1 agree. Line 16 of the Federal Worksheet's text version says $93,343 |
@@ -311,6 +311,13 @@ The owner sent an audit of the live site with 23 fixes and asked for all of them
 - **Old years (fix 23).** The seven pages were read. Each old year is a real rule date (for example costs since April 1, 2019) or a note that the government page itself is dated. Nothing changed.
 - **Shared address.** Other sites published under the same github.io account could read this site's saved answers. The privacy page says so. The cure is the site's own domain, which costs money: owner's decision.
 - **Fifth design.** The owner said the site still looked machine-made and asked me to look at sites people made. Read for structure only: canada.ca Benefits, GOV.UK Benefits, a large bank's personal banking page and an investment firm's home page (two more refused automated access). None used numbered step cards, statistic tiles, icon grids or a closing call-to-action band; they use short headings and plain lists of links with one line each. The home page was rebuilt that way: no label above the headline, one headline colour, "What you can do here" as a ruled list beside the calculator, and the rest as two columns of ruled lists. The initials discs and the red numerals are gone.
+
+**British Columbia's tax in full for 2027, 2026-12-31.** The calculator now fills in Form BC428: age, spouse, eligible dependant, caregiver, pension, disability, tuition, medical and donation amounts, transfers from a partner, the dividend credit and the tax reduction.
+
+- Source: the province's own page of basic credits (2026 amounts, frozen for 2027 to 2030) and CRA's line-by-line guide. The guide's 2025 income limits ($12,181 and $24,810) equal what the same arithmetic gives for 2025.
+- The rate at which the age amount falls is only in a PDF worksheet and in the Act, and both sites close those pages to automated reading. For a senior with net income above $44,119 the age amount is left out and the page says so. It is worth at most $332.
+- Left out: provincial tuition carried from earlier years (only the federal figure is asked), volunteer and adoption amounts, minimum tax and the foreign tax credit.
+- Tests are worked by hand from the two sources, and a worker with no other credits is compared with the payroll formula at 41 levels of pay.
 
 **Three planning calculators, 2026-12-31.** On the Plans page: how much home a household can afford, when to start CPP and OAS, and RRSP or TFSA. Nothing typed in them is saved.
 
