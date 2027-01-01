@@ -1,0 +1,162 @@
+{
+  "id": "bc-assistance-program-for-students-with-disabilities",
+  "name": {
+    "en": "B.C. Assistance Program for Students with Disabilities",
+    "fr": "Programme d’aide de la Colombie-Britannique pour étudiants handicapés"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "StudentAid BC",
+    "fr": "StudentAid BC"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "full-time",
+          "part-time"
+        ]
+      },
+      {
+        "input": "person.hasDisabilityRecognizedForStudentAid",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.needsEducationServicesOrEquipment",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must attend a designated public or private post-secondary school in B.C. Either you take upgrading, English as a second language or Accessible Education and Training courses, or you study at the post-secondary level and have used up the Canada Student Grant for Services and Equipment.",
+          "fr": "Vous devez fréquenter un établissement postsecondaire désigné, public ou privé, en Colombie-Britannique. Soit vous suivez des cours de mise à niveau, d’anglais langue seconde ou de formation adaptée, soit vous étudiez au niveau postsecondaire et avez épuisé la bourse canadienne pour services et équipement."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasDisabilityRecognizedForStudentAid",
+    "person.needsEducationServicesOrEquipment",
+    "person.province",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to $10,000, or $12,000 if you need an attendant at school, for exceptional education-related services and adaptive equipment, depending on your need. The page does not say whether that is for each year.",
+      "fr": "Jusqu’à 10 000 $, ou 12 000 $ si vous avez besoin d’un accompagnateur à l’école, pour des services éducatifs exceptionnels et de l’équipement adapté, selon votre besoin. La page ne précise pas s’il s’agit d’un montant annuel."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Have your disability status verified by StudentAid BC first: in your student account, send the disability status application with the Disability Verification Form filled out by a qualified medical assessor. It usually takes about 6 weeks.",
+        "fr": "Faites d’abord vérifier votre statut de personne handicapée par StudentAid BC : dans votre compte étudiant, envoyez la demande de statut avec le formulaire de vérification rempli par un évaluateur médical qualifié. Cela prend habituellement environ 6 semaines."
+      },
+      {
+        "en": "Ask the accessibility services office at your school. For services, it fills out the Services Request form and sends it to StudentAid BC. For equipment, it sends the Equipment Request form to Assistive Technology BC.",
+        "fr": "Adressez-vous au bureau des services d’accessibilité de votre établissement. Pour des services, il remplit le formulaire de demande de services et l’envoie à StudentAid BC. Pour de l’équipement, il envoie le formulaire de demande d’équipement à Assistive Technology BC."
+      }
+    ],
+    "applyUrl": "https://studentaidbc.ca/explore/grants-scholarships/bc-assistance-program-students-disabilities",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "Disability Verification Form",
+        "title": {
+          "en": "Disability Verification Form",
+          "fr": "Formulaire de vérification du handicap (en anglais)"
+        },
+        "pageUrl": "https://studentaidbc.ca/apply/how-to-apply-disability-funding",
+        "completedBy": [
+          {
+            "who": "doctor",
+            "part": {
+              "en": "All of it, by a qualified medical assessor",
+              "fr": "Au complet, par un évaluateur médical qualifié"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "The accessibility services office at your school",
+      "fr": "Le bureau des services d’accessibilité de votre établissement"
+    },
+    "phone": "1-800-561-1818",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask for an appeal through your StudentAid BC account. Most appeals must be made at least six weeks before your study period ends. If it is denied, you can ask for the Appeal Committee.",
+      "fr": "Demandez un appel dans votre compte StudentAid BC. La plupart des appels doivent être faits au moins six semaines avant la fin de votre période d’études. En cas de refus, vous pouvez demander le comité d’appel."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://studentaidbc.ca/explore/grants-scholarships/bc-assistance-program-students-disabilities",
+      "checkedOn": "2026-12-31",
+      "supports": "Amounts, eligibility, relation to CSG-DSE",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/explore/grants-scholarships/canada-student-grant-services-and-equipment-students-disabilities",
+      "checkedOn": "2026-12-31",
+      "supports": "Federal services and equipment grant maximum",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/how-to-apply-disability-funding",
+      "checkedOn": "2026-12-31",
+      "supports": "Service and equipment request steps; automatic assessment list",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/explore/part-time",
+      "checkedOn": "2026-12-31",
+      "supports": "Listed for part-time students",
+      "fields": [
+        "eligibility"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

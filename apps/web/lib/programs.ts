@@ -21,3 +21,6 @@ export function topicsOf(program: Program): TopicId[] {
   const used = inputsUsed(program.eligibility);
   return [...new Set(QUESTIONS.filter((q) => used.has(q.input)).flatMap((q) => [q.topic, ...(q.also ?? [])]))].filter((topic) => topic !== 'core');
 }
+
+/** Today in Toronto, as YYYY-MM-DD. The pages are built on computers set to universal time, which is already tomorrow in the evening here. */
+export const buildDay = (now = new Date()): string => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(now);

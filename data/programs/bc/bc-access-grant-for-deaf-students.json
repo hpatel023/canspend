@@ -1,0 +1,169 @@
+{
+  "id": "bc-access-grant-for-deaf-students",
+  "name": {
+    "en": "B.C. Access Grant for Deaf Students",
+    "fr": "Subvention d’accès de la Colombie-Britannique pour étudiants sourds"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "StudentAid BC",
+    "fr": "StudentAid BC"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.isDeafAndStudiesInSignLanguageAbroad",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.hasDisabilityRecognizedForStudentAid",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person"
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "You must study full time at Gallaudet University in Washington, D.C., or the National Technical Institute for the Deaf in Rochester, New York, and have financial need.",
+          "fr": "Vous devez étudier à temps plein à l’Université Gallaudet, à Washington, ou au National Technical Institute for the Deaf, à Rochester (New York), et avoir un besoin financier."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasDisabilityRecognizedForStudentAid",
+    "person.immigrationStatus",
+    "person.isDeafAndStudiesInSignLanguageAbroad",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Help with the extra costs of attending a specialized school that teaches in American Sign Language. No amount is published.",
+      "fr": "Une aide pour les coûts supplémentaires liés à un établissement spécialisé qui enseigne en langue des signes américaine. Aucun montant n’est publié."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Have your disability status verified by StudentAid BC first: in your student account, send the disability status application with the Disability Verification Form filled out by a qualified medical assessor. It usually takes about 6 weeks.",
+        "fr": "Faites d’abord vérifier votre statut de personne handicapée par StudentAid BC : dans votre compte étudiant, envoyez la demande de statut avec le formulaire de vérification rempli par un évaluateur médical qualifié. Cela prend habituellement environ 6 semaines."
+      },
+      {
+        "en": "There is no separate form. Apply for student aid and you are checked for the grant.",
+        "fr": "Il n’y a pas de formulaire distinct. Demandez l’aide aux études et la subvention est évaluée en même temps."
+      }
+    ],
+    "applyUrl": "https://studentaidbc.ca/explore/grants-scholarships/bc-access-grant-deaf-students",
+    "automaticTrigger": {
+      "en": "Your StudentAid BC application",
+      "fr": "Votre demande à StudentAid BC"
+    },
+    "forms": [
+      {
+        "number": "Disability Verification Form",
+        "title": {
+          "en": "Disability Verification Form",
+          "fr": "Formulaire de vérification du handicap (en anglais)"
+        },
+        "pageUrl": "https://studentaidbc.ca/apply/how-to-apply-disability-funding",
+        "completedBy": [
+          {
+            "who": "doctor",
+            "part": {
+              "en": "All of it, by a qualified medical assessor",
+              "fr": "Au complet, par un évaluateur médical qualifié"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "StudentAid BC, through your online student account",
+      "fr": "StudentAid BC, dans votre compte étudiant en ligne"
+    },
+    "phone": "1-800-561-1818",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask for an appeal through your StudentAid BC account. Most appeals must be made at least six weeks before your study period ends. If it is denied, you can ask for the Appeal Committee.",
+      "fr": "Demandez un appel dans votre compte StudentAid BC. La plupart des appels doivent être faits au moins six semaines avant la fin de votre période d’études. En cas de refus, vous pouvez demander le comité d’appel."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Apply at least 6 weeks before your study period ends. Applications for a school year usually open in June.",
+    "fr": "Faites la demande au moins 6 semaines avant la fin de votre période d’études. Les demandes pour une année scolaire ouvrent habituellement en juin."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://studentaidbc.ca/explore/grants-scholarships/bc-access-grant-deaf-students",
+      "checkedOn": "2026-12-31",
+      "supports": "Eligibility, eligible schools, no separate application",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/eligibility",
+      "checkedOn": "2026-12-31",
+      "supports": "Continued availability outside Canada",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/how-to-apply-disability-funding",
+      "checkedOn": "2026-12-31",
+      "supports": "Disability status verification",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/news/general/changes-student-aid-students-private-schools",
+      "checkedOn": "2026-12-31",
+      "supports": "Grant continues after August 1, 2026 changes",
+      "fields": [
+        "eligibility"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,263 @@
+{
+  "id": "bc-student-loan",
+  "name": {
+    "en": "Canada-B.C. integrated student loan (full-time)",
+    "fr": "Prêt étudiant intégré Canada–Colombie-Britannique (temps plein)"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "StudentAid BC",
+    "fr": "StudentAid BC"
+  },
+  "type": "loan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "full-time"
+        ]
+      },
+      {
+        "input": "person.isHighSchoolStudent",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person"
+        ]
+      },
+      {
+        "input": "person.restrictedFromStudentAid",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.inDesignatedProgram",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must count as a B.C. resident for student aid: you last lived 12 months in a row in B.C. while not a full-time student or, if your application counts your parents, they did. A permanent resident or protected person who has not lived 12 months in a row in any province counts if they live and will study in B.C. Your need is worked out from your costs and from last year’s income: yours and, where they count, your parents’ or partner’s.",
+          "fr": "Vous devez être considéré comme résident de la Colombie-Britannique pour l’aide aux études : vous y avez habité 12 mois de suite sans être étudiant à temps plein ou, si votre demande tient compte de vos parents, ce sont eux qui y ont habité. Un résident permanent ou une personne protégée qui n’a habité 12 mois de suite dans aucune province est admissible s’il ou elle habite et étudiera en Colombie-Britannique. Votre besoin est établi à partir de vos coûts et du revenu de l’an dernier : le vôtre et, s’il y a lieu, celui de vos parents ou de votre conjoint."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.immigrationStatus",
+    "person.inDesignatedProgram",
+    "person.isHighSchoolStudent",
+    "person.province",
+    "person.restrictedFromStudentAid",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Loans and grants together of up to $520 for each week of full-time study in 2026/27, or $740 with dependent children. The amount depends on your assessed need. B.C. has charged no interest on its student loans since February 19, 2019. Repayment starts on the first day of the seventh month after your studies end.",
+      "fr": "Des prêts et bourses totalisant jusqu’à 520 $ par semaine d’études à temps plein en 2026-2027, ou 740 $ avec des enfants à charge. Le montant dépend du besoin évalué. La Colombie-Britannique ne facture plus d’intérêts sur ses prêts étudiants depuis le 19 février 2019. Le remboursement commence le premier jour du septième mois après la fin des études."
+    }
+  },
+  "amountsUntil": "2027-07-31",
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Create a BC Services Card account and log in to your StudentAid BC student account. The application asks for your social insurance number.",
+        "fr": "Créez un compte BC Services Card et ouvrez votre compte étudiant StudentAid BC. La demande exige votre numéro d’assurance sociale."
+      },
+      {
+        "en": "Submit a full-time application for your program year. If asked, your parents or partner add their information in their own portal.",
+        "fr": "Soumettez une demande à temps plein pour votre année scolaire. Sur demande, vos parents ou votre conjoint ajoutent leurs renseignements dans leur propre portail."
+      },
+      {
+        "en": "Accept your Notice of Assessment. New borrowers register with the National Student Loans Service Centre and sign the loan agreement online.",
+        "fr": "Acceptez votre avis d’évaluation. Les nouveaux emprunteurs s’inscrivent au Centre de service national de prêts aux étudiants et signent l’entente de prêt en ligne."
+      },
+      {
+        "en": "You must take at least 60% of a full course load, or 40% with a recognized disability. Your school confirms your enrolment before money is sent.",
+        "fr": "Vous devez suivre au moins 60 % d’une charge de cours complète, ou 40 % avec un handicap reconnu. Votre établissement confirme votre inscription avant le versement."
+      },
+      {
+        "en": "The same application checks you for Canada Student Grants and the B.C. Access Grant.",
+        "fr": "La même demande sert à évaluer les bourses canadiennes pour étudiants et la subvention d’accès de la Colombie-Britannique."
+      },
+      {
+        "en": "On December 31, 2026, StudentAid BC’s home page said new applications from students at private schools were on hold.",
+        "fr": "Le 31 décembre 2026, la page d’accueil de StudentAid BC indiquait que les nouvelles demandes d’étudiants d’établissements privés étaient suspendues."
+      }
+    ],
+    "applyUrl": "https://studentaidbc.ca/explore/full-time",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "StudentAid BC, through your online student account",
+      "fr": "StudentAid BC, dans votre compte étudiant en ligne"
+    },
+    "phone": "1-800-561-1818",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask for an appeal through your StudentAid BC account. Most appeals must be made at least six weeks before your study period ends. If it is denied, you can ask for the Appeal Committee.",
+      "fr": "Demandez un appel dans votre compte StudentAid BC. La plupart des appels doivent être faits au moins six semaines avant la fin de votre période d’études. En cas de refus, vous pouvez demander le comité d’appel."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Apply at least 6 weeks before your study period ends. Applications for a school year usually open in June.",
+    "fr": "Faites la demande au moins 6 semaines avant la fin de votre période d’études. Les demandes pour une année scolaire ouvrent habituellement en juin."
+  },
+  "lookback": {
+    "en": "No. Funding cannot be issued after your studies end.",
+    "fr": "Non. Aucun financement n’est versé après la fin des études."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "bc-access-grant-full-time",
+    "bc-access-grant-for-students-with-disabilities",
+    "bc-nurses-education-bursary"
+  ],
+  "sources": [
+    {
+      "url": "https://studentaidbc.ca/explore/full-time",
+      "checkedOn": "2026-12-31",
+      "supports": "What the integrated loan is, course load, interest-free statement, income assistance note",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount",
+        "deadline",
+        "lookback",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/news/general/eliminating-interest-bc-student-loans",
+      "checkedOn": "2026-12-31",
+      "supports": "Elimination of interest on B.C. loans from February 19, 2019 (news item updated January 16, 2020)",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/eligibility",
+      "checkedOn": "2026-12-31",
+      "supports": "Basic eligibility, residency, school rules, need formula, 2026/27 living allowances, weekly and lifetime limits",
+      "fields": [
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/how-to-apply",
+      "checkedOn": "2026-12-31",
+      "supports": "Application steps and deadlines",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/receive",
+      "checkedOn": "2026-12-31",
+      "supports": "Notice of Assessment, MSFAA, confirmation of enrolment, seven business days",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Appeal route, deadlines, six weeks, 15 calendar days, Appeal Committee",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/maintain/circumstances",
+      "checkedOn": "2026-12-31",
+      "supports": "Change requests; funding cannot be issued after studies end",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/maintain/responsibilities",
+      "checkedOn": "2026-12-31",
+      "supports": "Withdrawal and scholastic standing rules",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/repay/understand-loan-repayment",
+      "checkedOn": "2026-12-31",
+      "supports": "Start of repayment",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/news/general/studentaid-bc-applications-202627-are-now-open",
+      "checkedOn": "2026-12-31",
+      "supports": "2026/27 applications opened June 23, 2026",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/news/general/changes-student-aid-students-private-schools",
+      "checkedOn": "2026-12-31",
+      "supports": "Private school changes from August 1, 2026",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/",
+      "checkedOn": "2026-12-31",
+      "supports": "Hold on new applications from private institutions; current processing dates",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/contact-us",
+      "checkedOn": "2026-12-31",
+      "supports": "Phone numbers",
+      "fields": [
+        "eligibility"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

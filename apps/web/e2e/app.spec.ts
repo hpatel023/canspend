@@ -416,7 +416,7 @@ for (const locale of ['en', 'fr'] as const) {
       expect(problems).toEqual([]);
     });
   }
-  for (const path of ['programs', 'programs/canada-child-benefit', 'programs/disability-tax-credit', 'search', 'events', 'events/baby', 'events/split', 'ages', 'ready', 'glossary', 'how', 'privacy']) {
+  for (const path of ['programs', 'programs/canada-child-benefit', 'programs/disability-tax-credit', 'search', 'events', 'events/baby', 'events/split', 'ages', 'ready', 'glossary', 'how', 'changes', 'privacy']) {
     test(`the public page ${path} is accessible and fits a small phone (${locale})`, async ({ page }) => {
       await page.goto(`/${locale}/${path}`);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

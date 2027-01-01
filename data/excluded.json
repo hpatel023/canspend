@@ -3494,5 +3494,53 @@
     "reason": "A sales tax rule applied by the seller at the till, not something to claim. The used zero-emission vehicle exemption ended for purchases on or after May 1, 2025.",
     "url": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst/exemptions",
     "checkedOn": "2026-12-31"
+  },
+  {
+    "id": "bc-scholarship-society-programs",
+    "name": "B.C. Scholarship Society programs",
+    "jurisdiction": "bc",
+    "reason": "StudentAid BC names three programs (Indigenous Students Awards, International Scholarships, Transfer Scholarships) and sends students to the society. The society's own site is not on the official list, so amounts and deadlines could not be read.",
+    "url": "https://studentaidbc.ca/explore/grants-scholarships/bc-scholarship-society-programs",
+    "checkedOn": "2026-12-31"
+  },
+  {
+    "id": "bc-repayment-assistance-plan",
+    "name": "Repayment Assistance Plan for B.C. student loans",
+    "jurisdiction": "bc",
+    "reason": "Covered by the federal record repayment-assistance-plan. One application covers both parts of an integrated Canada-B.C. loan.",
+    "url": "https://studentaidbc.ca/repay/repayment-help/repayment-assistance-plan",
+    "checkedOn": "2026-12-31"
+  },
+  {
+    "id": "bc-repayment-assistance-plan-disabilities",
+    "name": "Repayment Assistance Plan for Borrowers with Disabilities, B.C. student loans",
+    "jurisdiction": "bc",
+    "reason": "Covered by the federal record repayment-assistance-plan-disabilities. One application covers both parts of an integrated Canada-B.C. loan.",
+    "url": "https://studentaidbc.ca/repay/repayment-help/repayment-assistance-plan-borrowers-disabilities",
+    "checkedOn": "2026-12-31"
+  },
+  {
+    "id": "bc-severe-permanent-disability-benefit",
+    "name": "Severe Permanent Disability Benefit, B.C. student loans",
+    "jurisdiction": "bc",
+    "reason": "Covered by the federal record severe-permanent-disability-benefit. One application also cancels the B.C. part of the loan.",
+    "url": "https://studentaidbc.ca/repay/repayment-help/severe-permanent-disability-benefit",
+    "checkedOn": "2026-12-31"
+  },
+  {
+    "id": "bc-tuition-free-adult-upgrading",
+    "name": "Tuition-free Adult Basic Education and English Language Learning",
+    "jurisdiction": "bc",
+    "reason": "A fee rule at public schools, not something to claim: domestic students are not charged tuition for these courses. The Adult Upgrading Grant, which covers other costs, has its own record.",
+    "url": "https://www2.gov.bc.ca/gov/content/education-training/adult-education/adult-upgrading",
+    "checkedOn": "2026-12-31"
+  },
+  {
+    "id": "bc-pacific-leaders-loan-forgiveness",
+    "name": "Pacific Leaders B.C. Loan Forgiveness Program",
+    "jurisdiction": "bc",
+    "reason": "For B.C. public service employees only, and closed to new applications as of January 1, 2027.",
+    "url": "https://studentaidbc.ca/repay/repayment-help/pacific-leaders-bc-loan-forgiveness-program",
+    "checkedOn": "2026-12-31"
   }
 ]

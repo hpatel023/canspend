@@ -1,0 +1,157 @@
+{
+  "id": "bc-provincial-tuition-waiver-program",
+  "name": {
+    "en": "B.C. Provincial Tuition Waiver Program",
+    "fr": "Programme provincial d’exemption des droits de scolarité de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "StudentAid BC",
+    "fr": "StudentAid BC"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.wasInBcGovernmentCare",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must have been in B.C. government care or a similar legal status, through the Ministry of Children and Family Development or an Indigenous Child and Family Service Agency, when you turned 19 or for at least 24 months in total; or been adopted through them; or been in the Child in Home of Relative Program. You must study, full time or part time, below the graduate level at a B.C. public post-secondary school, the Native Education College or an approved union trades training provider. No age limit is stated.",
+          "fr": "Vous devez avoir été pris en charge par le gouvernement de la Colombie-Britannique ou dans une situation juridique semblable, par le ministère du Développement des enfants et de la famille ou un organisme autochtone de services à l’enfance et à la famille, à vos 19 ans ou pendant au moins 24 mois au total; ou avoir été adopté par leur entremise; ou avoir fait partie du programme Child in Home of Relative. Vous devez étudier, à temps plein ou partiel, à un niveau inférieur aux cycles supérieurs dans un établissement postsecondaire public de la Colombie-Britannique, au Native Education College ou chez un fournisseur syndical approuvé de formation dans les métiers. Aucune limite d’âge n’est indiquée."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.wasInBcGovernmentCare"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Your tuition and mandatory fees are waived, with no dollar limit stated. Apprenticeship, trades training and continuing education count. Books, computers, graduate programs and Adult Basic Education are not covered.",
+      "fr": "Vos droits de scolarité et frais obligatoires sont annulés, sans limite de montant indiquée. L’apprentissage, la formation dans les métiers et la formation continue comptent. Les livres, les ordinateurs, les cycles supérieurs et la formation de base des adultes ne sont pas couverts."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Fill out Sections 1 and 3 of the application and give it to the Financial Aid Office at your school. It fills out Section 2 and sends it to StudentAid BC, which checks your time in care.",
+        "fr": "Remplissez les sections 1 et 3 de la demande et remettez-la au bureau d’aide financière de votre établissement. Il remplit la section 2 et l’envoie à StudentAid BC, qui vérifie votre période de prise en charge."
+      },
+      {
+        "en": "You do not apply again later. Fees you already paid may be reimbursed through your school.",
+        "fr": "Vous n’avez pas à refaire la demande. Les frais déjà payés peuvent être remboursés par votre établissement."
+      },
+      {
+        "en": "To change schools, email tuitionwaiver@gov.bc.ca and tell the new school.",
+        "fr": "Pour changer d’établissement, écrivez à tuitionwaiver@gov.bc.ca et avisez le nouvel établissement."
+      }
+    ],
+    "applyUrl": "https://studentaidbc.ca/explore/grants-scholarships/provincial-tuition-waiver-program",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "Provincial Tuition Waiver Program and Learning for Future Grant Application",
+        "title": {
+          "en": "Provincial Tuition Waiver Program and Learning for Future Grant Application",
+          "fr": "Demande pour le programme d’exemption des droits de scolarité et la subvention Learning for Future (formulaire en anglais)"
+        },
+        "pageUrl": "https://studentaidbc.ca/explore/grants-scholarships/provincial-tuition-waiver-program",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "Sections 1 and 3",
+              "fr": "Les sections 1 et 3"
+            }
+          },
+          {
+            "who": "school",
+            "part": {
+              "en": "Section 2, by the Financial Aid Office",
+              "fr": "La section 2, par le bureau d’aide financière"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "The Financial Aid Office at your school",
+      "fr": "Le bureau d’aide financière de votre établissement"
+    },
+    "phone": "1-800-561-1818",
+    "processingTime": {
+      "en": "Checking your time in care can take up to 6 weeks.",
+      "fr": "La vérification de votre période de prise en charge peut prendre jusqu’à 6 semaines."
+    },
+    "ifRefused": {
+      "en": "Ask for a review of exceptional circumstances by email to tuitionwaiver@gov.bc.ca.",
+      "fr": "Demandez une révision pour circonstances exceptionnelles par courriel à tuitionwaiver@gov.bc.ca."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "bc-learning-for-future-grant",
+    "bc-youth-futures-education-fund"
+  ],
+  "sources": [
+    {
+      "url": "https://studentaidbc.ca/explore/grants-scholarships/provincial-tuition-waiver-program",
+      "checkedOn": "2026-12-31",
+      "supports": "Eligibility, eligible fees and schools, exceptions, application steps, verification time",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount",
+        "deadline",
+        "lookback",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/education-training/post-secondary-education/pay-for-school/provincial-tuition-waiver-program",
+      "checkedOn": "2026-12-31",
+      "supports": "Gov.bc.ca summary of the program (last updated June 11, 2024)",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/education-training/post-secondary-education/pay-for-school",
+      "checkedOn": "2026-12-31",
+      "supports": "Gov.bc.ca listing",
+      "fields": [
+        "eligibility"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

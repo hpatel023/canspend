@@ -1,0 +1,165 @@
+{
+  "id": "bc-access-grant-part-time",
+  "name": {
+    "en": "B.C. Access Grant for part-time students",
+    "fr": "Subvention d’accès de la Colombie-Britannique pour études à temps partiel"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "StudentAid BC",
+    "fr": "StudentAid BC"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "part-time"
+        ]
+      },
+      {
+        "input": "person.isHighSchoolStudent",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person"
+        ]
+      },
+      {
+        "input": "person.restrictedFromStudentAid",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.isUndergraduate",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must attend a B.C. public post-secondary school. You must qualify for StudentAid BC funding and have family income for last year below the cut-off for your family size. You must still have financial need after federal funding. Master’s and doctoral programs do not count.",
+          "fr": "Vous devez fréquenter un établissement postsecondaire public de la Colombie-Britannique. Vous devez avoir droit à l’aide de StudentAid BC, et le revenu familial de l’an dernier doit être inférieur au seuil pour la taille de votre famille. Il doit rester un besoin financier après l’aide fédérale. Les programmes de maîtrise et de doctorat ne comptent pas."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.immigrationStatus",
+    "person.isHighSchoolStudent",
+    "person.isUndergraduate",
+    "person.province",
+    "person.restrictedFromStudentAid",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 100000,
+    "duration": {
+      "en": "Up to $1,000 a year. It falls as family income rises. For one person the full grant is paid below $38,474 and nothing at $55,981. The limits are higher for larger families. You do not repay it.",
+      "fr": "Jusqu’à 1 000 $ par année. Elle diminue lorsque le revenu familial augmente. Pour une personne, le plein montant est versé sous 38 474 $, et rien à 55 981 $. Les limites sont plus élevées pour les familles plus nombreuses. Elle n’est pas à rembourser."
+    }
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "There is no separate form. Apply for part-time student aid and you are checked for the grant.",
+        "fr": "Il n’y a pas de formulaire distinct. Demandez l’aide aux études à temps partiel et la subvention est évaluée en même temps."
+      }
+    ],
+    "applyUrl": "https://studentaidbc.ca/explore/grants-scholarships/bc-access-grant-part-time",
+    "automaticTrigger": {
+      "en": "Your part-time StudentAid BC application",
+      "fr": "Votre demande d’aide à temps partiel à StudentAid BC"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "StudentAid BC, through your online student account",
+      "fr": "StudentAid BC, dans votre compte étudiant en ligne"
+    },
+    "phone": "1-800-561-1818",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask for an appeal through your StudentAid BC account. Most appeals must be made at least six weeks before your study period ends. If it is denied, you can ask for the Appeal Committee.",
+      "fr": "Demandez un appel dans votre compte StudentAid BC. La plupart des appels doivent être faits au moins six semaines avant la fin de votre période d’études. En cas de refus, vous pouvez demander le comité d’appel."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Apply at least 6 weeks before your study period ends. Applications for a school year usually open in June.",
+    "fr": "Faites la demande au moins 6 semaines avant la fin de votre période d’études. Les demandes pour une année scolaire ouvrent habituellement en juin."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://studentaidbc.ca/explore/grants-scholarships/bc-access-grant-part-time",
+      "checkedOn": "2026-12-31",
+      "supports": "Amount, thresholds, eligibility, automatic assessment, payment",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/eligibility",
+      "checkedOn": "2026-12-31",
+      "supports": "2026/27 maximum-grant income figures for the part-time access grant",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/how-to-apply",
+      "checkedOn": "2026-12-31",
+      "supports": "Application deadline",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Part-time appeal categories",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

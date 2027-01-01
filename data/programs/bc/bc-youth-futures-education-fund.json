@@ -1,0 +1,125 @@
+{
+  "id": "bc-youth-futures-education-fund",
+  "name": {
+    "en": "B.C. Youth Futures Education Fund",
+    "fr": "Fonds Youth Futures Education de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "StudentAid BC",
+    "fr": "StudentAid BC"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.wasInBcGovernmentCare",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "full-time",
+          "part-time"
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "You must attend a public post-secondary school on the provincial tuition waiver for former youth in care, show financial need, and be in good standing.",
+          "fr": "Vous devez fréquenter un établissement postsecondaire public avec l’exemption provinciale des droits de scolarité pour les anciens jeunes pris en charge, démontrer un besoin financier et être en règle."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.studentStatus",
+    "person.wasInBcGovernmentCare"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Help with books, housing, utilities or an emergency. The amount is set by your school’s financial aid office from your application.",
+      "fr": "Une aide pour les livres, le logement, les services publics ou une urgence. Le montant est fixé par le bureau d’aide financière de votre établissement à partir de votre demande."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask the Financial Aid and Awards office on your campus for the application form, fill it out and return it there.",
+        "fr": "Demandez le formulaire au bureau d’aide financière de votre campus, remplissez-le et retournez-le au même endroit."
+      },
+      {
+        "en": "Attach proof of your costs, such as book receipts, rent receipts or utility bills.",
+        "fr": "Joignez des preuves de vos coûts, comme des reçus de livres ou de loyer, ou des factures de services publics."
+      }
+    ],
+    "applyUrl": "https://studentaidbc.ca/explore/grants-scholarships/youth-futures-education-fund",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Receipts or bills for the costs you need help with",
+          "fr": "Reçus ou factures des coûts visés"
+        },
+        "whereToGet": {
+          "en": "Your bookstore, landlord or utility",
+          "fr": "Votre librairie, propriétaire ou fournisseur de services"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "The Financial Aid Office at your school",
+      "fr": "Le bureau d’aide financière de votre établissement"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "The page gives no review route. Ask the Financial Aid Office at your school.",
+      "fr": "La page n’indique aucune voie de révision. Demandez au bureau d’aide financière de votre établissement."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://studentaidbc.ca/explore/grants-scholarships/youth-futures-education-fund",
+      "checkedOn": "2026-12-31",
+      "supports": "Purpose, eligibility, how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount",
+        "deadline",
+        "lookback"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

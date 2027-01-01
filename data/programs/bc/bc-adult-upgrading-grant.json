@@ -1,0 +1,155 @@
+{
+  "id": "bc-adult-upgrading-grant",
+  "name": {
+    "en": "B.C. Adult Upgrading Grant",
+    "fr": "Subvention pour la mise à niveau des adultes de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "StudentAid BC",
+    "fr": "StudentAid BC"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.wantsToFinishHighSchoolOrTrade",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "For adults with a low income who take skills upgrading at a B.C. public post-secondary school approved for the grant: Adult Basic Education, Accessible Education and Training, or English as a second language. The income limits are in the application form, not on the web pages.",
+          "fr": "Pour les adultes à faible revenu qui suivent une mise à niveau dans un établissement postsecondaire public de la Colombie-Britannique approuvé pour la subvention : formation de base des adultes, formation adaptée ou anglais langue seconde. Les limites de revenu figurent dans le formulaire, et non sur les pages Web."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.wantsToFinishHighSchoolOrTrade"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Help with fees, books, supplies, transportation and unsubsidized child care, and with tuition for Accessible Education and Training programs. No amounts are published on the web pages. Adult Basic Education and English language courses are already tuition-free at public schools.",
+      "fr": "Une aide pour les frais, les livres, les fournitures, le transport et la garde d’enfants non subventionnée, ainsi que pour les droits de scolarité des programmes de formation adaptée. Aucun montant n’est publié sur les pages Web. La formation de base des adultes et les cours d’anglais sont déjà sans droits de scolarité dans les établissements publics."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "This is a separate application, not part of a student loan application.",
+        "fr": "Il s’agit d’une demande distincte, qui ne fait pas partie d’une demande de prêt étudiant."
+      },
+      {
+        "en": "Get the Adult Upgrading Grant application for the school year, fill it out, sign it and give it to the Financial Aid Office at your school.",
+        "fr": "Procurez-vous la demande de subvention pour l’année scolaire, remplissez-la, signez-la et remettez-la au bureau d’aide financière de votre établissement."
+      }
+    ],
+    "applyUrl": "https://studentaidbc.ca/explore/grants-scholarships/adult-upgrading-grant-application",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "Adult Upgrading Grant application",
+        "title": {
+          "en": "Adult Upgrading Grant application",
+          "fr": "Demande de subvention pour la mise à niveau des adultes (formulaire en anglais)"
+        },
+        "pageUrl": "https://studentaidbc.ca/explore/grants-scholarships/adult-upgrading-grant-application",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "The Financial Aid Office at your school",
+      "fr": "Le bureau d’aide financière de votre établissement"
+    },
+    "phone": null,
+    "processingTime": null,
+    "ifRefused": {
+      "en": "The pages give no review route. Ask the Financial Aid Office at your school.",
+      "fr": "Les pages n’indiquent aucune voie de révision. Demandez au bureau d’aide financière de votre établissement."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://studentaidbc.ca/explore/grants-scholarships/adult-upgrading-grant-application",
+      "checkedOn": "2026-12-31",
+      "supports": "What it covers, eligibility, how to apply, 2026/27 form",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/education-training/adult-education/adult-upgrading",
+      "checkedOn": "2026-12-31",
+      "supports": "Low-income students; what the grant pays",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/education-training/post-secondary-education/pay-for-school",
+      "checkedOn": "2026-12-31",
+      "supports": "Non-repayable grant for low-income students in ESL, Adult Basic Education or Adult Special Education",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/education-training/adult-education/adult-upgrading-learn-english",
+      "checkedOn": "2026-12-31",
+      "supports": "Available for English Language Learning students",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/education-training/adult-education/accessible-education-and-training",
+      "checkedOn": "2026-12-31",
+      "supports": "Available for Accessible Education and Training students",
+      "fields": [
+        "eligibility"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

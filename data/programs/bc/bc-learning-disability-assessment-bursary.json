@@ -1,0 +1,121 @@
+{
+  "id": "bc-learning-disability-assessment-bursary",
+  "name": {
+    "en": "B.C. Learning Disability Assessment Bursary",
+    "fr": "Bourse d’évaluation des troubles d’apprentissage de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "StudentAid BC",
+    "fr": "StudentAid BC"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "full-time",
+          "part-time"
+        ]
+      },
+      {
+        "input": "person.isHighSchoolStudent",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "discretionary": {
+          "en": "You must attend a B.C. public post-secondary school. You must qualify for StudentAid BC funding, take post-secondary courses, and be recommended for a learning disability assessment by your school’s accessibility services office.",
+          "fr": "Vous devez fréquenter un établissement postsecondaire public de la Colombie-Britannique. Vous devez avoir droit à l’aide de StudentAid BC, suivre des cours postsecondaires et être recommandé pour une évaluation des troubles d’apprentissage par le bureau des services d’accessibilité de votre établissement."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.isHighSchoolStudent",
+    "person.province",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 350000,
+    "duration": {
+      "en": "Up to $3,500 toward the up-front cost of a learning disability assessment.",
+      "fr": "Jusqu’à 3 500 $ pour payer d’avance une évaluation des troubles d’apprentissage."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Contact the accessibility services office at the school you attend or plan to attend. The page names no form.",
+        "fr": "Communiquez avec le bureau des services d’accessibilité de l’établissement que vous fréquentez ou comptez fréquenter. La page ne nomme aucun formulaire."
+      }
+    ],
+    "applyUrl": "https://studentaidbc.ca/explore/grants-scholarships/learning-disability-assessment-bursary",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The accessibility services office at your school",
+      "fr": "Le bureau des services d’accessibilité de votre établissement"
+    },
+    "phone": "1-800-561-1818",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "The page gives no review route. Ask StudentAid BC at 1-800-561-1818.",
+      "fr": "La page n’indique aucune voie de révision. Demandez à StudentAid BC au 1-800-561-1818."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://studentaidbc.ca/explore/grants-scholarships/learning-disability-assessment-bursary",
+      "checkedOn": "2026-12-31",
+      "supports": "Amount, eligibility, how to apply",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/how-to-apply-disability-funding",
+      "checkedOn": "2026-12-31",
+      "supports": "Reimbursement of a disability assessment under the federal grant",
+      "fields": [
+        "eligibility"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

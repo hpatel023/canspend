@@ -11,7 +11,7 @@ import { STAGES, stageName } from '../../lib/ages.ts';
 import { EVENTS } from '../../lib/events.ts';
 import { longDate, money, percent } from '../../lib/format.ts';
 import { MESSAGES } from '../../lib/i18n.ts';
-import { listData, readData, shownPrograms } from '../../lib/programs.ts';
+import { buildDay, listData, readData, shownPrograms } from '../../lib/programs.ts';
 import { HELD_TAX } from '../../lib/tax-held.ts';
 import { localeOf } from '../../lib/titled.ts';
 import { payCurve, samplePay } from '../../lib/try-pay.ts';
@@ -26,7 +26,7 @@ export default async function Home(props: { params: Promise<{ locale: string }> 
   const t = MESSAGES[locale];
   const h = t.home;
   const b = h.board;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = buildDay();
   const year = Number(today.slice(0, 4));
   const taxFiles = await listData('tax');
   // The two latest years with both tables, so the year that is about to start can be seen beside this one.

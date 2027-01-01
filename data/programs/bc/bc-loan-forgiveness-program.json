@@ -1,0 +1,182 @@
+{
+  "id": "bc-loan-forgiveness-program",
+  "name": {
+    "en": "B.C. Loan Forgiveness Program",
+    "fr": "Programme d’exonération de prêt de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "StudentAid BC",
+    "fr": "StudentAid BC"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.hasGovernmentStudentLoan",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.studentLoanInRepayment",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must have graduated, not be studying full time, be repaying a B.C. student loan in good standing, and work at a publicly funded facility in an eligible job. In an underserved community on the list: nurse, nurse practitioner, physician, midwife, medical laboratory technologist, sonographer, speech language pathologist, audiologist, occupational therapist, physiotherapist, respiratory therapist, polysomnographer or radiation therapist. Or with children anywhere in B.C.: speech language pathologist, occupational therapist, audiologist, physiotherapist, school psychologist, technology educator, or teacher of students who are deaf, hard of hearing or visually impaired.",
+          "fr": "Vous devez avoir obtenu votre diplôme, ne pas étudier à temps plein, rembourser un prêt étudiant de la Colombie-Britannique en règle, et travailler dans un établissement financé par l’État dans un emploi admissible. Dans une collectivité mal desservie de la liste : infirmier, infirmier praticien, médecin, sage-femme, technologue de laboratoire médical, échographiste, orthophoniste, audiologiste, ergothérapeute, physiothérapeute, inhalothérapeute, technologue en polysomnographie ou radiothérapeute. Ou auprès d’enfants partout dans la province : orthophoniste, ergothérapeute, audiologiste, physiothérapeute, psychologue scolaire, enseignant en technologie, ou enseignant d’élèves sourds, malentendants ou ayant une déficience visuelle."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasGovernmentStudentLoan",
+    "person.province",
+    "person.studentLoanInRepayment"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "B.C. forgives its part of your student loan at up to 20% a year for up to five years. The rate depends on your hours of in-person service in the year: 10% for 100 to 249 hours, 15% for 250 to 399 hours and 20% for 400 hours or more. It is based on what you owe on the day you register.",
+      "fr": "La Colombie-Britannique efface sa part de votre prêt étudiant à raison d’un maximum de 20 % par année pendant au plus cinq ans. Le taux dépend de vos heures de service en personne dans l’année : 10 % pour 100 à 249 heures, 15 % pour 250 à 399 heures et 20 % pour 400 heures ou plus. Il est calculé sur le solde dû le jour de votre inscription."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply through your StudentAid BC dashboard with the B.C. loan forgiveness application and checklist.",
+        "fr": "Faites la demande dans votre tableau de bord StudentAid BC avec la demande d’exonération de prêt et la liste de contrôle."
+      },
+      {
+        "en": "Attach a letter from your employer on letterhead, dated within one month, with your job title, status, start date, facility, community and whether you work with children. An offer letter is not accepted.",
+        "fr": "Joignez une lettre de votre employeur sur papier à en-tête, datée de moins d’un mois, indiquant votre titre, votre statut, votre date de début, l’établissement, la collectivité et si vous travaillez auprès d’enfants. Une lettre d’offre n’est pas acceptée."
+      },
+      {
+        "en": "Each year, send an employer letter that states your in-person service hours, dated within 30 days of your anniversary date.",
+        "fr": "Chaque année, envoyez une lettre de l’employeur indiquant vos heures de service en personne, datée dans les 30 jours de votre date anniversaire."
+      },
+      {
+        "en": "The federal part of your loan has its own forgiveness program, with a separate application.",
+        "fr": "La partie fédérale de votre prêt a son propre programme d’exonération, avec une demande distincte."
+      }
+    ],
+    "applyUrl": "https://studentaidbc.ca/repay/repayment-help/bc-loan-forgiveness-program",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "B.C. loan forgiveness application",
+        "title": {
+          "en": "B.C. loan forgiveness application",
+          "fr": "Demande d’exonération de prêt de la Colombie-Britannique (formulaire en anglais)"
+        },
+        "pageUrl": "https://studentaidbc.ca/repay/repayment-help/bc-loan-forgiveness-program",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "The application and declaration",
+              "fr": "La demande et la déclaration"
+            }
+          },
+          {
+            "who": "employer",
+            "part": {
+              "en": "The employment letter",
+              "fr": "La lettre d’emploi"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Employment letter on letterhead",
+          "fr": "Lettre d’emploi sur papier à en-tête"
+        },
+        "whereToGet": {
+          "en": "Your employer",
+          "fr": "Votre employeur"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "StudentAid BC, through your online student account",
+      "fr": "StudentAid BC, dans votre compte étudiant en ligne"
+    },
+    "phone": "1-800-561-1818",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "The page gives no review route. Call StudentAid BC at 1-800-561-1818.",
+      "fr": "La page n’indique aucune voie de révision. Appelez StudentAid BC au 1-800-561-1818."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "No. Payments you made before approval are not counted.",
+    "fr": "Non. Les paiements faits avant l’approbation ne sont pas pris en compte."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://studentaidbc.ca/repay/repayment-help/bc-loan-forgiveness-program",
+      "checkedOn": "2026-12-31",
+      "supports": "Amount, hours table, eligibility, occupations, communities, application steps",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/repay/repayment-help/pacific-leaders-bc-loan-forgiveness-program",
+      "checkedOn": "2026-12-31",
+      "supports": "Separate public-service forgiveness program closing January 1, 2027",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www.csnpe-nslsc.canada.ca/en/repaying-your-loan/loan-repayment-options",
+      "checkedOn": "2026-12-31",
+      "supports": "Federal loan forgiveness is separate",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/contact-us",
+      "checkedOn": "2026-12-31",
+      "supports": "Phone",
+      "fields": [
+        "eligibility"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

@@ -1,0 +1,134 @@
+{
+  "id": "bc-nurses-education-bursary",
+  "name": {
+    "en": "B.C. Nurses Education Bursary",
+    "fr": "Bourse d’études en soins infirmiers de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "StudentAid BC",
+    "fr": "StudentAid BC"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "full-time"
+        ]
+      },
+      {
+        "input": "person.isNursingStudent",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person"
+        ]
+      },
+      {
+        "input": "person.restrictedFromStudentAid",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "discretionary": {
+          "en": "Your nursing program must last at least 4 months at a designated B.C. school and lead to a credential recognized for practice in B.C. Applicants are ranked by financial need, and not everyone with need is chosen.",
+          "fr": "Votre programme de soins infirmiers doit durer au moins 4 mois dans un établissement désigné de la Colombie-Britannique et mener à un titre reconnu pour exercer dans la province. Les demandeurs sont classés selon leur besoin financier, et tous ne sont pas retenus."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.immigrationStatus",
+    "person.isNursingStudent",
+    "person.province",
+    "person.restrictedFromStudentAid",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 200000,
+    "duration": {
+      "en": "$2,000 if you are chosen, once in any 12 months.",
+      "fr": "2 000 $ si vous êtes retenu, une fois par période de 12 mois."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "There is no separate form. A complete full-time student loan application puts you in the running for each of the three bursary periods.",
+        "fr": "Il n’y a pas de formulaire distinct. Une demande complète de prêt étudiant à temps plein vous rend admissible à chacune des trois périodes de bourse."
+      }
+    ],
+    "applyUrl": "https://studentaidbc.ca/explore/grants-scholarships/nurses-education-bursary",
+    "automaticTrigger": {
+      "en": "Your full-time StudentAid BC application",
+      "fr": "Votre demande d’aide à temps plein à StudentAid BC"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "StudentAid BC, through your online student account",
+      "fr": "StudentAid BC, dans votre compte étudiant en ligne"
+    },
+    "phone": "1-800-561-1818",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "A missed deadline or an error on your loan application cannot be appealed. You are considered in the next bursary period.",
+      "fr": "Un délai manqué ou une erreur dans votre demande de prêt ne peut pas faire l’objet d’un appel. Votre dossier est examiné à la période de bourse suivante."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Your loan application must be in by January 15 for January to April, May 15 for May to August, or September 15 for September to December.",
+    "fr": "Votre demande de prêt doit être soumise au plus tard le 15 janvier pour janvier à avril, le 15 mai pour mai à août, ou le 15 septembre pour septembre à décembre."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://studentaidbc.ca/explore/grants-scholarships/nurses-education-bursary",
+      "checkedOn": "2026-12-31",
+      "supports": "Amount, eligibility, deadlines, no appeal",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount",
+        "deadline",
+        "lookback"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

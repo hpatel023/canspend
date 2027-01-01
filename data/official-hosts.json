@@ -52,6 +52,11 @@
       "host": "wsib.ca",
       "namedOn": "https://www.ontario.ca/page/assistive-devices-program",
       "checkedOn": "2026-12-30"
+    },
+    {
+      "host": "studentaidbc.ca",
+      "namedOn": "https://www2.gov.bc.ca/gov/content/education-training/post-secondary-education/pay-for-school",
+      "checkedOn": "2026-12-31"
     }
   ]
 }

@@ -1,0 +1,194 @@
+{
+  "id": "bc-access-grant-for-students-with-disabilities",
+  "name": {
+    "en": "B.C. Access Grant for Students with Disabilities",
+    "fr": "Subvention d’accès de la Colombie-Britannique pour étudiants handicapés"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "StudentAid BC",
+    "fr": "StudentAid BC"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "full-time",
+          "part-time"
+        ]
+      },
+      {
+        "input": "person.isHighSchoolStudent",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person"
+        ]
+      },
+      {
+        "input": "person.restrictedFromStudentAid",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.hasDisabilityRecognizedForStudentAid",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must attend a B.C. public post-secondary school. You must qualify for full-time federal and provincial student aid; with a recognized disability, 40% of a full course load counts as full-time. From August 1, 2026 it is no longer open to new students at other schools.",
+          "fr": "Vous devez fréquenter un établissement postsecondaire public de la Colombie-Britannique. Vous devez avoir droit à l’aide fédérale et provinciale à temps plein; avec un handicap reconnu, 40 % d’une charge complète compte comme du temps plein. Depuis le 1er août 2026, elle n’est plus offerte aux nouveaux étudiants des autres établissements."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasDisabilityRecognizedForStudentAid",
+    "person.immigrationStatus",
+    "person.isHighSchoolStudent",
+    "person.province",
+    "person.restrictedFromStudentAid",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 156000,
+    "duration": {
+      "en": "It replaces up to $1,560 of your B.C. student loan each program year, $30 for each week of study, with a grant you do not repay.",
+      "fr": "Elle remplace jusqu’à 1 560 $ de votre prêt étudiant de la Colombie-Britannique par année scolaire, soit 30 $ par semaine d’études, par une subvention non remboursable."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Have your disability status verified by StudentAid BC first: in your student account, send the disability status application with the Disability Verification Form filled out by a qualified medical assessor. It usually takes about 6 weeks.",
+        "fr": "Faites d’abord vérifier votre statut de personne handicapée par StudentAid BC : dans votre compte étudiant, envoyez la demande de statut avec le formulaire de vérification rempli par un évaluateur médical qualifié. Cela prend habituellement environ 6 semaines."
+      },
+      {
+        "en": "Then apply for full-time student aid. With verified status you are checked for the grant.",
+        "fr": "Demandez ensuite l’aide aux études à temps plein. Avec un statut vérifié, la subvention est évaluée en même temps."
+      },
+      {
+        "en": "If you received it in 2025/26 at another school, you may ask to keep it for the same program until it ends, or July 31, 2029.",
+        "fr": "Si vous l’avez reçue en 2025-2026 dans un autre établissement, vous pouvez demander de la conserver pour le même programme jusqu’à sa fin, ou jusqu’au 31 juillet 2029."
+      }
+    ],
+    "applyUrl": "https://studentaidbc.ca/explore/grants-scholarships/bc-access-grant-students-disabilities",
+    "automaticTrigger": {
+      "en": "Your full-time StudentAid BC application",
+      "fr": "Votre demande d’aide à temps plein à StudentAid BC"
+    },
+    "forms": [
+      {
+        "number": "Disability Verification Form",
+        "title": {
+          "en": "Disability Verification Form",
+          "fr": "Formulaire de vérification du handicap (en anglais)"
+        },
+        "pageUrl": "https://studentaidbc.ca/apply/how-to-apply-disability-funding",
+        "completedBy": [
+          {
+            "who": "doctor",
+            "part": {
+              "en": "All of it, by a qualified medical assessor",
+              "fr": "Au complet, par un évaluateur médical qualifié"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "StudentAid BC, through your online student account",
+      "fr": "StudentAid BC, dans votre compte étudiant en ligne"
+    },
+    "phone": "1-800-561-1818",
+    "processingTime": {
+      "en": "Verifying disability status usually takes about 6 weeks.",
+      "fr": "La vérification du statut prend habituellement environ 6 semaines."
+    },
+    "ifRefused": {
+      "en": "Ask for an appeal through your StudentAid BC account. Most appeals must be made at least six weeks before your study period ends. If it is denied, you can ask for the Appeal Committee.",
+      "fr": "Demandez un appel dans votre compte StudentAid BC. La plupart des appels doivent être faits au moins six semaines avant la fin de votre période d’études. En cas de refus, vous pouvez demander le comité d’appel."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Apply at least 6 weeks before your study period ends. Applications for a school year usually open in June.",
+    "fr": "Faites la demande au moins 6 semaines avant la fin de votre période d’études. Les demandes pour une année scolaire ouvrent habituellement en juin."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://studentaidbc.ca/explore/grants-scholarships/bc-access-grant-students-disabilities",
+      "checkedOn": "2026-12-31",
+      "supports": "Amount, public-school rule, continuation, eligibility",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/how-to-apply-disability-funding",
+      "checkedOn": "2026-12-31",
+      "supports": "Disability definitions, verification steps and time, automatic assessment",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/news/general/changes-student-aid-students-private-schools",
+      "checkedOn": "2026-12-31",
+      "supports": "Change from August 1, 2026 for accessibility grants",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Appeal route",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

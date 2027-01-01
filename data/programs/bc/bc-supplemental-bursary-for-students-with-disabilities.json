@@ -1,0 +1,181 @@
+{
+  "id": "bc-supplemental-bursary-for-students-with-disabilities",
+  "name": {
+    "en": "B.C. Supplemental Bursary for Students with Disabilities",
+    "fr": "Bourse supplémentaire de la Colombie-Britannique pour étudiants handicapés"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "StudentAid BC",
+    "fr": "StudentAid BC"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "full-time",
+          "part-time"
+        ]
+      },
+      {
+        "input": "person.isHighSchoolStudent",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person"
+        ]
+      },
+      {
+        "input": "person.hasDisabilityRecognizedForStudentAid",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must attend a B.C. public post-secondary school. You must qualify for the Canada Student Grant for Students with Disabilities and take post-secondary courses. From August 1, 2026 it is no longer open to new students at other schools.",
+          "fr": "Vous devez fréquenter un établissement postsecondaire public de la Colombie-Britannique. Vous devez avoir droit à la bourse canadienne pour étudiants ayant une invalidité et suivre des cours postsecondaires. Depuis le 1er août 2026, elle n’est plus offerte aux nouveaux étudiants des autres établissements."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.hasDisabilityRecognizedForStudentAid",
+    "person.immigrationStatus",
+    "person.isHighSchoolStudent",
+    "person.province",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 40000,
+    "maxCents": 80000,
+    "duration": {
+      "en": "$800 for a program year at 40% or more of a full course load, or $400 at 20% to 39%.",
+      "fr": "800 $ par année scolaire avec 40 % ou plus d’une charge de cours complète, ou 400 $ entre 20 % et 39 %."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Have your disability status verified by StudentAid BC first: in your student account, send the disability status application with the Disability Verification Form filled out by a qualified medical assessor. It usually takes about 6 weeks.",
+        "fr": "Faites d’abord vérifier votre statut de personne handicapée par StudentAid BC : dans votre compte étudiant, envoyez la demande de statut avec le formulaire de vérification rempli par un évaluateur médical qualifié. Cela prend habituellement environ 6 semaines."
+      },
+      {
+        "en": "Then apply for student aid. With verified status you are checked for the bursary.",
+        "fr": "Demandez ensuite l’aide aux études. Avec un statut vérifié, la bourse est évaluée en même temps."
+      }
+    ],
+    "applyUrl": "https://studentaidbc.ca/explore/grants-scholarships/bc-supplemental-bursary-students-disabilities",
+    "automaticTrigger": {
+      "en": "Your StudentAid BC application",
+      "fr": "Votre demande à StudentAid BC"
+    },
+    "forms": [
+      {
+        "number": "Disability Verification Form",
+        "title": {
+          "en": "Disability Verification Form",
+          "fr": "Formulaire de vérification du handicap (en anglais)"
+        },
+        "pageUrl": "https://studentaidbc.ca/apply/how-to-apply-disability-funding",
+        "completedBy": [
+          {
+            "who": "doctor",
+            "part": {
+              "en": "All of it, by a qualified medical assessor",
+              "fr": "Au complet, par un évaluateur médical qualifié"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "StudentAid BC, through your online student account",
+      "fr": "StudentAid BC, dans votre compte étudiant en ligne"
+    },
+    "phone": "1-800-561-1818",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask for an appeal through your StudentAid BC account. Most appeals must be made at least six weeks before your study period ends. If it is denied, you can ask for the Appeal Committee.",
+      "fr": "Demandez un appel dans votre compte StudentAid BC. La plupart des appels doivent être faits au moins six semaines avant la fin de votre période d’études. En cas de refus, vous pouvez demander le comité d’appel."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Apply at least 6 weeks before your study period ends. Applications for a school year usually open in June.",
+    "fr": "Faites la demande au moins 6 semaines avant la fin de votre période d’études. Les demandes pour une année scolaire ouvrent habituellement en juin."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://studentaidbc.ca/explore/grants-scholarships/bc-supplemental-bursary-students-disabilities",
+      "checkedOn": "2026-12-31",
+      "supports": "Amounts, course loads, public-school rule, continuation",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/explore/grants-scholarships/canada-student-grant-students-disabilities",
+      "checkedOn": "2026-12-31",
+      "supports": "Federal disability grant that must be qualified for",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/how-to-apply-disability-funding",
+      "checkedOn": "2026-12-31",
+      "supports": "Verification and automatic assessment",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/news/general/changes-student-aid-students-private-schools",
+      "checkedOn": "2026-12-31",
+      "supports": "Change from August 1, 2026",
+      "fields": [
+        "eligibility"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

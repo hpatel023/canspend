@@ -26,7 +26,7 @@ This is the list of everything the owner has asked for, what state each thing is
 | 4 | Ontario benefits and credits | Partly done |
 | 5 | Quebec benefits and tax | Blocked, waiting on owner |
 | 6 | Income tax for every province and territory | Partly done |
-| 7 | Benefits for the other provinces and territories | Started (British Columbia: 57 verified) |
+| 7 | Benefits for the other provinces and territories | Started (British Columbia: 72 verified) |
 | 8 | Always reading official pages and updating | Partly done |
 | 9 | January 2027 rechecks | Not started (dates begin 2027-01-01) |
 | 10 | "Not financial advice" notice | Done |

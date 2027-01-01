@@ -69,7 +69,7 @@ for (const locale of ['en', 'fr'] as const) {
     // The footer lists the same pages, in the same three groups.
     const foot = page.getByRole('contentinfo').getByRole('navigation', { name: t.menu.footer });
     await expect(foot.getByRole('heading', { level: 2 })).toHaveText(Object.values(t.menu.groups));
-    await expect(foot.getByRole('link')).toHaveCount(16);
+    await expect(foot.getByRole('link')).toHaveCount(17);
   });
 }
 

@@ -108,7 +108,7 @@ const en = {
   search: {
     title: 'Search', label: 'What are you looking for?', hint: 'Try a word like rent, or a short name like CCB. Nothing you type is sent or saved.', tryThese: 'Try:', examples: ['rent', 'dentist', 'baby', 'RESP', 'lost job'], none: 'Nothing matches. Try one shorter word.', count: (n: number) => (n === 1 ? '1 result' : `${String(n)} results`), more: (n: number) => `Show ${String(n)} more`,
     kinds: { event: 'Life event', program: 'Program', word: 'Word explained', page: 'Page' },
-    pages: { ages: 'What matters for money at each stage of life.', ready: 'For ages 11 to 18: first job, saving, school and scams.', how: 'Where the numbers come from and how they are checked.', privacy: 'What stays on your device, which is everything you type.' },
+    pages: { ages: 'What matters for money at each stage of life.', ready: 'For ages 11 to 18: first job, saving, school and scams.', how: 'Where the numbers come from and how they are checked.', changes: 'How fresh the figures are: what is due for a check, what changes next and what was checked last.', privacy: 'What stays on your device, which is everything you type.' },
     eventWords: { baby: 'birth pregnant pregnancy child kid newborn maternity paternity parental leave adopt', job: 'laid off layoff fired unemployed unemployment EI out of work bankrupt employer', health: 'illness injury injured accident disabled cancer hospital mental health wheelchair', care: 'caregiver caring elderly parent aging nursing home sick child', couple: 'wedding marriage spouse partner common-law moving in', split: 'separation divorce custody child support alimony ex breakup', death: 'died funeral burial widow widower estate survivor inheritance', home: 'house condo mortgage first home down payment buying', arrive: 'immigrant immigration refugee newcomer permanent resident landed', move: 'moving relocate new address new province truck', retire: 'retirement pension senior 65 CPP OAS old age' } as Record<EventId, string>,
     same: { dentist: 'dental', teeth: 'dental', kid: 'child', kids: 'child', medicine: 'drug', prescription: 'drug', prescriptions: 'drug', hydro: 'electricity', welfare: 'assistance', college: 'student', university: 'student', elderly: 'senior', apartment: 'rent', gst: 'groceries' } as Record<string, string | undefined>,
   },
@@ -132,11 +132,11 @@ const en = {
     notes: {
       search: 'Programs, words and pages in one box', programs: 'Every program we have checked, in plain words', events: 'A baby, a lost job, a move: what to do first', ages: 'What matters at each stage of life',
       overview: 'Your numbers and your next steps', benefits: 'Programs matched to your answers', budget: 'What comes in and goes out each month', taxes: 'What to have ready before you file', pay: 'What is left of each paycheque', bills: 'Regular charges, and what to cut', plans: 'A home, a debt, a windfall, retirement', settings: 'Change your answers, or delete them',
-      how: 'Where the numbers come from', glossary: 'Tax and benefit words, explained', ready: 'First job, saving, school and scams', privacy: 'Everything you type stays on your device',
+      how: 'Where the numbers come from', changes: 'What was checked, and what changes next', glossary: 'Tax and benefit words, explained', ready: 'First job, saving, school and scams', privacy: 'Everything you type stays on your device',
     } as Record<PageId, string>,
   },
   nav: { label: 'Main', overview: 'Overview', pay: 'Pay', benefits: 'Benefits', budget: 'Budget', bills: 'Bills', plans: 'Plans', taxes: 'Tax time', settings: 'Household' },
-  footer: { search: 'Search', events: 'Life events', programs: 'All programs', ages: 'Money by age', ready: 'Get ready: ages 11 to 18', glossary: 'Plain-language glossary', how: 'How we work it out', privacy: 'Your privacy' },
+  footer: { search: 'Search', events: 'Life events', programs: 'All programs', ages: 'Money by age', ready: 'Get ready: ages 11 to 18', glossary: 'Plain-language glossary', how: 'How we work it out', changes: 'What changed', privacy: 'Your privacy' },
   about: {
     pay: 'What is left of each paycheque and the year, and where the rest goes.', benefits: 'Programs checked against your answers, most useful first. Every amount is an estimate.', budget: 'What comes in, what goes out and what is left each month.', bills: 'Your regular charges, the next dates and what you could cut.',
     plans: 'Pick something to plan. Try numbers and see what changes.', taxes: 'Everything to have ready before you file.', settings: 'Change your answers, keep a copy or delete everything.', papers: 'Every paper your likely claims ask for, each listed once.',
@@ -396,6 +396,18 @@ const en = {
       ['RRSP', 'A savings plan that lowers your tax now. You pay tax when you take the money out.'], ['TFSA', 'A savings account where growth is not taxed.'], ['FHSA', 'A savings account for a first home.'], ['RESP', 'A savings plan for a child’s education. It can receive government grants.'], ['RDSP', 'A long-term savings plan for people with the Disability Tax Credit.'], ['TD1', 'A form that tells your employer how much tax to take.'], ['T4', 'The slip that shows your pay and deductions for a year.'],
     ] as [string, string][],
   },
+  changes: {
+    title: 'What changed',
+    overdue: 'Due for a new check', overdueNote: 'These amounts were published only up to the date shown. The page for each program shows the last known figure until the new one is checked.',
+    next: 'Figures that change next', nextNote: 'The amounts for these programs are known up to the date shown. After that a new rate or table applies.',
+    starting: 'Starting', startingNote: 'Programs that began in the last three months or begin later.',
+    ending: 'Ending', endingNote: 'Programs with an end date in the next two years.',
+    tables: 'Tax tables', tablesNote: 'The rates behind the pay and tax figures. A provisional table still waits for an official form or rate.',
+    checks: 'Latest checks', checksNote: 'The days program records were last compared with their official pages.',
+    checkedOn: (date: string) => `Last checked ${date}.`, final: 'Final', provisional: 'Provisional',
+    andOne: (name: string) => `Federal and ${name}`, andPlaces: (n: number) => (n === 0 ? 'Federal' : `Federal and ${String(n)} provinces and territories`),
+    count: (n: number) => (n === 1 ? '1 program' : `${String(n)} programs`), show: 'Show the programs', none: 'Nothing right now.',
+  },
   how: {
     title: 'How we work it out', parts: [
       ['Only official sources', 'Every rate, amount and rule comes from a government page, a law, or the organization that runs the program. Each program lists its sources and the date we checked them.'], ['Checked twice', 'A second check reads the official page without seeing our record. If the two differ, we fix it or do not show it.'], ['Rules, not guesses', 'Fixed, tested code works out every result. No AI decides or explains your result.'], ['Estimates', 'Only the government can decide. We say “likely eligible” and show how sure we are.'],
@@ -501,7 +513,7 @@ const fr: typeof en = {
   search: {
     title: 'Recherche', label: 'Que cherchez-vous?', hint: 'Essayez un mot comme loyer, ou un sigle comme ACE. Rien de ce que vous tapez n’est envoyé ni conservé.', tryThese: 'Essayez :', examples: ['loyer', 'dentiste', 'bébé', 'REEE', 'emploi perdu'], none: 'Aucun résultat. Essayez un seul mot, plus court.', count: (n: number) => (n === 1 ? '1 résultat' : `${String(n)} résultats`), more: (n: number) => `Afficher ${String(n)} de plus`,
     kinds: { event: 'Événement', program: 'Programme', word: 'Mot expliqué', page: 'Page' },
-    pages: { ages: 'Ce qui compte pour l’argent à chaque étape de la vie.', ready: 'De 11 à 18 ans : premier emploi, épargne, études et fraudes.', how: 'D’où viennent les chiffres et comment ils sont vérifiés.', privacy: 'Ce qui reste sur votre appareil : tout ce que vous tapez.' },
+    pages: { ages: 'Ce qui compte pour l’argent à chaque étape de la vie.', ready: 'De 11 à 18 ans : premier emploi, épargne, études et fraudes.', how: 'D’où viennent les chiffres et comment ils sont vérifiés.', changes: 'L’état des chiffres : ce qui doit être revérifié, ce qui change bientôt et ce qui a été vérifié en dernier.', privacy: 'Ce qui reste sur votre appareil : tout ce que vous tapez.' },
     eventWords: { baby: 'naissance enceinte grossesse enfant nouveau-né maternité paternité congé parental adopter', job: 'mise à pied licencié congédié chômage chômeur assurance-emploi AE sans travail faillite employeur', health: 'maladie blessure accident handicap invalidité cancer hôpital santé mentale fauteuil roulant', care: 'proche aidant aider parent âgé vieillissant enfant malade', couple: 'mariage noces époux conjoint conjoint de fait emménager', split: 'séparation divorce garde pension alimentaire rupture', death: 'décès mort funérailles enterrement veuf veuve succession survivant héritage', home: 'maison condo hypothèque première habitation mise de fonds acheter', arrive: 'immigrant immigration réfugié nouvel arrivant résident permanent', move: 'déménagement nouvelle adresse nouvelle province', retire: 'retraite pension aîné 65 RPC RRQ SV vieillesse' },
     same: { dentiste: 'dentaire', dents: 'dentaire', ordonnance: 'medicament', hydro: 'electricite', college: 'etudiant', cegep: 'etudiant', universite: 'etudiant', appartement: 'loyer', tps: 'epicerie' },
   },
@@ -525,11 +537,11 @@ const fr: typeof en = {
     notes: {
       search: 'Programmes, mots et pages au même endroit', programs: 'Tous les programmes vérifiés, en mots simples', events: 'Un bébé, un emploi perdu, un déménagement : quoi faire d’abord', ages: 'Ce qui compte à chaque étape de la vie',
       overview: 'Vos chiffres et vos prochaines étapes', benefits: 'Les programmes selon vos réponses', budget: 'Ce qui entre et ce qui sort chaque mois', taxes: 'Ce qu’il faut avant de produire votre déclaration', pay: 'Ce qui reste de chaque paie', bills: 'Vos frais réguliers, et quoi couper', plans: 'Une maison, une dette, une rentrée d’argent, la retraite', settings: 'Modifiez vos réponses ou supprimez-les',
-      how: 'D’où viennent les chiffres', glossary: 'Les mots de l’impôt et des prestations, expliqués', ready: 'Premier emploi, épargne, études et fraudes', privacy: 'Tout ce que vous tapez reste sur votre appareil',
+      how: 'D’où viennent les chiffres', changes: 'Ce qui a été vérifié et ce qui change bientôt', glossary: 'Les mots de l’impôt et des prestations, expliqués', ready: 'Premier emploi, épargne, études et fraudes', privacy: 'Tout ce que vous tapez reste sur votre appareil',
     },
   },
   nav: { label: 'Principal', overview: 'Aperçu', pay: 'Paie', benefits: 'Prestations', budget: 'Budget', bills: 'Factures', plans: 'Projets', taxes: 'Impôts', settings: 'Ménage' },
-  footer: { search: 'Recherche', events: 'Événements de la vie', programs: 'Tous les programmes', ages: 'L’argent à chaque âge', ready: 'Se préparer : 11 à 18 ans', glossary: 'Glossaire en langage clair', how: 'Notre méthode', privacy: 'Votre vie privée' },
+  footer: { search: 'Recherche', events: 'Événements de la vie', programs: 'Tous les programmes', ages: 'L’argent à chaque âge', ready: 'Se préparer : 11 à 18 ans', glossary: 'Glossaire en langage clair', how: 'Notre méthode', changes: 'Ce qui a changé', privacy: 'Votre vie privée' },
   about: {
     pay: 'Ce qui reste de chaque paie et de l’année, et où va le reste.', benefits: 'Les programmes vérifiés selon vos réponses, les plus utiles d’abord. Chaque montant est une estimation.', budget: 'Ce qui entre, ce qui sort et ce qui reste chaque mois.', bills: 'Vos frais réguliers, les prochaines dates et ce que vous pourriez réduire.',
     plans: 'Choisissez un projet. Essayez des chiffres et voyez l’effet.', taxes: 'Tout ce qu’il faut avant de produire votre déclaration.', settings: 'Modifiez vos réponses, gardez une copie ou supprimez tout.', papers: 'Tous les papiers que vos demandes probables exigent, chacun une seule fois.',
@@ -788,6 +800,18 @@ const fr: typeof en = {
       ['Crédit d’impôt', 'Réduit votre impôt. S’il est non remboursable, il ne peut pas descendre sous zéro.'], ['Crédit remboursable', 'Versé même si vous ne devez aucun impôt.'], ['Revenu net familial', 'Votre revenu net et celui de votre conjoint, additionnés.'], ['Année de prestations', 'De juillet à juin. Les paiements utilisent la déclaration de l’année précédente.'], ['RPC et RRQ', 'Les régimes publics de retraite auxquels vous cotisez au travail. Le Québec a le sien.'], ['Assurance-emploi', 'Elle paie quand vous perdez un emploi, êtes malade ou vous occupez de votre famille.'],
       ['REER', 'Un régime d’épargne qui réduit votre impôt maintenant. Vous payez l’impôt au retrait.'], ['CELI', 'Un compte d’épargne dont la croissance n’est pas imposée.'], ['CELIAPP', 'Un compte d’épargne pour une première maison.'], ['REEE', 'Un régime d’épargne pour les études d’un enfant. Il peut recevoir des subventions.'], ['REEI', 'Un régime d’épargne à long terme pour les personnes ayant le crédit d’impôt pour personnes handicapées.'], ['TD1', 'Un formulaire qui indique à votre employeur combien d’impôt retenir.'], ['T4', 'Le feuillet qui montre votre paie et vos retenues pour une année.'],
     ],
+  },
+  changes: {
+    title: 'Ce qui a changé',
+    overdue: 'À revérifier', overdueNote: 'Ces montants n’étaient publiés que jusqu’à la date indiquée. La page de chaque programme montre le dernier chiffre connu jusqu’à la vérification du nouveau.',
+    next: 'Les prochains chiffres à changer', nextNote: 'Les montants de ces programmes sont connus jusqu’à la date indiquée. Ensuite, un nouveau taux ou une nouvelle table s’applique.',
+    starting: 'Début', startingNote: 'Les programmes qui ont commencé dans les trois derniers mois ou qui commencent plus tard.',
+    ending: 'Fin', endingNote: 'Les programmes qui prennent fin d’ici deux ans.',
+    tables: 'Tables d’impôt', tablesNote: 'Les taux derrière les chiffres de paie et d’impôt. Une table provisoire attend encore un formulaire ou un taux officiel.',
+    checks: 'Dernières vérifications', checksNote: 'Les jours où les fiches ont été comparées à leurs pages officielles.',
+    checkedOn: (date) => `Dernière vérification : ${date}.`, final: 'Définitive', provisional: 'Provisoire',
+    andOne: (name) => `Fédéral et ${name}`, andPlaces: (n) => (n === 0 ? 'Fédéral' : `Fédéral et ${String(n)} provinces et territoires`),
+    count: (n) => (n === 1 ? '1 programme' : `${String(n)} programmes`), show: 'Afficher les programmes', none: 'Rien pour l’instant.',
   },
   how: {
     title: 'Notre méthode', parts: [

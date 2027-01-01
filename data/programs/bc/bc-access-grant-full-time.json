@@ -1,0 +1,169 @@
+{
+  "id": "bc-access-grant-full-time",
+  "name": {
+    "en": "B.C. Access Grant for full-time students",
+    "fr": "Subvention d’accès de la Colombie-Britannique pour études à temps plein"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "StudentAid BC",
+    "fr": "StudentAid BC"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "full-time"
+        ]
+      },
+      {
+        "input": "person.isHighSchoolStudent",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person"
+        ]
+      },
+      {
+        "input": "person.restrictedFromStudentAid",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.isUndergraduate",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must attend a B.C. public post-secondary school. You must qualify for StudentAid BC funding and have family income for last year below the cut-off for your family size. You need at least $1 of financial need on your assessment. Master’s and doctoral programs do not count.",
+          "fr": "Vous devez fréquenter un établissement postsecondaire public de la Colombie-Britannique. Vous devez avoir droit à l’aide de StudentAid BC, et le revenu familial de l’an dernier doit être inférieur au seuil pour la taille de votre famille. Il faut au moins 1 $ de besoin financier dans votre évaluation. Les programmes de maîtrise et de doctorat ne comptent pas."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.immigrationStatus",
+    "person.isHighSchoolStudent",
+    "person.isUndergraduate",
+    "person.province",
+    "person.restrictedFromStudentAid",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 400000,
+    "duration": {
+      "en": "Up to $4,000 for an eight-month school year in a program shorter than two years, or up to $1,000 in a program of two years or more. It falls as family income rises. For one person the full grant is paid below $38,474 and nothing at $80,491 (shorter programs) or $48,978 (longer programs). The limits are higher for larger families. You do not repay it.",
+      "fr": "Jusqu’à 4 000 $ pour une année scolaire de huit mois dans un programme de moins de deux ans, ou jusqu’à 1 000 $ dans un programme de deux ans ou plus. Elle diminue lorsque le revenu familial augmente. Pour une personne, le plein montant est versé sous 38 474 $, et rien à 80 491 $ (programmes courts) ou 48 978 $ (programmes longs). Les limites sont plus élevées pour les familles plus nombreuses. Elle n’est pas à rembourser."
+    }
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "There is no separate form. Apply for full-time student aid and you are checked for the grant.",
+        "fr": "Il n’y a pas de formulaire distinct. Demandez l’aide aux études à temps plein et la subvention est évaluée en même temps."
+      },
+      {
+        "en": "It is paid by electronic transfer: all at the start for a study period of 17 weeks or less, otherwise half at the start and half at the midpoint.",
+        "fr": "Elle est versée par virement : en entier au début pour une période d’études de 17 semaines ou moins, sinon la moitié au début et la moitié à mi-parcours."
+      }
+    ],
+    "applyUrl": "https://studentaidbc.ca/explore/grants-scholarships/bc-access-grant-full-time",
+    "automaticTrigger": {
+      "en": "Your full-time StudentAid BC application",
+      "fr": "Votre demande d’aide à temps plein à StudentAid BC"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "StudentAid BC, through your online student account",
+      "fr": "StudentAid BC, dans votre compte étudiant en ligne"
+    },
+    "phone": "1-800-561-1818",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask for an appeal through your StudentAid BC account. Most appeals must be made at least six weeks before your study period ends. If it is denied, you can ask for the Appeal Committee.",
+      "fr": "Demandez un appel dans votre compte StudentAid BC. La plupart des appels doivent être faits au moins six semaines avant la fin de votre période d’études. En cas de refus, vous pouvez demander le comité d’appel."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Apply at least 6 weeks before your study period ends. Applications for a school year usually open in June.",
+    "fr": "Faites la demande au moins 6 semaines avant la fin de votre période d’études. Les demandes pour une année scolaire ouvrent habituellement en juin."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://studentaidbc.ca/explore/grants-scholarships/bc-access-grant-full-time",
+      "checkedOn": "2026-12-31",
+      "supports": "Amounts, income thresholds, eligibility, automatic assessment, payment",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/eligibility",
+      "checkedOn": "2026-12-31",
+      "supports": "Basic eligibility and weekly maximums",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/how-to-apply",
+      "checkedOn": "2026-12-31",
+      "supports": "Application deadline",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Grant appeal category",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

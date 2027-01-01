@@ -1,0 +1,163 @@
+{
+  "id": "bc-learning-for-future-grant",
+  "name": {
+    "en": "B.C. Learning for Future Grant",
+    "fr": "Subvention Learning for Future de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "StudentAid BC",
+    "fr": "StudentAid BC"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.wasInBcGovernmentCare",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "full-time",
+          "part-time"
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "You must meet every condition of the Provincial Tuition Waiver Program, in a course or program that leads to a credential. Each study period must last at least 6 weeks or 35 tuition hours.",
+          "fr": "Vous devez respecter toutes les conditions du programme provincial d’exemption des droits de scolarité, dans un cours ou un programme menant à un titre. Chaque période d’études doit durer au moins 6 semaines ou 35 heures de cours."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.studentStatus",
+    "person.wasInBcGovernmentCare"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "duration": {
+      "en": "$3,500 for each program year, August 1 to July 31, for costs the tuition waiver does not cover, such as textbooks, a computer and supplies.",
+      "fr": "3 500 $ par année scolaire, du 1er août au 31 juillet, pour les coûts non couverts par l’exemption, comme les manuels, un ordinateur et les fournitures."
+    },
+    "highestCents": 350000,
+    "formula": {
+      "cents": 350000
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "The first time, use the tuition waiver application (Sections 1 and 3) and give it to the Financial Aid Office at your school.",
+        "fr": "La première fois, utilisez la demande d’exemption des droits de scolarité (sections 1 et 3) et remettez-la au bureau d’aide financière de votre établissement."
+      },
+      {
+        "en": "Each later year, give the office a signed Learning for Future Grant Declaration.",
+        "fr": "Chaque année suivante, remettez au bureau une déclaration Learning for Future signée."
+      }
+    ],
+    "applyUrl": "https://studentaidbc.ca/explore/grants-scholarships/learning-future-grant",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "Provincial Tuition Waiver Program and Learning for Future Grant Application",
+        "title": {
+          "en": "Provincial Tuition Waiver Program and Learning for Future Grant Application",
+          "fr": "Demande pour le programme d’exemption des droits de scolarité et la subvention Learning for Future (formulaire en anglais)"
+        },
+        "pageUrl": "https://studentaidbc.ca/explore/grants-scholarships/provincial-tuition-waiver-program",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "Sections 1 and 3",
+              "fr": "Les sections 1 et 3"
+            }
+          },
+          {
+            "who": "school",
+            "part": {
+              "en": "Section 2, by the Financial Aid Office",
+              "fr": "La section 2, par le bureau d’aide financière"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "The Financial Aid Office at your school",
+      "fr": "Le bureau d’aide financière de votre établissement"
+    },
+    "phone": "1-800-561-1818",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask for a review of exceptional circumstances by email to tuitionwaiver@gov.bc.ca.",
+      "fr": "Demandez une révision pour circonstances exceptionnelles par courriel à tuitionwaiver@gov.bc.ca."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Renew the declaration for each program year, August 1 to July 31.",
+    "fr": "Renouvelez la déclaration pour chaque année scolaire, du 1er août au 31 juillet."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://studentaidbc.ca/explore/grants-scholarships/learning-future-grant",
+      "checkedOn": "2026-12-31",
+      "supports": "Amount, eligibility, YEAF Transition Plan, application steps",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/explore/grants-scholarships/provincial-tuition-waiver-program",
+      "checkedOn": "2026-12-31",
+      "supports": "Underlying tuition waiver criteria and annual renewal",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/education-training/post-secondary-education/pay-for-school/provincial-tuition-waiver-program",
+      "checkedOn": "2026-12-31",
+      "supports": "Gov.bc.ca confirmation of $3,500 per program year",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

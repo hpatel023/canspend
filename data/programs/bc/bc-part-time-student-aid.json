@@ -1,0 +1,205 @@
+{
+  "id": "bc-part-time-student-aid",
+  "name": {
+    "en": "B.C. part-time student aid",
+    "fr": "Aide aux études à temps partiel de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "StudentAid BC",
+    "fr": "StudentAid BC"
+  },
+  "type": "loan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.studentStatus",
+        "is": "in",
+        "value": [
+          "part-time"
+        ]
+      },
+      {
+        "input": "person.isHighSchoolStudent",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident",
+          "protected-person"
+        ]
+      },
+      {
+        "input": "person.restrictedFromStudentAid",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "input": "person.inDesignatedProgram",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "You must have last lived 12 months in a row in B.C. while not a full-time student. A permanent resident or protected person who has not lived 12 months in a row in any province counts if they live and will study in B.C. For 2026/27 your gross family income must be below a limit for your family size: $78,890 for one person and $144,687 for four.",
+          "fr": "Vous devez avoir habité 12 mois de suite en Colombie-Britannique sans être étudiant à temps plein. Un résident permanent ou une personne protégée qui n’a habité 12 mois de suite dans aucune province est admissible s’il ou elle habite et étudiera en Colombie-Britannique. Pour 2026-2027, le revenu familial brut doit être inférieur à une limite selon la taille de la famille : 78 890 $ pour une personne et 144 687 $ pour quatre."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.immigrationStatus",
+    "person.inDesignatedProgram",
+    "person.isHighSchoolStudent",
+    "person.province",
+    "person.restrictedFromStudentAid",
+    "person.studentStatus"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The student",
+    "fr": "L’étudiant"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Help with tuition, books, supplies, transportation and child care, not living costs. You can owe at most $10,000 in part-time Canada student loans at any time. The same application checks the B.C. Access Grant for part-time students, up to $1,000 a year, and the Canada Student Grant for Part-Time Students.",
+      "fr": "Une aide pour les droits de scolarité, les livres, les fournitures, le transport et la garde d’enfants, mais pas pour les frais de subsistance. Vous pouvez devoir au plus 10 000 $ en prêts canadiens pour études à temps partiel. La même demande sert à évaluer la subvention d’accès à temps partiel de la Colombie-Britannique, jusqu’à 1 000 $ par année, et la bourse canadienne pour étudiants à temps partiel."
+    }
+  },
+  "amountsUntil": "2027-07-31",
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Create a BC Services Card account and log in to your StudentAid BC student account. The application asks for your social insurance number.",
+        "fr": "Créez un compte BC Services Card et ouvrez votre compte étudiant StudentAid BC. La demande exige votre numéro d’assurance sociale."
+      },
+      {
+        "en": "Choose part-time studies and your program year, then submit.",
+        "fr": "Choisissez les études à temps partiel et votre année scolaire, puis soumettez la demande."
+      },
+      {
+        "en": "Accept your Notice of Assessment. First-time borrowers register with the National Student Loans Service Centre and sign the loan agreement online.",
+        "fr": "Acceptez votre avis d’évaluation. Les nouveaux emprunteurs s’inscrivent au Centre de service national de prêts aux étudiants et signent l’entente de prêt en ligne."
+      }
+    ],
+    "applyUrl": "https://studentaidbc.ca/explore/part-time",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "StudentAid BC, through your online student account",
+      "fr": "StudentAid BC, dans votre compte étudiant en ligne"
+    },
+    "phone": "1-800-561-1818",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Ask for an appeal through your StudentAid BC account. Most appeals must be made at least six weeks before your study period ends. If it is denied, you can ask for the Appeal Committee.",
+      "fr": "Demandez un appel dans votre compte StudentAid BC. La plupart des appels doivent être faits au moins six semaines avant la fin de votre période d’études. En cas de refus, vous pouvez demander le comité d’appel."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Apply at least 6 weeks before your study period ends. Applications for a school year usually open in June.",
+    "fr": "Faites la demande au moins 6 semaines avant la fin de votre période d’études. Les demandes pour une année scolaire ouvrent habituellement en juin."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "bc-access-grant-part-time"
+  ],
+  "sources": [
+    {
+      "url": "https://studentaidbc.ca/explore/part-time",
+      "checkedOn": "2026-12-31",
+      "supports": "Residency rule, costs covered, related programs",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "amount",
+        "deadline",
+        "lookback",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/eligibility",
+      "checkedOn": "2026-12-31",
+      "supports": "2026/27 part-time income thresholds, $10,000 limit, 340-week exclusion, basic eligibility",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/how-to-apply",
+      "checkedOn": "2026-12-31",
+      "supports": "Application steps and deadlines",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/receive",
+      "checkedOn": "2026-12-31",
+      "supports": "Part-time assessment, MSFAA, enrolment confirmation, payment",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/apply/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Part-time appeal categories and deadline",
+      "fields": [
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/maintain/responsibilities",
+      "checkedOn": "2026-12-31",
+      "supports": "Part-time scholastic standing rule",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://studentaidbc.ca/maintain/when-payments-are-not-required",
+      "checkedOn": "2026-12-31",
+      "supports": "In-study payment-free status and part-time study",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/services/benefits/education/student-aid/grants-loans/part-time.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Federal part-time grant amount for 2026 to 2027",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}
