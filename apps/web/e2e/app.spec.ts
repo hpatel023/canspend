@@ -322,6 +322,37 @@ test('numbers that cannot work give advice instead of an error page', async ({ p
   await expect(page.getByText(MESSAGES.en.plans.future.bad)).toBeVisible();
 });
 
+test('the home price, pension start and RRSP or TFSA calculators answer with the visitor’s numbers', async ({ page }) => {
+  await begin(page, SINGLE);
+  const t = MESSAGES.en.plans;
+  await page.goto('/en/plans');
+  await page.getByRole('button', { name: t.tabs.home, exact: true }).click();
+  await page.getByLabel(t.afford.income).fill('200000');
+  await page.getByLabel(t.afford.down).fill('20000');
+  // 5% down, the least allowed, on $400,000.
+  await expect(page.locator('[data-total="afford"]')).toHaveText('$400,000');
+  await expect(page.getByText(t.afford.limits.down)).toBeVisible();
+  await expect(page.getByRole('row', { name: t.afford.premium })).toContainText('$15,200');
+  await page.getByLabel(t.afford.income).fill('1000');
+  await expect(page.getByText(t.afford.none)).toBeVisible();
+
+  await page.getByRole('button', { name: t.tabs.retire, exact: true }).click();
+  await page.getByLabel(t.retire.full.cpp).fill('1000');
+  const cpp = page.locator('[data-pension="cpp"]');
+  await expect(cpp.getByRole('row', { name: 'Age 60' })).toContainText('$640');
+  await expect(cpp.getByRole('row', { name: 'Age 70' })).toContainText('$1,420');
+  await expect(page.getByText(t.retire.catchUp(65, 60, 73, 11))).toBeVisible();
+
+  await page.getByLabel(t.savings.pay).fill('120000');
+  await page.getByLabel(t.savings.later).fill('25000');
+  await expect(page.locator('[data-total="choice"]')).toContainText('the RRSP leaves');
+  await page.getByLabel(t.savings.pay).fill('30000');
+  await page.getByLabel(t.savings.later).fill('90000');
+  await expect(page.locator('[data-total="choice"]')).toContainText('the TFSA leaves');
+  await page.getByLabel(t.savings.save).fill('40000');
+  await expect(page.getByText(t.savings.bad)).toBeVisible();
+});
+
 test('everything can be deleted', async ({ page }) => {
   await begin(page, SINGLE);
   await open(page, 'Household');

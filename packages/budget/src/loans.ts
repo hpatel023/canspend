@@ -28,8 +28,8 @@ const fixed = (rate: Exact): bigint => (rate.n * ONE) / rate.d;
 const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
 
 /** Growth of one dollar over one period, for a yearly rate such as "0.0525" compounded `compounding` times a year. */
-export function growth(yearlyRate: string, compounding: number, periodsPerYear: number): bigint {
-  const base = ONE + fixed(Exact.rate(yearlyRate)) / BigInt(compounding);
+export function growth(yearlyRate: string | Exact, compounding: number, periodsPerYear: number): bigint {
+  const base = ONE + fixed(typeof yearlyRate === 'string' ? Exact.rate(yearlyRate) : yearlyRate) / BigInt(compounding);
   const shared = gcd(compounding, periodsPerYear);
   return root(power(base, compounding / shared), periodsPerYear / shared);
 }

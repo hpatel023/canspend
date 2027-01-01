@@ -1,6 +1,6 @@
 import type { z } from 'zod';
 import { OfficialHosts, isOfficial, matchesHost } from './common.ts';
-import { Discovery, Excluded, KeyDates, Merchants } from './lists.ts';
+import { Discovery, Excluded, KeyDates, Merchants, Planning } from './lists.ts';
 import { Program } from './program.ts';
 import { TaxYear } from './tax.ts';
 
@@ -44,6 +44,7 @@ export function validateData(files: readonly DataFile[], today: string): string[
 
   const dates = required('dates.json', KeyDates) ?? [];
   const discovery = required('discovery.json', Discovery) ?? [];
+  const planning = required('planning.json', Planning);
 
   const checkDate = (path: string, date: string): void => {
     if (date > today) report(path, `date ${date} is in the future`);
@@ -69,6 +70,11 @@ export function validateData(files: readonly DataFile[], today: string): string[
     checkOfficial('dates.json', d.url.fr);
   }
   checkUnique('dates.json', dates.map((d) => d.id));
+  for (const s of planning ? Object.values(planning).flatMap((group) => group.sources) : []) {
+    checkDate('planning.json', s.checkedOn);
+    checkOfficial('planning.json', s.url.en);
+    checkOfficial('planning.json', s.url.fr);
+  }
   for (const e of excluded) {
     checkDate('excluded.json', e.checkedOn);
     checkOfficial('excluded.json', e.url);
@@ -80,7 +86,7 @@ export function validateData(files: readonly DataFile[], today: string): string[
 
   const programs = new Map<string, { path: string; program: Program }>();
   for (const file of files) {
-    if (['official-hosts.json', 'excluded.json', 'merchants.json', 'dates.json', 'discovery.json'].includes(file.path)) continue;
+    if (['official-hosts.json', 'excluded.json', 'merchants.json', 'dates.json', 'discovery.json', 'planning.json'].includes(file.path)) continue;
     const [kind, folder, name, ...rest] = file.path.split('/');
     if (rest.length > 0 || !folder || !name?.endsWith('.json') || (kind !== 'tax' && kind !== 'programs')) {
       report(file.path, 'is not in a recognized place');

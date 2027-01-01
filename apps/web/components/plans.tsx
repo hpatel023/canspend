@@ -2,19 +2,22 @@
 import { type DebtOrder, type Flow, type MortgageInput, type PaymentPlan, addDays, addMonths, cashForecast, divideWindfall, goalFlows, mortgage, payDebts, project, rental, rentOrBuy } from '@charles/budget';
 import Link from 'next/link';
 import { useState } from 'react';
-import { longDate, money, percentText, rateFromPercent } from '../lib/format.ts';
+import { longDate, money } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { newId, patch } from '../lib/people.ts';
 import { type Property, netWorth, recordWorth } from '../lib/saved.ts';
+import { Afford } from './afford.tsx';
 import { Icon } from './icon.tsx';
+import { RateField, attempt } from './plan-fields.tsx';
+import { Retire } from './retire.tsx';
 import { HiddenRows, RowTools } from './rows.tsx';
 import { School } from './school.tsx';
 import { useResults, useStore } from './store.tsx';
 import { Cents, Check, Gate, MoneyField, NumberField, Out, PageHead, Scroll, Select, TextField } from './ui.tsx';
 
-const TABS = ['debt', 'home', 'money', 'worth', 'future', 'school', 'protect'] as const;
+const TABS = ['debt', 'home', 'money', 'worth', 'future', 'retire', 'school', 'protect'] as const;
 type Tab = (typeof TABS)[number];
-const TAB_ICONS = { debt: 'bills', home: 'overview', money: 'star', worth: 'budget', future: 'sun', school: 'study', protect: 'shield' } as const;
+const TAB_ICONS = { debt: 'bills', home: 'overview', money: 'star', worth: 'budget', future: 'sun', retire: 'heart', school: 'study', protect: 'shield' } as const;
 
 export function Plans() {
   const { t } = useStore();
@@ -26,27 +29,10 @@ export function Plans() {
         <div className="tilebar" role="group" aria-label={t.plans.title}>
           {TABS.map((x) => <button key={x} type="button" aria-pressed={x === tab} onClick={() => { setTab(x); }}><Icon name={TAB_ICONS[x]} />{t.plans.tabs[x]}</button>)}
         </div>
-        {tab === 'debt' ? <Debts /> : tab === 'home' ? <Home /> : tab === 'money' ? <Windfall /> : tab === 'worth' ? <Worth /> : tab === 'future' ? <Future /> : tab === 'school' ? <School /> : <Protect />}
+        {tab === 'debt' ? <Debts /> : tab === 'home' ? <Home /> : tab === 'money' ? <Windfall /> : tab === 'worth' ? <Worth /> : tab === 'future' ? <Future /> : tab === 'retire' ? <Retire /> : tab === 'school' ? <School /> : <Protect />}
       </Gate>
     </>
   );
-}
-
-const zero = (text: string): string | null => (text.trim() === '' ? '0' : rateFromPercent(text));
-/** The engines refuse numbers that cannot work, such as a payment below the interest. The page then asks for other numbers. */
-function attempt<T>(work: () => T): T | null {
-  try {
-    return work();
-  } catch (error) {
-    if (error instanceof RangeError) return null;
-    throw error;
-  }
-}
-
-function RateField({ label, value, onChange }: { label: string; value: string; onChange: (rate: string) => void }) {
-  const { t } = useStore();
-  const [text, setText] = useState(percentText(value));
-  return <TextField label={label} value={text} max={8} numeric error={zero(text) === null ? t.common.badRate : null} onChange={(next) => { setText(next); const rate = zero(next); if (rate !== null) onChange(rate); }} />;
 }
 
 function Debts() {
@@ -125,6 +111,7 @@ function Home() {
   const programs = results?.all.filter((a) => HOME_PROGRAMS.has(a.program.id) && a.outcome === 'likely') ?? [];
   return (
     <section>
+      <Afford />
       <h2>{h.title}</h2>
       <div className="grid">
         <MoneyField label={h.price} value={f.price} onChange={(price) => { set({ price }); }} />

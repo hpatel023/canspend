@@ -312,6 +312,14 @@ The owner sent an audit of the live site with 23 fixes and asked for all of them
 - **Shared address.** Other sites published under the same github.io account could read this site's saved answers. The privacy page says so. The cure is the site's own domain, which costs money: owner's decision.
 - **Fifth design.** The owner said the site still looked machine-made and asked me to look at sites people made. Read for structure only: canada.ca Benefits, GOV.UK Benefits, a large bank's personal banking page and an investment firm's home page (two more refused automated access). None used numbered step cards, statistic tiles, icon grids or a closing call-to-action band; they use short headings and plain lists of links with one line each. The home page was rebuilt that way: no label above the headline, one headline colour, "What you can do here" as a ruled list beside the calculator, and the rest as two columns of ruled lists. The initials discs and the red numerals are gone.
 
+**Three planning calculators, 2026-12-31.** On the Plans page: how much home a household can afford, when to start CPP and OAS, and RRSP or TFSA. Nothing typed in them is saved.
+
+- The lending and pension rules are in `data/planning.json`, each with its official page in both languages. The monthly reading watches those pages.
+- The tests use official worked examples: the down payment and insurance examples of the Financial Consumer Agency and CMHC, and the OAS table for January to March 2027.
+- The Financial Consumer Agency's page says insurance stops at $1 million, while CMHC and the Department of Finance say below $1.5 million since December 15, 2024. CMHC's rule is used because it is the insurer. Recheck when the agency updates its page.
+- RRSP or TFSA uses the full tax calculation for one person with no other credits, on the newest table for both dates. Under 1% either way is shown as "about the same".
+- Quebec is not in the RRSP or TFSA list, because its provincial tax is not built. The QPP has its own rules and is not in the pension tool.
+
 **What changed (`/changes`), 2026-12-31.** A public page on how fresh the figures are: amounts due for a new check, figures that change next, programs starting and ending, the state of each tax table, and the last check dates. It is worked out from the records when the site is built (`apps/web/lib/changes.ts`), so nobody writes it by hand. Tax credits are not listed as due when their tax year ends, because that return is filed afterwards. Manitoba's table is left out, as elsewhere.
 
 Not done from the audit's "not audited" list: a second person's check of all program records, tax results outside Ontario against an official calculator, real phones and other browsers, a screen reader pass. They stay under "Owner tasks".

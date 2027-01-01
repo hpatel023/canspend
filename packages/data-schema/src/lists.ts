@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Bilingual, HttpsUrl, IsoDate, Jurisdiction, Slug, Text } from './common.ts';
+import { Bilingual, HttpsUrl, IsoDate, Jurisdiction, NonNegativeCents, Rate, Slug, Text } from './common.ts';
 
 export const Excluded = z.array(
   z.strictObject({ id: Slug, name: Text, jurisdiction: Jurisdiction, reason: Text, url: HttpsUrl, checkedOn: IsoDate }),
@@ -36,3 +36,32 @@ export const KeyDates = z.array(
 );
 export type KeyDate = z.infer<typeof KeyDates>[number];
 export type Merchant = z.infer<typeof Merchants>[number];
+
+const Sources = z.array(z.strictObject({ url: z.strictObject({ en: HttpsUrl, fr: HttpsUrl }), checkedOn: IsoDate, title: Bilingual })).min(1);
+const Premiums = z.array(z.strictObject({ upTo: Rate, rate: Rate })).min(1).refine((list) => list.every((x, i) => i === 0 || Number(x.upTo) > Number(list[i - 1]?.upTo)), 'premiums must go up by loan size');
+const Age = z.int().min(50).max(80);
+const PensionStart = z.strictObject({ firstAge: Age, fullAge: Age, lastAge: Age, lessPerMonth: Rate, morePerMonth: Rate }).refine((p) => p.firstAge <= p.fullAge && p.fullAge <= p.lastAge, 'ages must be in order');
+
+/** Official rules behind the planning calculators. Each group lists the pages its numbers come from. */
+export const Planning = z.strictObject({
+  mortgage: z.strictObject({
+    /** The most of a household's income that housing, and all debts together, may take. */
+    housingShare: Rate,
+    debtShare: Rate,
+    condoShare: Rate,
+    /** The stress test: the contract rate plus `testAdd`, or `testFloor` if that is higher. */
+    testAdd: Rate,
+    testFloor: Rate,
+    down: z.strictObject({ firstRate: Rate, firstLimitCents: NonNegativeCents, nextRate: Rate, fullRate: Rate }),
+    insuredPriceBelowCents: NonNegativeCents,
+    insuredYears: z.int().min(1),
+    /** For first-time buyers and newly built homes. */
+    insuredYearsLonger: z.int().min(1),
+    premiums: Premiums,
+    premiumsLonger: Premiums,
+    sources: Sources,
+  }),
+  pension: z.strictObject({ cpp: PensionStart, oas: PensionStart, sources: Sources }),
+  savings: z.strictObject({ sources: Sources }),
+});
+export type Planning = z.infer<typeof Planning>;

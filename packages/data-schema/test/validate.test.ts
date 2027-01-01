@@ -64,6 +64,16 @@ const program = {
   reviewStatus: 'published',
 };
 
+const pages = (url = 'https://www.canada.ca/made-up') => [{ url: { en: url, fr: url }, checkedOn: '2026-12-01', title: { en: 'Invented', fr: 'Inventé' } }];
+const start = { firstAge: 60, fullAge: 65, lastAge: 70, lessPerMonth: '0.01', morePerMonth: '0.01' };
+const planning = {
+  mortgage: {
+    housingShare: '0.3', debtShare: '0.4', condoShare: '0.5', testAdd: '0.01', testFloor: '0.04', down: { firstRate: '0.1', firstLimitCents: 100, nextRate: '0.2', fullRate: '0.3' },
+    insuredPriceBelowCents: 1000, insuredYears: 20, insuredYearsLonger: 25, premiums: [{ upTo: '0.9', rate: '0.01' }], premiumsLonger: [{ upTo: '0.9', rate: '0.02' }], sources: pages(),
+  },
+  pension: { cpp: start, oas: start, sources: pages() }, savings: { sources: pages() },
+};
+
 const file = (path: string, value: unknown): DataFile => ({ path, text: typeof value === 'string' ? value : JSON.stringify(value) });
 const base = [
   file('official-hosts.json', { government: ['canada.ca'], named: [] }),
@@ -71,6 +81,7 @@ const base = [
   file('discovery.json', []),
   file('merchants.json', []),
   file('dates.json', []),
+  file('planning.json', planning),
 ];
 const check = (...extra: DataFile[]) => validateData([...base, ...extra], TODAY);
 const checkTax = (change: object, path = 'tax/2026/ca.json') => check(file(path, { ...taxFile, ...change }));
@@ -163,5 +174,14 @@ describe('programs', () => {
 
 it('reports broken JSON and missing lists', () => {
   expect(check(file('tax/2026/ca.json', '{')).join()).toContain('not valid JSON');
-  expect(validateData([], TODAY)).toHaveLength(5);
+  expect(validateData([], TODAY)).toHaveLength(6);
+});
+
+it('checks the sources and order of the planning rules', () => {
+  const swap = (change: object): string[] => validateData([...base.filter((f) => f.path !== 'planning.json'), file('planning.json', { ...planning, ...change })], TODAY);
+  expect(swap({})).toEqual([]);
+  expect(swap({ savings: { sources: pages('https://example.com/rules') } }).join()).toContain('is not on an official site');
+  expect(swap({ savings: { sources: [] } })).toHaveLength(1);
+  expect(swap({ pension: { ...planning.pension, cpp: { ...start, fullAge: 59 } } }).join()).toContain('ages must be in order');
+  expect(swap({ mortgage: { ...planning.mortgage, premiums: [{ upTo: '0.9', rate: '0.01' }, { upTo: '0.8', rate: '0.01' }] } }).join()).toContain('premiums must go up');
 });

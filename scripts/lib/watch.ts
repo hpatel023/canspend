@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { Excluded, KeyDate, Program, TaxYear } from '@charles/data-schema';
+import type { Excluded, KeyDate, Planning, Program, TaxYear } from '@charles/data-schema';
 
 const mainPart = (html: string): string => /<main\b[\s\S]*?<\/main>/i.exec(html)?.[0] ?? html;
 
@@ -150,7 +150,7 @@ export interface WatchedPage {
   linkFor: string[];
 }
 
-export function pagesToWatch(programs: readonly Program[], taxYears: readonly TaxYear[], dates: readonly KeyDate[] = []): WatchedPage[] {
+export function pagesToWatch(programs: readonly Program[], taxYears: readonly TaxYear[], dates: readonly KeyDate[] = [], planning: Planning | null = null): WatchedPage[] {
   const pages = new Map<string, WatchedPage>();
   const add = (raw: string, list: 'usedBy' | 'linkFor', id: string): void => {
     const url = raw.replace(/#.*$/, '');
@@ -164,6 +164,7 @@ export function pagesToWatch(programs: readonly Program[], taxYears: readonly Ta
   }
   for (const t of taxYears) for (const s of t.sources) add(s.url, 'usedBy', `tax/${String(t.year)}/${t.jurisdiction}`);
   for (const d of dates) for (const url of [d.url.en, d.url.fr]) add(url, 'usedBy', `dates/${d.id}`);
+  for (const [group, { sources }] of Object.entries(planning ?? {})) for (const s of sources) for (const url of [s.url.en, s.url.fr]) add(url, 'usedBy', `planning/${group}`);
   return [...pages.values()].sort((a, b) => a.url.localeCompare(b.url, 'en'));
 }
 

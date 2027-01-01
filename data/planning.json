@@ -1,0 +1,180 @@
+{
+  "mortgage": {
+    "housingShare": "0.39",
+    "debtShare": "0.44",
+    "condoShare": "0.5",
+    "testAdd": "0.02",
+    "testFloor": "0.0525",
+    "down": {
+      "firstRate": "0.05",
+      "firstLimitCents": 50000000,
+      "nextRate": "0.10",
+      "fullRate": "0.20"
+    },
+    "insuredPriceBelowCents": 150000000,
+    "insuredYears": 25,
+    "insuredYearsLonger": 30,
+    "premiums": [
+      {
+        "upTo": "0.85",
+        "rate": "0.028"
+      },
+      {
+        "upTo": "0.90",
+        "rate": "0.031"
+      },
+      {
+        "upTo": "0.95",
+        "rate": "0.04"
+      }
+    ],
+    "premiumsLonger": [
+      {
+        "upTo": "0.85",
+        "rate": "0.03"
+      },
+      {
+        "upTo": "0.90",
+        "rate": "0.033"
+      },
+      {
+        "upTo": "0.95",
+        "rate": "0.042"
+      }
+    ],
+    "sources": [
+      {
+        "url": {
+          "en": "https://www.canada.ca/en/financial-consumer-agency/services/mortgages/preparing-mortgage.html",
+          "fr": "https://www.canada.ca/fr/agence-consommation-matiere-financiere/services/hypotheques/preparer-hypotheque.html"
+        },
+        "checkedOn": "2026-12-31",
+        "title": {
+          "en": "How lenders check your income, and the stress test",
+          "fr": "Comment les prêteurs vérifient votre revenu, et la simulation de crise"
+        }
+      },
+      {
+        "url": {
+          "en": "https://www.canada.ca/en/financial-consumer-agency/services/mortgages/down-payment.html",
+          "fr": "https://www.canada.ca/fr/agence-consommation-matiere-financiere/services/hypotheques/combien-mise-de-fonds.html"
+        },
+        "checkedOn": "2026-12-31",
+        "title": {
+          "en": "The smallest down payment for a price",
+          "fr": "La mise de fonds minimale selon le prix"
+        }
+      },
+      {
+        "url": {
+          "en": "https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/calculating-gds-tds",
+          "fr": "https://www.cmhc-schl.gc.ca/professionnels/financement-de-projets-et-financement-hypothecaire/assurance-pret-hypothecaire/calcul-des-rapports-abd-et-atd"
+        },
+        "checkedOn": "2026-12-31",
+        "title": {
+          "en": "Limits used by the Canada Mortgage and Housing Corporation",
+          "fr": "Limites de la Société canadienne d’hypothèques et de logement"
+        }
+      },
+      {
+        "url": {
+          "en": "https://www.cmhc-schl.gc.ca/consumers/home-buying/mortgage-loan-insurance-for-consumers/cmhc-mortgage-loan-insurance-cost",
+          "fr": "https://www.cmhc-schl.gc.ca/consommateurs/acheter-une-maison/assurance-pret-hypothecaire-pour-les-consommateurs/couts-de-lassurance-pret-hypothecaire-schl"
+        },
+        "checkedOn": "2026-12-31",
+        "title": {
+          "en": "The price of mortgage insurance",
+          "fr": "Le prix de l’assurance prêt hypothécaire"
+        }
+      },
+      {
+        "url": {
+          "en": "https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/purchase",
+          "fr": "https://www.cmhc-schl.gc.ca/professionnels/financement-de-projets-et-financement-hypothecaire/assurance-pret-hypothecaire/aph-po-et-petits-immeubles-locatifs/achat"
+        },
+        "checkedOn": "2026-12-31",
+        "title": {
+          "en": "Insured mortgages: the highest price and length",
+          "fr": "Prêts assurés : le prix et la durée maximums"
+        }
+      },
+      {
+        "url": {
+          "en": "https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/home-start",
+          "fr": "https://www.cmhc-schl.gc.ca/professionnels/financement-de-projets-et-financement-hypothecaire/assurance-pret-hypothecaire/aph-po-et-petits-immeubles-locatifs/premier-chez-soi"
+        },
+        "checkedOn": "2026-12-31",
+        "title": {
+          "en": "30-year insured mortgages for first-time buyers and new homes",
+          "fr": "Prêts assurés de 30 ans pour un premier achat ou un logement neuf"
+        }
+      }
+    ]
+  },
+  "pension": {
+    "cpp": {
+      "firstAge": 60,
+      "fullAge": 65,
+      "lastAge": 70,
+      "lessPerMonth": "0.006",
+      "morePerMonth": "0.007"
+    },
+    "oas": {
+      "firstAge": 65,
+      "fullAge": 65,
+      "lastAge": 70,
+      "lessPerMonth": "0",
+      "morePerMonth": "0.006"
+    },
+    "sources": [
+      {
+        "url": {
+          "en": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/when-start.html",
+          "fr": "https://www.canada.ca/fr/services/prestations/pensionspubliques/rpc/quand-debut.html"
+        },
+        "checkedOn": "2026-12-31",
+        "title": {
+          "en": "When to start CPP",
+          "fr": "Quand commencer le RPC"
+        }
+      },
+      {
+        "url": {
+          "en": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/when-start.html",
+          "fr": "https://www.canada.ca/fr/services/prestations/pensionspubliques/securite-vieillesse/quand-debut.html"
+        },
+        "checkedOn": "2026-12-31",
+        "title": {
+          "en": "When to start Old Age Security",
+          "fr": "Quand commencer la Sécurité de la vieillesse"
+        }
+      }
+    ]
+  },
+  "savings": {
+    "sources": [
+      {
+        "url": {
+          "en": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/what.html",
+          "fr": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/compte-epargne-libre-impot/quest-ce-celi.html"
+        },
+        "checkedOn": "2026-12-31",
+        "title": {
+          "en": "What a TFSA is, and its effect on benefits",
+          "fr": "Ce qu’est un CELI, et son effet sur les prestations"
+        }
+      },
+      {
+        "url": {
+          "en": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/making-withdrawals.html",
+          "fr": "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/reer-regimes-connexes/faire-retrait.html"
+        },
+        "checkedOn": "2026-12-31",
+        "title": {
+          "en": "Tax on RRSP withdrawals",
+          "fr": "L’impôt sur les retraits d’un REER"
+        }
+      }
+    ]
+  }
+}

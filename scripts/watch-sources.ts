@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Discovery, Excluded, KeyDates, OfficialHosts, Program, TaxYear, isOfficial } from '@charles/data-schema';
+import { Discovery, Excluded, KeyDates, OfficialHosts, Planning, Program, TaxYear, isOfficial } from '@charles/data-schema';
 import {
   type Fetched,
   type FigureChange,
@@ -107,7 +107,7 @@ if (reviewed !== -1) {
 } else {
   const programs = folder(join(root, 'data', 'programs')).map((f) => Program.parse(json(f)));
   const taxYears = folder(join(root, 'data', 'tax')).map((f) => TaxYear.parse(json(f)));
-  const pages = pagesToWatch(programs, taxYears, KeyDates.parse(json(join(root, 'data', 'dates.json'))));
+  const pages = pagesToWatch(programs, taxYears, KeyDates.parse(json(join(root, 'data', 'dates.json'))), Planning.parse(json(join(root, 'data', 'planning.json'))));
 
   const excluded = Excluded.parse(json(join(root, 'data', 'excluded.json')));
   const lists = Discovery.parse(json(join(root, 'data', 'discovery.json')));

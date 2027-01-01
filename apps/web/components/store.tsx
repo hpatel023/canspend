@@ -1,5 +1,5 @@
 'use client';
-import type { KeyDate, Merchant, Program, TaxYear } from '@charles/data-schema';
+import type { KeyDate, Merchant, Planning, Program, TaxYear } from '@charles/data-schema';
 import { type HouseholdAssessment, type Profile, type Situation, type Tables, assessHousehold, situationOn } from '@charles/eligibility';
 import { Table } from '@charles/tax-engine';
 import { type ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
@@ -14,6 +14,7 @@ interface Facts {
   tables: Tables;
   dates: KeyDate[];
   merchants: Merchant[];
+  planning: Planning;
 }
 interface Store {
   locale: Locale;
@@ -85,13 +86,13 @@ export function StoreProvider({ locale, children }: { locale: Locale; children: 
       if (!response.ok) throw new Error(file);
       return response.json() as Promise<unknown>;
     };
-    Promise.all([get('programs.json'), get('tax.json'), get('dates.json'), get('merchants.json')])
-      .then(([programs, tax, dates, merchants]) => {
+    Promise.all([get('programs.json'), get('tax.json'), get('dates.json'), get('merchants.json'), get('planning.json')])
+      .then(([programs, tax, dates, merchants, planning]) => {
         // The files were checked against their schemas before the build.
         const tables = Object.fromEntries(
           Object.entries(tax as Record<string, { federal: TaxYear; ontario: TaxYear; others?: Record<string, TaxYear> }>).map(([y, d]) => [y, { federal: new Table(d.federal), ontario: new Table(d.ontario), others: Object.fromEntries(Object.entries(d.others ?? {}).map(([j, file]) => [j, new Table(file)])) }]),
         );
-        setFacts({ programs: programs as Program[], tables, dates: dates as KeyDate[], merchants: merchants as Merchant[] });
+        setFacts({ programs: programs as Program[], tables, dates: dates as KeyDate[], merchants: merchants as Merchant[], planning: planning as Planning });
       })
       .catch(() => { setFailed(true); });
   }, []);
