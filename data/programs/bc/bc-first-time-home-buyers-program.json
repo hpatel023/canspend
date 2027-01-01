@@ -1,0 +1,196 @@
+{
+  "id": "bc-first-time-home-buyers-program",
+  "name": {
+    "en": "B.C. first time home buyers’ program",
+    "fr": "Programme pour les acheteurs d’une première habitation de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Finance",
+    "fr": "Ministère des Finances de la Colombie-Britannique"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "any": [
+          {
+            "input": "household.boughtHomeInLast18Months",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.hasAgreementToBuyOrBuildHome",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "input": "person.everOwnedHomeAnywhere",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "discretionary": {
+          "en": "You must have lived in B.C. for the year before the home is registered, or have filed 2 tax returns as a B.C. resident in the 6 years before. The home must be worth $835,000 or less for the full amount, and less than $860,000 for part of it. You must move in within 92 days of registration and live there for the rest of the first year.",
+          "fr": "Vous devez avoir habité la Colombie-Britannique pendant l’année précédant l’enregistrement, ou avoir produit 2 déclarations de revenus comme résident de la province dans les 6 années précédentes. L’habitation doit valoir au plus 835 000 $ pour le plein montant, et moins de 860 000 $ pour un montant partiel. Vous devez emménager dans les 92 jours suivant l’enregistrement et y habiter le reste de la première année."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.boughtHomeInLast18Months",
+    "person.everOwnedHomeAnywhere",
+    "person.hasAgreementToBuyOrBuildHome",
+    "person.immigrationStatus",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each buyer. If only some buyers qualify, only their share is exempt.",
+    "fr": "Chaque acheteur. Si seuls certains acheteurs y ont droit, seule leur part est exonérée."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 800000,
+    "duration": {
+      "en": "You pay no property transfer tax on the first $500,000 of the price. That is all the tax on a home worth $500,000 or less, and $8,000 on a home worth up to $835,000. Above that it shrinks, to nothing at $860,000.",
+      "fr": "Vous ne payez aucun droit de mutation sur les premiers 500 000 $ du prix. C’est la totalité des droits pour une habitation d’au plus 500 000 $, et 8 000 $ pour une habitation d’au plus 835 000 $. Au-delà, le montant diminue jusqu’à zéro à 860 000 $."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Your lawyer or notary claims it on the property transfer tax return when the home is registered.",
+        "fr": "Votre avocat ou notaire le demande dans la déclaration de droits de mutation à l’enregistrement de l’habitation."
+      },
+      {
+        "en": "You must never have owned a main home anywhere in the world, and never have had this exemption before. On more than 0.5 hectares, or with another building on the land, only part is exempt.",
+        "fr": "Vous ne devez jamais avoir possédé de résidence principale où que ce soit dans le monde, ni avoir déjà reçu cette exonération. Sur plus de 0,5 hectare, ou avec un autre bâtiment sur le terrain, seule une partie est exonérée."
+      },
+      {
+        "en": "If it was not claimed at registration, fill out form FIN 265 and send it with your documents online or by email to PTTENQ@gov.bc.ca.",
+        "fr": "Si elle n’a pas été demandée à l’enregistrement, remplissez le formulaire FIN 265 et envoyez-le avec vos documents en ligne ou par courriel à PTTENQ@gov.bc.ca."
+      },
+      {
+        "en": "If you buy a newly built home, the newly built home exemption may be worth more. You can use one or the other.",
+        "fr": "Si vous achetez une habitation neuve, l’exonération pour habitation neuve peut valoir davantage. Vous pouvez utiliser l’une ou l’autre."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/first-time-home-buyers",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "FIN 265",
+        "title": {
+          "en": "First Time Home Buyers’ Application for Refund",
+          "fr": "Demande de remboursement pour les acheteurs d’une première habitation (formulaire en anglais)"
+        },
+        "pageUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/first-time-home-buyers",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "The Land Title Office, with the property transfer tax return, usually through your lawyer or notary",
+      "fr": "Le bureau d’enregistrement foncier, avec la déclaration de droits de mutation, habituellement par votre avocat ou notaire"
+    },
+    "phone": "1-888-841-0090",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can appeal to the Minister of Finance within 90 days of the decision.",
+      "fr": "Vous pouvez faire appel au ministre des Finances dans les 90 jours suivant la décision."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "When the home is registered. If it was missed, apply for a refund after the first anniversary and within 18 months of the registration date.",
+    "fr": "À l’enregistrement de l’habitation. Sinon, demandez un remboursement après le premier anniversaire et dans les 18 mois suivant la date d’enregistrement."
+  },
+  "lookback": null,
+  "excludes": [
+    "bc-newly-built-home-exemption"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/first-time-home-buyers",
+      "checkedOn": "2026-12-31",
+      "supports": "Who qualifies, one year in B.C. or 2 returns in 6 years, never owned a principal residence, 92 days, form FIN 265 and the refund window",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "deadline",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/first-time-home-buyers/current-amount",
+      "checkedOn": "2026-12-31",
+      "supports": "$500,000, $835,000 and $860,000 limits and the $8,000 amount",
+      "fields": [
+        "amount",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax",
+      "checkedOn": "2026-12-31",
+      "supports": "Property transfer tax rates",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/file/tax-return-guide/exemption-codes",
+      "checkedOn": "2026-12-31",
+      "supports": "Exemption codes on the property transfer tax return",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Appeals to the Minister of Finance within 90 days",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

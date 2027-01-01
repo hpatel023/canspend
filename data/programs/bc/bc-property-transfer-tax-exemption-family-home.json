@@ -1,0 +1,144 @@
+{
+  "id": "bc-property-transfer-tax-exemption-family-home",
+  "name": {
+    "en": "B.C. property transfer tax exemption for a family home",
+    "fr": "Exonération des droits de mutation pour une résidence familiale (Colombie-Britannique)"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Finance",
+    "fr": "Ministère des Finances de la Colombie-Britannique"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "input": "household.homeTransferredInFamily",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The home must have been the main home of the person giving it or the person receiving it for at least six months just before the transfer. Family here means your spouse, child, grandchild, great-grandchild, parent, grandparent or great-grandparent, the spouses of your children and grandchildren, and your spouse’s child, parent or grandparent. Brothers, sisters, aunts, uncles, nieces and nephews do not count.",
+          "fr": "L’habitation doit avoir été la résidence principale de la personne qui la cède ou de celle qui la reçoit pendant au moins six mois juste avant le transfert. La famille comprend ici votre époux, enfant, petit-enfant, arrière-petit-enfant, parent, grand-parent ou arrière-grand-parent, les époux de vos enfants et petits-enfants, ainsi que l’enfant, le parent ou le grand-parent de votre époux. Les frères, sœurs, tantes, oncles, nièces et neveux ne comptent pas."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.homeTransferredInFamily",
+    "person.immigrationStatus",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who receives the property. Only the shares of family members who qualify are exempt.",
+    "fr": "La personne qui reçoit la propriété. Seules les parts des membres de la famille admissibles sont exonérées."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You pay no property transfer tax on the home and up to 0.5 hectares of land. No limit on the home’s value is stated. On larger land, part of the tax is still due.",
+      "fr": "Vous ne payez aucun droit de mutation sur l’habitation et jusqu’à 0,5 hectare de terrain. Aucune limite de valeur n’est indiquée. Sur un terrain plus grand, une partie des droits reste à payer."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Your lawyer or notary enters the code on the property transfer tax return when the transfer is registered: 05 for a direct transfer, 40 through an estate, 41 through a trust.",
+        "fr": "Votre avocat ou notaire inscrit le code dans la déclaration de droits de mutation à l’enregistrement du transfert : 05 pour un transfert direct, 40 par une succession, 41 par une fiducie."
+      },
+      {
+        "en": "Through an estate, the home must have been the main home of the person who died, or yours for at least six months before the death.",
+        "fr": "Par une succession, l’habitation doit avoir été la résidence principale de la personne décédée, ou la vôtre pendant au moins six mois avant le décès."
+      },
+      {
+        "en": "Questions: 1-888-841-0090 or PTTENQ@gov.bc.ca.",
+        "fr": "Questions : 1-888-841-0090 ou PTTENQ@gov.bc.ca."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/transfer-principal-residence",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The Land Title Office, with the property transfer tax return, usually through your lawyer or notary",
+      "fr": "Le bureau d’enregistrement foncier, avec la déclaration de droits de mutation, habituellement par votre avocat ou notaire"
+    },
+    "phone": "1-888-841-0090",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can appeal to the Minister of Finance within 90 days of the decision.",
+      "fr": "Vous pouvez faire appel au ministre des Finances dans les 90 jours suivant la décision."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "When the transfer is registered",
+    "fr": "À l’enregistrement du transfert"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/transfer-principal-residence",
+      "checkedOn": "2026-12-31",
+      "supports": "Who is a related individual, six months as a principal residence, the 0.5 hectare limit, and codes 05, 40 and 41",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/file/tax-return-guide/exemption-codes",
+      "checkedOn": "2026-12-31",
+      "supports": "Exemption codes on the property transfer tax return",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/file",
+      "checkedOn": "2026-12-31",
+      "supports": "How the return is filed at registration",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Appeals to the Minister of Finance within 90 days",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

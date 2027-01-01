@@ -1,7 +1,8 @@
 'use client';
 import { useState } from 'react';
+import { money } from '../lib/format.ts';
 import { adultNames } from '../lib/people.ts';
-import { kept, paycheque, taxAlreadyTaken } from '../lib/results.ts';
+import { fromPaycheques, kept, paycheque, taxAlreadyTaken } from '../lib/results.ts';
 import { ONTARIO, payCurve, samplePay } from '../lib/try-pay.ts';
 import { PayCurve } from './pay-curve.tsx';
 import { type Part, Split } from './split.tsx';
@@ -31,6 +32,7 @@ function Figures() {
   const chosen = adult === null ? tax.adults : tax.adults.filter((_, i) => i === adult);
   const add = (of: (a: (typeof chosen)[number]) => number): number => chosen.reduce((n, a) => n + of(a), 0);
   const { gross, keep, complete } = kept(tax, adult);
+  const paid = complete ? fromPaycheques(saved.people, tax, adult, facts.tables, today) : null;
   const rows: [string, number, Part['id']?][] = [
     [p.federal, -add((a) => a.federalTax), 'federal'],
     [p.cpp, -add((a) => a.cppAndEi), 'cpp'],
@@ -63,8 +65,9 @@ function Figures() {
       <section className="card month year">
         <div>
           <p className="hint">{p.keep}</p>
-          <p className="big lead"><Cents value={Math.round(keep / 12)} whole /> <small>{t.common.month}</small></p>
-          <p className="hint"><Cents value={keep} whole /> {t.common.year}</p>
+          <p className="big lead"><Cents value={keep} whole /> <small>{p.keepYear}</small></p>
+          <p className="hint">{p.keepAverage(money(Math.round(keep / 12), locale, true))}</p>
+          {paid !== null && Math.abs(keep - paid) >= 1200 ? <p className="hint" data-paycheques>{p.fromPaycheques(money(Math.round(paid / 12), locale, true))}{keep > paid ? ` ${p.atTaxTime(money(keep - paid, locale, true))}` : ''}</p> : null}
         </div>
         <div>
         <h2>{p.perYear}</h2>

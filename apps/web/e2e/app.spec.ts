@@ -387,7 +387,7 @@ for (const locale of ['en', 'fr'] as const) {
       await page.emulateMedia({ colorScheme });
       await begin(page, FAMILY, locale);
       const t = MESSAGES[locale];
-      for (const tab of ['overview', 'pay', 'benefits', 'budget', 'bills', 'plans', 'taxes', 'settings', 'papers'] as const) {
+      for (const tab of ['overview', 'pay', 'benefits', 'budget', 'bills', 'plans', 'taxes', 'settings', 'papers', 'summary'] as const) {
         await page.goto(`/${locale}/${tab}`);
         await expect(page.locator('main :is(h2, h3):visible').first()).toBeVisible();
         if (tab === 'budget') await page.getByRole('button', { name: t.budget.start }).click();
@@ -466,6 +466,28 @@ test('the next person on a shared device can start over from the front page', as
   await expect(page.getByRole('button', { name: h.reset })).toHaveCount(0);
 });
 
+test('the summary puts likely claims and papers on one page to print', async ({ page }) => {
+  const t = MESSAGES.en;
+  // A finished demo plan has claims in every part; a plan with only the first answers has none yet.
+  await page.clock.setFixedTime(NOW);
+  await page.goto('/en#samples');
+  await page.getByRole('button', { name: `${t.samples.open}: ${t.samples.people.family[0]}` }).click();
+  await expect(page.getByText(t.samples.banner)).toBeVisible();
+  await open(page, t.nav.benefits, 'en');
+  await page.getByRole('link', { name: t.summary.open }).click();
+  await expect(page.getByRole('heading', { level: 1, name: t.summary.title })).toBeVisible();
+  await expect(page.getByRole('button', { name: t.summary.print })).toBeVisible();
+  expect(await page.locator('.summary .sheet tbody tr').count()).toBeGreaterThan(2);
+  // Each program is named once per person, and nothing is offered that the claim plan does not show.
+  const rows = await page.locator('.summary .sheet tbody th').allTextContents();
+  expect(new Set(rows).size).toBe(rows.length);
+  await expect(page.locator('.summary .note')).toContainText('not financial, tax or legal advice');
+  await fits(page, 'summary');
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.getByRole('button', { name: t.summary.print })).toBeHidden();
+  await expect(page.locator('.summary .sheet').first()).toBeVisible();
+});
+
 test('the next person can also start over from the greeting on the plan, and a demo plan does not offer it', async ({ page }) => {
   const h = MESSAGES.en.home;
   await begin(page, SINGLE);
@@ -499,7 +521,7 @@ for (const locale of ['en', 'fr'] as const) {
       await expect(page.locator('.suggest li')).toHaveCount(3);
       await fits(page, name);
       // Every page of every sample opens.
-      for (const tab of ['pay', 'benefits', 'budget', 'bills', 'plans', 'taxes', 'settings', 'papers'] as const) {
+      for (const tab of ['pay', 'benefits', 'budget', 'bills', 'plans', 'taxes', 'settings', 'papers', 'summary'] as const) {
         await page.goto(`/${locale}/${tab}`);
         await expect(page.getByRole('heading', { level: 1, name: t[tab].title })).toBeVisible();
       }
@@ -573,7 +595,7 @@ for (const locale of ['en', 'fr'] as const) {
       if (title === f.titles.life(null)) for (const [name] of Object.values(f.life.groups)) await page.getByRole('checkbox', { name }).check();
       if (title === f.titles.private(null)) await page.getByRole('radio', { name: f.privateYes }).check();
       await next.click();
-      if (i < 59) await expect(page.locator('.flow .step, main .hello').first()).not.toHaveText(new RegExp(`^${t.onboarding.step(i + 1, 0).replace(/0$/, '')}`));
+      if (i < 59) await expect(page.locator('.flow .step, main .hello').first()).not.toHaveText(new RegExp(`^${t.onboarding.step(i + 1)}(?!\\d)`));
     }
     await expect(page.getByRole('heading', { level: 1, name: t.overview.title })).toBeVisible();
     for (const title of [f.titles.place(null), f.titles.amounts(null), f.titles.basics(null), f.titles.health(null), f.titles.receives(null), f.titles.notice(f.yourPartner), ...Object.values(f.life.groups).map(([name]) => name)]) expect(seen).toContain(title);

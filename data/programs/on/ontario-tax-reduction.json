@@ -49,6 +49,10 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "For 2026 it starts at $300, plus $554 for each child or dependant with an impairment. The more Ontario tax you owe, the smaller it gets.",
+      "fr": "Pour 2026, elle commence à 300 $, plus 554 $ pour chaque enfant ou personne à charge ayant une déficience. Plus vous devez d’impôt de l’Ontario, plus elle diminue."
+    },
     "formula": {
       "input": "person.ontarioTaxReduction"
     }

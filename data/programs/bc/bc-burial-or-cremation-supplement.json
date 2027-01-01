@@ -1,0 +1,163 @@
+{
+  "id": "bc-burial-or-cremation-supplement",
+  "name": {
+    "en": "B.C. burial or cremation supplement",
+    "fr": "Supplément pour inhumation ou crémation de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Social Development and Poverty Reduction",
+    "fr": "Ministère du Développement social et de la Réduction de la pauvreté de la Colombie-Britannique"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.isExecutorFuneralPayerOrNextOfKin",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The person must have died in B.C.; they and their family did not have to be on assistance. The estate and any responsible person, such as a spouse, the parent of a minor or a sponsor, cannot pay the full necessary cost. The ministry must approve it before the services are provided.",
+          "fr": "La personne doit être décédée en Colombie-Britannique; ni elle ni sa famille ne devaient nécessairement recevoir l’aide. La succession et toute personne responsable, comme un époux, le parent d’un mineur ou un parrain, ne peuvent pas payer le coût nécessaire en entier. Le ministère doit l’approuver avant que les services soient fournis."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.isExecutorFuneralPayerOrNextOfKin",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person arranging the funeral. The ministry pays the funeral provider.",
+    "fr": "La personne qui organise les funérailles. Le ministère paie le fournisseur de services funéraires."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "The ministry pays the funeral provider directly: its basic service fee up to $1,685, an urn up to $200, a basic casket, and transport beyond 32 kilometres at $1.25 a kilometre. What it pays is a debt it can recover from the estate or the CPP death benefit.",
+      "fr": "Le ministère paie directement le fournisseur : ses frais de service de base jusqu’à 1 685 $, une urne jusqu’à 200 $, un cercueil de base, et le transport au-delà de 32 kilomètres à 1,25 $ le kilomètre. La somme versée est une dette qu’il peut recouvrer de la succession ou de la prestation de décès du RPC."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask for approval before the funeral: call 1-866-866-0800 or go to a ministry or Service BC office.",
+        "fr": "Demandez l’approbation avant les funérailles : appelez au 1-866-866-0800 ou rendez-vous dans un bureau du ministère ou de Service BC."
+      },
+      {
+        "en": "Give the name and address of the person who died, proof of the income and assets of the estate and of the responsible person, and the arrangement you are asking for.",
+        "fr": "Fournissez le nom et l’adresse de la personne décédée, la preuve des revenus et des biens de la succession et de la personne responsable, et l’arrangement demandé."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/supplements",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [
+      {
+        "item": {
+          "en": "Proof of what the estate and the responsible person have",
+          "fr": "Preuve des biens de la succession et de la personne responsable"
+        },
+        "whereToGet": {
+          "en": "Bank statements and the estate’s papers",
+          "fr": "Relevés bancaires et documents de la succession"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "The ministry: My Self Serve online, 1-866-866-0800, or a ministry or Service BC office",
+      "fr": "Le ministère : My Self Serve en ligne, 1-866-866-0800, ou un bureau du ministère ou de Service BC"
+    },
+    "phone": "1-866-866-0800",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Talk to a worker first. Then you can ask for a reconsideration within 20 business days of learning the decision. If you still disagree, you can appeal to the Employment and Assistance Appeal Tribunal. The ministry’s pages give two time limits for the appeal, 7 and 20 business days, so act within 7.",
+      "fr": "Parlez d’abord à un agent. Vous pouvez ensuite demander un réexamen dans les 20 jours ouvrables après avoir appris la décision. Si vous êtes toujours en désaccord, vous pouvez faire appel au Employment and Assistance Appeal Tribunal. Les pages du ministère donnent deux délais d’appel, 7 et 20 jours ouvrables : agissez dans les 7 jours."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call 1-866-866-0800 or go to a ministry or Service BC office.",
+          "fr": "Appelez au 1-866-866-0800 ou rendez-vous dans un bureau du ministère ou de Service BC."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Before the funeral services are provided.",
+    "fr": "Avant que les services funéraires soient fournis."
+  },
+  "lookback": {
+    "en": "Only in exceptional cases, and the money still goes to the funeral provider.",
+    "fr": "Seulement dans des cas exceptionnels, et l’argent est quand même versé au fournisseur."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/supplements",
+      "checkedOn": "2026-12-31",
+      "supports": "Public description, open to people not on assistance",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/general-supplements-and-programs/burial-cremation-supplement",
+      "checkedOn": "2026-12-31",
+      "supports": "Eligibility, pre-approval, how to request, reimbursement, cost recovery",
+      "fields": [
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/bc-employment-and-assistance-rate-tables/general-supplements-and-programs-rate-table",
+      "checkedOn": "2026-12-31",
+      "supports": "Maximum amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/apply-for-assistance/rights-responsibilities/reconsideration-appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Reconsideration steps, 20 and 10 business days, seven business days to appeal",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/decisions-reconsideration-and-appeal/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Notice of Appeal within 20 business days (effective May 13, 2024)",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

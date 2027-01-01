@@ -71,6 +71,10 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "14% of your eligible tuition fees, after taking off any Canada training credit you claim.",
+      "fr": "14 % de vos frais de scolarité admissibles, après avoir soustrait le crédit canadien pour la formation que vous demandez."
+    },
     "formula": {
       "min": [
         {

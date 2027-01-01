@@ -43,14 +43,14 @@ export function Icon({ name }: { name: IconName }) {
 }
 
 /** The product mark, the same as the app icon. */
-/** The owner's logo: the leaf and the name. One file for a light page and one for a dark page; the styles show the right one. */
+/** The owner's logo: the leaf mark as a picture and the name as real text, so it reads the same on a light and a dark page. */
 export function Logo() {
+  const [first, rest] = [PRODUCT_NAME.slice(0, 3), PRODUCT_NAME.slice(3)];
   /* eslint-disable @next/next/no-img-element -- the site is plain files, so there is no image service to resize it */
   return (
     <span className="logo">
-      <img className="logo-light" src={`${BASE}/brand/logo.png`} alt="" width={477} height={132} />
-      <img className="logo-dark" src={`${BASE}/brand/logo-dark.png`} alt="" width={477} height={132} />
-      <span className="hidden">{PRODUCT_NAME}</span>
+      <img src={`${BASE}/brand/mark.png`} alt="" width={192} height={192} />
+      <span className="wordmark"><b>{first}</b>{rest}</span>
     </span>
   );
   /* eslint-enable @next/next/no-img-element */

@@ -15,6 +15,9 @@ export const shortMoney = (cents: number, locale: Locale): string => new Intl.Nu
 export const monthYear = (date: string, locale: Locale): string => new Intl.DateTimeFormat(tag(locale), { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 export const shortDate = (date: string, locale: Locale): string => new Intl.DateTimeFormat(tag(locale), { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 
+/** Names in alphabetical order for the page's language, whatever order the list was written in. */
+export const byName = <K extends string>(names: Record<K, string>, locale: Locale): [K, string][] => (Object.entries(names) as [K, string][]).sort((a, b) => a[1].localeCompare(b[1], tag(locale)));
+
 /** What someone typed, as cents. Null when it is not an amount. */
 export const typedCents = (text: string): number | null => (text.trim() === '' ? 0 : parseCents(text));
 export const centsText = (cents: number): string => (cents === 0 ? '' : cents % 100 === 0 ? String(cents / 100) : (cents / 100).toFixed(2));

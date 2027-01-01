@@ -1,0 +1,190 @@
+{
+  "id": "bc-home-owner-grant",
+  "name": {
+    "en": "B.C. home owner grant",
+    "fr": "Subvention aux propriétaires de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Finance",
+    "fr": "Ministère des Finances de la Colombie-Britannique"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "household.propertyTaxPaidLastYear",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "input": "person.ageAtYearEnd",
+        "is": "lt",
+        "value": 65
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.propertyTaxPaidLastYear",
+    "person.ageAtYearEnd",
+    "person.immigrationStatus",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "One owner who lives in the home. One grant per home each year.",
+    "fr": "Un propriétaire qui habite l’habitation. Une seule subvention par habitation chaque année."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 57000,
+    "duration": {
+      "en": "It lowers your property tax by $570 a year anywhere in B.C. from January 1, 2027. It is less when the home is assessed above the grant threshold: $5 less for each $1,000 over. The threshold was $2,075,000 for 2026; the 2027 threshold is not published yet. You must still pay at least $350 of property tax yourself.",
+      "fr": "Elle réduit votre impôt foncier de 570 $ par année partout en Colombie-Britannique à compter du 1er janvier 2027. Elle est réduite lorsque la valeur imposable de l’habitation dépasse le seuil : 5 $ de moins par tranche de 1 000 $ au-dessus. Le seuil était de 2 075 000 $ pour 2026; celui de 2027 n’est pas encore publié. Vous devez quand même payer vous-même au moins 350 $ d’impôt foncier."
+    }
+  },
+  "amountsUntil": "2027-12-31",
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply every year. It is not automatic, and your bank or mortgage lender will not claim it for you.",
+        "fr": "Faites la demande chaque année. Elle n’est pas automatique, et votre banque ou prêteur hypothécaire ne la fera pas pour vous."
+      },
+      {
+        "en": "Apply online or call 1-888-355-2700. Have the jurisdiction and roll number from your property tax notice. The Province’s application asks for your social insurance number.",
+        "fr": "Faites la demande en ligne ou au 1-888-355-2700. Ayez le numéro de territoire (jurisdiction) et le numéro de rôle (roll number) de votre avis d’impôt foncier. La demande de la Province exige votre numéro d’assurance sociale."
+      },
+      {
+        "en": "The home must be your main home, and you must be a registered owner who lives in B.C.",
+        "fr": "L’habitation doit être votre résidence principale, et vous devez être un propriétaire inscrit qui habite la Colombie-Britannique."
+      },
+      {
+        "en": "If the owner has died, a spouse or relative who lived in the home and still lives there can claim.",
+        "fr": "Si le propriétaire est décédé, un époux ou un proche qui habitait l’habitation et y habite toujours peut faire la demande."
+      },
+      {
+        "en": "If you are 65 or older, have a disability or are the surviving spouse of some veterans, apply for the higher grant instead.",
+        "fr": "Si vous avez 65 ans ou plus, avez un handicap ou êtes le conjoint survivant de certains anciens combattants, demandez plutôt la subvention plus élevée."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/apply",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Home Owner Grant Administration, B.C. Ministry of Finance, online or by phone",
+      "fr": "Home Owner Grant Administration, ministère des Finances de la Colombie-Britannique, en ligne ou par téléphone"
+    },
+    "phone": "1-888-355-2700",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "If the Province later decides you did not qualify, it sends a Notice of Disentitlement. You can appeal to the Minister of Finance within 90 days of the date on the notice.",
+      "fr": "Si la Province décide plus tard que vous n’y aviez pas droit, elle envoie un avis d’inadmissibilité. Vous pouvez faire appel au ministre des Finances dans les 90 jours suivant la date de l’avis."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call 1-888-355-2700 at any time, or go to a Service BC office.",
+          "fr": "Appelez au 1-888-355-2700 en tout temps, ou rendez-vous dans un bureau de Service BC."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "December 31 of the tax year. Apply before your property tax due date: a grant claimed late counts as unpaid tax and a late payment penalty may apply.",
+    "fr": "Le 31 décembre de l’année d’imposition. Faites la demande avant la date d’échéance de votre impôt foncier : une subvention demandée en retard compte comme un impôt impayé et une pénalité de retard peut s’appliquer."
+  },
+  "lookback": {
+    "en": "You can also claim last year’s grant, if your application arrives by December 31 of this year and you qualified on December 31 of last year.",
+    "fr": "Vous pouvez aussi demander la subvention de l’an dernier, si votre demande arrive au plus tard le 31 décembre de cette année et que vous y aviez droit le 31 décembre de l’an dernier."
+  },
+  "excludes": [
+    "bc-home-owner-grant-for-seniors",
+    "bc-home-owner-grant-for-people-with-disabilities",
+    "bc-home-owner-grant-for-surviving-spouses-of-veterans"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant",
+      "checkedOn": "2026-12-31",
+      "supports": "Who qualifies, $570 from January 1, 2027, the end of the northern and rural amount, the $2,075,000 threshold for 2026, the $5 per $1,000 reduction, the $350 minimum tax, and the higher grant that replaces it",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/apply",
+      "checkedOn": "2026-12-31",
+      "supports": "How and when to apply, who can apply, the December 31 deadline and late payment penalties",
+      "fields": [
+        "claim",
+        "deadline",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/retroactive",
+      "checkedOn": "2026-12-31",
+      "supports": "Claiming last year’s grant by December 31 of this year",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/spouse-relative-deceased-owner",
+      "checkedOn": "2026-12-31",
+      "supports": "A spouse or relative of a deceased owner can claim",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/disentitlement",
+      "checkedOn": "2026-12-31",
+      "supports": "Notice of Disentitlement after an audit",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/verification-audit-ruling-appeal/appeal/minister/can-you-appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "A Notice of Disentitlement can be appealed to the Minister of Finance within 90 days",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

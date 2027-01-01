@@ -62,6 +62,10 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "Half of your tuition and fees for the year, up to your Canada training credit limit. Your limit is on your notice of assessment.",
+      "fr": "La moitié de vos frais de scolarité et autres frais de l’année, jusqu’à votre plafond du crédit canadien pour la formation. Votre plafond figure sur votre avis de cotisation."
+    },
     "formula": {
       "min": [
         {

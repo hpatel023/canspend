@@ -158,7 +158,7 @@ export function Header({ locale }: { locale: Locale }) {
       <Link className="button" href={at('overview')}>{t.home.plan}</Link>
       <details className="menu" onToggle={(e) => { if (e.currentTarget.open) shut(e.currentTarget); }}>
         <summary><Icon name="menu" /><span className="hidden">{t.home.menuOpen}</span></summary>
-        <nav aria-label={t.home.menu}>
+        <nav aria-label={t.home.menuAll}>
           {NAV.map((group) => (
             <div key={group.id}>
               <p className="menu-group">{m.groups[group.id]}</p>

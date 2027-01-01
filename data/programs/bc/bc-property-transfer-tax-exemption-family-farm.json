@@ -1,0 +1,140 @@
+{
+  "id": "bc-property-transfer-tax-exemption-family-farm",
+  "name": {
+    "en": "B.C. property transfer tax exemption for a family farm",
+    "fr": "Exonération des droits de mutation pour une ferme familiale (Colombie-Britannique)"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Finance",
+    "fr": "Ministère des Finances de la Colombie-Britannique"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "input": "household.farmlandTransferredInFamily",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "BC Assessment must class the land as farm land, and it must be owned and farmed by the person, a family member or a family farm corporation. Family here means your spouse, child, grandchild, great-grandchild, parent, grandparent or great-grandparent, the spouses of your children and grandchildren, and your spouse’s child, parent or grandparent. For a farm, a brother or sister and their spouse can also receive it. Aunts, uncles, cousins,, nieces and nephews do not count.",
+          "fr": "BC Assessment doit classer le terrain comme terre agricole, et il doit être possédé et exploité par la personne, un membre de sa famille ou une société agricole familiale. La famille comprend ici votre époux, enfant, petit-enfant, arrière-petit-enfant, parent, grand-parent ou arrière-grand-parent, les époux de vos enfants et petits-enfants, ainsi que l’enfant, le parent ou le grand-parent de votre époux. Pour une ferme, un frère ou une sœur et son époux peuvent aussi la recevoir. Les tantes, oncles, cousins,, nièces et neveux ne comptent pas."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.farmlandTransferredInFamily",
+    "person.immigrationStatus",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person who receives the property. Only the shares of family members who qualify are exempt.",
+    "fr": "La personne qui reçoit la propriété. Seules les parts des membres de la famille admissibles sont exonérées."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "You pay no property transfer tax on the share that goes to family members who qualify. No limit on value or size is stated.",
+      "fr": "Vous ne payez aucun droit de mutation sur la part qui va aux membres de la famille admissibles. Aucune limite de valeur ou de superficie n’est indiquée."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Your lawyer or notary enters code 07 on the property transfer tax return when the transfer is registered.",
+        "fr": "Votre avocat ou notaire inscrit le code 07 dans la déclaration de droits de mutation à l’enregistrement du transfert."
+      },
+      {
+        "en": "Questions: 1-888-841-0090 or PTTENQ@gov.bc.ca.",
+        "fr": "Questions : 1-888-841-0090 ou PTTENQ@gov.bc.ca."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/transferring-a-family-farm",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The Land Title Office, with the property transfer tax return, usually through your lawyer or notary",
+      "fr": "Le bureau d’enregistrement foncier, avec la déclaration de droits de mutation, habituellement par votre avocat ou notaire"
+    },
+    "phone": "1-888-841-0090",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can appeal to the Minister of Finance within 90 days of the decision.",
+      "fr": "Vous pouvez faire appel au ministre des Finances dans les 90 jours suivant la décision."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "When the transfer is registered",
+    "fr": "À l’enregistrement du transfert"
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/transferring-a-family-farm",
+      "checkedOn": "2026-12-31",
+      "supports": "Farm class land farmed by the family, who can receive it including siblings and their spouses, and code 07",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/file/tax-return-guide/exemption-codes",
+      "checkedOn": "2026-12-31",
+      "supports": "Exemption codes on the property transfer tax return",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/file",
+      "checkedOn": "2026-12-31",
+      "supports": "How the return is filed at registration",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Appeals to the Minister of Finance within 90 days",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

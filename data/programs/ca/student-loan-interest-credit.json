@@ -50,6 +50,10 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "14% of the student loan interest you paid and have not claimed yet.",
+      "fr": "14 % des intérêts payés sur vos prêts étudiants que vous n’avez pas encore demandés."
+    },
     "formula": {
       "min": [
         {

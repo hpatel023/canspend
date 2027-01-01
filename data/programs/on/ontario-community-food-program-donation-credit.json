@@ -50,6 +50,10 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "25% of the value of the farm products you gave. This is on top of the donation credits. Unused amounts can be claimed in the next five years.",
+      "fr": "25 % de la valeur des produits agricoles donnés. Il s’ajoute aux crédits pour dons. Les montants inutilisés peuvent être demandés au cours des cinq années suivantes."
+    },
     "formula": {
       "min": [
         {
@@ -62,10 +66,6 @@
           "rate": "0.25"
         }
       ]
-    },
-    "duration": {
-      "en": "This is on top of the donation credits. Unused amounts can be claimed in the next five years.",
-      "fr": "Il s’ajoute aux crédits pour dons. Les montants inutilisés peuvent être demandés au cours des cinq années suivantes."
     }
   },
   "incomeYearUsed": "current",

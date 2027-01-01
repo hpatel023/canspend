@@ -6,7 +6,7 @@ import { amountNotes, amountText, describe, wordsFor } from '../lib/describe.ts'
 import { longDate, money } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { adultNames, kidName, patch, without } from '../lib/people.ts';
-import { type Group, ROUTINE, VIEWS, type ViewId, claimFrom, groupOf, inPlanOrder, worthChecking } from '../lib/results.ts';
+import { type Group, ROUTINE, VIEWS, type ViewId, claimFrom, groupOf, inPlanOrder, viewCounts, worthChecking } from '../lib/results.ts';
 import type { ClaimStatus, Tracked } from '../lib/saved.ts';
 import { ClaimRecord } from './claim.tsx';
 import { Icon, type IconName } from './icon.tsx';
@@ -62,7 +62,8 @@ function Plan() {
   const sorted = [...familiar, ...inPlanOrder(results.all).filter((a) => !familiar.includes(a))];
   const received = Object.values(saved.tracked).reduce((n, x) => n + (x.receivedCents ?? 0), 0);
   const inGroup = (group: Group) => sorted.filter((a) => (held[a.key] ?? groupOf(a)) === group);
-  const counts = VIEWS.map((v) => ({ ...v, count: v.groups.reduce((n, g) => n + inGroup(g).length, 0) }));
+  const perView = viewCounts(sorted, (a) => held[a.key] ?? groupOf(a));
+  const counts = VIEWS.map((v) => ({ ...v, count: perView[v.id] }));
   // A link to one program opens the part it is in.
   const linked = sorted.find((a) => a.key === target);
   const view = counts.find((v) => v.id === chosen)
@@ -91,7 +92,7 @@ function Plan() {
         {counts.map((v) => <button key={v.id} type="button" aria-pressed={v.id === view.id} disabled={v.count === 0} onClick={() => { setChosen(v.id); setLimit(PAGE); }}>{b.views[v.id][0]} <span className="count">{String(v.count)}</span></button>)}
       </div>
       <p className="hint">{b.views[view.id][1]}</p>
-      {view.id === 'now' || view.id === 'tax' ? <p><Link className="button second" href={`/${locale}/papers`}><Icon name="papers" />{t.papers.open}</Link></p> : null}
+      <p>{view.id === 'now' || view.id === 'tax' ? <><Link className="button second" href={`/${locale}/papers`}><Icon name="papers" />{t.papers.open}</Link>{' '}</> : null}<Link className="button second" href={`/${locale}/summary`}>{t.summary.open}</Link></p>
       {view.groups.map((group) => {
         const all = inGroup(group);
         const basic = all.filter((a) => group === 'tax' && ROUTINE.has(a.program.id));

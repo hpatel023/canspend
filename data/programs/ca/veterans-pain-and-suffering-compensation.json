@@ -57,6 +57,11 @@
   "amount": {
     "kind": "formula",
     "period": "month",
+    "duration": {
+      "en": "For life, by the percentage on your decision letter. From 5%, it moves in steps of 5. You can choose one lump sum instead: $461,956.71 at 100%.",
+      "fr": "À vie, selon le pourcentage indiqué dans votre lettre de décision. À partir de 5 %, il augmente par tranches de 5. Vous pouvez plutôt choisir une somme forfaitaire : 461 956,71 $ à 100 %."
+    },
+    "highestCents": 141982,
     "formula": {
       "times": {
         "times": {
@@ -65,10 +70,6 @@
         "rate": "0.01"
       },
       "count": "person.serviceDisabilityPercentPaid"
-    },
-    "duration": {
-      "en": "For life, by the percentage on your decision letter. From 5%, it moves in steps of 5. You can choose one lump sum instead: $461,956.71 at 100%.",
-      "fr": "À vie, selon le pourcentage indiqué dans votre lettre de décision. À partir de 5 %, il augmente par tranches de 5. Vous pouvez plutôt choisir une somme forfaitaire : 461 956,71 $ à 100 %."
     }
   },
   "amountsUntil": "2026-12-31",

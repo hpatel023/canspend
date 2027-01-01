@@ -1,0 +1,148 @@
+{
+  "id": "bc-dental-supplements",
+  "name": {
+    "en": "B.C. dental coverage for people on assistance",
+    "fr": "Soins dentaires pour les personnes recevant l’aide (Colombie-Britannique)"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Social Development and Poverty Reduction",
+    "fr": "Ministère du Développement social et de la Réduction de la pauvreté de la Colombie-Britannique"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "any": [
+          {
+            "any": [
+              {
+                "input": "person.receivesBcIncomeAssistance",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "person.receivesBcDisabilityAssistance",
+                "is": "eq",
+                "value": true
+              }
+            ]
+          },
+          {
+            "input": "person.leftBcAssistanceBecauseIncomeRose",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.leftBcAssistanceBecauseIncomeRose",
+    "person.province",
+    "person.receivesBcDisabilityAssistance",
+    "person.receivesBcIncomeAssistance"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each person in the family",
+    "fr": "Chaque membre de la famille"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Everyone on income, disability or hardship assistance is covered for emergency dental care to relieve pain. Adults with the Persons with Disabilities designation or in the Persistent Multiple Barriers category, and their spouses, get up to $1,000 of basic dental care every two calendar years. Each child under 19 gets up to $2,000. The two years start on January 1 of each odd-numbered year.",
+      "fr": "Toute personne recevant l’aide au revenu, l’aide aux personnes handicapées ou l’aide pour difficultés est couverte pour les soins dentaires d’urgence qui soulagent la douleur. Les adultes ayant la désignation de personne handicapée ou faisant partie de la catégorie des obstacles multiples et persistants, ainsi que leur époux, ont droit à 1 000 $ de soins dentaires de base par période de deux années civiles. Chaque enfant de moins de 19 ans a droit à 2 000 $. La période commence le 1er janvier de chaque année impaire."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "There is no form. To check your coverage, call 1-866-866-0800.",
+        "fr": "Il n’y a aucun formulaire. Pour vérifier votre couverture, appelez au 1-866-866-0800."
+      },
+      {
+        "en": "Your dentist, denturist or hygienist confirms the coverage with Pacific Blue Cross and bills it directly.",
+        "fr": "Votre dentiste, denturologiste ou hygiéniste confirme la couverture auprès de Pacific Blue Cross et lui envoie la facture."
+      },
+      {
+        "en": "Crowns, bridges and braces need approval first. You can use it together with the Canadian Dental Care Plan.",
+        "fr": "Les couronnes, les ponts et l’orthodontie exigent une approbation préalable. Vous pouvez l’utiliser avec le Régime canadien de soins dentaires."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/supplements/dental",
+    "automaticTrigger": {
+      "en": "Being on assistance. There is no form to fill out.",
+      "fr": "Le fait de recevoir l’aide. Il n’y a aucun formulaire à remplir."
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The ministry: My Self Serve online, 1-866-866-0800, or a ministry or Service BC office",
+      "fr": "Le ministère : My Self Serve en ligne, 1-866-866-0800, ou un bureau du ministère ou de Service BC"
+    },
+    "phone": "1-866-866-0800",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Talk to a worker first. Then you can ask for a reconsideration within 20 business days of learning the decision. If you still disagree, you can appeal to the Employment and Assistance Appeal Tribunal. The ministry’s pages give two time limits for the appeal, 7 and 20 business days, so act within 7.",
+      "fr": "Parlez d’abord à un agent. Vous pouvez ensuite demander un réexamen dans les 20 jours ouvrables après avoir appris la décision. Si vous êtes toujours en désaccord, vous pouvez faire appel au Employment and Assistance Appeal Tribunal. Les pages du ministère donnent deux délais d’appel, 7 et 20 jours ouvrables : agissez dans les 7 jours."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/supplements/dental",
+      "checkedOn": "2026-12-31",
+      "supports": "Adult and child limits, dentures, direct payment, phone",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/health-supplements-and-programs/dental-and-orthodontic-services",
+      "checkedOn": "2026-12-31",
+      "supports": "Who is eligible for each dental service, CDCP, pre-approval",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/apply-for-assistance/rights-responsibilities/reconsideration-appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Reconsideration steps, 20 and 10 business days, seven business days to appeal",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/decisions-reconsideration-and-appeal/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Notice of Appeal within 20 business days (effective May 13, 2024)",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

@@ -1,5 +1,5 @@
 import type { Program, Rule } from '@charles/data-schema';
-import { type Condition, type HouseholdAssessment, type Period, QUESTIONS, WORKED_OUT, goesByTaxYear } from '@charles/eligibility';
+import { type Condition, type HouseholdAssessment, type Period, QUESTIONS, WORKED_OUT, ceiling, goesByTaxYear } from '@charles/eligibility';
 import { longDate, money } from './format.ts';
 import type { Locale, Messages } from './i18n.ts';
 
@@ -46,18 +46,50 @@ export function outline(rule: Rule, locale: Locale, t: Messages): Line {
   return lines.length === 1 && only ? only : { group, lines };
 }
 
+/** How many lists deep a rule goes. A flat list of conditions is 1. */
+export const depth = (line: Line): number => ('text' in line ? 0 : 1 + Math.max(0, ...line.lines.map(depth)));
+const leaves = (line: Line): string[] => ('text' in line ? [line.text] : line.lines.flatMap(leaves));
+
+/**
+ * A rule in one short list, for reading before the full rules: every main condition on one line.
+ * A group of choices is one line that names the first few and says how many more there are.
+ */
+export function brief(line: Line, t: Messages, locale: Locale, most = 3): string[] {
+  const colon = locale === 'fr' ? ' :' : ':';
+  const one = (l: Line): string => {
+    if ('text' in l) return l.text;
+    // "None of these: Were you in prison? Yes" reads better as the question with the answer No.
+    const [only] = l.lines;
+    if (l.group === 'not' && l.lines.length === 1 && only && 'text' in only && only.text.endsWith(`? ${capital(t.programs.yesText)}`)) return `${only.text.slice(0, -t.programs.yesText.length)}${capital(t.programs.noText)}`;
+    const parts = l.group === 'all' ? [l.lines.map(one).join(` ${t.programs.and} `)] : l.lines.flatMap((x) => ('text' in x ? [x.text] : x.group === 'all' ? [leaves(x).slice(0, 2).join(` ${t.programs.and} `) + (leaves(x).length > 2 ? '…' : '')] : leaves(x)));
+    if (l.group === 'all') return parts[0] ?? '';
+    const shown = parts.slice(0, most).join('; ');
+    const rest = parts.length - most;
+    return `${l.group === 'not' ? t.programs.not : t.programs.any}${colon} ${shown}${rest > 0 ? `; ${t.programs.more(rest)}` : ''}`;
+  };
+  return 'text' in line ? [line.text] : line.group === 'all' ? line.lines.map(one) : [one(line)];
+}
+
 /** What limits the amount: how long it lasts, what it covers, and how long it is known to apply. */
 export function amountNotes(p: Program, locale: Locale, t: Messages): string[] {
   const duration = p.amount.kind === 'unknown' ? undefined : p.amount.duration?.[locale];
+  // A tax credit that only lowers tax is not money in hand, so the page says so beside any "up to" figure.
+  const offTax = p.type === 'non-refundable-credit' && p.amount.kind !== 'unknown' ? t.programs.offTax : undefined;
   const until = p.amountsUntil === undefined ? undefined : goesByTaxYear(p) ? t.programs.taxYear(p.amountsUntil.slice(0, 4)) : t.programs.until(longDate(p.amountsUntil, locale));
-  return [duration, until].filter((n) => n !== undefined);
+  return [duration, offTax, until].filter((n) => n !== undefined);
 }
 
 /** The amount on a program's public page, before anyone's answers are known. */
 export function publicAmount(p: Program, locale: Locale, t: Messages): string {
   const a = p.amount;
   if (a.kind === 'unknown') return a.reason[locale];
-  if (a.kind === 'formula') return a.highestCents === undefined ? t.programs.depends : capital(`${t.programs.upTo(money(a.highestCents, locale))} ${t.period[a.period]}`);
+  if (a.kind === 'formula') {
+    // A formula that is one fixed amount is that amount. Otherwise the most it can come to, from the published maximum or from the formula's own figures.
+    if ('cents' in a.formula) return capital(`${money(a.formula.cents, locale)} ${t.period[a.period]}`);
+    const most = a.highestCents ?? ceiling(a.formula);
+    if (most === null || most === 0) return t.programs.depends;
+    return capital(`${t.programs.upTo(money(most, locale))} ${t.period[a.period]}${a.each ? ` ${a.each[locale]}` : ''}`);
+  }
   const text = a.minCents === a.maxCents ? money(a.maxCents, locale) : a.minCents === 0 ? t.programs.upTo(money(a.maxCents, locale)) : `${t.programs.between} ${money(a.minCents, locale)} ${t.plans.future.and} ${money(a.maxCents, locale)}`;
   return capital(`${text} ${t.period[a.period]}`);
 }

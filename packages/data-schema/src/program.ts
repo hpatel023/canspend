@@ -19,7 +19,10 @@ const Duration = Bilingual.optional();
 
 const Amount = z.discriminatedUnion('kind', [
   // `highestCents` is the published maximum, shown before anyone answers a question.
-  z.strictObject({ kind: z.literal('formula'), period: Period, duration: Duration, highestCents: NonNegativeCents.optional(), formula: Formula }),
+  // `each` says what one highest amount is for when it is paid more than once, such as "for each child under 6".
+  z
+    .strictObject({ kind: z.literal('formula'), period: Period, duration: Duration, highestCents: NonNegativeCents.optional(), each: Bilingual.optional(), formula: Formula })
+    .refine((a) => a.each === undefined || a.highestCents !== undefined, '"each" needs highestCents'),
   z
     .strictObject({
       kind: z.literal('range'),

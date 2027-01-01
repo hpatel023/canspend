@@ -89,6 +89,7 @@ export function Chart({ label, xs, lines, xText, yText, yTick, mark, xHead, tabl
       <details>
         <summary>{tableLabel}</summary>
         <table>
+          <caption className="hidden">{tableLabel}</caption>
           <thead><tr><th scope="col">{xHead}</th>{lines.map((l) => <th key={l.name} scope="col">{l.name}</th>)}</tr></thead>
           <tbody>{xs.map((x, i) => <tr key={x}><th scope="row">{xText(x)}</th>{lines.map((l) => <td key={l.name} className="num">{yText(l.values[i] ?? 0)}</td>)}</tr>)}</tbody>
         </table>

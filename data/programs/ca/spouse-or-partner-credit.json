@@ -66,6 +66,10 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "14% of what is left of your basic personal amount after taking off your spouse’s or partner’s net income. $2,740 is added if they depend on you because of an impairment.",
+      "fr": "14 % de ce qui reste de votre montant personnel de base après avoir soustrait le revenu net de votre époux ou conjoint. 2 740 $ s’ajoutent si cette personne est à votre charge en raison d’une déficience."
+    },
     "formula": {
       "min": [
         {

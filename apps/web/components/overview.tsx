@@ -8,10 +8,9 @@ import { awardDates } from '../lib/school.ts';
 import { longDate, money, monthYear, save, shortDate, shortMoney } from '../lib/format.ts';
 import { LINKS } from '../lib/links.ts';
 import { adultNames } from '../lib/people.ts';
-import { type Group, VIEWS, groupOf, kept, payParts } from '../lib/results.ts';
+import { fromPaycheques, kept, payParts, viewCounts } from '../lib/results.ts';
 import { isCouple } from '../lib/saved.ts';
 import { nextSteps, stageFor, topClaim } from '../lib/steps.ts';
-import { Initial } from './art.tsx';
 import { Chart } from './chart.tsx';
 import { Icon, type IconName } from './icon.tsx';
 import { NextQuestion } from './questions.tsx';
@@ -44,7 +43,7 @@ function Hello() {
       <div>
         <h1>{o.title}</h1>
         <p className="hi">{o.helloName(o.hello[hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'], saved.people[0]?.name.trim() ?? '')}</p>
-        <p className="made"><span className="faces" aria-hidden="true">{adults.map((p, i) => <Initial key={p.name + String(i)} name={p.name} n={i} />)}{saved.kids.map((k, i) => <Initial key={`k${String(i)}`} name={k.name} n={i + 2} />)}</span>{o.madeFor(adults.map((p) => String(ageOn(p.birthDate, today))), saved.kids.length, t.provinces[saved.province])}</p>
+        <p className="made">{o.madeFor(adults.map((p) => String(ageOn(p.birthDate, today))), saved.kids.length, t.provinces[saved.province])}</p>
         {sample ? null : sure
           ? <p className="notyou"><span>{h.resetSure}</span> <button type="button" className="quiet" onClick={erase}>{h.resetYes}</button> <button type="button" className="quiet" onClick={() => { setSure(false); }}>{h.resetNo}</button></p>
           : <p className="notyou"><button type="button" className="quiet" onClick={() => { setSure(true); }}>{h.reset}</button></p>}
@@ -110,14 +109,13 @@ function Answers() {
   const adults = isCouple(saved) ? 2 : 1;
   const adultView = adults === 1 || view === 'all' ? null : Number(view);
   const tax = situation.tax ? kept(situation.tax, adultView) : null;
+  const paid = situation.tax && tax?.complete ? fromPaycheques(saved.people, situation.tax, adultView, facts.tables, today) : null;
   // One adult's view holds the programs that adult would claim.
   const total = householdTotal(adultView === null ? all : all.filter((a) => a.subject.adult === adultView));
   const viewed = adultView === null ? all : all.filter((a) => a.subject.adult === adultView);
   // The same three counts as the first three parts of the Benefits page.
-  const tally = (['now', 'tax', 'check'] as const).map((id) => {
-    const groups: readonly Group[] = VIEWS.find((v) => v.id === id)?.groups ?? [];
-    return { id, count: viewed.filter((x) => groups.includes(groupOf(x))).length };
-  });
+  const perView = viewCounts(viewed);
+  const tally = (['now', 'tax', 'check'] as const).map((id) => ({ id, count: perView[id] }));
   const budget = summarize(saved.items, saved.goals, adults, saved.split, today);
   const leftCents = adultView === null ? budget.leftCents : (budget.people[adultView]?.leftCents ?? 0);
   const parts = situation.tax ? payParts(situation.tax, adultView) : null;
@@ -202,7 +200,7 @@ function Answers() {
         {stat('keep', 'pay', o.keep, tax ? (
           <>
             <p className="big"><Cents value={Math.round(tax.keep / 12)} whole /> <small>{t.common.month}</small></p>
-            <p className="hint">{o.keepNote(money(tax.gross, locale, true))}</p>
+            <p className="hint">{o.keepAverage(money(tax.keep, locale, true))} {o.keepNote(money(tax.gross, locale, true))}.{paid !== null && Math.abs(tax.keep - paid) >= 1200 ? ` ${o.keepPaycheques(money(Math.round(paid / 12), locale, true))}` : ''}</p>
             {parts ? <Split locale={locale} parts={[{ id: 'keep', label: t.pay.keep, cents: parts.keep }, { id: 'federal', label: t.pay.federal, cents: parts.federal }, { id: 'provincial', label: saved.province === 'on' ? t.pay.provincial : t.pay.noProvincial, cents: parts.provincial }, { id: 'cpp', label: t.pay.cpp, cents: parts.cpp }]} /> : null}
           </>
         ) : null)}
@@ -242,7 +240,7 @@ function Answers() {
             <>
               <ul className="rows">{soon.map(row)}</ul>
               {later.length > 0 ? <details><summary>{o.allDates} ({String(later.length)})</summary><ul className="rows">{later.map(row)}</ul></details> : null}
-              <p><button type="button" className="second" onClick={() => { save('canspend.ics', 'text/calendar', calendarFile(events, today)); }}>{o.calendar}</button></p>
+              <p><button type="button" className="second" onClick={() => { save('canwealth.ics', 'text/calendar', calendarFile(events, today)); }}>{o.calendar}</button></p>
               <p className="hint">{o.calendarNote}</p>
             </>
           )}

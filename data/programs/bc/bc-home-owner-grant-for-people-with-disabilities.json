@@ -1,0 +1,251 @@
+{
+  "id": "bc-home-owner-grant-for-people-with-disabilities",
+  "name": {
+    "en": "B.C. home owner grant for people with disabilities",
+    "fr": "Subvention aux propriétaires pour les personnes handicapées (Colombie-Britannique)"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Finance",
+    "fr": "Ministère des Finances de la Colombie-Britannique"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "household.propertyTaxPaidLastYear",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "input": "person.ageAtYearEnd",
+        "is": "lt",
+        "value": 65
+      },
+      {
+        "any": [
+          {
+            "input": "person.receivesBcDisabilityAssistance",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "any": [
+                  {
+                    "input": "person.hasPhysicalOrMentalImpairment",
+                    "is": "eq",
+                    "value": true
+                  },
+                  {
+                    "input": "person.supportsPersonWithInfirmity",
+                    "is": "eq",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "discretionary": {
+                  "en": "You, or a spouse or relative who lives with you, must have a severe impairment that a health professional certifies is likely to last at least 2 years. You must also pay at least $150 a month for help with daily living at home, or at least $2,000 must have been spent to adapt the home.",
+                  "fr": "Vous, ou un époux ou un proche qui vit avec vous, devez avoir une déficience grave qui, selon un professionnel de la santé, durera probablement au moins 2 ans. Vous devez aussi payer au moins 150 $ par mois pour de l’aide à la vie quotidienne à la maison, ou au moins 2 000 $ doivent avoir été dépensés pour adapter l’habitation."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.propertyTaxPaidLastYear",
+    "person.ageAtYearEnd",
+    "person.hasPhysicalOrMentalImpairment",
+    "person.immigrationStatus",
+    "person.province",
+    "person.receivesBcDisabilityAssistance",
+    "person.supportsPersonWithInfirmity"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "One owner per home each year",
+    "fr": "Un propriétaire par habitation chaque année"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 84500,
+    "duration": {
+      "en": "The same higher grant as for seniors: $845 a year from January 1, 2027, in place of the regular grant. It is less when the home is assessed above the grant threshold: $5 less for each $1,000 over. The threshold was $2,075,000 for 2026; the 2027 threshold is not published yet. You must still pay at least $100 of property tax yourself.",
+      "fr": "La même subvention plus élevée que pour les aînés : 845 $ par année à compter du 1er janvier 2027, à la place de la subvention ordinaire. Elle est réduite lorsque la valeur imposable de l’habitation dépasse le seuil : 5 $ de moins par tranche de 1 000 $ au-dessus. Le seuil était de 2 075 000 $ pour 2026; celui de 2027 n’est pas encore publié. Vous devez quand même payer vous-même au moins 100 $ d’impôt foncier."
+    }
+  },
+  "amountsUntil": "2027-12-31",
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply every year. It is not automatic, and your bank or mortgage lender will not claim it for you.",
+        "fr": "Faites la demande chaque année. Elle n’est pas automatique, et votre banque ou prêteur hypothécaire ne la fera pas pour vous."
+      },
+      {
+        "en": "Apply online or call 1-888-355-2700. Have the jurisdiction and roll number from your property tax notice. The Province’s application asks for your social insurance number.",
+        "fr": "Faites la demande en ligne ou au 1-888-355-2700. Ayez le numéro de territoire (jurisdiction) et le numéro de rôle (roll number) de votre avis d’impôt foncier. La demande de la Province exige votre numéro d’assurance sociale."
+      },
+      {
+        "en": "If you receive B.C. disability assistance, you need no documents to apply. If asked later, give your Confirmation of Assistance.",
+        "fr": "Si vous recevez l’aide aux personnes handicapées de la Colombie-Britannique, aucun document n’est exigé pour la demande. Si on vous le demande plus tard, fournissez votre confirmation d’aide."
+      },
+      {
+        "en": "Otherwise, before your first claim, have a health professional fill out form FIN 74 with you. Keep it with your receipts and send it only if asked. It is needed once for each home.",
+        "fr": "Sinon, avant votre première demande, faites remplir le formulaire FIN 74 avec un professionnel de la santé. Conservez-le avec vos reçus et envoyez-le seulement sur demande. Il est exigé une seule fois par habitation."
+      },
+      {
+        "en": "CPP disability or other disability programs do not qualify you by themselves.",
+        "fr": "Les prestations d’invalidité du RPC ou d’autres programmes ne suffisent pas à elles seules."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/apply",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "FIN 74",
+        "title": {
+          "en": "Certificate of Health Professional and Property Owner (Form B)",
+          "fr": "Certificat du professionnel de la santé et du propriétaire (formulaire B, en anglais)"
+        },
+        "pageUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/person-with-disabilities",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "Your part",
+              "fr": "Votre partie"
+            }
+          },
+          {
+            "who": "doctor",
+            "part": {
+              "en": "The health professional’s certificate",
+              "fr": "Le certificat du professionnel de la santé"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Home Owner Grant Administration, B.C. Ministry of Finance, online or by phone",
+      "fr": "Home Owner Grant Administration, ministère des Finances de la Colombie-Britannique, en ligne ou par téléphone"
+    },
+    "phone": "1-888-355-2700",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "If the Province later decides you did not qualify, it sends a Notice of Disentitlement. You can appeal to the Minister of Finance within 90 days of the date on the notice.",
+      "fr": "Si la Province décide plus tard que vous n’y aviez pas droit, elle envoie un avis d’inadmissibilité. Vous pouvez faire appel au ministre des Finances dans les 90 jours suivant la date de l’avis."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call 1-888-355-2700 at any time, or go to a Service BC office.",
+          "fr": "Appelez au 1-888-355-2700 en tout temps, ou rendez-vous dans un bureau de Service BC."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "December 31 of the tax year. Apply before your property tax due date: a grant claimed late counts as unpaid tax and a late payment penalty may apply.",
+    "fr": "Le 31 décembre de l’année d’imposition. Faites la demande avant la date d’échéance de votre impôt foncier : une subvention demandée en retard compte comme un impôt impayé et une pénalité de retard peut s’appliquer."
+  },
+  "lookback": {
+    "en": "You can also claim last year’s grant, if your application arrives by December 31 of this year and you qualified on December 31 of last year.",
+    "fr": "Vous pouvez aussi demander la subvention de l’an dernier, si votre demande arrive au plus tard le 31 décembre de cette année et que vous y aviez droit le 31 décembre de l’an dernier."
+  },
+  "excludes": [
+    "bc-home-owner-grant"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/person-with-disabilities",
+      "checkedOn": "2026-12-31",
+      "supports": "Who qualifies: disability assistance, or a certified impairment with $150 a month of help or $2,000 of home changes; form FIN 74; owners 65 or older apply as seniors",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/senior",
+      "checkedOn": "2026-12-31",
+      "supports": "The additional grant is $845 from January 1, 2027, the $2,075,000 threshold for 2026 and who qualifies as a senior",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant",
+      "checkedOn": "2026-12-31",
+      "supports": "The higher grant replaces the regular grant; the $100 minimum tax",
+      "fields": [
+        "amount",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/apply",
+      "checkedOn": "2026-12-31",
+      "supports": "How and when to apply, who can apply, the December 31 deadline and late payment penalties",
+      "fields": [
+        "claim",
+        "deadline",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/retroactive",
+      "checkedOn": "2026-12-31",
+      "supports": "Claiming last year’s grant by December 31 of this year",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/verification-audit-ruling-appeal/appeal/minister/can-you-appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "A Notice of Disentitlement can be appealed to the Minister of Finance within 90 days",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

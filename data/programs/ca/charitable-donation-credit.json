@@ -35,6 +35,10 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "14% of the first $200 you give in the year and 29% of the rest. Gifts count up to 75% of your net income. Federal part only. Part of it is 33% if your taxable income is over $258,482.",
+      "fr": "14 % des premiers 200 $ donnés dans l’année et 29 % du reste. Les dons comptent jusqu’à 75 % de votre revenu net. Partie fédérale seulement. Une partie est de 33 % si votre revenu imposable dépasse 258 482 $."
+    },
     "formula": {
       "min": [
         {
@@ -88,10 +92,6 @@
           "input": "person.federalTaxBeforeThisCredit"
         }
       ]
-    },
-    "duration": {
-      "en": "Federal part only. Part of it is 33% if your taxable income is over $258,482.",
-      "fr": "Partie fédérale seulement. Une partie est de 33 % si votre revenu imposable dépasse 258 482 $."
     }
   },
   "amountsUntil": "2026-12-31",

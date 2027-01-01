@@ -1,0 +1,160 @@
+{
+  "id": "bc-transportation-supplement",
+  "name": {
+    "en": "B.C. transportation supplement or bus pass for people on disability assistance",
+    "fr": "Supplément de transport ou laissez-passer d’autobus pour les personnes recevant l’aide aux personnes handicapées (Colombie-Britannique)"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Social Development and Poverty Reduction",
+    "fr": "Ministère du Développement social et de la Réduction de la pauvreté de la Colombie-Britannique"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.receivesBcDisabilityAssistance",
+        "is": "eq",
+        "value": true
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.receivesBcDisabilityAssistance"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each person with the Persons with Disabilities designation",
+    "fr": "Chaque personne ayant la désignation de personne handicapée"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "month",
+    "duration": {
+      "en": "$52 a month added to your assistance, or a BC Bus Pass with no yearly fee. You can switch between them. If you leave disability assistance, it continues to the end of that calendar year.",
+      "fr": "52 $ par mois ajoutés à votre aide, ou un laissez-passer BC Bus Pass sans frais annuels. Vous pouvez passer de l’un à l’autre. Si vous quittez l’aide aux personnes handicapées, il continue jusqu’à la fin de l’année civile."
+    },
+    "highestCents": 5200,
+    "formula": {
+      "cents": 5200
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "The $52 is paid with your assistance. You do nothing.",
+        "fr": "Les 52 $ sont versés avec votre aide. Vous n’avez rien à faire."
+      },
+      {
+        "en": "To get the bus pass in its place, ask on My Self Serve or at 1-866-866-0800 by the 5th of the month. It starts the next month.",
+        "fr": "Pour obtenir plutôt le laissez-passer, faites la demande dans My Self Serve ou au 1-866-866-0800 au plus tard le 5 du mois. Il commence le mois suivant."
+      },
+      {
+        "en": "If you live on reserve and get disability assistance from the band office, apply there.",
+        "fr": "Si vous vivez dans une réserve et recevez l’aide du bureau de bande, faites la demande à cet endroit."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/transportation/passenger-travel/buses-taxis-limos/bus-pass/people-with-disabilities",
+    "automaticTrigger": {
+      "en": "Your disability assistance payment",
+      "fr": "Votre versement d’aide aux personnes handicapées"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The ministry: My Self Serve online, 1-866-866-0800, or a ministry or Service BC office",
+      "fr": "Le ministère : My Self Serve en ligne, 1-866-866-0800, ou un bureau du ministère ou de Service BC"
+    },
+    "phone": "1-866-866-0800",
+    "processingTime": {
+      "en": "A pass may take up to 6 weeks to arrive.",
+      "fr": "Le laissez-passer peut prendre jusqu’à 6 semaines à arriver."
+    },
+    "ifRefused": {
+      "en": "Talk to a worker first. Then you can ask for a reconsideration within 20 business days of learning the decision. If you still disagree, you can appeal to the Employment and Assistance Appeal Tribunal. The ministry’s pages give two time limits for the appeal, 7 and 20 business days, so act within 7.",
+      "fr": "Parlez d’abord à un agent. Vous pouvez ensuite demander un réexamen dans les 20 jours ouvrables après avoir appris la décision. Si vous êtes toujours en désaccord, vous pouvez faire appel au Employment and Assistance Appeal Tribunal. Les pages du ministère donnent deux délais d’appel, 7 et 20 jours ouvrables : agissez dans les 7 jours."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Ask for a change by the 5th of the month.",
+    "fr": "Demandez un changement au plus tard le 5 du mois."
+  },
+  "lookback": null,
+  "excludes": [
+    "bc-bus-pass-for-seniors"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/transportation/passenger-travel/buses-taxis-limos/bus-pass/people-with-disabilities",
+      "checkedOn": "2026-12-31",
+      "supports": "Choice of pass or $52, how to request, 5th-day rule, 6 weeks",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/general-supplements-and-programs/transportation-supplement",
+      "checkedOn": "2026-12-31",
+      "supports": "Eligibility, transitional support, appeal exclusion",
+      "fields": [
+        "eligibility",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/general-supplements-and-programs/bc-bus-pass-program",
+      "checkedOn": "2026-12-31",
+      "supports": "No fee, month-by-month pass, move to seniors' pass at 65",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/bc-employment-and-assistance-rate-tables/general-supplements-and-programs-rate-table",
+      "checkedOn": "2026-12-31",
+      "supports": "$52 rate, replacement fees",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/apply-for-assistance/rights-responsibilities/reconsideration-appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Reconsideration steps, 20 and 10 business days, seven business days to appeal",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/decisions-reconsideration-and-appeal/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Notice of Appeal within 20 business days (effective May 13, 2024)",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

@@ -76,6 +76,15 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "Paid on the 10th of each month as part of the Ontario Trillium Benefit. A total of $500 or less is paid once, usually in July. It gets smaller as family income rises.",
+      "fr": "Versé le 10 de chaque mois dans la Prestation Trillium de l’Ontario. Un total de 500 $ ou moins est versé une seule fois, habituellement en juillet. Le montant baisse à mesure que le revenu de la famille augmente."
+    },
+    "highestCents": 37800,
+    "each": {
+      "en": "for each adult and each child under 19 in the family",
+      "fr": "pour chaque adulte et chaque enfant de moins de 19 ans de la famille"
+    },
     "formula": {
       "max": [
         {
@@ -195,10 +204,6 @@
           ]
         }
       ]
-    },
-    "duration": {
-      "en": "Paid on the 10th of each month as part of the Ontario Trillium Benefit. A total of $500 or less is paid once, usually in July.",
-      "fr": "Versé le 10 de chaque mois dans la Prestation Trillium de l’Ontario. Un total de 500 $ ou moins est versé une seule fois, habituellement en juillet."
     }
   },
   "amountsUntil": "2027-06-30",

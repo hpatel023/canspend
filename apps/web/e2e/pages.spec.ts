@@ -93,3 +93,22 @@ test('every page has its own script policy, stays out of search results, and lin
   }
   expect([...broken]).toEqual([]);
 });
+
+test('every content page names its own address and its other language, and the sitemap lists them all', async () => {
+  const pages = (await readdir(OUT, { recursive: true })).filter((f) => /^(en|fr)[\\/]/.test(f) && f.endsWith('index.html'));
+  const map = await readFile(join(OUT, 'sitemap.xml'), 'utf8');
+  const broken: string[] = [];
+  for (const file of pages) {
+    const html = await readFile(join(OUT, file), 'utf8');
+    const path = `/${file.replaceAll('\\', '/').replace(/index\.html$/, '')}`;
+    const own = /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1] ?? '';
+    if (!own.startsWith('https://') || !own.endsWith(`${BASE}${path}`)) broken.push(`canonical: ${file}`);
+    const other = path.startsWith('/en/') ? `/fr/${path.slice(4)}` : `/en/${path.slice(4)}`;
+    const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/g)].map((m) => `${m[1] ?? ''} ${(m[2] ?? '').split(BASE)[1] ?? ''}`);
+    if (!alternates.includes(`${path.startsWith('/en/') ? 'fr-CA' : 'en-CA'} ${other}`) || !existsSync(join(OUT, other, 'index.html'))) broken.push(`other language: ${file}`);
+    if (!/<meta property="og:title" content="[^"]+"/.test(html) || !/<meta property="og:image" content="https:[^"]+icon-512\.png"/.test(html)) broken.push(`sharing: ${file}`);
+    if (!map.includes(`<loc>${own}</loc>`)) broken.push(`sitemap: ${file}`);
+  }
+  expect(pages.length).toBeGreaterThan(500);
+  expect(broken).toEqual([]);
+});

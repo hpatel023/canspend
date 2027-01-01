@@ -83,7 +83,7 @@ export function Settings() {
       {sample ? null : <section>
         <h2>{s.copy}</h2>
         <p>{s.copyNote}</p>
-        <button type="button" className="second" onClick={() => { save(`canspend-${today}.json`, 'application/json', JSON.stringify(saved, null, 2)); }}>{s.copy}</button>
+        <button type="button" className="second" onClick={() => { save(`canwealth-${today}.json`, 'application/json', JSON.stringify(saved, null, 2)); }}>{s.copy}</button>
         <div className="field">
           <label htmlFor={id}>{s.restore}</label>
           <input id={id} type="file" accept=".json" onChange={(e) => {

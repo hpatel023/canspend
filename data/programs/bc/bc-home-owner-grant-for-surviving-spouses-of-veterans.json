@@ -1,0 +1,225 @@
+{
+  "id": "bc-home-owner-grant-for-surviving-spouses-of-veterans",
+  "name": {
+    "en": "B.C. home owner grant for surviving spouses of veterans",
+    "fr": "Subvention aux propriétaires pour les conjoints survivants d’anciens combattants (Colombie-Britannique)"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Finance",
+    "fr": "Ministère des Finances de la Colombie-Britannique"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "household.propertyTaxPaidLastYear",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "input": "person.ageAtYearEnd",
+        "is": "lt",
+        "value": 65
+      },
+      {
+        "input": "person.survivorOfWarVeteran",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The veteran must have received a War Veterans Allowance.",
+          "fr": "L’ancien combattant doit avoir reçu l’allocation aux anciens combattants."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.propertyTaxPaidLastYear",
+    "person.ageAtYearEnd",
+    "person.immigrationStatus",
+    "person.province",
+    "person.survivorOfWarVeteran"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The surviving spouse who owns and lives in the home",
+    "fr": "Le conjoint survivant qui possède et habite l’habitation"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 84500,
+    "duration": {
+      "en": "The same higher grant as for seniors: $845 a year from January 1, 2027, in place of the regular grant. If your home is assessed above the grant threshold and your income is $32,000 or less, a supplement can make up the grant you lost.",
+      "fr": "La même subvention plus élevée que pour les aînés : 845 $ par année à compter du 1er janvier 2027, à la place de la subvention ordinaire. Si la valeur de votre habitation dépasse le seuil et que votre revenu est d’au plus 32 000 $, un supplément peut compenser la subvention perdue."
+    }
+  },
+  "amountsUntil": "2027-12-31",
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply every year. It is not automatic, and your bank or mortgage lender will not claim it for you.",
+        "fr": "Faites la demande chaque année. Elle n’est pas automatique, et votre banque ou prêteur hypothécaire ne la fera pas pour vous."
+      },
+      {
+        "en": "Apply online or call 1-888-355-2700. Have the jurisdiction and roll number from your property tax notice. The Province’s application asks for your social insurance number.",
+        "fr": "Faites la demande en ligne ou au 1-888-355-2700. Ayez le numéro de territoire (jurisdiction) et le numéro de rôle (roll number) de votre avis d’impôt foncier. La demande de la Province exige votre numéro d’assurance sociale."
+      },
+      {
+        "en": "For the supplement, also mail form FIN 65 by December 31. It is for homes assessed above the grant threshold ($2,075,000 for 2026).",
+        "fr": "Pour le supplément, postez aussi le formulaire FIN 65 au plus tard le 31 décembre. Il vise les habitations dont la valeur dépasse le seuil (2 075 000 $ pour 2026)."
+      },
+      {
+        "en": "At 65 or older, apply as a senior instead. No extra documents are needed.",
+        "fr": "À 65 ans ou plus, faites plutôt la demande à titre d’aîné. Aucun autre document n’est exigé."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/apply",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "FIN 65",
+        "title": {
+          "en": "Home Owner Grant Low Income Supplement Application",
+          "fr": "Demande de supplément pour faible revenu de la subvention aux propriétaires (formulaire en anglais)"
+        },
+        "pageUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/veteran/wva",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Home Owner Grant Administration, B.C. Ministry of Finance, online or by phone",
+      "fr": "Home Owner Grant Administration, ministère des Finances de la Colombie-Britannique, en ligne ou par téléphone"
+    },
+    "phone": "1-888-355-2700",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "If the Province later decides you did not qualify, it sends a Notice of Disentitlement. You can appeal to the Minister of Finance within 90 days of the date on the notice.",
+      "fr": "Si la Province décide plus tard que vous n’y aviez pas droit, elle envoie un avis d’inadmissibilité. Vous pouvez faire appel au ministre des Finances dans les 90 jours suivant la date de l’avis."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call 1-888-355-2700 at any time, or go to a Service BC office.",
+          "fr": "Appelez au 1-888-355-2700 en tout temps, ou rendez-vous dans un bureau de Service BC."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "December 31 of the tax year. Apply before your property tax due date: a grant claimed late counts as unpaid tax and a late payment penalty may apply.",
+    "fr": "Le 31 décembre de l’année d’imposition. Faites la demande avant la date d’échéance de votre impôt foncier : une subvention demandée en retard compte comme un impôt impayé et une pénalité de retard peut s’appliquer."
+  },
+  "lookback": {
+    "en": "You can also claim last year’s grant, if your application arrives by December 31 of this year and you qualified on December 31 of last year.",
+    "fr": "Vous pouvez aussi demander la subvention de l’an dernier, si votre demande arrive au plus tard le 31 décembre de cette année et que vous y aviez droit le 31 décembre de l’an dernier."
+  },
+  "excludes": [
+    "bc-home-owner-grant"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/veteran",
+      "checkedOn": "2026-12-31",
+      "supports": "A higher grant for a surviving spouse of a veteran who received a War Veterans Allowance, under 65",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/veteran/wva",
+      "checkedOn": "2026-12-31",
+      "supports": "The low income grant supplement, the $32,000 limit and form FIN 65",
+      "fields": [
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/senior",
+      "checkedOn": "2026-12-31",
+      "supports": "The additional grant is $845 from January 1, 2027, the $2,075,000 threshold for 2026 and who qualifies as a senior",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant",
+      "checkedOn": "2026-12-31",
+      "supports": "The higher grant replaces the regular grant",
+      "fields": [
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/apply",
+      "checkedOn": "2026-12-31",
+      "supports": "How and when to apply, who can apply, the December 31 deadline and late payment penalties",
+      "fields": [
+        "claim",
+        "deadline",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/retroactive",
+      "checkedOn": "2026-12-31",
+      "supports": "Claiming last year’s grant by December 31 of this year",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/verification-audit-ruling-appeal/appeal/minister/can-you-appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "A Notice of Disentitlement can be appealed to the Minister of Finance within 90 days",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

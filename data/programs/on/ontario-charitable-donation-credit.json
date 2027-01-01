@@ -51,6 +51,10 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "5.05% of the first $200 you give in the year and 11.16% of the rest.",
+      "fr": "5,05 % des premiers 200 $ donnés dans l’année et 11,16 % du reste."
+    },
     "formula": {
       "min": [
         {

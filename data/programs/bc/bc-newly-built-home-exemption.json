@@ -1,0 +1,198 @@
+{
+  "id": "bc-newly-built-home-exemption",
+  "name": {
+    "en": "B.C. newly built home exemption",
+    "fr": "Exonération pour habitation neuve de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Finance",
+    "fr": "Ministère des Finances de la Colombie-Britannique"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "any": [
+          {
+            "input": "household.boughtHomeInLast18Months",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.hasAgreementToBuyOrBuildHome",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "input": "household.boughtOrBuiltNewHome",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "household.newHomeIsPrimaryResidence",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "The home must not have been lived in since it was built, and must be worth $1,100,000 or less for the full amount, and less than $1,150,000 for part of it. You must move in within 92 days of registration and live there for the rest of the first year.",
+          "fr": "L’habitation ne doit pas avoir été habitée depuis sa construction et doit valoir au plus 1 100 000 $ pour le plein montant, et moins de 1 150 000 $ pour un montant partiel. Vous devez emménager dans les 92 jours suivant l’enregistrement et y habiter le reste de la première année."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.boughtHomeInLast18Months",
+    "household.boughtOrBuiltNewHome",
+    "household.newHomeIsPrimaryResidence",
+    "person.hasAgreementToBuyOrBuildHome",
+    "person.immigrationStatus",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each buyer. If only some buyers qualify, only their share is exempt.",
+    "fr": "Chaque acheteur. Si seuls certains acheteurs y ont droit, seule leur part est exonérée."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 0,
+    "maxCents": 2000000,
+    "duration": {
+      "en": "You pay no property transfer tax on a newly built home worth $1,100,000 or less. At $1,100,000 that is $20,000. Above that it shrinks, to nothing at $1,150,000. You do not have to be a first-time buyer.",
+      "fr": "Vous ne payez aucun droit de mutation sur une habitation neuve d’au plus 1 100 000 $. À 1 100 000 $, cela représente 20 000 $. Au-delà, le montant diminue jusqu’à zéro à 1 150 000 $. Il n’est pas nécessaire d’acheter pour la première fois."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Your lawyer or notary enters exemption code 49 on the property transfer tax return when the home is registered.",
+        "fr": "Votre avocat ou notaire inscrit le code d’exonération 49 dans la déclaration de droits de mutation à l’enregistrement de l’habitation."
+      },
+      {
+        "en": "The home must be your main home, on 0.5 hectares or less.",
+        "fr": "L’habitation doit être votre résidence principale, sur un terrain d’au plus 0,5 hectare."
+      },
+      {
+        "en": "If it was not claimed at registration, or you paid tax on an empty lot and then built, fill out form FIN 272 and send it with your documents online or by email to PTTENQ@gov.bc.ca.",
+        "fr": "Si elle n’a pas été demandée à l’enregistrement, ou si vous avez payé les droits sur un terrain vacant avant de construire, remplissez le formulaire FIN 272 et envoyez-le avec vos documents en ligne ou par courriel à PTTENQ@gov.bc.ca."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/newly-built-home-exemption",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "FIN 272",
+        "title": {
+          "en": "Newly Built Home Application for Refund",
+          "fr": "Demande de remboursement pour habitation neuve (formulaire en anglais)"
+        },
+        "pageUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/newly-built-home-exemption",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "The Land Title Office, with the property transfer tax return, usually through your lawyer or notary",
+      "fr": "Le bureau d’enregistrement foncier, avec la déclaration de droits de mutation, habituellement par votre avocat ou notaire"
+    },
+    "phone": "1-888-841-0090",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can appeal to the Minister of Finance within 90 days of the decision.",
+      "fr": "Vous pouvez faire appel au ministre des Finances dans les 90 jours suivant la décision."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "When the home is registered. If it was missed, apply for a refund after the first anniversary and within 18 months of the registration date.",
+    "fr": "À l’enregistrement de l’habitation. Sinon, demandez un remboursement après le premier anniversaire et dans les 18 mois suivant la date d’enregistrement."
+  },
+  "lookback": null,
+  "excludes": [
+    "bc-first-time-home-buyers-program"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/newly-built-home-exemption",
+      "checkedOn": "2026-12-31",
+      "supports": "Who qualifies, what a newly built home is, 92 days, code 49, form FIN 272 and the refund window",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "deadline",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/newly-built-home-exemption/exemption-amounts",
+      "checkedOn": "2026-12-31",
+      "supports": "$1,100,000 and $1,150,000 limits for registrations on or after April 1, 2024, and $20,000 at $1,100,000",
+      "fields": [
+        "amount",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax",
+      "checkedOn": "2026-12-31",
+      "supports": "Property transfer tax rates",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/file/tax-return-guide/exemption-codes",
+      "checkedOn": "2026-12-31",
+      "supports": "Exemption codes on the property transfer tax return",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Appeals to the Minister of Finance within 90 days",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

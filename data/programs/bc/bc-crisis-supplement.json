@@ -1,0 +1,162 @@
+{
+  "id": "bc-crisis-supplement",
+  "name": {
+    "en": "B.C. crisis supplement",
+    "fr": "Supplément de crise de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Social Development and Poverty Reduction",
+    "fr": "Ministère du Développement social et de la Réduction de la pauvreté de la Colombie-Britannique"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "any": [
+          {
+            "input": "person.receivesBcIncomeAssistance",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesBcDisabilityAssistance",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "You need it for an unexpected expense or an item you unexpectedly need, you have no money available for it, and going without would put someone’s health in imminent danger. It is not for health care.",
+          "fr": "Vous en avez besoin pour une dépense imprévue ou un article devenu nécessaire de façon imprévue, vous n’avez pas l’argent pour le payer, et vous en passer mettrait la santé d’une personne en danger imminent. Il ne vise pas les soins de santé."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.receivesBcDisabilityAssistance",
+    "person.receivesBcIncomeAssistance"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The family: one person, a couple, or parents with their dependent children",
+    "fr": "La famille : une personne, un couple, ou des parents avec leurs enfants à charge"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Food: up to $50 a person each month. Clothing: up to $110 a person each year. Shelter: the actual cost, up to your monthly support and shelter rate, once in 12 months with some exceptions. Utilities, essential furniture and emergency home repairs: the least costly option. You do not repay it.",
+      "fr": "Nourriture : jusqu’à 50 $ par personne par mois. Vêtements : jusqu’à 110 $ par personne par année. Logement : le coût réel, jusqu’à votre taux mensuel de soutien et de logement, une fois par période de 12 mois, sauf exceptions. Services publics, meubles essentiels et réparations d’urgence : l’option la moins coûteuse. Il n’est pas à rembourser."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask through My Self Serve, by phone at 1-866-866-0800, or at a ministry or Service BC office.",
+        "fr": "Faites la demande dans My Self Serve, par téléphone au 1-866-866-0800, ou dans un bureau du ministère ou de Service BC."
+      },
+      {
+        "en": "Explain what you need and why. For utilities, give proof that you are behind and face disconnection.",
+        "fr": "Expliquez votre besoin et sa raison. Pour les services publics, fournissez la preuve du retard et de l’avis de débranchement."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/supplements",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The ministry: My Self Serve online, 1-866-866-0800, or a ministry or Service BC office",
+      "fr": "Le ministère : My Self Serve en ligne, 1-866-866-0800, ou un bureau du ministère ou de Service BC"
+    },
+    "phone": "1-866-866-0800",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Talk to a worker first. Then you can ask for a reconsideration within 20 business days of learning the decision. If you still disagree, you can appeal to the Employment and Assistance Appeal Tribunal. The ministry’s pages give two time limits for the appeal, 7 and 20 business days, so act within 7.",
+      "fr": "Parlez d’abord à un agent. Vous pouvez ensuite demander un réexamen dans les 20 jours ouvrables après avoir appris la décision. Si vous êtes toujours en désaccord, vous pouvez faire appel au Employment and Assistance Appeal Tribunal. Les pages du ministère donnent deux délais d’appel, 7 et 20 jours ouvrables : agissez dans les 7 jours."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call 1-866-866-0800 or go to a ministry or Service BC office.",
+          "fr": "Appelez au 1-866-866-0800 ou rendez-vous dans un bureau du ministère ou de Service BC."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Ask in the calendar month you need it for.",
+    "fr": "Faites la demande pendant le mois civil visé."
+  },
+  "lookback": {
+    "en": "No. It is not paid for the time before you ask.",
+    "fr": "Non. Il n’est pas versé pour la période précédant votre demande."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/supplements",
+      "checkedOn": "2026-12-31",
+      "supports": "Public description",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/general-supplements-and-programs/crisis-supplement",
+      "checkedOn": "2026-12-31",
+      "supports": "Criteria, limits, shelter rule from April 1, 2026, how to request",
+      "fields": [
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/bc-employment-and-assistance-rate-tables/general-supplements-and-programs-rate-table",
+      "checkedOn": "2026-12-31",
+      "supports": "Food, clothing and shelter maximums",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/apply-for-assistance/rights-responsibilities/reconsideration-appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Reconsideration steps, 20 and 10 business days, seven business days to appeal",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/decisions-reconsideration-and-appeal/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Notice of Appeal within 20 business days (effective May 13, 2024)",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

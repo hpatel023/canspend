@@ -50,6 +50,10 @@
   "amount": {
     "kind": "formula",
     "period": "once",
+    "duration": {
+      "en": "5.05% of your unused Ontario tuition and education amounts from earlier years. No new amounts have been added since September 2017.",
+      "fr": "5,05 % de vos montants inutilisés de l’Ontario pour frais de scolarité et études des années passées. Aucun nouveau montant ne s’ajoute depuis septembre 2017."
+    },
     "formula": {
       "min": [
         {

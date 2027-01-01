@@ -33,4 +33,12 @@ describe('how an amount was worked out', () => {
     const without = claims.filter((p) => returnLines(p).length === 0).map((p) => p.id);
     expect(without.length).toBeLessThan(claims.length / 4);
   });
+  it('does not take the line of a claim that must be made first for the program’s own line', () => {
+    const lines = (id: string): string[] => { const p = PROGRAMS.find((x) => x.id === id); if (!p) throw new Error(id); return returnLines(p); };
+    // The child care credit is on Schedule ON479-A; line 21400 is the federal deduction it builds on.
+    expect(lines('ontario-child-care-tax-credit')).toEqual([]);
+    expect(lines('child-care-expense-deduction')).toEqual(['21400']);
+    expect(lines('ontario-community-food-program-donation-credit')).toEqual(['62150']);
+    expect(lines('ontario-fertility-treatment-tax-credit')).not.toContain('58689');
+  });
 });

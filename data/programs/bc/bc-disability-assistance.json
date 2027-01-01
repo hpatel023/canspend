@@ -1,0 +1,290 @@
+{
+  "id": "bc-disability-assistance",
+  "name": {
+    "en": "B.C. disability assistance",
+    "fr": "Aide aux personnes handicapées de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Social Development and Poverty Reduction",
+    "fr": "Ministère du Développement social et de la Réduction de la pauvreté de la Colombie-Britannique"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 18
+      },
+      {
+        "any": [
+          {
+            "input": "person.impairmentRestrictsDailyLifeOver1Year",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.hasPhysicalOrMentalImpairment",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesCppDisabilityBenefit",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "any": [
+          {
+            "input": "person.immigrationStatus",
+            "is": "in",
+            "value": [
+              "citizen",
+              "permanent-resident",
+              "protected-person"
+            ]
+          },
+          {
+            "input": "person.isRefugeeClaimant",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "input": "household.countedAssets",
+        "is": "lte",
+        "value": {
+          "cents": 10000000
+        }
+      },
+      {
+        "discretionary": {
+          "en": "You need the Persons with Disabilities designation: a doctor or nurse practitioner confirms a severe impairment expected to last at least two years, and a prescribed professional confirms that it greatly restricts daily living. Your family’s net income must be below the assistance rate.",
+          "fr": "Vous devez obtenir la désignation de personne handicapée : un médecin ou une infirmière praticienne confirme une déficience grave qui devrait durer au moins deux ans, et un professionnel désigné confirme qu’elle limite beaucoup les activités quotidiennes. Le revenu net de votre famille doit être inférieur au taux d’aide."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.countedAssets",
+    "person.age",
+    "person.hasPhysicalOrMentalImpairment",
+    "person.immigrationStatus",
+    "person.impairmentRestrictsDailyLifeOver1Year",
+    "person.isRefugeeClaimant",
+    "person.province",
+    "person.receivesCppDisabilityBenefit"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The family. The designation belongs to the person.",
+    "fr": "La famille. La désignation appartient à la personne."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to $1,483.50 a month for one person: $983.50 for support and up to $500 for shelter. Up to $1,828.50 for a single parent with one child, and up to $2,662 for a couple who both have the designation. These rates date from December 1, 2025. Each person with the designation also gets a $52 transportation supplement or a bus pass. A single person can earn $16,200 a year (2026) before assistance is reduced.",
+      "fr": "Jusqu’à 1 483,50 $ par mois pour une personne : 983,50 $ de soutien et jusqu’à 500 $ de logement. Jusqu’à 1 828,50 $ pour un parent seul avec un enfant, et jusqu’à 2 662 $ pour un couple dont les deux ont la désignation. Ces taux datent du 1er décembre 2025. Chaque personne désignée reçoit aussi un supplément de transport de 52 $ ou un laissez-passer d’autobus. Une personne seule peut gagner 16 200 $ par année (2026) avant que l’aide soit réduite."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply at My Self Serve to show that you qualify financially. You can start at age 17 and a half.",
+        "fr": "Faites la demande dans My Self Serve pour établir votre admissibilité financière. Vous pouvez commencer à 17 ans et demi."
+      },
+      {
+        "en": "Ask the ministry at 1-866-866-0800 for the Persons with Disabilities Designation Application (HR2883). You, a doctor or nurse practitioner, and a prescribed professional each fill out a section.",
+        "fr": "Demandez au ministère, au 1-866-866-0800, la demande de désignation de personne handicapée (HR2883). Vous, un médecin ou une infirmière praticienne, et un professionnel désigné remplissez chacun une section."
+      },
+      {
+        "en": "The route is simpler if Community Living BC, the At Home Program, PharmaCare Plan P, CPP disability or Indigenous Services Canada has already accepted you.",
+        "fr": "La démarche est simplifiée si Community Living BC, le programme At Home, le régime P de PharmaCare, les prestations d’invalidité du RPC ou Services aux Autochtones Canada vous ont déjà accepté."
+      },
+      {
+        "en": "Your home, one vehicle, an RDSP and a qualifying trust do not count toward the $100,000 limit. The limit is $200,000 when both adults have the designation.",
+        "fr": "Votre habitation, un véhicule, un REEI et une fiducie admissible ne comptent pas dans la limite de 100 000 $. La limite est de 200 000 $ si les deux adultes ont la désignation."
+      },
+      {
+        "en": "Once on assistance, send the Monthly Report by the 5th of each month.",
+        "fr": "Une fois l’aide accordée, envoyez le rapport mensuel au plus tard le 5 de chaque mois."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/family-social-supports/services-for-people-with-disabilities/disability-assistance",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "HR2883",
+        "title": {
+          "en": "Persons with Disabilities Designation Application",
+          "fr": "Demande de désignation de personne handicapée (formulaire en anglais)"
+        },
+        "pageUrl": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/master-lists/forms-and-letters-master-list",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "Your section",
+              "fr": "Votre section"
+            }
+          },
+          {
+            "who": "doctor",
+            "part": {
+              "en": "The medical section",
+              "fr": "La section médicale"
+            }
+          },
+          {
+            "who": "other",
+            "part": {
+              "en": "The section for a prescribed professional",
+              "fr": "La section du professionnel désigné"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "The ministry: My Self Serve online, 1-866-866-0800, or a ministry or Service BC office",
+      "fr": "Le ministère : My Self Serve en ligne, 1-866-866-0800, ou un bureau du ministère ou de Service BC"
+    },
+    "phone": "1-866-866-0800",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Talk to a worker first. Then you can ask for a reconsideration within 20 business days of learning the decision. If you still disagree, you can appeal to the Employment and Assistance Appeal Tribunal. The ministry’s pages give two time limits for the appeal, 7 and 20 business days, so act within 7.",
+      "fr": "Parlez d’abord à un agent. Vous pouvez ensuite demander un réexamen dans les 20 jours ouvrables après avoir appris la décision. Si vous êtes toujours en désaccord, vous pouvez faire appel au Employment and Assistance Appeal Tribunal. Les pages du ministère donnent deux délais d’appel, 7 et 20 jours ouvrables : agissez dans les 7 jours."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call 1-866-866-0800 or go to a ministry or Service BC office.",
+          "fr": "Appelez au 1-866-866-0800 ou rendez-vous dans un bureau du ministère ou de Service BC."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "No. It starts on the first day of the month after the decision on the designation.",
+    "fr": "Non. Elle commence le premier jour du mois suivant la décision sur la désignation."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "bc-transportation-supplement",
+    "bc-dental-supplements",
+    "bc-optical-supplements",
+    "bc-monthly-nutritional-supplement",
+    "bc-medical-equipment-and-supplies",
+    "bc-medical-transportation-supplement",
+    "bc-medical-services-only"
+  ],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/services-for-people-with-disabilities/disability-assistance",
+      "checkedOn": "2026-12-31",
+      "supports": "Eligibility, assets, application, simplified process",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/services-for-people-with-disabilities/disability-assistance/on-disability-assistance",
+      "checkedOn": "2026-12-31",
+      "supports": "Example monthly totals, CLBC residence amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/bc-employment-and-assistance-rate-tables/disability-assistance-rate-table",
+      "checkedOn": "2026-12-31",
+      "supports": "Support and shelter rates, effective date, start of payment",
+      "fields": [
+        "amount",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/services-for-people-with-disabilities/disability-assistance/on-disability-assistance/annual-earnings-exemption",
+      "checkedOn": "2026-12-31",
+      "supports": "Annual earnings exemption limits for 2026",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/pwd-designation-and-application/designation-application",
+      "checkedOn": "2026-12-31",
+      "supports": "Designation criteria, forms, prescribed classes, 12 business days",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/application-and-intake/effective-date-of-eligibility-original-decision",
+      "checkedOn": "2026-12-31",
+      "supports": "Start date",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/eligibility/income-treatment-and-exemptions",
+      "checkedOn": "2026-12-31",
+      "supports": "Earnings exemption waiting period",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/master-lists/forms-and-letters-master-list",
+      "checkedOn": "2026-12-31",
+      "supports": "Form numbers and names",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/apply-for-assistance/rights-responsibilities/reconsideration-appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Reconsideration steps, 20 and 10 business days, seven business days to appeal",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/decisions-reconsideration-and-appeal/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Notice of Appeal within 20 business days (effective May 13, 2024)",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

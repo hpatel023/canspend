@@ -160,6 +160,10 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "14% of what is left of your basic personal amount after taking off the dependant’s net income. In some cases $2,740 is added for a dependant with an impairment.",
+      "fr": "14 % de ce qui reste de votre montant personnel de base après avoir soustrait le revenu net de la personne à charge. Dans certains cas, 2 740 $ s’ajoutent pour une personne à charge ayant une déficience."
+    },
     "formula": {
       "min": [
         {

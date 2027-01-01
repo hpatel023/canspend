@@ -1,0 +1,192 @@
+{
+  "id": "bc-home-owner-grant-veterans-supplement",
+  "name": {
+    "en": "B.C. home owner grant supplement for veterans under 65",
+    "fr": "Supplément de subvention aux propriétaires pour les anciens combattants de moins de 65 ans (Colombie-Britannique)"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Finance",
+    "fr": "Ministère des Finances de la Colombie-Britannique"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "household.propertyTaxPaidLastYear",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "input": "person.ageAtYearEnd",
+        "is": "lt",
+        "value": 65
+      },
+      {
+        "input": "person.veteranStatus",
+        "is": "in",
+        "value": [
+          "caf-veteran",
+          "ww2-korea-veteran"
+        ]
+      },
+      {
+        "input": "family.adjustedNetIncome",
+        "is": "lte",
+        "value": {
+          "cents": 3200000
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "household.propertyTaxPaidLastYear",
+    "person.ageAtYearEnd",
+    "person.immigrationStatus",
+    "person.province",
+    "person.veteranStatus"
+  ],
+  "assessedOn": "couple",
+  "claimant": {
+    "en": "The veteran who owns and lives in the home. Income is counted with a spouse or partner.",
+    "fr": "L’ancien combattant qui possède et habite l’habitation. Le revenu de l’époux ou conjoint est compté."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 27500,
+    "duration": {
+      "en": "A cheque on top of the regular grant. Most people get $275 a year. It is half when income is between $30,000 and $32,000.",
+      "fr": "Un chèque qui s’ajoute à la subvention ordinaire. La plupart des gens reçoivent 275 $ par année. Il est réduit de moitié si le revenu se situe entre 30 000 $ et 32 000 $."
+    }
+  },
+  "amountsUntil": "2027-12-31",
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "You must be an honourably discharged member of the Canadian Armed Forces and qualify for the regular home owner grant.",
+        "fr": "Vous devez être un ancien membre des Forces armées canadiennes libéré honorablement et avoir droit à la subvention ordinaire."
+      },
+      {
+        "en": "Apply for the regular home owner grant, online or by phone. The supplement is a separate application.",
+        "fr": "Demandez la subvention ordinaire, en ligne ou par téléphone. Le supplément est une demande distincte."
+      },
+      {
+        "en": "Fill out form FIN 79 and mail it. The first time, include a copy of your discharge letter.",
+        "fr": "Remplissez le formulaire FIN 79 et postez-le. La première fois, joignez une copie de votre lettre de libération."
+      },
+      {
+        "en": "Send a separate form for each year if you claim this year and last year.",
+        "fr": "Envoyez un formulaire distinct pour chaque année si vous demandez cette année et l’an dernier."
+      },
+      {
+        "en": "Income is your net income plus your spouse’s or partner’s, less allowed deductions. The form says which year to use.",
+        "fr": "Le revenu est votre revenu net plus celui de votre époux ou conjoint, moins les déductions permises. Le formulaire précise l’année à utiliser."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/veteran/under-65",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "FIN 79",
+        "title": {
+          "en": "Home Owner Grant Veterans Supplement Application",
+          "fr": "Demande de supplément de subvention aux propriétaires pour anciens combattants (formulaire en anglais)"
+        },
+        "pageUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/veteran/under-65",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "A copy of your discharge letter, for the first claim",
+          "fr": "Une copie de votre lettre de libération, pour la première demande"
+        },
+        "whereToGet": {
+          "en": "Your own records from the Canadian Armed Forces",
+          "fr": "Vos documents des Forces armées canadiennes"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Home Owner Grant Administration, PO Box 9446 Stn Prov Govt, Victoria BC V8W 9V6, by mail",
+      "fr": "Home Owner Grant Administration, PO Box 9446 Stn Prov Govt, Victoria BC V8W 9V6, par la poste"
+    },
+    "phone": "1-888-355-2700",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "The page does not say how to ask for a review. Call 1-888-355-2700.",
+      "fr": "La page ne dit pas comment demander une révision. Appelez au 1-888-355-2700."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "The form must arrive by December 31 of the tax year.",
+    "fr": "Le formulaire doit arriver au plus tard le 31 décembre de l’année d’imposition."
+  },
+  "lookback": {
+    "en": "Last year only, if the form arrives by December 31 of this year.",
+    "fr": "L’an dernier seulement, si le formulaire arrive au plus tard le 31 décembre de cette année."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/veteran/under-65",
+      "checkedOn": "2026-12-31",
+      "supports": "Who qualifies, the $32,000 income limit, half between $30,000 and $32,000, the $275 cheque, form FIN 79, the discharge letter and the December 31 deadline",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/veteran",
+      "checkedOn": "2026-12-31",
+      "supports": "Grants for veterans",
+      "fields": [
+        "eligibility"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

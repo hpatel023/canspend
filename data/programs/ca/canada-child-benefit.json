@@ -96,6 +96,15 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "Up to $6,883 a year for each child aged 6 to 17. It gets smaller when your family’s net income is over $38,237.",
+      "fr": "Jusqu’à 6 883 $ par année pour chaque enfant de 6 à 17 ans. Le montant baisse quand le revenu net de la famille dépasse 38 237 $."
+    },
+    "highestCents": 815700,
+    "each": {
+      "en": "for each child under 6",
+      "fr": "pour chaque enfant de moins de 6 ans"
+    },
     "formula": {
       "max": [
         {

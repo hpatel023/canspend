@@ -153,9 +153,12 @@ function calculateIncome(f: Facts, federal: Table, childcare: number, splitIn: n
     f.employment + (f.adult.selfEmployment ?? 0) + plain + eligible + other + part(orZero(of('capitalGains')), federal.rate('capital-gains-inclusion')) + exemptButCounted + splitIn;
 
   const jobs = f.adult.jobs ?? [];
+  // An FHSA takes no more in one year than the year's room plus what was carried from the year before. More than that is not deducted.
+  const claimed = { ...f.adult.deductions };
+  if (claimed.fhsa !== undefined && federal.has('fhsa-year-limit')) claimed.fhsa = Math.min(claimed.fhsa, federal.cents('fhsa-year-limit') + (federal.has('fhsa-carry-limit') ? federal.cents('fhsa-carry-limit') : 0));
   const deductions =
     sum(jobs.map((j) => (j.retirementPlan ?? 0) + (j.unionDues ?? 0))) +
-    sum(Object.values(f.adult.deductions ?? {})) +
+    sum(Object.values(claimed)) +
     f.cpp.selfDeduction + f.cpp.employmentDeduction + splitOut;
   const netBeforeChildcare = total - deductions;
 

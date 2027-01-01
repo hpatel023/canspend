@@ -1,0 +1,180 @@
+{
+  "id": "bc-winter-supplement",
+  "name": {
+    "en": "B.C. winter supplement",
+    "fr": "Supplément d’hiver de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Social Development and Poverty Reduction",
+    "fr": "Ministère du Développement social et de la Réduction de la pauvreté de la Colombie-Britannique"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "any": [
+          {
+            "input": "person.receivesBcIncomeAssistance",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesBcDisabilityAssistance",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.childrenUnder19",
+    "household.hasPartner",
+    "person.province",
+    "person.receivesBcDisabilityAssistance",
+    "person.receivesBcIncomeAssistance"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The family: one person, a couple, or parents with their dependent children",
+    "fr": "La famille : une personne, un couple, ou des parents avec leurs enfants à charge"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "duration": {
+      "en": "Once a year, with the December payment issued at the end of November: $60 for a single person, $120 for a couple, and $120 plus $20 for each child for families.",
+      "fr": "Une fois par année, avec le versement de décembre émis à la fin de novembre : 60 $ pour une personne seule, 120 $ pour un couple, et 120 $ plus 20 $ par enfant pour les familles."
+    },
+    "formula": {
+      "add": [
+        {
+          "if": {
+            "any": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "family.childrenUnder19",
+                "is": "gte",
+                "value": 1
+              }
+            ]
+          },
+          "then": {
+            "cents": 12000
+          },
+          "else": {
+            "cents": 6000
+          }
+        },
+        {
+          "times": {
+            "cents": 2000
+          },
+          "count": "family.childrenUnder19"
+        }
+      ]
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "You do not apply. It comes with your December payment if you are on assistance for December.",
+        "fr": "Aucune demande n’est requise. Il accompagne votre versement de décembre si vous recevez l’aide pour décembre."
+      },
+      {
+        "en": "If it is missing, call 1-866-866-0800. It is not issued at any other time of year.",
+        "fr": "S’il manque, appelez au 1-866-866-0800. Il n’est émis à aucun autre moment de l’année."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/supplements",
+    "automaticTrigger": {
+      "en": "Being on assistance for December",
+      "fr": "Le fait de recevoir l’aide pour décembre"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The ministry: My Self Serve online, 1-866-866-0800, or a ministry or Service BC office",
+      "fr": "Le ministère : My Self Serve en ligne, 1-866-866-0800, ou un bureau du ministère ou de Service BC"
+    },
+    "phone": "1-866-866-0800",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Talk to a worker first. Then you can ask for a reconsideration within 20 business days of learning the decision. If you still disagree, you can appeal to the Employment and Assistance Appeal Tribunal. The ministry’s pages give two time limits for the appeal, 7 and 20 business days, so act within 7.",
+      "fr": "Parlez d’abord à un agent. Vous pouvez ensuite demander un réexamen dans les 20 jours ouvrables après avoir appris la décision. Si vous êtes toujours en désaccord, vous pouvez faire appel au Employment and Assistance Appeal Tribunal. Les pages du ministère donnent deux délais d’appel, 7 et 20 jours ouvrables : agissez dans les 7 jours."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "It is only issued with the December payment.",
+    "fr": "Il n’est émis qu’avec le versement de décembre."
+  },
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/supplements",
+      "checkedOn": "2026-12-31",
+      "supports": "Public description, timing",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/general-supplements-and-programs/christmas-supplement",
+      "checkedOn": "2026-12-31",
+      "supports": "Eligibility, exclusions, automatic issue",
+      "fields": [
+        "eligibility",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/bc-employment-and-assistance-rate-tables/general-supplements-and-programs-rate-table",
+      "checkedOn": "2026-12-31",
+      "supports": "Amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/apply-for-assistance/rights-responsibilities/reconsideration-appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Reconsideration steps, 20 and 10 business days, seven business days to appeal",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/decisions-reconsideration-and-appeal/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Notice of Appeal within 20 business days (effective May 13, 2024)",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

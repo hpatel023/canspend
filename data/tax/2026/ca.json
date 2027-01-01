@@ -126,6 +126,24 @@
       "url": "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-15/royal-assent",
       "checkedOn": "2026-12-30",
       "supports": "Top-up tax credit, section 125: formula, and 7.14% for the years 2026 to 2030"
+    },
+    {
+      "id": "fhsa-room",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html",
+      "checkedOn": "2026-12-31",
+      "supports": "FHSA participation room: $8,000 in the first year, then $8,000 plus a carryforward of at most $8,000"
+    },
+    {
+      "id": "rrsp-limits",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
+      "checkedOn": "2026-12-31",
+      "supports": "RRSP dollar limit for each year"
+    },
+    {
+      "id": "rrsp-room",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/contributions-affect-your-rrsp-prpp-deduction-limit.html",
+      "checkedOn": "2026-12-31",
+      "supports": "New RRSP room is 18% of the previous year's earned income, up to the annual limit, plus unused room"
     }
   ],
   "brackets": [
@@ -929,6 +947,50 @@
         "cents": 1500000
       },
       "source": "gis-earnings"
+    },
+    {
+      "id": "fhsa-year-limit",
+      "label": {
+        "en": "FHSA: room added each year",
+        "fr": "CELIAPP : droits ajoutés chaque année"
+      },
+      "value": {
+        "cents": 800000
+      },
+      "source": "fhsa-room"
+    },
+    {
+      "id": "fhsa-carry-limit",
+      "label": {
+        "en": "FHSA: most unused room carried to the next year",
+        "fr": "CELIAPP : maximum de droits inutilisés reportés à l’année suivante"
+      },
+      "value": {
+        "cents": 800000
+      },
+      "source": "fhsa-room"
+    },
+    {
+      "id": "rrsp-limit",
+      "label": {
+        "en": "RRSP dollar limit",
+        "fr": "Plafond du REER"
+      },
+      "value": {
+        "cents": 3381000
+      },
+      "source": "rrsp-limits"
+    },
+    {
+      "id": "rrsp-earned-rate",
+      "label": {
+        "en": "RRSP: share of last year’s earned income that becomes new room",
+        "fr": "REER : part du revenu gagné de l’an dernier qui donne de nouveaux droits"
+      },
+      "value": {
+        "rate": "0.18"
+      },
+      "source": "rrsp-room"
     }
   ]
 }

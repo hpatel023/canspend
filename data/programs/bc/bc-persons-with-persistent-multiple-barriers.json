@@ -1,0 +1,184 @@
+{
+  "id": "bc-persons-with-persistent-multiple-barriers",
+  "name": {
+    "en": "B.C. Persons with Persistent Multiple Barriers category",
+    "fr": "Catégorie des personnes ayant des obstacles multiples et persistants (Colombie-Britannique)"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Social Development and Poverty Reduction",
+    "fr": "Ministère du Développement social et de la Réduction de la pauvreté de la Colombie-Britannique"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.receivesBcIncomeAssistance",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "A health professional must confirm a health condition that has lasted at least a year, is likely to last at least two more and seriously gets in the way of working. You also need one other barrier, such as homelessness, family violence, less than Grade 12, a need for English training, a criminal record, being a recent refugee or having been a child in care. It is not for the spouse of a person with the Persons with Disabilities designation.",
+          "fr": "Un professionnel de la santé doit confirmer un problème de santé qui dure depuis au moins un an, qui durera probablement encore au moins deux ans et qui nuit gravement au travail. Il faut aussi un autre obstacle, comme l’itinérance, la violence familiale, une scolarité inférieure à la 12e année, un besoin de formation en anglais, un casier judiciaire, être un réfugié récent ou avoir été un enfant pris en charge. Elle ne vise pas l’époux d’une personne ayant la désignation de personne handicapée."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.receivesBcIncomeAssistance"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person. The higher rate is paid to the family.",
+    "fr": "La personne. Le taux plus élevé est versé à la famille."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A higher rate of income assistance: $610 a month for support in place of $560 for one person, plus shelter. You can earn $1,080 a month before assistance is reduced, and you do not have to look for work. It also opens dental and other health supplements.",
+      "fr": "Un taux plus élevé d’aide au revenu : 610 $ par mois de soutien au lieu de 560 $ pour une personne, plus le logement. Vous pouvez gagner 1 080 $ par mois avant que l’aide soit réduite, et la recherche d’emploi n’est pas exigée. Elle donne aussi accès aux suppléments dentaires et à d’autres suppléments de santé."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask the ministry at 1-866-866-0800 for the Persons with Persistent Multiple Barriers Application (HR2892).",
+        "fr": "Demandez au ministère, au 1-866-866-0800, la demande pour personnes ayant des obstacles multiples et persistants (HR2892)."
+      },
+      {
+        "en": "A health professional fills out the health section. Send it in and the ministry will contact you.",
+        "fr": "Un professionnel de la santé remplit la section sur la santé. Envoyez-la, et le ministère communiquera avec vous."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/ppmb",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "HR2892",
+        "title": {
+          "en": "Persons with Persistent Multiple Barriers Application",
+          "fr": "Demande pour personnes ayant des obstacles multiples et persistants (formulaire en anglais)"
+        },
+        "pageUrl": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/master-lists/forms-and-letters-master-list",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "Your section",
+              "fr": "Votre section"
+            }
+          },
+          {
+            "who": "doctor",
+            "part": {
+              "en": "The health section",
+              "fr": "La section sur la santé"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "The ministry: My Self Serve online, 1-866-866-0800, or a ministry or Service BC office",
+      "fr": "Le ministère : My Self Serve en ligne, 1-866-866-0800, ou un bureau du ministère ou de Service BC"
+    },
+    "phone": "1-866-866-0800",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Talk to a worker first. Then you can ask for a reconsideration within 20 business days of learning the decision. If you still disagree, you can appeal to the Employment and Assistance Appeal Tribunal. The ministry’s pages give two time limits for the appeal, 7 and 20 business days, so act within 7.",
+      "fr": "Parlez d’abord à un agent. Vous pouvez ensuite demander un réexamen dans les 20 jours ouvrables après avoir appris la décision. Si vous êtes toujours en désaccord, vous pouvez faire appel au Employment and Assistance Appeal Tribunal. Les pages du ministère donnent deux délais d’appel, 7 et 20 jours ouvrables : agissez dans les 7 jours."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "No. The higher rate starts on the first day of the month after the decision.",
+    "fr": "Non. Le taux plus élevé commence le premier jour du mois suivant la décision."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [
+    "bc-dental-supplements",
+    "bc-medical-transportation-supplement"
+  ],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/ppmb",
+      "checkedOn": "2026-12-31",
+      "supports": "Who can get it, what you get, $1,080 exemption",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/persons-with-persistent-multiple-barriers/persons-with-persistent-multiple-barriers-topic",
+      "checkedOn": "2026-12-31",
+      "supports": "Criteria, health professionals, application form, 24-month rule",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/bc-employment-and-assistance-rate-tables/income-assistance-rate-table",
+      "checkedOn": "2026-12-31",
+      "supports": "PPMB support rates (columns B, G, H)",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/application-and-intake/effective-date-of-eligibility-original-decision",
+      "checkedOn": "2026-12-31",
+      "supports": "Start date",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/master-lists/forms-and-letters-master-list",
+      "checkedOn": "2026-12-31",
+      "supports": "Form HR2892",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/apply-for-assistance/rights-responsibilities/reconsideration-appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Reconsideration steps, 20 and 10 business days, seven business days to appeal",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/decisions-reconsideration-and-appeal/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Notice of Appeal within 20 business days (effective May 13, 2024)",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

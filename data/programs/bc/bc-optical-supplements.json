@@ -1,0 +1,153 @@
+{
+  "id": "bc-optical-supplements",
+  "name": {
+    "en": "B.C. eye exams and glasses for people on assistance",
+    "fr": "Examens de la vue et lunettes pour les personnes recevant l’aide (Colombie-Britannique)"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Social Development and Poverty Reduction",
+    "fr": "Ministère du Développement social et de la Réduction de la pauvreté de la Colombie-Britannique"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "any": [
+          {
+            "any": [
+              {
+                "input": "person.receivesBcIncomeAssistance",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "input": "person.receivesBcDisabilityAssistance",
+                "is": "eq",
+                "value": true
+              }
+            ]
+          },
+          {
+            "input": "person.leftBcAssistanceBecauseIncomeRose",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.leftBcAssistanceBecauseIncomeRose",
+    "person.province",
+    "person.receivesBcDisabilityAssistance",
+    "person.receivesBcIncomeAssistance"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each person in the family",
+    "fr": "Chaque membre de la famille"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A routine eye exam every two years for adults aged 19 to 64, one pair of basic glasses every three years for adults and every year for children, and new lenses when your prescription changes. The provider is paid at the ministry’s rates; you pay anything above them. Contact lenses and special lenses need approval.",
+      "fr": "Un examen de la vue de routine tous les deux ans pour les adultes de 19 à 64 ans, une paire de lunettes de base tous les trois ans pour les adultes et chaque année pour les enfants, et de nouveaux verres si votre ordonnance change. Le fournisseur est payé aux tarifs du ministère; vous payez l’excédent. Les lentilles cornéennes et les verres spéciaux exigent une approbation."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "There is no form. Tell the eye clinic or optical store that you are on assistance and show your BC Services Card.",
+        "fr": "Il n’y a aucun formulaire. Dites à la clinique ou au magasin d’optique que vous recevez l’aide et montrez votre carte BC Services Card."
+      },
+      {
+        "en": "They confirm the coverage with Pacific Blue Cross and bill it directly.",
+        "fr": "Ils confirment la couverture auprès de Pacific Blue Cross et lui envoient la facture."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/supplements/optical",
+    "automaticTrigger": {
+      "en": "Being on assistance. There is no form to fill out.",
+      "fr": "Le fait de recevoir l’aide. Il n’y a aucun formulaire à remplir."
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The ministry: My Self Serve online, 1-866-866-0800, or a ministry or Service BC office",
+      "fr": "Le ministère : My Self Serve en ligne, 1-866-866-0800, ou un bureau du ministère ou de Service BC"
+    },
+    "phone": "1-866-866-0800",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Talk to a worker first. Then you can ask for a reconsideration within 20 business days of learning the decision. If you still disagree, you can appeal to the Employment and Assistance Appeal Tribunal. The ministry’s pages give two time limits for the appeal, 7 and 20 business days, so act within 7.",
+      "fr": "Parlez d’abord à un agent. Vous pouvez ensuite demander un réexamen dans les 20 jours ouvrables après avoir appris la décision. Si vous êtes toujours en désaccord, vous pouvez faire appel au Employment and Assistance Appeal Tribunal. Les pages du ministère donnent deux délais d’appel, 7 et 20 jours ouvrables : agissez dans les 7 jours."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/supplements/optical",
+      "checkedOn": "2026-12-31",
+      "supports": "What adults and children get, how to use it",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/health-supplements-and-programs/optical-services",
+      "checkedOn": "2026-12-31",
+      "supports": "Ages, frequency, exclusions, replacement, reconsideration",
+      "fields": [
+        "eligibility",
+        "claim",
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/bc-employment-and-assistance-rate-tables/health-supplements-and-programs-rate-table",
+      "checkedOn": "2026-12-31",
+      "supports": "Eye exam rates",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/apply-for-assistance/rights-responsibilities/reconsideration-appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Reconsideration steps, 20 and 10 business days, seven business days to appeal",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/decisions-reconsideration-and-appeal/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Notice of Appeal within 20 business days (effective May 13, 2024)",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

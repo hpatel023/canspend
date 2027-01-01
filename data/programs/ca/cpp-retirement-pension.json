@@ -62,6 +62,10 @@
   "amount": {
     "kind": "formula",
     "period": "month",
+    "duration": {
+      "en": "For life. It depends on how much and how long you paid in. In 2027 the most a new pension pays at 65 is $1,578.42 a month. It is 0.6% less for each month you start before 65 and 0.7% more for each month you wait after 65.",
+      "fr": "À vie. Elle dépend du montant et de la durée de vos cotisations. En 2027, une nouvelle pension à 65 ans verse au plus 1 578,42 $ par mois. Elle baisse de 0,6 % pour chaque mois avant 65 ans et augmente de 0,7 % pour chaque mois d’attente après 65 ans."
+    },
     "formula": {
       "subtract": [
         {
@@ -90,10 +94,6 @@
           "count": "person.cppStartMonthsBefore65"
         }
       ]
-    },
-    "duration": {
-      "en": "For life",
-      "fr": "À vie"
     }
   },
   "incomeYearUsed": null,

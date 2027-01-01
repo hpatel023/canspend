@@ -113,6 +113,10 @@
   "amount": {
     "kind": "formula",
     "period": "month",
+    "duration": {
+      "en": "For life. With 40 years in Canada after age 18: $765.55 a month from 65 to 74 and $842.11 from 75. Fewer years pay a share of that. It is 0.6% more for each month you wait after 65. It gets smaller when your income is over $93,454.",
+      "fr": "À vie. Avec 40 ans au Canada après 18 ans : 765,55 $ par mois de 65 à 74 ans et 842,11 $ à partir de 75 ans. Moins d’années donnent une part de ce montant. Elle augmente de 0,6 % pour chaque mois d’attente après 65 ans. Elle baisse quand votre revenu dépasse 93 454 $."
+    },
     "formula": {
       "max": [
         {
@@ -225,10 +229,6 @@
           ]
         }
       ]
-    },
-    "duration": {
-      "en": "For life",
-      "fr": "À vie"
     }
   },
   "amountsUntil": "2027-03-31",

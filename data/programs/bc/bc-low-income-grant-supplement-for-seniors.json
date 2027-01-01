@@ -1,0 +1,186 @@
+{
+  "id": "bc-low-income-grant-supplement-for-seniors",
+  "name": {
+    "en": "B.C. low income grant supplement for seniors",
+    "fr": "Supplément de subvention pour aînés à faible revenu (Colombie-Britannique)"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Finance",
+    "fr": "Ministère des Finances de la Colombie-Britannique"
+  },
+  "type": "grant",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "household.propertyTaxPaidLastYear",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "any": [
+          {
+            "input": "person.ageAtYearEnd",
+            "is": "gte",
+            "value": 65
+          },
+          {
+            "input": "partner.age",
+            "is": "gte",
+            "value": 65
+          }
+        ]
+      },
+      {
+        "input": "family.adjustedNetIncome",
+        "is": "lte",
+        "value": {
+          "cents": 3200000
+        }
+      },
+      {
+        "discretionary": {
+          "en": "Your home must be assessed above the grant threshold ($2,075,000 for 2026), so that your grant was reduced or removed.",
+          "fr": "La valeur imposable de votre habitation doit dépasser le seuil de la subvention (2 075 000 $ pour 2026), de sorte que votre subvention a été réduite ou supprimée."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "household.propertyTaxPaidLastYear",
+    "partner.age",
+    "person.ageAtYearEnd",
+    "person.immigrationStatus",
+    "person.province"
+  ],
+  "assessedOn": "couple",
+  "claimant": {
+    "en": "The senior owner. Income is counted for the owner and spouse together.",
+    "fr": "Le propriétaire aîné. Le revenu du propriétaire et de son époux est compté ensemble."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 0,
+    "maxCents": 84500,
+    "duration": {
+      "en": "It comes as a cheque. Most people get $845. It can be less when income is between $30,000 and $32,000, and it is never more than the grant the home lost.",
+      "fr": "Il est versé par chèque. La plupart des gens reçoivent 845 $. Il peut être moindre si le revenu se situe entre 30 000 $ et 32 000 $, et ne dépasse jamais la subvention perdue."
+    }
+  },
+  "amountsUntil": "2027-12-31",
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "First apply for the home owner grant itself, online or by phone. The supplement is a separate application.",
+        "fr": "Demandez d’abord la subvention aux propriétaires elle-même, en ligne ou par téléphone. Le supplément est une demande distincte."
+      },
+      {
+        "en": "Fill out form FIN 65 and mail it. There is no online application.",
+        "fr": "Remplissez le formulaire FIN 65 et postez-le. Il n’y a pas de demande en ligne."
+      },
+      {
+        "en": "Send a separate form for each year if you claim this year and last year.",
+        "fr": "Envoyez un formulaire distinct pour chaque année si vous demandez cette année et l’an dernier."
+      },
+      {
+        "en": "Income is your net income plus your spouse’s or partner’s, less allowed deductions. The form says which year to use.",
+        "fr": "Le revenu est votre revenu net plus celui de votre époux ou conjoint, moins les déductions permises. Le formulaire précise l’année à utiliser."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/senior/low-income",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "FIN 65",
+        "title": {
+          "en": "Home Owner Grant Low Income Supplement Application",
+          "fr": "Demande de supplément pour faible revenu de la subvention aux propriétaires (formulaire en anglais)"
+        },
+        "pageUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/senior/low-income",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "Home Owner Grant Administration, PO Box 9446 Stn Prov Govt, Victoria BC V8W 9V6, by mail",
+      "fr": "Home Owner Grant Administration, PO Box 9446 Stn Prov Govt, Victoria BC V8W 9V6, par la poste"
+    },
+    "phone": "1-888-355-2700",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "The page does not say how to ask for a review. Call 1-888-355-2700.",
+      "fr": "La page ne dit pas comment demander une révision. Appelez au 1-888-355-2700."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "The form must arrive by December 31 of the tax year.",
+    "fr": "Le formulaire doit arriver au plus tard le 31 décembre de l’année d’imposition."
+  },
+  "lookback": {
+    "en": "Last year only, if the form arrives by December 31 of this year.",
+    "fr": "L’an dernier seulement, si le formulaire arrive au plus tard le 31 décembre de cette année."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/senior/low-income",
+      "checkedOn": "2026-12-31",
+      "supports": "Who qualifies, the $32,000 income limit, $845 from January 1, 2027, form FIN 65 by mail and the December 31 deadline",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/senior",
+      "checkedOn": "2026-12-31",
+      "supports": "The additional grant is $845 from January 1, 2027, the $2,075,000 threshold for 2026 and who qualifies as a senior",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

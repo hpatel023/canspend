@@ -182,3 +182,90 @@ for (const locale of ['en', 'fr'] as const) {
     await expect(result).toHaveCount(0);
   });
 }
+
+test('the pay example handles nothing, zero, cents, commas and the maximum, and the box, slider and chart share one maximum', async ({ page }) => {
+  const h = MESSAGES.en.home;
+  await page.goto('/en');
+  const box = page.getByLabel(h.tryLabel);
+  const result = page.locator('[data-total=try]');
+  await expect(box).toBeEnabled();
+  // Empty: a prompt, not an error and not an empty panel.
+  await box.fill('');
+  await expect(page.locator('.try').getByText(h.tryEmpty)).toBeVisible();
+  await expect(page.getByRole('main').getByRole('alert')).toHaveCount(0);
+  // Zero is an amount: four parts, all zero.
+  await box.fill('0');
+  await expect(result).toContainText('$0');
+  await expect(page.locator('.try .split li')).toHaveCount(4);
+  // A negative number and one dollar over the maximum get the same plain message.
+  for (const wrong of ['-5', '250001']) {
+    await box.fill(wrong);
+    await expect(page.getByRole('main').getByRole('alert')).toHaveText(h.tryBad);
+  }
+  // Cents are rounded first, so the result is the same as for the whole dollar.
+  await box.fill('55000');
+  const whole = await result.innerText();
+  await box.fill('55,000.49');
+  await expect(result).toHaveText(whole);
+  // The maximum works, and the slider and the chart stop at the same place.
+  await box.fill('250000');
+  await expect(page.getByRole('main').getByRole('alert')).toHaveCount(0);
+  await expect(page.getByRole('slider')).toHaveAttribute('max', '250000');
+  await expect(page.getByRole('slider')).toHaveValue('250000');
+  await expect(page.locator('.try .chart')).toContainText('$250');
+  // The result is announced when it changes.
+  await expect(page.locator('.try [aria-live=polite]')).toHaveCount(1);
+});
+
+test('the figures and the calculator open on this year and can show the year about to start', async ({ page }) => {
+  const t = MESSAGES.en;
+  await page.clock.setFixedTime(new Date('2026-12-31T12:00:00'));
+  await page.goto('/en');
+  await expect(page.getByRole('heading', { name: t.home.board.title(2026) })).toBeVisible();
+  const board = page.locator('.year-panel');
+  await expect(board).toHaveAttribute('data-year', '2026');
+  // The second CPP contribution is in the table.
+  await expect(board.getByRole('rowheader', { name: /second additional rate/i })).toBeVisible();
+  const first = await board.innerText();
+  await page.getByRole('group', { name: t.home.board.year }).getByLabel('2027').check();
+  await expect(page.getByRole('heading', { name: t.home.board.title(2027) })).toBeVisible();
+  await expect(board).toHaveAttribute('data-year', '2027');
+  expect(await board.innerText()).not.toBe(first);
+  // Every data table has a name.
+  expect(await page.locator('main table:not(:has(caption))').count()).toBe(0);
+  // The calculator has its own year choice, and says what the later year leaves out.
+  const result = page.locator('[data-total=try]');
+  const now = await result.innerText();
+  await page.locator('.try').getByLabel('2027').check();
+  await expect(result).not.toHaveText(now);
+  await expect(page.locator('.try [data-note=lift]')).toBeVisible();
+  await expect(page.locator('.try').getByText(t.home.tryNote(2027, t.provinces.on))).toBeVisible();
+});
+
+test('on January 1 the page opens on the new year without a rebuild', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-01T09:00:00'));
+  await page.goto('/en');
+  await expect(page.locator('.year-panel')).toHaveAttribute('data-year', '2027');
+  await expect(page.getByRole('heading', { name: MESSAGES.en.home.board.title(2027) })).toBeVisible();
+  // The two deadlines of December 31 are gone from the coming dates.
+  const coming = page.getByRole('table', { name: MESSAGES.en.home.board.dates });
+  await expect(coming).toBeVisible();
+  await expect(coming).not.toContainText('December 31, 2026');
+});
+
+test('in French the dollar sign comes after the amount in the pay box', async ({ page }) => {
+  await page.goto('/fr');
+  const sign = page.locator('.try .money > span');
+  const box = page.getByLabel(MESSAGES.fr.home.tryLabel);
+  const [signBox, inputBox] = [await sign.boundingBox(), await box.boundingBox()];
+  expect(signBox && inputBox && signBox.x > inputBox.x + inputBox.width / 2).toBe(true);
+  await page.goto('/en');
+  const [enSign, enInput] = [await page.locator('.try .money > span').boundingBox(), await page.getByLabel(MESSAGES.en.home.tryLabel).boundingBox()];
+  expect(enSign && enInput && enSign.x < enInput.x + enInput.width / 2).toBe(true);
+});
+
+test('the two menus in the header have different names', async ({ page }) => {
+  await page.goto('/en');
+  const names = await page.locator('header nav').evaluateAll((list) => list.map((n) => n.getAttribute('aria-label')));
+  expect(new Set(names).size).toBe(names.length);
+});

@@ -1,6 +1,6 @@
-import { type Program, type Rule, inputsUsed } from '@charles/data-schema';
+import { type Formula, type Program, type Rule, inputsUsed } from '@charles/data-schema';
 import { describe, expect, it } from 'vitest';
-import { type Answer, type Answers, type Condition, amountsOutdated, assess, calculate, evaluate, lookAhead, nextQuestions, rank, unclaimedTotal } from '../src/index.ts';
+import { type Answer, type Answers, type Condition, amountsOutdated, assess, calculate, ceiling, evaluate, lookAhead, nextQuestions, rank, unclaimedTotal } from '../src/index.ts';
 import { PROGRAMS } from './data.ts';
 
 const TODAY = '2026-12-30';
@@ -207,5 +207,74 @@ describe('totals and ranking', () => {
     const senior = make('senior', 1, { eligibility: { input: 'person.age', is: 'gte', value: 65 } });
     const answersOn = (d: string): Answers => ({ 'person.age': d >= '2027-05-01' ? 65 : 64 });
     expect(lookAhead([senior], answersOn, TODAY, ['2027-05-01', '2027-08-01'])).toEqual([{ date: '2027-05-01', id: 'senior', from: 'not-eligible', to: 'likely' }]);
+  });
+});
+
+describe('the most a formula can pay', () => {
+  const income = { input: 'family.adjustedNetIncome' };
+  it('is the amount itself when nothing is asked', () => {
+    expect(ceiling({ cents: 40000 })).toBe(40000);
+  });
+  it('has no limit when an answer sets the amount', () => {
+    expect(ceiling(income)).toBeNull();
+    expect(ceiling({ times: income, rate: '0.25' })).toBeNull();
+    expect(ceiling({ times: { cents: 815700 }, count: 'family.childrenUnder6' })).toBeNull();
+    expect(ceiling({ max: [{ cents: 100 }, income] })).toBeNull();
+  });
+  it('takes the cap of a capped amount, and a rate of it', () => {
+    expect(ceiling({ min: [{ cents: 110000 }, { times: income, rate: '0.05' }] })).toBe(110000);
+    expect(ceiling({ times: { min: [{ cents: 100000 }, income] }, rate: '0.25' })).toBe(25000);
+  });
+  it('is not lowered by what is taken off, since that can be nothing', () => {
+    expect(ceiling({ max: [{ cents: 0 }, { subtract: [{ cents: 50000 }, { times: income, rate: '0.0333' }] }] })).toBe(50000);
+  });
+  it('sees that taking off a negative amount adds, and that an outer cap still holds', () => {
+    // 16,452 minus a share of (income minus 181,440): below that income the inner amount is more than 16,452.
+    const inner: Formula = { subtract: [{ cents: 1645200 }, { times: { subtract: [income, { cents: 18144000 }] }, rate: '0.021066' }] };
+    expect(ceiling(inner)).toBeGreaterThan(1645200);
+    expect(ceiling({ times: { max: [{ cents: 1482900 }, { min: [{ cents: 1645200 }, inner] }] }, rate: '0.14' })).toBe(230328);
+  });
+  it('takes the larger side of a choice and adds the parts of a sum', () => {
+    const test: Rule = { input: 'household.hasPartner', is: 'eq', value: true };
+    expect(ceiling({ if: test, then: { cents: 29000 }, else: { cents: 18900 } })).toBe(29000);
+    expect(ceiling({ add: [{ cents: 250000 }, { if: test, then: { cents: 250000 }, else: { cents: 0 } }] })).toBe(500000);
+  });
+  it('is never below what the formula pays for any of the test households', () => {
+    for (const p of PROGRAMS) {
+      if (p.amount.kind !== 'formula') continue;
+      const most = ceiling(p.amount.formula);
+      if (most === null) continue;
+      // With every answer at zero the formula must stay within the limit.
+      const zero = Object.fromEntries([...inputsUsed(p.amount.formula)].map((name) => [name, 0]));
+      let paid: number | null = null;
+      try {
+        const out = calculate(p.amount.formula, zero);
+        paid = 'missing' in out ? null : out.cents;
+      } catch {
+        paid = null; // An answer that is not a number: nothing to compare.
+      }
+      if (paid !== null) expect(paid, p.id).toBeLessThanOrEqual(most);
+    }
+  });
+});
+
+describe('what a program page says about the amount before any answer', () => {
+  const shown = PROGRAMS.filter((p) => p.reviewStatus === 'verified' && p.amount.kind === 'formula');
+  it('every verified program with a formula has a maximum, or words that say what the amount depends on', () => {
+    const silent = shown.filter((p) => p.amount.kind === 'formula' && p.amount.highestCents === undefined && ceiling(p.amount.formula) === null && p.amount.duration === undefined);
+    expect(silent.map((p) => p.id)).toEqual([]);
+  });
+  it('a maximum "for each" is one of the figures in the formula, so it cannot fall behind when the formula is updated', () => {
+    for (const p of shown) {
+      if (p.amount.kind !== 'formula' || p.amount.each === undefined) continue;
+      expect(JSON.stringify(p.amount.formula), p.id).toContain(`"cents":${String(p.amount.highestCents)}`);
+    }
+  });
+  it('a stated maximum is never above what the formula can pay', () => {
+    for (const p of shown) {
+      if (p.amount.kind !== 'formula' || p.amount.highestCents === undefined || p.amount.each !== undefined) continue;
+      const most = ceiling(p.amount.formula);
+      if (most !== null) expect(p.amount.highestCents, p.id).toBeLessThanOrEqual(most);
+    }
   });
 });

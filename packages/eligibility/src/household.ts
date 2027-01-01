@@ -190,9 +190,15 @@ export function incomeYear(used: Program['incomeYearUsed'], date: string): numbe
 
 /** The lines of the return a tax claim goes on: from the official steps in its record, or from the tax estimate. */
 export function returnLines(program: Program): string[] {
-  const steps = (program.claim?.steps ?? []).flatMap((s) => [...s.en.matchAll(/\blines? (\d{5})\b/gi)].map((m) => m[1] ?? ''));
+  const other = OTHER_CLAIM_LINES[program.id] ?? [];
+  const steps = (program.claim?.steps ?? []).flatMap((s) => [...s.en.matchAll(/\blines? (\d{5})\b/gi)].map((m) => m[1] ?? '')).filter((line) => !other.includes(line));
   return [...new Set(steps.length > 0 ? steps : (CREDIT_LINES[program.id] ?? []))];
 }
+
+/** Lines that a program's steps mention but that belong to another claim, which has to be made first. They are not where this program is entered. */
+const OTHER_CLAIM_LINES: Record<string, string[] | undefined> = {
+  'ontario-child-care-tax-credit': ['21400'], 'ontario-community-food-program-donation-credit': ['58969'], 'ontario-fertility-treatment-tax-credit': ['58689'],
+};
 
 /** CRA line that holds each credit in the tax estimate, so its worth can be compared with the tax owed without it. */
 const CREDIT_LINES: Record<string, string[] | undefined> = {

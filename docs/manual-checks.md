@@ -128,4 +128,17 @@ Checked 2026-12-31.
 |---|---|
 | https://www.bclaws.gov.bc.ca/civix/document/id/bills/billscurrent/2nd43rd:gov02-3 (Bill 2, Budget Measures Implementation Act, 2026) | The site asks robots not to read it. Please confirm the bill received royal assent: it sets the 5.60% lowest rate and the $690 tax reduction credit used in the B.C. records for 2026 |
 | CRA's PDF forms BC428, BC479, Worksheet BC428 and Schedules BC(S2), BC(S11), BC(S12) | CRA asks robots not to open its form files. The worksheet holds the rate at which the B.C. age amount falls with income; the 2026 versions will also confirm the line numbers |
+| https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant | The 2027 grant threshold is not published yet (2026: $2,075,000). The pages for the disability and veterans supplements still show $1,045 for northern and rural areas; the records give $845 |
+| The Province's PDF forms FIN 65, FIN 74, FIN 79, FIN 58, FIN 119, FIN 472, FIN 265 and FIN 272 | Form files are not opened. FIN 65 says which year's income the low income supplements use; the fuel tax bulletin gives the refund per litre |
+| https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/property-tax-deferment-program/tax-deferment-interest-fees/current-previous-rates | The interest rate from January 1, 2027 is not posted (6.45% to December 31, 2026) |
+| https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/apply-for-assistance/reconsideration-and-appeals | The public page says 7 business days to appeal to the tribunal; the policy manual (effective May 13, 2024) says 20. Records tell the reader to act within 7. Please confirm which is current |
+| The ministry's PDF fee schedules (dental, optical) and the Senior's Supplement rates by income | Form and schedule files are not opened, so the records give no dollar limit for glasses, emergency dental care or the supplement at each income |
+| https://www2.gov.bc.ca/gov/content/transportation/passenger-travel/buses-taxis-limos/bus-pass/seniors | The page warns of 2027 changes for sponsored seniors and those with under 10 years in Canada, without details |
 
+## Fix list of 2026-12-31
+
+| Page | What to check |
+|---|---|
+| https://www.ontario.ca/page/low-income-workers-tax-credit | Ontario has not published the LIFT credit amounts for 2027. Until it does, the 2027 Ontario table leaves the credit out and the calculator says so |
+| https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/loan.html | The page confirms up to $4,000 for each period of technical training. It does not state the limit of five periods, which comes from the record's earlier sources |
+| https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html | Budget 2026 proposes to rename the benefit and raise the 2027 amounts. It is not law, so the site shows the indexed amounts |

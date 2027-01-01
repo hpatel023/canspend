@@ -1,6 +1,7 @@
 'use client';
 import type { Province } from '@charles/tax-engine';
 import { type ReactNode, useMemo, useState } from 'react';
+import { byName } from '../lib/format.ts';
 import { adultNames } from '../lib/people.ts';
 import { type Change, homes, outcome } from '../lib/whatif.ts';
 import { useResults, useStore } from './store.tsx';
@@ -11,7 +12,7 @@ const KINDS: Kind[] = ['pay', 'second-job', 'job-loss', 'leave', 'baby', 'move-i
 
 /** Tax and benefits run again together, so a raise shows what is left after higher tax and lower benefits. Nothing is saved. */
 export function WhatIf() {
-  const { t, saved, facts, today } = useStore();
+  const { t, locale, saved, facts, today } = useStore();
   const results = useResults();
   const w = t.whatIf;
   const names = adultNames(saved, t);
@@ -61,7 +62,7 @@ export function WhatIf() {
       {kind === 'retire' ? <>{amount('cpp', t.incomeKinds.cppBenefits)}{amount('oas', t.incomeKinds.oas)}{amount('pension', t.incomeKinds.pension)}<p className="hint">{w.perYear}</p></> : null}
       {kind === 'separate' && saved.kids.length > 0 ? <Radios legend={w.childrenWith} value={who} options={people} onChange={setWho} /> : null}
       {kind === 'move-in' ? <><DateField label={w.partnerBirth} value={birthDate} onChange={setBirthDate} />{amount('pay', w.partnerPay)}<p className="hint">{w.partnerNote}</p></> : null}
-      {kind === 'province' ? <Select label={t.pay.provinceTitle} value={province} options={Object.entries(t.provinces) as [Province, string][]} onChange={setProvince} /> : null}
+      {kind === 'province' ? <Select label={t.pay.provinceTitle} value={province} options={byName(t.provinces, locale)} onChange={setProvince} /> : null}
       {shown ? (
         <div role="status">
           <Scroll label={w.title}>

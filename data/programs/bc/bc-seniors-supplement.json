@@ -1,0 +1,141 @@
+{
+  "id": "bc-seniors-supplement",
+  "name": {
+    "en": "B.C. Senior’s Supplement",
+    "fr": "Supplément pour les aînés de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Social Development and Poverty Reduction",
+    "fr": "Ministère du Développement social et de la Réduction de la pauvreté de la Colombie-Britannique"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "any": [
+          {
+            "input": "person.receivesGuaranteedIncomeSupplement",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesAllowance",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.receivesAllowance",
+    "person.receivesGuaranteedIncomeSupplement"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each person. Each spouse is paid their own amount.",
+    "fr": "Chaque personne. Chaque époux reçoit son propre montant."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 100,
+    "maxCents": 11025,
+    "duration": {
+      "en": "Paid each month with your Old Age Security: $1.00 to $99.30 for a single senior, $2.00 to $220.50 for a couple together, and $1.00 to $99.83 for a spouse who receives the Allowance. It falls as your other income rises. Rates from October 1, 2026.",
+      "fr": "Versé chaque mois avec votre Sécurité de la vieillesse : de 1,00 $ à 99,30 $ pour une personne seule, de 2,00 $ à 220,50 $ pour un couple, et de 1,00 $ à 99,83 $ pour un époux qui reçoit l’Allocation. Il diminue lorsque vos autres revenus augmentent. Taux en vigueur depuis le 1er octobre 2026."
+    }
+  },
+  "amountsUntil": "2026-12-31",
+  "incomeYearUsed": "previous",
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "You do not apply. Apply to Service Canada for the Guaranteed Income Supplement or the Allowance, and file your tax return every year. The supplement follows.",
+        "fr": "Aucune demande n’est requise. Demandez à Service Canada le Supplément de revenu garanti ou l’Allocation, et produisez votre déclaration chaque année. Le supplément suit."
+      },
+      {
+        "en": "You must live in B.C. You can be out of the province for up to six months and keep it.",
+        "fr": "Vous devez habiter la Colombie-Britannique. Vous pouvez être à l’extérieur de la province jusqu’à six mois sans le perdre."
+      },
+      {
+        "en": "If you move out of B.C., tell Service Canada at 1-800-277-9914 and the Senior’s Supplement Program.",
+        "fr": "Si vous quittez la province, avisez Service Canada au 1-800-277-9914 et le programme du supplément."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/family-social-supports/seniors/financial-legal-matters/income-security-programs/seniors-supplement",
+    "automaticTrigger": {
+      "en": "Your Guaranteed Income Supplement or Allowance from Service Canada",
+      "fr": "Votre Supplément de revenu garanti ou votre Allocation de Service Canada"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Nothing to send. Questions: Senior’s Supplement Program, 1-866-866-0800",
+      "fr": "Rien à envoyer. Questions : programme du supplément pour aînés, 1-866-866-0800"
+    },
+    "phone": "1-866-866-0800",
+    "processingTime": {
+      "en": "It starts one month after your first OAS and GIS payment.",
+      "fr": "Il commence un mois après votre premier versement de SV et de SRG."
+    },
+    "ifRefused": {
+      "en": "The pages give no review route. Call 1-866-866-0800.",
+      "fr": "Les pages n’indiquent aucune voie de révision. Appelez au 1-866-866-0800."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "Yes. If a month was missed, send a Service Canada statement of your monthly OAS and GIS for each month. No limit is stated.",
+    "fr": "Oui. Si un mois a été manqué, envoyez un relevé de Service Canada de votre SV et de votre SRG pour chaque mois. Aucune limite n’est indiquée."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/seniors/financial-legal-matters/income-security-programs/seniors-supplement",
+      "checkedOn": "2026-12-31",
+      "supports": "Eligibility, rates, payment dates, retroactive payments, contacts",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/bc-employment-and-assistance-rate-tables/senior-s-supplement-rate-table",
+      "checkedOn": "2026-12-31",
+      "supports": "Rates effective October 1, 2026, deduction from BCEA",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/supports-for-seniors/seniors-supplement",
+      "checkedOn": "2026-12-31",
+      "supports": "Automatic payment, start month, maximums",
+      "fields": [
+        "eligibility",
+        "lookback"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

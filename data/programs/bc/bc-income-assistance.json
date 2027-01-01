@@ -1,0 +1,355 @@
+{
+  "id": "bc-income-assistance",
+  "name": {
+    "en": "B.C. income assistance",
+    "fr": "Aide au revenu de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Social Development and Poverty Reduction",
+    "fr": "Ministère du Développement social et de la Réduction de la pauvreté de la Colombie-Britannique"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 17
+      },
+      {
+        "input": "person.cannotPayForFoodOrHousing",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "any": [
+          {
+            "input": "person.immigrationStatus",
+            "is": "in",
+            "value": [
+              "citizen",
+              "permanent-resident",
+              "protected-person"
+            ]
+          },
+          {
+            "input": "person.isRefugeeClaimant",
+            "is": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "any": [
+          {
+            "all": [
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": false
+              },
+              {
+                "input": "family.childrenUnder19",
+                "is": "eq",
+                "value": 0
+              },
+              {
+                "input": "household.countedAssets",
+                "is": "lte",
+                "value": {
+                  "cents": 500000
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "any": [
+                  {
+                    "input": "household.hasPartner",
+                    "is": "eq",
+                    "value": true
+                  },
+                  {
+                    "input": "family.childrenUnder19",
+                    "is": "gte",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "input": "household.countedAssets",
+                "is": "lte",
+                "value": {
+                  "cents": 1000000
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "A worker compares your family’s income with the assistance rate for its size, and you must use other income first, such as Employment Insurance. Most new applicants must look for work for three weeks before they are assessed.",
+          "fr": "Un agent compare le revenu de votre famille au taux d’aide pour sa taille, et vous devez d’abord utiliser vos autres revenus, comme l’assurance-emploi. La plupart des nouveaux demandeurs doivent chercher du travail pendant trois semaines avant l’évaluation."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.childrenUnder19",
+    "household.countedAssets",
+    "household.hasPartner",
+    "person.age",
+    "person.cannotPayForFoodOrHousing",
+    "person.immigrationStatus",
+    "person.isRefugeeClaimant",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The family: one person, a couple, or parents with their dependent children",
+    "fr": "La famille : une personne, un couple, ou des parents avec leurs enfants à charge"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to $1,060 a month for one person under 65: $560 for support and up to $500 for your actual shelter costs. Up to $1,650 for a couple and up to $1,405 for a single parent with one child. These rates date from August 1, 2023. You also get health coverage, with no PharmaCare deductible. You can earn $600 a month before assistance is reduced, or $900 with children.",
+      "fr": "Jusqu’à 1 060 $ par mois pour une personne de moins de 65 ans : 560 $ de soutien et jusqu’à 500 $ pour vos frais réels de logement. Jusqu’à 1 650 $ pour un couple et jusqu’à 1 405 $ pour un parent seul avec un enfant. Ces taux datent du 1er août 2023. Vous obtenez aussi une couverture de santé, sans franchise PharmaCare. Vous pouvez gagner 600 $ par mois avant que l’aide soit réduite, ou 900 $ avec des enfants."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online at My Self Serve. If you cannot, call 1-866-866-0800 or go to a ministry or Service BC office.",
+        "fr": "Faites la demande en ligne dans My Self Serve. Sinon, appelez au 1-866-866-0800 ou rendez-vous dans un bureau du ministère ou de Service BC."
+      },
+      {
+        "en": "Have ready: identification for the family, your rent and utility costs, your bank balance and what you owe on a vehicle. The ministry’s application asks for social insurance numbers.",
+        "fr": "Ayez en main : des pièces d’identité pour la famille, vos frais de loyer et de services publics, votre solde bancaire et la somme due sur un véhicule. La demande du ministère exige les numéros d’assurance sociale."
+      },
+      {
+        "en": "You do not need the work search if you are fleeing abuse, are a single parent with a child under three, have a condition that prevents it, are 65 or older or have an immediate need for food, shelter or medical care.",
+        "fr": "La recherche d’emploi n’est pas exigée si vous fuyez la violence, êtes un parent seul avec un enfant de moins de trois ans, avez un problème de santé qui l’empêche, avez 65 ans ou plus, ou avez un besoin immédiat de nourriture, de logement ou de soins."
+      },
+      {
+        "en": "Your home, one vehicle, RESPs and RDSPs do not count toward the limit on what you own. Some other immigration situations also qualify: ask the ministry.",
+        "fr": "Votre habitation, un véhicule, les REEE et les REEI ne comptent pas dans la limite des biens. D’autres situations d’immigration sont aussi admissibles : demandez au ministère."
+      },
+      {
+        "en": "Once on assistance, send the Monthly Report by the 5th of each month.",
+        "fr": "Une fois l’aide accordée, envoyez le rapport mensuel au plus tard le 5 de chaque mois."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/apply-for-assistance",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "HR0081",
+        "title": {
+          "en": "Monthly Report",
+          "fr": "Rapport mensuel (formulaire en anglais)"
+        },
+        "pageUrl": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/master-lists/forms-and-letters-master-list",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Identification for everyone in the family",
+          "fr": "Pièces d’identité pour chaque membre de la famille"
+        },
+        "whereToGet": {
+          "en": "Your own records",
+          "fr": "Vos propres documents"
+        }
+      },
+      {
+        "item": {
+          "en": "Tenancy agreement, or the Shelter Information form (HR3037)",
+          "fr": "Bail, ou formulaire Shelter Information (HR3037)"
+        },
+        "whereToGet": {
+          "en": "Your landlord",
+          "fr": "Votre propriétaire"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "The ministry: My Self Serve online, 1-866-866-0800, or a ministry or Service BC office",
+      "fr": "Le ministère : My Self Serve en ligne, 1-866-866-0800, ou un bureau du ministère ou de Service BC"
+    },
+    "phone": "1-866-866-0800",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Talk to a worker first. Then you can ask for a reconsideration within 20 business days of learning the decision. If you still disagree, you can appeal to the Employment and Assistance Appeal Tribunal. The ministry’s pages give two time limits for the appeal, 7 and 20 business days, so act within 7.",
+      "fr": "Parlez d’abord à un agent. Vous pouvez ensuite demander un réexamen dans les 20 jours ouvrables après avoir appris la décision. Si vous êtes toujours en désaccord, vous pouvez faire appel au Employment and Assistance Appeal Tribunal. Les pages du ministère donnent deux délais d’appel, 7 et 20 jours ouvrables : agissez dans les 7 jours."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call 1-866-866-0800 or go to a ministry or Service BC office.",
+          "fr": "Appelez au 1-866-866-0800 ou rendez-vous dans un bureau du ministère ou de Service BC."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": {
+    "en": "No. Assistance starts on the day you submit your application.",
+    "fr": "Non. L’aide commence le jour où vous soumettez votre demande."
+  },
+  "excludes": [
+    "bc-hardship-assistance"
+  ],
+  "reduces": [],
+  "unlocks": [
+    "bc-dental-supplements",
+    "bc-optical-supplements",
+    "bc-crisis-supplement",
+    "bc-winter-supplement",
+    "bc-school-start-up-supplement",
+    "bc-persons-with-persistent-multiple-barriers",
+    "bc-transitional-health-services"
+  ],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/apply-for-assistance",
+      "checkedOn": "2026-12-31",
+      "supports": "Who may apply, how to apply, work search and exemptions, documents",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance",
+      "checkedOn": "2026-12-31",
+      "supports": "Example monthly totals, earnings exemption, monthly report, health coverage",
+      "fields": [
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/bc-employment-and-assistance-rate-tables/income-assistance-rate-table",
+      "checkedOn": "2026-12-31",
+      "supports": "Support and shelter rates, effective date",
+      "fields": [
+        "amount",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/bc-employment-and-assistance-rate-tables/asset-limits-table",
+      "checkedOn": "2026-12-31",
+      "supports": "Asset limits",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/eligibility/assets-and-exemptions",
+      "checkedOn": "2026-12-31",
+      "supports": "Exempt assets (residence, vehicle)",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/eligibility/citizenship-requirements",
+      "checkedOn": "2026-12-31",
+      "supports": "Citizenship and residency",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/eligibility/income-treatment-and-exemptions",
+      "checkedOn": "2026-12-31",
+      "supports": "Income test, earnings exemption waiting period",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/application-and-intake/application-requirements",
+      "checkedOn": "2026-12-31",
+      "supports": "Application steps, orientation, work search",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/application-and-intake/effective-date-of-eligibility-original-decision",
+      "checkedOn": "2026-12-31",
+      "supports": "Start date",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/application-and-intake/underage-applicants",
+      "checkedOn": "2026-12-31",
+      "supports": "Applicants under 19",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/master-lists/forms-and-letters-master-list",
+      "checkedOn": "2026-12-31",
+      "supports": "Form numbers and names",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/apply-for-assistance/rights-responsibilities/reconsideration-appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Reconsideration steps, 20 and 10 business days, seven business days to appeal",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/decisions-reconsideration-and-appeal/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Notice of Appeal within 20 business days (effective May 13, 2024)",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

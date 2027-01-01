@@ -63,6 +63,15 @@
   "amount": {
     "kind": "formula",
     "period": "month",
+    "duration": {
+      "en": "Until 18, or until 25 while a student. Part-time students aged 18 to 24 get half, $158.06.",
+      "fr": "Jusqu’à 18 ans, ou jusqu’à 25 ans pendant les études. Les étudiants à temps partiel de 18 à 24 ans reçoivent la moitié, soit 158,06 $."
+    },
+    "highestCents": 31612,
+    "each": {
+      "en": "for each parent who paid into the CPP and has died or gets a CPP disability pension",
+      "fr": "pour chaque parent qui a cotisé au RPC et qui est décédé ou reçoit une pension d’invalidité du RPC"
+    },
     "formula": {
       "times": {
         "if": {
@@ -87,10 +96,6 @@
         }
       },
       "count": "child.cppContributorParents"
-    },
-    "duration": {
-      "en": "Until 18, or until 25 while a student",
-      "fr": "Jusqu’à 18 ans, ou jusqu’à 25 ans pendant les études"
     }
   },
   "amountsUntil": "2027-12-31",

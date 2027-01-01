@@ -41,7 +41,7 @@ export const TOPICS = {
   retirement: w('I am 59 or older, or receive a pension', 'J’ai 59 ans ou plus, ou je reçois une pension'),
   loss: w('Someone close to me has died or is missing', 'Un proche est décédé ou est porté disparu'),
   military: w('I or a family member served in the military or RCMP', 'Un membre de ma famille ou moi avons servi dans les forces armées ou la GRC'),
-  home: w('I am buying or building a home', 'J’achète ou je construis une habitation'),
+  home: w('I am buying or building a home, or getting one from family', 'J’achète ou je construis une habitation, ou j’en reçois une d’un proche'),
   renovation: w('I am renovating to save energy, or for a senior or a person with a disability', 'Je rénove pour économiser l’énergie, ou pour une personne âgée ou handicapée'),
   moving: w('I moved for work or school', 'J’ai déménagé pour le travail ou les études'),
   saving: w('I save, invest, pay into a work pension or donate money', 'J’épargne, j’investis, je cotise à un régime de pension au travail ou je fais des dons'),
@@ -218,6 +218,7 @@ count('person.relocationHoursAway', 'How many hours in a row were you away from 
 yes('person.relocationCostsReimbursed', 'Did your employer pay you back for those costs?', 'Votre employeur vous a-t-il remboursé ces frais?');
 yes('person.hasApprenticeTrainingReferral', 'Did your province refer you to that technical training?', 'Votre province vous a-t-elle dirigé vers cette formation technique?');
 yes('person.isRegisteredOntarioApprentice', 'Are you registered as an apprentice with Skilled Trades Ontario?', 'Êtes-vous inscrit comme apprenti auprès de Métiers spécialisés Ontario?');
+yes('person.isRegisteredBcApprentice', 'Are you registered as an apprentice with SkilledTradesBC?', 'Êtes-vous inscrit comme apprenti auprès de SkilledTradesBC?');
 yes('person.ontarioApprentice12MonthsWithLevel1', 'If so, has it been at least 12 months, and have you finished level one classes or been excused from them?', 'Si oui, est-ce depuis au moins 12 mois, et avez-vous terminé les cours de niveau 1 ou en avez-vous été exempté?');
 yes('person.certifiedInNonRedSealTradeWithin180Days', 'In the last 180 days, did you get a certificate in an Ontario trade that is not Red Seal?', 'Au cours des 180 derniers jours, avez-vous obtenu un certificat dans un métier de l’Ontario non désigné Sceau rouge?');
 
@@ -469,6 +470,7 @@ yes('household.boughtHomeInLast18Months', 'Did you buy a home, new or resale, in
 yes('person.everOwnedHomeAnywhere', 'Have you ever owned a home, or part of one, anywhere in the world?', 'Avez-vous déjà été propriétaire d’une habitation, même en partie, où que ce soit dans le monde?');
 yes('person.partnerOwnedHomeWhileTogether', 'Has your partner owned a home while you were together?', 'Votre conjoint a-t-il été propriétaire d’une habitation pendant votre union?');
 yes('person.willLiveInHomeWithin9Months', 'Did you, or will you, move in within nine months of buying?', 'Avez-vous emménagé, ou emménagerez-vous, dans les neuf mois suivant l’achat?');
+yes('household.homeTransferredInFamily', 'Is a home or cottage passing to you from a close relative, as a gift, a sale or an inheritance?', 'Une habitation ou un chalet vous est-il transmis par un proche parent, par don, vente ou succession?');
 yes('household.newHomeContractApril2026ToMarch2027', 'Did you sign with the builder, or start building, between April 1, 2026 and March 31, 2027?', 'Avez-vous signé avec le constructeur, ou commencé la construction, entre le 1er avril 2026 et le 31 mars 2027?');
 yes('household.paidNonResidentSpeculationTax', 'Did you pay Ontario’s Non-Resident Speculation Tax when you bought your home?', 'Avez-vous payé l’impôt sur la spéculation pour les non-résidents de l’Ontario à l’achat de votre habitation?');
 yes('person.becamePermanentResidentWithin4YearsOfPurchase', 'Did you become a permanent resident within four years of that purchase?', 'Êtes-vous devenu résident permanent dans les quatre ans suivant cet achat?');
@@ -579,6 +581,9 @@ topic = 'assistance';
 yes('person.cannotPayForFoodOrHousing', 'Do you have trouble paying for food or housing now?', 'Avez-vous actuellement de la difficulté à payer la nourriture ou le logement?');
 money('household.countedAssets', 'How much do you and your partner have in savings, investments and other property? Leave out your home, main vehicle, RESPs and RDSPs.', 'Combien possédez-vous, vous et votre conjoint, en épargne, placements et autres biens? Ne comptez pas votre maison, votre véhicule principal, vos REEE ni vos REEI.');
 yes('person.receivesOntarioWorksOrOdsp', 'Do you receive Ontario Works or the Ontario Disability Support Program?', 'Recevez-vous Ontario au travail ou le Programme ontarien de soutien aux personnes handicapées?');
+yes('person.receivesBcIncomeAssistance', 'Do you receive B.C. income assistance or hardship assistance?', 'Recevez-vous l’aide au revenu ou l’aide pour difficultés de la Colombie-Britannique?');
+yes('person.receivesBcDisabilityAssistance', 'Do you receive B.C. disability assistance, with the Persons with Disabilities designation?', 'Recevez-vous l’aide aux personnes handicapées de la Colombie-Britannique, avec la désignation de personne handicapée?');
+yes('person.leftBcAssistanceBecauseIncomeRose', 'Did you leave B.C. income or disability assistance because your income went up?', 'Avez-vous cessé de recevoir l’aide au revenu ou l’aide aux personnes handicapées de la Colombie-Britannique parce que votre revenu a augmenté?');
 yes('person.receivesQuebecSocialAssistance', 'Do you receive Social Assistance, Social Solidarity, Aim for Employment or Basic Income in Quebec?', 'Recevez-vous l’aide sociale, la solidarité sociale, Objectif emploi ou le revenu de base au Québec?');
 yes('person.isDuplessisOrphan', 'As a child, were you an orphan or abandoned, and placed in a Quebec institution between 1935 and 1964? You can skip this.', 'Dans votre enfance, étiez-vous orphelin ou abandonné, et placé dans un établissement du Québec entre 1935 et 1964? Vous pouvez passer cette question.');
 yes('person.hadLongTermDisabilitySupportInQuebec', 'For at least 66 of the last 72 months, did you receive Social Solidarity in Quebec, or a QPP or CPP disability pension?', 'Pendant au moins 66 des 72 derniers mois, avez-vous reçu la solidarité sociale au Québec, ou une pension d’invalidité du RRQ ou du RPC?');
@@ -657,6 +662,7 @@ const SHARED: Record<string, TopicId[] | undefined> = {
   'person.selfEmployedWorkTimeDownOver40Percent': ['leave', 'baby'],
   'person.fishingEarningsInQualifyingPeriod': ['fishing'],
   'person.livesInLongTermCare': ['retirement', 'disability', 'military'],
+  'household.homeTransferredInFamily': ['home', 'loss'],
   'household.publicCareHomeCostLastYear': ['retirement', 'disability', 'military'],
 };
 /** Turning down "or have no dental insurance" means having some. */

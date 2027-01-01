@@ -83,13 +83,10 @@
   },
   "definitions": [],
   "amount": {
-    "kind": "range",
-    "period": "once",
-    "minCents": 0,
-    "maxCents": 400000,
-    "duration": {
-      "en": "For each period of technical training, up to 5 periods",
-      "fr": "Pour chaque période de formation technique, jusqu’à 5 périodes"
+    "kind": "unknown",
+    "reason": {
+      "en": "Up to $4,000 for each period of technical training, for up to 5 periods. No interest and no payments while you train.",
+      "fr": "Jusqu’à 4 000 $ pour chaque période de formation technique, pendant au plus 5 périodes. Aucun intérêt ni paiement pendant la formation."
     }
   },
   "incomeYearUsed": null,
@@ -138,7 +135,7 @@
   "sources": [
     {
       "url": "https://www.canada.ca/en/services/jobs/training/support-skilled-trades-apprentices/loan.html",
-      "checkedOn": "2026-12-30",
+      "checkedOn": "2026-12-31",
       "supports": "Who it is for, $4,000 maximum, interest and repayment, and Quebec exception",
       "fields": [
         "status",

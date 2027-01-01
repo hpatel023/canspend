@@ -1,0 +1,179 @@
+{
+  "id": "bc-monthly-nutritional-supplement",
+  "name": {
+    "en": "B.C. Monthly Nutritional Supplement",
+    "fr": "Supplément nutritionnel mensuel de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Social Development and Poverty Reduction",
+    "fr": "Ministère du Développement social et de la Réduction de la pauvreté de la Colombie-Britannique"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.receivesBcDisabilityAssistance",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "A doctor, nurse practitioner or registered dietitian must confirm a severe condition that causes a chronic, progressive decline in health, with at least two signs such as malnutrition, being underweight, significant weight loss or muscle loss, and that you need extra nutritional items or vitamins to avoid imminent danger to life. You must not live in a special care facility, and your family must be unable to pay for the items.",
+          "fr": "Un médecin, une infirmière praticienne ou une diététiste doit confirmer un problème grave qui cause une détérioration chronique et progressive de la santé, avec au moins deux signes comme la malnutrition, un poids insuffisant, une perte de poids importante ou une perte musculaire, et que vous avez besoin d’aliments ou de vitamines supplémentaires pour éviter un danger imminent pour la vie. Vous ne devez pas vivre dans un établissement de soins spéciaux, et votre famille ne doit pas pouvoir payer ces articles."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.province",
+    "person.receivesBcDisabilityAssistance"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person with the Persons with Disabilities designation",
+    "fr": "La personne ayant la désignation de personne handicapée"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "month",
+    "minCents": 0,
+    "maxCents": 22500,
+    "duration": {
+      "en": "Each month: up to $180 for nutritional items and up to $45 for vitamins and minerals. Rates from August 1, 2023.",
+      "fr": "Chaque mois : jusqu’à 180 $ pour des aliments nutritifs et jusqu’à 45 $ pour des vitamines et minéraux. Taux en vigueur depuis le 1er août 2023."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Ask the ministry at 1-866-866-0800 for the Application for Monthly Nutritional Supplement (HR2847).",
+        "fr": "Demandez au ministère, au 1-866-866-0800, la demande de supplément nutritionnel mensuel (HR2847)."
+      },
+      {
+        "en": "Sign Part B. A doctor, nurse practitioner or registered dietitian fills out Part C. Return it to the office.",
+        "fr": "Signez la partie B. Un médecin, une infirmière praticienne ou une diététiste remplit la partie C. Retournez-la au bureau."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/family-social-supports/services-for-people-with-disabilities/disability-assistance/on-disability-assistance",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "HR2847",
+        "title": {
+          "en": "Application for Monthly Nutritional Supplement",
+          "fr": "Demande de supplément nutritionnel mensuel (formulaire en anglais)"
+        },
+        "pageUrl": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/master-lists/forms-and-letters-master-list",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "Part B",
+              "fr": "La partie B"
+            }
+          },
+          {
+            "who": "doctor",
+            "part": {
+              "en": "Part C",
+              "fr": "La partie C"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [],
+    "submitTo": {
+      "en": "The ministry: My Self Serve online, 1-866-866-0800, or a ministry or Service BC office",
+      "fr": "Le ministère : My Self Serve en ligne, 1-866-866-0800, ou un bureau du ministère ou de Service BC"
+    },
+    "phone": "1-866-866-0800",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Talk to a worker first. Then you can ask for a reconsideration within 20 business days of learning the decision. If you still disagree, you can appeal to the Employment and Assistance Appeal Tribunal. The ministry’s pages give two time limits for the appeal, 7 and 20 business days, so act within 7.",
+      "fr": "Parlez d’abord à un agent. Vous pouvez ensuite demander un réexamen dans les 20 jours ouvrables après avoir appris la décision. Si vous êtes toujours en désaccord, vous pouvez faire appel au Employment and Assistance Appeal Tribunal. Les pages du ministère donnent deux délais d’appel, 7 et 20 jours ouvrables : agissez dans les 7 jours."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/services-for-people-with-disabilities/disability-assistance/on-disability-assistance",
+      "checkedOn": "2026-12-31",
+      "supports": "Public description",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/health-supplements-and-programs/monthly-nutritional-supplement",
+      "checkedOn": "2026-12-31",
+      "supports": "Eligibility, symptoms, application steps, reviews",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/bc-employment-and-assistance-rate-tables/health-supplements-and-programs-rate-table",
+      "checkedOn": "2026-12-31",
+      "supports": "Amounts",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/application-and-intake/effective-date-of-eligibility-original-decision",
+      "checkedOn": "2026-12-31",
+      "supports": "Supplements effective from the decision date",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/master-lists/forms-and-letters-master-list",
+      "checkedOn": "2026-12-31",
+      "supports": "Form HR2847",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/apply-for-assistance/rights-responsibilities/reconsideration-appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Reconsideration steps, 20 and 10 business days, seven business days to appeal",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/decisions-reconsideration-and-appeal/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Notice of Appeal within 20 business days (effective May 13, 2024)",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

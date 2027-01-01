@@ -1,0 +1,273 @@
+{
+  "id": "bc-property-tax-deferment",
+  "name": {
+    "en": "B.C. property tax deferment program",
+    "fr": "Programme de report de l’impôt foncier de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Finance",
+    "fr": "Ministère des Finances de la Colombie-Britannique"
+  },
+  "type": "loan",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "household.propertyTaxPaidLastYear",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      },
+      {
+        "input": "person.immigrationStatus",
+        "is": "in",
+        "value": [
+          "citizen",
+          "permanent-resident"
+        ]
+      },
+      {
+        "any": [
+          {
+            "input": "person.ageAtYearEnd",
+            "is": "gte",
+            "value": 55
+          },
+          {
+            "input": "person.partnerDied",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesBcDisabilityAssistance",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.hasPhysicalOrMentalImpairment",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "family.childrenUnder18",
+            "is": "gte",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "You must have lived in B.C. for at least a year, the home must be your main home, and you need enough equity in it: 25% of its assessed value for the regular program, or 15% for families with children. Earlier years’ property taxes must be paid. For the disability route you need the B.C. Persons with Disabilities designation; as proof the Province accepts a Confirmation of Assistance or a doctor’s certificate (form FIN 58) of a severe impairment likely to last at least two years.",
+          "fr": "Vous devez habiter la Colombie-Britannique depuis au moins un an, l’habitation doit être votre résidence principale et vous devez y avoir assez de valeur nette : 25 % de sa valeur imposable pour le programme ordinaire, ou 15 % pour les familles avec enfants. Les impôts fonciers des années précédentes doivent être payés. Pour la voie du handicap, il faut la désignation de personne handicapée de la Colombie-Britannique; comme preuve, la Province accepte une confirmation d’aide ou un certificat médical (formulaire FIN 58) attestant une déficience grave qui durera probablement au moins deux ans."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.childrenUnder18",
+    "household.propertyTaxPaidLastYear",
+    "person.ageAtYearEnd",
+    "person.hasPhysicalOrMentalImpairment",
+    "person.immigrationStatus",
+    "person.partnerDied",
+    "person.province",
+    "person.receivesBcDisabilityAssistance"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "One owner applies. Every registered owner must agree.",
+    "fr": "Un propriétaire fait la demande. Chaque propriétaire inscrit doit donner son accord."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A low-interest loan: the Province pays this year’s property tax on your home, and you repay it with interest before you sell, refinance or change owners, or sooner if you wish. Interest on taxes deferred for 2026 and later is the prime rate plus 2%, compounded monthly; it was 6.45% for October to December 2026. The regular program charges $60 for a new application and $10 for each renewal, added to the loan. Families with children pay no fee.",
+      "fr": "Un prêt à faible taux : la Province paie l’impôt foncier de l’année sur votre habitation, et vous le remboursez avec intérêts avant de vendre, de refinancer ou de changer de propriétaire, ou plus tôt si vous le voulez. L’intérêt sur les impôts reportés pour 2026 et après est le taux préférentiel plus 2 %, composé chaque mois; il était de 6,45 % d’octobre à décembre 2026. Le programme ordinaire coûte 60 $ pour une nouvelle demande et 10 $ par renouvellement, ajoutés au prêt. Les familles avec enfants ne paient aucuns frais."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "The regular program is for people 55 or older this year, surviving spouses of any age and people with the B.C. Persons with Disabilities designation. The families program is for parents who support a child under 18, or an older child who is in school or has a disability.",
+        "fr": "Le programme ordinaire vise les personnes de 55 ans ou plus cette année, les conjoints survivants de tout âge et les personnes ayant la désignation de personne handicapée de la Colombie-Britannique. Le programme pour familles vise les parents qui ont à leur charge un enfant de moins de 18 ans, ou un enfant plus âgé qui étudie ou a un handicap."
+      },
+      {
+        "en": "Before you apply: ask your mortgage lender, pay any earlier years’ taxes, claim your home owner grant and cancel automatic tax payments.",
+        "fr": "Avant la demande : consultez votre prêteur hypothécaire, payez les impôts des années précédentes, demandez votre subvention aux propriétaires et annulez les paiements automatiques d’impôt."
+      },
+      {
+        "en": "Apply or renew online through eTaxBC between May 1 and December 31. Have the jurisdiction and roll number from your tax notice. The Province’s application asks for your social insurance number and date of birth.",
+        "fr": "Faites ou renouvelez la demande en ligne dans eTaxBC entre le 1er mai et le 31 décembre. Ayez le numéro de territoire et le numéro de rôle de votre avis d’impôt. La demande de la Province exige votre numéro d’assurance sociale et votre date de naissance."
+      },
+      {
+        "en": "Every other registered owner must agree online within 28 days, or the application is cancelled.",
+        "fr": "Chaque autre propriétaire inscrit doit donner son accord en ligne dans les 28 jours, sinon la demande est annulée."
+      },
+      {
+        "en": "Cottages, summer homes and rental properties cannot be deferred. Neither can tax paid to a First Nation or on leased land.",
+        "fr": "Les chalets, résidences d’été et immeubles locatifs ne sont pas admissibles, ni l’impôt payé à une Première Nation ou sur un terrain loué."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/property-tax-deferment-program/apply",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "FIN 58",
+        "title": {
+          "en": "Physician Certification",
+          "fr": "Certificat du médecin (formulaire en anglais)"
+        },
+        "pageUrl": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/property-tax-deferment-program/apply/submit-documents-tax-deferment",
+        "completedBy": [
+          {
+            "who": "doctor",
+            "part": {
+              "en": "All of it, if you apply because of a disability and have no Confirmation of Assistance",
+              "fr": "Au complet, si vous faites la demande en raison d’un handicap sans confirmation d’aide"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Your spouse’s death certificate, if you apply as a surviving spouse",
+          "fr": "Le certificat de décès de votre époux, si vous faites la demande comme conjoint survivant"
+        },
+        "whereToGet": {
+          "en": "B.C. Vital Statistics Agency, or the funeral home",
+          "fr": "L’agence d’état civil de la Colombie-Britannique, ou le salon funéraire"
+        }
+      },
+      {
+        "item": {
+          "en": "Confirmation of Assistance, if you apply because of a disability",
+          "fr": "Confirmation d’aide, si vous faites la demande en raison d’un handicap"
+        },
+        "whereToGet": {
+          "en": "My Self Service, or call 1-866-866-0800",
+          "fr": "My Self Service, ou appelez au 1-866-866-0800"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "Tax Deferment Office, B.C. Ministry of Finance, through eTaxBC",
+      "fr": "Tax Deferment Office, ministère des Finances de la Colombie-Britannique, dans eTaxBC"
+    },
+    "phone": "1-888-355-2700",
+    "processingTime": {
+      "en": "Applications are reviewed in the order received. It may take several months.",
+      "fr": "Les demandes sont examinées dans l’ordre de réception. Cela peut prendre plusieurs mois."
+    },
+    "ifRefused": {
+      "en": "You may apply again next year. The pages give no appeal route. If you are refused after the tax due date, late payment penalties apply.",
+      "fr": "Vous pouvez refaire une demande l’année suivante. Les pages n’indiquent aucune voie d’appel. Si le refus arrive après la date d’échéance, des pénalités de retard s’appliquent."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Apply between May 1 and December 31 for that year’s taxes. Apply before your property tax due date to avoid a late payment penalty.",
+    "fr": "Faites la demande entre le 1er mai et le 31 décembre pour l’impôt de l’année. Faites-la avant la date d’échéance de l’impôt foncier pour éviter une pénalité de retard."
+  },
+  "lookback": {
+    "en": "No. Only this year’s unpaid property tax can be deferred.",
+    "fr": "Non. Seul l’impôt foncier impayé de l’année en cours peut être reporté."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/property-tax-deferment-program",
+      "checkedOn": "2026-12-31",
+      "supports": "What the program does and that terms changed for 2026 and later taxes",
+      "fields": [
+        "status",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/property-tax-deferment-program/eligibility",
+      "checkedOn": "2026-12-31",
+      "supports": "Who qualifies for the regular and families programs, one year in B.C., principal residence, 25% and 15% equity, and what is not eligible",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/property-tax-deferment-program/tax-deferment-interest-fees",
+      "checkedOn": "2026-12-31",
+      "supports": "Prime plus 2% compounded monthly for 2026 and later; $60 and $10 fees for the regular program only",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/property-tax-deferment-program/tax-deferment-interest-fees/current-previous-rates",
+      "checkedOn": "2026-12-31",
+      "supports": "6.45% for October 1 to December 31, 2026",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/property-tax-deferment-program/before-you-apply",
+      "checkedOn": "2026-12-31",
+      "supports": "What to do before applying",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/property-tax-deferment-program/apply",
+      "checkedOn": "2026-12-31",
+      "supports": "Apply through eTaxBC from May 1 to December 31; other owners agree within 28 days",
+      "fields": [
+        "claim",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/property-tax-deferment-program/apply/submit-documents-tax-deferment",
+      "checkedOn": "2026-12-31",
+      "supports": "Documents and form FIN 58",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/property-tax-deferment-program/after-you-apply",
+      "checkedOn": "2026-12-31",
+      "supports": "Review may take several months; a refused applicant may apply again next year",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/property-tax-deferment-program/repaying-deferment-loan",
+      "checkedOn": "2026-12-31",
+      "supports": "When the loan must be repaid",
+      "fields": [
+        "amount",
+        "interactions"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

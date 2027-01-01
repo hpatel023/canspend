@@ -96,6 +96,15 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "Paid each month with the Canada Child Benefit, until the child turns 18. It gets smaller when your family’s net income is over $26,865.",
+      "fr": "Versée chaque mois avec l’Allocation canadienne pour enfants, jusqu’aux 18 ans de l’enfant. Le montant baisse quand le revenu net de la famille dépasse 26 865 $."
+    },
+    "highestCents": 176000,
+    "each": {
+      "en": "for each child under 18",
+      "fr": "pour chaque enfant de moins de 18 ans"
+    },
     "formula": {
       "max": [
         {
@@ -132,10 +141,6 @@
           ]
         }
       ]
-    },
-    "duration": {
-      "en": "Paid each month with the Canada Child Benefit, until the child turns 18.",
-      "fr": "Versée chaque mois avec l’Allocation canadienne pour enfants, jusqu’aux 18 ans de l’enfant."
     }
   },
   "amountsUntil": "2027-06-30",

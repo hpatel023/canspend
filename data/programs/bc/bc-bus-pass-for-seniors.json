@@ -1,0 +1,220 @@
+{
+  "id": "bc-bus-pass-for-seniors",
+  "name": {
+    "en": "BC Bus Pass for low-income seniors",
+    "fr": "Laissez-passer d’autobus BC Bus Pass pour les aînés à faible revenu"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Social Development and Poverty Reduction",
+    "fr": "Ministère du Développement social et de la Réduction de la pauvreté de la Colombie-Britannique"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "any": [
+          {
+            "input": "person.receivesGuaranteedIncomeSupplement",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.receivesAllowance",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "input": "person.age",
+                "is": "gte",
+                "value": 60
+              },
+              {
+                "input": "person.receivesBcIncomeAssistance",
+                "is": "eq",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.age",
+                "is": "gte",
+                "value": 60
+              },
+              {
+                "input": "household.hasPartner",
+                "is": "eq",
+                "value": true
+              },
+              {
+                "discretionary": {
+                  "en": "Your spouse must have the Persons with Disabilities designation and receive disability assistance.",
+                  "fr": "Votre époux doit avoir la désignation de personne handicapée et recevoir l’aide aux personnes handicapées."
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "input": "person.age",
+                "is": "gte",
+                "value": 65
+              },
+              {
+                "input": "person.yearsInCanadaSince18",
+                "is": "lt",
+                "value": 10
+              },
+              {
+                "discretionary": {
+                  "en": "You would get the Guaranteed Income Supplement if you had lived in Canada for 10 years.",
+                  "fr": "Vous recevriez le Supplément de revenu garanti si vous aviez habité le Canada pendant 10 ans."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "household.hasPartner",
+    "person.age",
+    "person.province",
+    "person.receivesAllowance",
+    "person.receivesBcIncomeAssistance",
+    "person.receivesGuaranteedIncomeSupplement",
+    "person.yearsInCanadaSince18"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "Each person. The pass cannot be lent, given away or sold.",
+    "fr": "Chaque personne. Le laissez-passer ne peut être prêté, donné ni vendu."
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "A pass for public transit in B.C. for the calendar year, for $45. The fee is the same for part of a year and is not refunded. The Allowance for the Survivor also counts; the CPP survivor’s pension does not.",
+      "fr": "Un laissez-passer de transport en commun en Colombie-Britannique pour l’année civile, pour 45 $. Les frais sont les mêmes pour une partie de l’année et ne sont pas remboursés. L’Allocation au survivant compte aussi; la pension de survivant du RPC ne compte pas."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Apply online, by phone at 1-866-866-0800, or by mail to BC Bus Pass Program, PO Box 9985, STN PROV GOVT, Victoria, BC V8W 9R6. The application asks for your social insurance number.",
+        "fr": "Faites la demande en ligne, par téléphone au 1-866-866-0800, ou par la poste : BC Bus Pass Program, PO Box 9985, STN PROV GOVT, Victoria, BC V8W 9R6. La demande exige votre numéro d’assurance sociale."
+      },
+      {
+        "en": "Pay the invoice by online or telephone banking, or at a bank.",
+        "fr": "Payez la facture par services bancaires en ligne ou téléphoniques, ou dans une banque."
+      },
+      {
+        "en": "To renew, an invoice or a letter arrives by the end of October. Your card is reloaded once you pay.",
+        "fr": "Pour le renouvellement, une facture ou une lettre arrive avant la fin d’octobre. Votre carte est rechargée après le paiement."
+      },
+      {
+        "en": "People with the Persons with Disabilities designation use the transportation supplement instead. If you live on reserve and the band office assists you, apply there.",
+        "fr": "Les personnes ayant la désignation de personne handicapée utilisent plutôt le supplément de transport. Si vous vivez dans une réserve et recevez l’aide du bureau de bande, faites la demande à cet endroit."
+      },
+      {
+        "en": "The page warns that changes to federal sponsorship rules may affect 2027 passes for seniors with fewer than 10 years in Canada or under a sponsorship agreement.",
+        "fr": "La page prévient que des changements aux règles fédérales de parrainage peuvent toucher les laissez-passer de 2027 des aînés ayant moins de 10 ans au Canada ou visés par une entente de parrainage."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/transportation/passenger-travel/buses-taxis-limos/bus-pass/seniors",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The ministry: My Self Serve online, 1-866-866-0800, or a ministry or Service BC office",
+      "fr": "Le ministère : My Self Serve en ligne, 1-866-866-0800, ou un bureau du ministère ou de Service BC"
+    },
+    "phone": "1-866-866-0800",
+    "processingTime": {
+      "en": "The public page says within 15 business days after your payment is processed. The ministry’s policy manual says four to six weeks.",
+      "fr": "La page publique indique 15 jours ouvrables après le traitement de votre paiement. Le manuel de politiques du ministère indique de quatre à six semaines."
+    },
+    "ifRefused": {
+      "en": "Talk to a worker first. Then you can ask for a reconsideration within 20 business days of learning the decision. If you still disagree, you can appeal to the Employment and Assistance Appeal Tribunal. The ministry’s pages give two time limits for the appeal, 7 and 20 business days, so act within 7.",
+      "fr": "Parlez d’abord à un agent. Vous pouvez ensuite demander un réexamen dans les 20 jours ouvrables après avoir appris la décision. Si vous êtes toujours en désaccord, vous pouvez faire appel au Employment and Assistance Appeal Tribunal. Les pages du ministère donnent deux délais d’appel, 7 et 20 jours ouvrables : agissez dans les 7 jours."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Call 1-866-866-0800 or go to a ministry or Service BC office.",
+          "fr": "Appelez au 1-866-866-0800 ou rendez-vous dans un bureau du ministère ou de Service BC."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "Pay early to have the pass by January 1. After the second week of November, only next year’s pass is issued.",
+    "fr": "Payez tôt pour avoir le laissez-passer le 1er janvier. Après la deuxième semaine de novembre, seul le laissez-passer de l’année suivante est délivré."
+  },
+  "lookback": null,
+  "excludes": [
+    "bc-transportation-supplement"
+  ],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/transportation/passenger-travel/buses-taxis-limos/bus-pass/seniors",
+      "checkedOn": "2026-12-31",
+      "supports": "Eligibility, cost, how to apply, processing, renewal, 2027 warning",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline",
+        "interactions"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/transportation/passenger-travel/buses-taxis-limos/bus-pass",
+      "checkedOn": "2026-12-31",
+      "supports": "Where the pass works, payment, contacts",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/general-supplements-and-programs/bc-bus-pass-program",
+      "checkedOn": "2026-12-31",
+      "supports": "Policy wording of eligibility, fee rules",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/bc-employment-and-assistance-rate-tables/general-supplements-and-programs-rate-table",
+      "checkedOn": "2026-12-31",
+      "supports": "$45 fee, replacement fees",
+      "fields": [
+        "amount"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

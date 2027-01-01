@@ -92,6 +92,15 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "It gets smaller when your family’s net income is over $82,847.",
+      "fr": "Le montant baisse quand le revenu net de la famille dépasse 82 847 $."
+    },
+    "highestCents": 348000,
+    "each": {
+      "en": "for each child who has the disability tax credit",
+      "fr": "pour chaque enfant qui a le crédit d’impôt pour personnes handicapées"
+    },
     "formula": {
       "max": [
         {

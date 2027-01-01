@@ -76,7 +76,7 @@ function Summary() {
             <h3>{name}</h3>
             {slips.length > 0 ? <><h4>{x.slips}</h4><ul>{slips.map((s) => <li key={s}>{s}</li>)}</ul></> : null}
             <h4>{x.summary}</h4>
-            <ul>{mine.map((a) => <li key={a.key}><Link href={`/${locale}/programs/${a.program.id}`}>{a.program.name[locale]}</Link> <span className="hint">{returnLines(a.program).length > 0 ? `${t.benefits.returnLine(returnLines(a.program).length)} ${returnLines(a.program).join(', ')}` : ''}</span>{a.program.claim?.documents[0] ? <><br /><span className="hint">{a.program.claim.documents[0].item[locale]}</span></> : null}</li>)}</ul>
+            <ul>{mine.map((a) => <li key={a.key}><Link href={`/${locale}/programs/${a.program.id}`}>{a.program.name[locale]}</Link> <span className="hint">{returnLines(a.program).length > 0 ? `${t.benefits.returnLine(returnLines(a.program).length)} ${returnLines(a.program).join(', ')}` : (a.program.claim?.forms[0]?.title[locale] ?? '')}</span>{a.program.claim?.documents[0] ? <><br /><span className="hint">{a.program.claim.documents[0].item[locale]}</span></> : null}</li>)}</ul>
             <details><summary>{x.lines}</summary><p className="hint">{x.lineNote}</p><table className="sum"><tbody>{lines.map((l) => <tr key={l.line}><th scope="row">{t.pay.line} {l.line}</th><td><Cents value={l.cents} /></td></tr>)}</tbody></table></details>
           </div>
         );

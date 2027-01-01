@@ -82,6 +82,10 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "Up to $679 a year for a single adult and $890 for a couple, plus $234 for each child under 19. A single parent gets $890 plus $234 for each child. It gets smaller when family net income is over $46,432.",
+      "fr": "Jusqu’à 679 $ par année pour un adulte seul et 890 $ pour un couple, plus 234 $ pour chaque enfant de moins de 19 ans. Un parent seul reçoit 890 $ plus 234 $ pour chaque enfant. Le montant baisse quand le revenu net de la famille dépasse 46 432 $."
+    },
     "formula": {
       "max": [
         {

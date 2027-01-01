@@ -1,0 +1,154 @@
+{
+  "id": "bc-medical-services-only",
+  "name": {
+    "en": "B.C. Medical Services Only coverage",
+    "fr": "Couverture « Medical Services Only » de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Social Development and Poverty Reduction",
+    "fr": "Ministère du Développement social et de la Réduction de la pauvreté de la Colombie-Britannique"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.leftBcAssistanceBecauseIncomeRose",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "discretionary": {
+          "en": "Your family must include a person with the Persons with Disabilities designation, or someone in the Persistent Multiple Barriers category. It applies when you left because someone turned 65, or because of a CPP payment or, from disability assistance, earnings from work. Unless everyone is over 65 and receives a federal benefit such as OAS and GIS, your family’s adjusted net income must be $42,000 or less.",
+          "fr": "Votre famille doit compter une personne ayant la désignation de personne handicapée, ou une personne de la catégorie des obstacles multiples et persistants. Elle s’applique si vous avez quitté l’aide parce qu’une personne a eu 65 ans, en raison d’un versement du RPC ou, pour l’aide aux personnes handicapées, de revenus d’emploi. À moins que tous aient plus de 65 ans et reçoivent une prestation fédérale comme la SV et le SRG, le revenu net rajusté de la famille doit être d’au plus 42 000 $."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.leftBcAssistanceBecauseIncomeRose",
+    "person.province"
+  ],
+  "assessedOn": "family",
+  "claimant": {
+    "en": "The family: one person, a couple, or parents with their dependent children",
+    "fr": "La famille : une personne, un couple, ou des parents avec leurs enfants à charge"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "Health coverage continues after assistance ends, for as long as you meet the conditions: Medical Services Plan coverage, PharmaCare with no deductible, dental care (up to $1,000 every two years), glasses and eye exams, medical supplies and equipment, and medical transportation. If your income later passes the limit, coverage lasts one more year.",
+      "fr": "La couverture de santé continue après la fin de l’aide, tant que vous respectez les conditions : régime de services médicaux, PharmaCare sans franchise, soins dentaires (jusqu’à 1 000 $ tous les deux ans), lunettes et examens de la vue, fournitures et équipement médicaux, et transport pour raisons médicales. Si votre revenu dépasse ensuite la limite, la couverture dure encore un an."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "You do not apply. The ministry keeps your file open for health coverage and mails you a letter.",
+        "fr": "Aucune demande n’est requise. Le ministère garde votre dossier ouvert pour la couverture de santé et vous envoie une lettre."
+      },
+      {
+        "en": "If you left because you used up the yearly earnings exemption, keep sending the Monthly Report so that disability assistance can restart without a new application.",
+        "fr": "Si vous avez quitté l’aide parce que l’exemption annuelle de gains est épuisée, continuez d’envoyer le rapport mensuel pour que l’aide reprenne sans nouvelle demande."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/health-supplements-and-programs/medical-services-only",
+    "automaticTrigger": {
+      "en": "Leaving assistance because your income rose",
+      "fr": "Le fait de quitter l’aide parce que votre revenu a augmenté"
+    },
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "The ministry: My Self Serve online, 1-866-866-0800, or a ministry or Service BC office",
+      "fr": "Le ministère : My Self Serve en ligne, 1-866-866-0800, ou un bureau du ministère ou de Service BC"
+    },
+    "phone": "1-866-866-0800",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Talk to a worker first. Then you can ask for a reconsideration within 20 business days of learning the decision. If you still disagree, you can appeal to the Employment and Assistance Appeal Tribunal. The ministry’s pages give two time limits for the appeal, 7 and 20 business days, so act within 7.",
+      "fr": "Parlez d’abord à un agent. Vous pouvez ensuite demander un réexamen dans les 20 jours ouvrables après avoir appris la décision. Si vous êtes toujours en désaccord, vous pouvez faire appel au Employment and Assistance Appeal Tribunal. Les pages du ministère donnent deux délais d’appel, 7 et 20 jours ouvrables : agissez dans les 7 jours."
+    },
+    "barriers": []
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/health-supplements-and-programs/medical-services-only",
+      "checkedOn": "2026-12-31",
+      "supports": "Eligibility tables, income test, covered and excluded supplements, letters",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/services-for-people-with-disabilities/disability-assistance/leaving-disability-assistance",
+      "checkedOn": "2026-12-31",
+      "supports": "Public summary of who keeps health and transportation benefits",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/leaving-assistance",
+      "checkedOn": "2026-12-31",
+      "supports": "Who could keep extra health coverage",
+      "fields": [
+        "eligibility",
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/general-supplements-and-programs/transportation-supplement",
+      "checkedOn": "2026-12-31",
+      "supports": "Transitional transportation support",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/health-supplements-and-programs/dental-and-orthodontic-services",
+      "checkedOn": "2026-12-31",
+      "supports": "Dental limit for MSO units",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/apply-for-assistance/rights-responsibilities/reconsideration-appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Reconsideration steps, 20 and 10 business days, seven business days to appeal",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/decisions-reconsideration-and-appeal/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Notice of Appeal within 20 business days (effective May 13, 2024)",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

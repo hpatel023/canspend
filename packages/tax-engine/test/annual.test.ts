@@ -160,3 +160,18 @@ describe('rules that must always hold', () => {
     expect(run({ adults: [worker(300_000)] }, year).adults[0]?.cppAndEi).toBe(dollars(cpp + cpp2 + ei));
   });
 });
+
+describe('savings deductions stay within what the law and the income allow', () => {
+  it('an FHSA contribution above two years of room is deducted only up to $16,000', () => {
+    const paid = (fhsa: number) => run({ adults: [{ ...worker(120_000), deductions: { fhsa: dollars(fhsa) } }] }, 2026).adults[0];
+    expect(line(paid(40_000), '23600')).toBe(line(paid(16_000), '23600'));
+    expect(line(paid(16_000), '23600')).toBe(line(paid(8000), '23600') - 8000);
+    expect(paid(40_000)?.federalTax).toBe(paid(16_000)?.federalTax);
+  });
+  it('deductions larger than the income leave no income to tax, never a negative amount', () => {
+    const [a] = run({ adults: [{ ...worker(30_000), deductions: { rrsp: dollars(40_000), fhsa: dollars(40_000) } }] }, 2026).adults;
+    expect(line(a, '23600')).toBe(0);
+    expect(a?.federalTax).toBe(0);
+    expect(a?.provincialTax).toBeGreaterThanOrEqual(0);
+  });
+});

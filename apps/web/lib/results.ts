@@ -13,6 +13,25 @@ export function paycheque(job: Person['pays'][number], yearlyPension: number, ta
   return calculatePay({ province: job.province, periodsPerYear, pay: job.cents, retirementSavings: Math.round(yearlyPension / periodsPerYear) }, table.federal, provincial);
 }
 
+/**
+ * What the paycheques of the chosen adults bring in a year, after everything the employers take off.
+ * Null when a job's paycheque cannot be worked out, or when some income does not come from a job: then pay alone does not show what arrives each month.
+ */
+export function fromPaycheques(people: readonly Person[], result: HouseholdResult, adult: number | null, tables: Tables, date: string): number | null {
+  let total = 0;
+  for (const [i, person] of people.entries()) {
+    if (i >= result.adults.length || (adult !== null && i !== adult)) continue;
+    const jobs = person.pays.filter((j) => j.cents > 0);
+    if (person.selfEmploymentCents !== 0 || person.others.some((o) => o.cents !== 0)) return null;
+    for (const job of jobs) {
+      const pay = paycheque(job, job.id === person.pays[0]?.id ? person.retirementPlanCents : 0, tables, date);
+      if (pay?.takeHome == null) return null;
+      total += pay.takeHome * FREQUENCIES[job.every];
+    }
+  }
+  return total > 0 ? total : null;
+}
+
 /** Money kept in a year: income less tax, CPP and EI. Provincial tax is left out when it is not known. */
 export function kept(result: HouseholdResult, adult: number | null): { gross: number; keep: number; complete: boolean } {
   const list = adult === null ? result.adults : result.adults.filter((_, i) => i === adult);
@@ -80,12 +99,22 @@ export const VIEWS = [
 ] as const satisfies readonly { id: string; groups: readonly Group[] }[];
 export type ViewId = (typeof VIEWS)[number]['id'];
 
+/**
+ * How many programs each part of the claim plan holds. One program is counted once in a part, however many people in the household it was checked for.
+ * A program that is in another part for someone is left out of "Not now", so that part counts only programs nobody can use.
+ */
+export function viewCounts(all: readonly HouseholdAssessment[], group: (a: HouseholdAssessment) => Group = groupOf): Record<ViewId, number> {
+  const ids = (view: (typeof VIEWS)[number]): Set<string> => new Set(all.filter((a) => (view.groups as readonly Group[]).includes(group(a))).map((a) => a.program.id));
+  const live = new Set(VIEWS.filter((v) => v.id !== 'no').flatMap((v) => [...ids(v)]));
+  return Object.fromEntries(VIEWS.map((v) => [v.id, v.id === 'no' ? [...ids(v)].filter((id) => !live.has(id)).length : ids(v).size])) as Record<ViewId, number>;
+}
+
 /** Best first. A deadline moves a claim up within its group; value decides the rest. */
 export const inPlanOrder = (all: readonly HouseholdAssessment[]): HouseholdAssessment[] =>
   (rank(all) as HouseholdAssessment[]).map((a, i) => ({ a, i })).sort((x, y) => Number(y.a.program.deadline !== null) - Number(x.a.program.deadline !== null) || x.i - y.i).map(({ a }) => a);
 
 /** Credits that come with nearly every return of the right age or income. They stay in the claim plan but are not worth a suggestion. */
-export const ROUTINE: ReadonlySet<string> = new Set(['basic-personal-amount', 'ontario-basic-personal-amount', 'canada-employment-credit', 'ontario-tax-reduction', 'age-amount-credit', 'ontario-age-amount', 'top-up-tax-credit']);
+export const ROUTINE: ReadonlySet<string> = new Set(['basic-personal-amount', 'ontario-basic-personal-amount', 'canada-employment-credit', 'ontario-tax-reduction', 'age-amount-credit', 'ontario-age-amount', 'top-up-tax-credit', 'bc-basic-personal-amount', 'bc-tax-reduction-credit', 'bc-age-amount']);
 
 /** The claims most worth making now, best first. Each program comes up once before any comes up again for someone else. */
 export function suggested(all: readonly HouseholdAssessment[], choices: HouseholdResult['choices'] | undefined, adults: number): HouseholdAssessment[] {
@@ -114,7 +143,7 @@ export const claimFrom = (status: ClaimStatus): Claim | undefined =>
 
 /** The one adult who should claim each of these, from the combination with the least tax. */
 const CLAIMED_BY: Record<string, 'childcareBy' | 'creditsBy' | 'medicalBy' | 'donationsBy' | undefined> = {
-  'child-care-expense-deduction': 'childcareBy', 'canada-caregiver-credit': 'creditsBy', 'medical-expense-tax-credit': 'medicalBy', 'refundable-medical-expense-supplement': 'medicalBy', 'charitable-donation-credit': 'donationsBy',
+  'child-care-expense-deduction': 'childcareBy', 'ontario-child-care-tax-credit': 'childcareBy', 'canada-caregiver-credit': 'creditsBy', 'medical-expense-tax-credit': 'medicalBy', 'refundable-medical-expense-supplement': 'medicalBy', 'charitable-donation-credit': 'donationsBy',
 };
 /** Tax claims split between returns. A cost the couple shares goes on one return only. */
 export function claimsFor(adult: number, claims: readonly HouseholdAssessment[], choices: HouseholdResult['choices'], adults: number): HouseholdAssessment[] {

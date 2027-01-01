@@ -1,7 +1,7 @@
 import { type HouseholdAssessment, type Tables, assessHousehold, situationOn } from '@charles/eligibility';
 import { describe, expect, test } from 'vitest';
 import { percentText, rateFromPercent } from '../lib/format.ts';
-import { budgetMoney, claimFrom, claimsFor, groupOf, receivedBenefits, suggested, taxAlreadyTaken } from '../lib/results.ts';
+import { budgetMoney, claimFrom, claimsFor, fromPaycheques, groupOf, paycheque, receivedBenefits, suggested, taxAlreadyTaken, viewCounts } from '../lib/results.ts';
 import { SAMPLES, sampleHousehold } from '../lib/sample.ts';
 import { EMPTY, type Person, type Saved, newPerson, readSaved, toProfile } from '../lib/saved.ts';
 import { programs, tables } from './data.ts';
@@ -117,5 +117,44 @@ describe('suggestions', () => {
     expect(ids).toContain('canada-student-loans');
     expect(ids.indexOf('canada-student-grant-full-time')).toBeGreaterThanOrEqual(0);
     expect(ids.indexOf('canada-student-grant-full-time')).toBeLessThan(ids.indexOf('canada-student-loans'));
+  });
+});
+
+describe('pay in the sample budgets', () => {
+  test('the family budget takes in what the two paycheques bring, not a round figure', () => {
+    const sample = sampleHousehold('family', 'en', TODAY, tables);
+    const paid = sample.people.flatMap((p) => p.pays.map((j) => paycheque(j, p.retirementPlanCents, tables, TODAY)?.takeHome ?? 0)).reduce((n, x) => n + x, 0);
+    expect(paid).toBeGreaterThan(400_000);
+    expect(sample.items.find((i) => i.kind === 'income')?.cents).toBe(paid);
+    // Without the tables the sample still opens, with the round figure.
+    expect(sampleHousehold('family', 'en', TODAY).items.find((i) => i.kind === 'income')?.cents).toBe(505_000);
+  });
+  test('each program is counted once in a part of the claim plan, and "Not now" holds only programs nobody can use', () => {
+    const sample = sampleHousehold('family', 'en', TODAY, tables);
+    const profile = toProfile(sample);
+    if (!profile) throw new Error('No profile');
+    const all = assessHousehold(programs, situationOn(profile, TODAY, tables));
+    const counts = viewCounts(all);
+    const total = Object.values(counts).reduce((n, x) => n + x, 0);
+    const distinct = new Set(all.map((a) => a.program.id)).size;
+    // A couple is checked person by person, so there are more results than programs.
+    expect(all.length).toBeGreaterThan(distinct);
+    expect(total).toBeGreaterThanOrEqual(distinct);
+    expect(total).toBeLessThan(distinct + 12);
+    const live = new Set(all.filter((a) => !['no', 'hidden'].includes(groupOf(a))).map((a) => a.program.id));
+    expect(counts.no).toBe(distinct - live.size);
+  });
+  test('the paycheque total leaves out the refund and credits that arrive at tax time', () => {
+    const sample = sampleHousehold('family', 'en', TODAY, tables);
+    const profile = toProfile(sample);
+    const tax = profile ? situationOn(profile, TODAY, tables).tax : null;
+    if (!tax) throw new Error('No tax result for the sample family');
+    const paid = fromPaycheques(sample.people, tax, null, tables, TODAY);
+    const keep = tax.adults.reduce((n, a) => n + a.totalIncome - a.federalTax - (a.provincialTax ?? 0) - a.cppAndEi - a.benefitRepayment + a.refundableCredits, 0);
+    expect(paid).not.toBeNull();
+    expect(paid ?? 0).toBeLessThan(keep);
+    expect(Math.round((paid ?? 0) / 12)).toBe(sample.items.find((i) => i.kind === 'income')?.cents);
+    // Income that is not pay means the paycheques do not tell the whole month.
+    expect(fromPaycheques(sampleHousehold('retired', 'en', TODAY, tables).people, tax, null, tables, TODAY)).toBeNull();
   });
 });

@@ -3470,5 +3470,29 @@
     "reason": "A service, not a program. The first three digits on the cheque show who must replace it. Kept for the guide to money already owed.",
     "url": "https://www.quebec.ca/en/finance-income-and-other-taxes/government-cheques/verify-cash-replace-cheque-ministere-finances",
     "checkedOn": "2026-12-30"
+  },
+  {
+    "id": "bc-property-transfer-tax-exemptions-for-first-nations",
+    "name": "Property transfer tax exemptions for First Nations",
+    "jurisdiction": "bc",
+    "reason": "Mostly for First Nations governments and bands. For a person, the lawyer or notary applies it when an interest in reserve or treaty land is registered. Ask the Property Taxation Branch at 1-888-841-0090.",
+    "url": "https://www2.gov.bc.ca/gov/content/taxes/property-taxes/property-transfer-tax/exemptions/exemptions-for-first-nations",
+    "checkedOn": "2026-12-31"
+  },
+  {
+    "id": "bc-speculation-and-vacancy-tax-credit-for-bc-residents",
+    "name": "Speculation and vacancy tax credit for B.C. residents",
+    "jurisdiction": "bc",
+    "reason": "Applied automatically on the speculation and vacancy tax notice once the yearly declaration is made. There is nothing to apply for.",
+    "url": "https://www2.gov.bc.ca/gov/content/taxes/speculation-vacancy-tax/tax-credits/bc-residents",
+    "checkedOn": "2026-12-31"
+  },
+  {
+    "id": "bc-provincial-sales-tax-exemptions",
+    "name": "Provincial sales tax (PST) exemptions",
+    "jurisdiction": "bc",
+    "reason": "A sales tax rule applied by the seller at the till, not something to claim. The used zero-emission vehicle exemption ended for purchases on or after May 1, 2025.",
+    "url": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst/exemptions",
+    "checkedOn": "2026-12-31"
   }
 ]

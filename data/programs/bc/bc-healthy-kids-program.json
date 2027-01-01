@@ -1,0 +1,189 @@
+{
+  "id": "bc-healthy-kids-program",
+  "name": {
+    "en": "B.C. Healthy Kids Program",
+    "fr": "Programme Healthy Kids de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Social Development and Poverty Reduction",
+    "fr": "Ministère du Développement social et de la Réduction de la pauvreté de la Colombie-Britannique"
+  },
+  "type": "benefit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "family.childrenUnder19",
+        "is": "gte",
+        "value": 1
+      },
+      {
+        "input": "family.adjustedNetIncome",
+        "is": "lte",
+        "value": {
+          "cents": 4200000
+        }
+      },
+      {
+        "not": {
+          "any": [
+            {
+              "input": "person.receivesBcIncomeAssistance",
+              "is": "eq",
+              "value": true
+            },
+            {
+              "input": "person.receivesBcDisabilityAssistance",
+              "is": "eq",
+              "value": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "family.adjustedNetIncome",
+    "family.childrenUnder19",
+    "person.province",
+    "person.receivesBcDisabilityAssistance",
+    "person.receivesBcIncomeAssistance"
+  ],
+  "assessedOn": "child",
+  "claimant": {
+    "en": "Each child under 19",
+    "fr": "Chaque enfant de moins de 19 ans"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "unknown",
+    "reason": {
+      "en": "For each child under 19: up to $2,000 of basic dental care every two years, glasses once a year, and hearing aids when approved. The provider is paid directly. The Medical Services Plan subtracts some amounts from your income before comparing it with $42,000, so a family a little over the limit can still apply.",
+      "fr": "Pour chaque enfant de moins de 19 ans : jusqu’à 2 000 $ de soins dentaires de base tous les deux ans, des lunettes une fois par année, et des appareils auditifs sur approbation. Le fournisseur est payé directement. Le régime de services médicaux soustrait certains montants de votre revenu avant de le comparer à 42 000 $; une famille un peu au-dessus de la limite peut donc quand même faire la demande."
+    }
+  },
+  "incomeYearUsed": "previous",
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "There is no Healthy Kids form. Apply for Medical Services Plan supplementary benefits, online or by mail to Health Insurance BC. You need your CRA notice of assessment and your personal health numbers; the application asks for social insurance numbers.",
+        "fr": "Il n’y a pas de formulaire Healthy Kids. Demandez les prestations supplémentaires du régime de services médicaux (MSP), en ligne ou par la poste à Health Insurance BC. Il faut votre avis de cotisation de l’ARC et vos numéros de santé personnels; la demande exige les numéros d’assurance sociale."
+      },
+      {
+        "en": "File your tax return every year. A parent must have lived in Canada as a citizen or permanent resident for the last 12 months.",
+        "fr": "Produisez votre déclaration de revenus chaque année. Un parent doit avoir habité le Canada comme citoyen ou résident permanent au cours des 12 derniers mois."
+      },
+      {
+        "en": "Show the child’s BC Services Card to the dentist, optical store or hearing clinic.",
+        "fr": "Montrez la carte BC Services Card de l’enfant au dentiste, au magasin d’optique ou à la clinique auditive."
+      },
+      {
+        "en": "Families on income or disability assistance get the same coverage through their assistance.",
+        "fr": "Les familles recevant l’aide au revenu ou l’aide aux personnes handicapées ont la même couverture par leur aide."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/family/child-teen-health/dental-eyeglasses",
+    "automaticTrigger": null,
+    "forms": [],
+    "documents": [],
+    "submitTo": {
+      "en": "Health Insurance BC, Medical Services Plan, online or by mail",
+      "fr": "Health Insurance BC, Medical Services Plan, en ligne ou par la poste"
+    },
+    "phone": "1-866-866-0800",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "Talk to a worker first. Then you can ask for a reconsideration within 20 business days of learning the decision. If you still disagree, you can appeal to the Employment and Assistance Appeal Tribunal. The ministry’s pages give two time limits for the appeal, 7 and 20 business days, so act within 7.",
+      "fr": "Parlez d’abord à un agent. Vous pouvez ensuite demander un réexamen dans les 20 jours ouvrables après avoir appris la décision. Si vous êtes toujours en désaccord, vous pouvez faire appel au Employment and Assistance Appeal Tribunal. Les pages du ministère donnent deux délais d’appel, 7 et 20 jours ouvrables : agissez dans les 7 jours."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "Mail the form to Health Insurance BC, Medical Services Plan, PO Box 9677 Stn Prov Govt, Victoria BC V8W 9P7.",
+          "fr": "Postez le formulaire à Health Insurance BC, Medical Services Plan, PO Box 9677 Stn Prov Govt, Victoria BC V8W 9P7."
+        }
+      }
+    ]
+  },
+  "deadline": null,
+  "lookback": null,
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/health/managing-your-health/family/child-teen-health/dental-eyeglasses",
+      "checkedOn": "2026-12-31",
+      "supports": "Eligibility, $42,000, dental, optical and hearing coverage",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/health-supplements-and-programs/healthy-kids",
+      "checkedOn": "2026-12-31",
+      "supports": "Not for families on assistance, age cut-off, CDCP, reconsideration",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/benefits/services-covered-by-msp/supplementary-benefits",
+      "checkedOn": "2026-12-31",
+      "supports": "Supplementary benefits eligibility and how to apply",
+      "fields": [
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/health-supplements-and-programs/medical-equipment-hearing-instruments",
+      "checkedOn": "2026-12-31",
+      "supports": "Hearing instrument limits",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/bc-employment-and-assistance-rate-tables/health-supplements-and-programs-rate-table",
+      "checkedOn": "2026-12-31",
+      "supports": "Alternative hearing assistance rate",
+      "fields": [
+        "amount"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/apply-for-assistance/rights-responsibilities/reconsideration-appeals",
+      "checkedOn": "2026-12-31",
+      "supports": "Reconsideration steps, 20 and 10 business days, seven business days to appeal",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/governments/policies-for-government/bcea-policy-and-procedure-manual/decisions-reconsideration-and-appeal/appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "Notice of Appeal within 20 business days (effective May 13, 2024)",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

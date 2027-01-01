@@ -49,15 +49,15 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "5% of your eligible Ontario exploration expenses. The credit counts as income on your next return.",
+      "fr": "5 % de vos dépenses d’exploration admissibles en Ontario. Le crédit compte comme un revenu dans votre déclaration suivante."
+    },
     "formula": {
       "times": {
         "input": "person.ontarioFlowThroughExpenses"
       },
       "rate": "0.05"
-    },
-    "duration": {
-      "en": "The credit counts as income on your next return.",
-      "fr": "Le crédit compte comme un revenu dans votre déclaration suivante."
     }
   },
   "incomeYearUsed": "current",

@@ -26,7 +26,7 @@ This is the list of everything the owner has asked for, what state each thing is
 | 4 | Ontario benefits and credits | Partly done |
 | 5 | Quebec benefits and tax | Blocked, waiting on owner |
 | 6 | Income tax for every province and territory | Partly done |
-| 7 | Benefits for the other provinces and territories | Not started |
+| 7 | Benefits for the other provinces and territories | Started (British Columbia: 57 verified) |
 | 8 | Always reading official pages and updating | Partly done |
 | 9 | January 2027 rechecks | Not started (dates begin 2027-01-01) |
 | 10 | "Not financial advice" notice | Done |
@@ -36,8 +36,9 @@ This is the list of everything the owner has asked for, what state each thing is
 | 14 | Tutorial on how to use the site | Done |
 | 15 | Works from middle school to retirement | Partly done |
 | 16 | Extra features thought up overnight | Done |
-| 17 | Look: sleek, professional, in the CANSave colours | Done to the brief; waiting for the owner's verdict |
+| 17 | Look: sleek, professional, in the CanWealth colours | Done to the brief; waiting for the owner's verdict |
 | 17a | Day and night mode | Done |
+| 17d | Printable one-page summary of the plan | Done |
 | 18 | Graphs, pictures and visuals | Partly done |
 | 19 | Clear structure and easy navigation | Done |
 | 20 | Site works well and all checks pass | Partly done |
@@ -57,7 +58,7 @@ Count: 11 done, 12 partly done, 3 not started, 1 blocked, 2 waiting on owner.
 
 ## 1. Build the whole product in the spec
 
-**Asked:** 2026-12-30. Build the Canadian budgeting and benefits platform in the spec, first called CanSpend, renamed CANSave by the owner on 2026-12-31.
+**Asked:** 2026-12-30. Build the Canadian budgeting and benefits platform in the spec, first called CanSpend, renamed CANSave and then CanWealth by the owner on 2026-12-31.
 **Status:** Partly done, about 60% of the whole spec.
 **Where:** The live site. The plan pages are Overview, Pay, Budget, Bills, Plans, Benefits, Taxes, Papers and Settings. Public pages are Home, Programs, Money by age, Something happened, How it works, Glossary, Search and Privacy.
 **Left:** Accounts (task 27), launch work (task 28), Quebec (task 5), other provinces' benefits (task 7), the owner's checks (task 29).
@@ -110,8 +111,8 @@ Count: 11 done, 12 partly done, 3 not started, 1 blocked, 2 waiting on owner.
 
 **Asked:** Implied by "the best possible project for anything available in Canada".
 **Status:** Started with British Columbia on 2026-12-31 (the owner said "keep going with British Columbia until it's done").
-**Where:** All programs, filter "British Columbia"; and in a B.C. resident's own results. Batch 1 (19 records) is the family benefit, sales tax credit, renter's tax credit, home renovation credit and the credits on Form BC428.
-**Left:** The rest of British Columbia (assistance, health, housing, child care, student aid, energy), then nine more provinces and territories. This is the largest piece of missing content.
+**Where:** All programs, filter "British Columbia"; and in a B.C. resident's own results. Batch 1 (19 records) is the family benefit, sales tax credit, renter's tax credit, home renovation credit and the credits on Form BC428. Batch 2 (16) is home owner grants, property tax deferment, home buyer exemptions and three smaller credits. Batch 3 (22) is income, hardship and disability assistance and their supplements.
+**Left:** The rest of British Columbia (student aid, health and PharmaCare, housing, child care, work, energy), then nine more provinces and territories. This is the largest piece of missing content.
 
 ## 8. Always reading official pages and updating
 
@@ -180,11 +181,11 @@ Count: 11 done, 12 partly done, 3 not started, 1 blocked, 2 waiting on owner.
 **Where:** "Something happened?" pages for ten life events; one list of papers; search across the whole site; "Report a mistake"; light, dark and larger text; a short check on program pages that stores nothing; "What if?"; a monthly check-in; exact seniors' amounts.
 **Left:** More ideas are welcome. None are waiting.
 
-## 17. Look: sleek, professional, in the CANSave colours
+## 17. Look: sleek, professional, in the CanWealth colours
 
 **Asked:** Seven times. The owner turned down green, plain navy, a serif look, a navy app with a side menu, a bright illustrated look ("looks too AI"), and a blue bank look ("i don't like it at all"). On 2026-12-31 they sent their logo and a bank's online banking screen and asked for "sleek and sophisticated", "less like AI slop", the name CANSave, and to "get rid of the test data".
 **Status:** Done to the brief; waiting for the owner's verdict.
-**Where:** Every page. White header with the CANSave logo, red main buttons, near-black for everything else, white panels on light grey, square corners. The front page no longer shows a made-up household: it has the take-home calculator and panels of real figures (tax brackets, CPP and EI, coming payment dates, programs by type). Styles are in `apps/web/app/globals.css`; the logo is in `apps/web/public/brand`.
+**Where:** Every page. White header with the CanWealth logo, red main buttons, near-black for everything else, white panels on light grey, square corners. The front page no longer shows a made-up household: it has the take-home calculator and panels of real figures (tax brackets, CPP and EI, coming payment dates, programs by type). Styles are in `apps/web/app/globals.css`; the logo is in `apps/web/public/brand`.
 **Left:** The owner's opinion. The demo plans still exist (the owner asked for them earlier) but are named by situation, such as "Family of four".
 
 ## 17a. Day and night mode
@@ -200,6 +201,13 @@ Count: 11 done, 12 partly done, 3 not started, 1 blocked, 2 waiting on owner.
 **Status:** Done.
 **Where:** The name shown was one the owner typed into their own test plan; it is saved only in their browser and no other visitor sees it. "Not you? Start over" is beside the greeting on the front page and under the greeting on the plan's overview; it deletes everything saved in that browser after one confirmation (`apps/web/components/welcome.tsx`, `apps/web/components/overview.tsx`). The name is no longer written anywhere in the project's notes.
 **Left:** The owner presses it once on their own computer. Nothing else.
+
+## 17d. Printable one-page summary of the plan
+
+**Asked:** 2026-12-31 ("keep going with British Columbia, then add the other features"; first of the features offered).
+**Status:** Done.
+**Where:** Benefits, "Print a summary of my plan"; or `/summary`. Income for the year, what to apply for, what to claim on the tax return with form numbers, what is already claimed, and the papers to gather, with a Print button.
+**Left:** Nothing.
 
 ## 17c. Province picker on the front-page calculator
 
@@ -298,5 +306,5 @@ Count: 11 done, 12 partly done, 3 not started, 1 blocked, 2 waiting on owner.
 7. **Hosting and accounts.** Approve the monthly cost, or stay on the free preview.
 8. **Revenu Québec documents.** Download the files listed in `docs/manual-checks.md`.
 9. **Pages that did not open.** 38 federal pages and 13 Canada Revenue Agency files need a person to look at them (`docs/manual-checks.md`).
-10. **The name.** "CANSave" has not had a trademark or domain check. The site address and the GitHub repository still say "canspend".
+10. **The name.** "CanWealth" has not had a trademark or domain check. The site address and the GitHub repository still say "canspend".
 11. **Screenshots.** Pictures of what the owner dislikes, or of sites they like, would speed up task 17.

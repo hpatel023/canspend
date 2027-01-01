@@ -1,0 +1,221 @@
+{
+  "id": "bc-fuel-tax-refund-for-persons-with-disabilities",
+  "name": {
+    "en": "B.C. fuel tax refund program for persons with disabilities",
+    "fr": "Programme de remboursement de la taxe sur les carburants pour les personnes handicapées (Colombie-Britannique)"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "B.C. Ministry of Finance",
+    "fr": "Ministère des Finances de la Colombie-Britannique"
+  },
+  "type": "rebate",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.age",
+        "is": "gte",
+        "value": 16
+      },
+      {
+        "any": [
+          {
+            "input": "person.receivesBcDisabilityAssistance",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.hasPermanentMobilityImpairment",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.cannotSafelyUsePublicTransport",
+            "is": "eq",
+            "value": true
+          },
+          {
+            "input": "person.veteransDisabilityPensionPercent",
+            "is": "gte",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "discretionary": {
+          "en": "You must own or lease a vehicle, and prove your disability in one of the listed ways: B.C. disability assistance, a Veterans Affairs letter confirming a 100% disability pension, a CNIB letter about permanent sight loss, or a medical certificate of the loss of a limb, permanent need of a wheelchair, or a permanent impairment that makes public transit hazardous.",
+          "fr": "Vous devez posséder ou louer un véhicule et prouver votre handicap de l’une des façons prévues : aide aux personnes handicapées de la Colombie-Britannique, lettre d’Anciens Combattants confirmant une pension d’invalidité de 100 %, lettre d’INCA sur une perte de vision permanente, ou certificat médical attestant la perte d’un membre, le besoin permanent d’un fauteuil roulant ou une déficience permanente qui rend le transport en commun dangereux."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.age",
+    "person.cannotSafelyUsePublicTransport",
+    "person.hasPermanentMobilityImpairment",
+    "person.province",
+    "person.receivesBcDisabilityAssistance",
+    "person.veteransDisabilityPensionPercent"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The person with the disability, for one vehicle",
+    "fr": "La personne handicapée, pour un seul véhicule"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "year",
+    "minCents": 1000,
+    "maxCents": 50000,
+    "duration": {
+      "en": "A refund of the provincial fuel tax you paid in B.C., up to $500 a calendar year for one vehicle. Room you do not use is lost. Registering also gives 25% off basic ICBC Autoplan insurance.",
+      "fr": "Un remboursement de la taxe provinciale sur les carburants payée en Colombie-Britannique, jusqu’à 500 $ par année civile pour un véhicule. La partie inutilisée est perdue. L’inscription donne aussi 25 % de rabais sur l’assurance Autoplan de base d’ICBC."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "application",
+  "claim": {
+    "steps": [
+      {
+        "en": "Register first, online or with form FIN 119, with proof of your disability. Processing takes up to 4 weeks.",
+        "fr": "Inscrivez-vous d’abord, en ligne ou avec le formulaire FIN 119, avec la preuve de votre handicap. Le traitement prend jusqu’à 4 semaines."
+      },
+      {
+        "en": "Keep your original fuel receipts. They must show the date, the fuel type, the litres and the seller’s name and address.",
+        "fr": "Conservez vos reçus de carburant originaux. Ils doivent indiquer la date, le type de carburant, les litres ainsi que le nom et l’adresse du vendeur."
+      },
+      {
+        "en": "About once a year, mail form FIN 472 with your receipts. The refund must be at least $10.",
+        "fr": "Environ une fois par année, postez le formulaire FIN 472 avec vos reçus. Le remboursement doit être d’au moins 10 $."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/motor-fuel-carbon-tax/refund-disabilities",
+    "automaticTrigger": null,
+    "forms": [
+      {
+        "number": "FIN 119",
+        "title": {
+          "en": "Fuel Tax Refund Program for Persons with Disabilities Registration",
+          "fr": "Inscription au programme de remboursement de la taxe sur les carburants pour les personnes handicapées (formulaire en anglais)"
+        },
+        "pageUrl": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/motor-fuel-carbon-tax/refund-disabilities",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      },
+      {
+        "number": "FIN 472",
+        "title": {
+          "en": "Application for Refund of Provincial Fuel Tax for Persons with Disabilities",
+          "fr": "Demande de remboursement de la taxe provinciale sur les carburants pour les personnes handicapées (formulaire en anglais)"
+        },
+        "pageUrl": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/motor-fuel-carbon-tax/refund-disabilities",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Proof of your disability",
+          "fr": "Preuve de votre handicap"
+        },
+        "whereToGet": {
+          "en": "B.C. disability assistance, Veterans Affairs, CNIB or your doctor, as the form says",
+          "fr": "L’aide aux personnes handicapées de la Colombie-Britannique, Anciens Combattants, INCA ou votre médecin, selon le formulaire"
+        }
+      },
+      {
+        "item": {
+          "en": "Original fuel receipts",
+          "fr": "Reçus de carburant originaux"
+        },
+        "whereToGet": {
+          "en": "The gas station",
+          "fr": "La station-service"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "B.C. Ministry of Finance",
+      "fr": "Ministère des Finances de la Colombie-Britannique"
+    },
+    "phone": "1-877-388-4440",
+    "processingTime": {
+      "en": "Processing takes up to 4 weeks.",
+      "fr": "Le traitement prend jusqu’à 4 semaines."
+    },
+    "ifRefused": {
+      "en": "You can appeal to the Minister of Finance. Your appeal must arrive within 90 days of the date on the letter.",
+      "fr": "Vous pouvez faire appel au ministre des Finances. Votre appel doit arriver dans les 90 jours suivant la date de la lettre."
+    },
+    "barriers": []
+  },
+  "deadline": {
+    "en": "Your refund application must arrive within four years of the day you paid the fuel tax.",
+    "fr": "Votre demande de remboursement doit arriver dans les quatre ans suivant le jour où vous avez payé la taxe."
+  },
+  "lookback": {
+    "en": "Fuel bought in the last four years.",
+    "fr": "Le carburant acheté au cours des quatre dernières années."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/motor-fuel-carbon-tax/refund-disabilities",
+      "checkedOn": "2026-12-31",
+      "supports": "Who qualifies, how to register, $500 a calendar year for one vehicle, the $10 minimum, the 25% ICBC discount, four years to apply and 4 weeks to register",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "deadline",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/motor-fuel-carbon-tax/apply-for-refund",
+      "checkedOn": "2026-12-31",
+      "supports": "How to apply for a fuel tax refund",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/verification-audit-ruling-appeal/appeal/minister/can-you-appeal",
+      "checkedOn": "2026-12-31",
+      "supports": "A denied or reduced refund can be appealed within 90 days",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

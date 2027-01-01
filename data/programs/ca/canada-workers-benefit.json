@@ -888,10 +888,10 @@
     "kind": "range",
     "period": "year",
     "minCents": 0,
-    "maxCents": 764600,
+    "maxCents": 286900,
     "duration": {
-      "en": "The top of this range is the most anyone could get for 2025. It depends on your province, family and pay.",
-      "fr": "Le haut de cette fourchette est le maximum possible pour 2025. Le montant dépend de votre province, de votre famille et de votre paie."
+      "en": "For 2026: up to $1,665 for a single person or $2,869 for a family, plus up to $860 for each adult who has the disability tax credit. It grows with your pay above $3,000 and shrinks as income rises. Quebec, Alberta and Nunavut set their own, different amounts.",
+      "fr": "Pour 2026 : jusqu’à 1 665 $ pour une personne seule ou 2 869 $ pour une famille, plus jusqu’à 860 $ pour chaque adulte qui a le crédit d’impôt pour personnes handicapées. Elle augmente avec votre paie au-dessus de 3 000 $ et diminue quand le revenu augmente. Le Québec, l’Alberta et le Nunavut fixent leurs propres montants, qui sont différents."
     }
   },
   "incomeYearUsed": "current",
@@ -964,8 +964,8 @@
     },
     {
       "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/how-much-you-can-get.html",
-      "checkedOn": "2026-12-30",
-      "supports": "2025 maximums, outside Alberta, Nunavut and Quebec",
+      "checkedOn": "2026-12-31",
+      "supports": "How the amount is worked out; 2025 maximums ($1,633, $2,813, $843); amounts vary in Quebec, Nunavut and Alberta",
       "fields": [
         "amount"
       ]
@@ -1021,8 +1021,16 @@
       "fields": [
         "eligibility"
       ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+      "checkedOn": "2026-12-31",
+      "supports": "2026 maximums: $1,665 single, $2,869 family, $860 disability supplement; $3,000 minimum working income; Budget 2026 proposal to rename and raise it for 2027, not yet law",
+      "fields": [
+        "amount"
+      ]
     }
   ],
-  "verifiedOn": "2026-12-30",
+  "verifiedOn": "2026-12-31",
   "reviewStatus": "verified"
 }

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ClaimRecord } from '../../../../components/claim.tsx';
 import { PageTop } from '../../../../components/page-top.tsx';
 import { ShortCheck } from '../../../../components/short-check.tsx';
-import { type Line, amountNotes, outline, publicAmount } from '../../../../lib/describe.ts';
+import { type Line, amountNotes, brief, depth, outline, publicAmount } from '../../../../lib/describe.ts';
 import { longDate } from '../../../../lib/format.ts';
 import { MESSAGES, type Messages } from '../../../../lib/i18n.ts';
 import { PRODUCT_NAME, REPOSITORY } from '../../../../lib/product.ts';
@@ -43,8 +43,12 @@ export default async function Page(props: Props) {
   const program = programs.find((p) => p.id === id);
   if (!program) notFound();
   const t = MESSAGES[locale];
+  const rules = outline(program.eligibility, locale, t);
   const report = `${REPOSITORY}/issues/new?${new URLSearchParams({ title: `${PRODUCT_NAME}: ${program.name[locale]} (${program.id})`, body: t.report.body }).toString()}`;
   const questions = shortCheck(program);
+  const amount = publicAmount(program, locale, t);
+  const notes = amountNotes(program, locale, t);
+  const vague = amount === t.programs.depends && program.amount.kind === 'formula' && program.amount.duration !== undefined;
   const unlocks = programs.filter((p) => program.unlocks.includes(p.id));
   return (
     <main id="main">
@@ -54,15 +58,22 @@ export default async function Page(props: Props) {
       <div className="program">
         <aside className="card" aria-label={t.programs.amount}>
           <h2>{t.programs.amount}</h2>
-          <p>{publicAmount(program, locale, t)}</p>
-          {amountNotes(program, locale, t).map((n) => <p key={n} className="hint">{n}</p>)}
+          {/* With no single figure to show, the words that say what the amount depends on take its place. */}
+          {vague ? <p className="words">{notes[0]}</p> : <p>{amount}</p>}
+          {notes.slice(vague ? 1 : 0).map((n) => <p key={n} className="hint">{n}</p>)}
           <p><Link className={questions ? 'button second' : 'button'} href={`/${locale}/start`}>{t.programs.check}</Link></p>
           {program.verifiedOn ? <p className="hint">{t.benefits.verified} {longDate(program.verifiedOn, locale)}</p> : null}
         </aside>
         <div>
           {questions ? <ShortCheck locale={locale} rule={program.eligibility} questions={questions} /> : null}
           <h2>{t.programs.rules}</h2>
-          <Rules line={outline(program.eligibility, locale, t)} t={t.programs} />
+          {depth(rules) > 1 ? (
+            <>
+              <p>{t.programs.inShort}</p>
+              <ul className="in-short">{brief(rules, t, locale).map((text) => <li key={text}>{text}</li>)}</ul>
+              <details className="all-rules"><summary>{t.programs.allRules}</summary><Rules line={rules} t={t.programs} /></details>
+            </>
+          ) : <Rules line={rules} t={t.programs} />}
           {unlocks.length > 0 ? <><h2>{t.benefits.unlocks}</h2><ul>{unlocks.map((p) => <li key={p.id}><Link href={`/${locale}/programs/${p.id}`}>{p.name[locale]}</Link></li>)}</ul></> : null}
           <h2>{t.benefits.claimIt}</h2>
           <ClaimRecord program={program} locale={locale} heading="h3" />

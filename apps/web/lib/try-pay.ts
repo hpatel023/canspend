@@ -1,4 +1,17 @@
 import { type HouseholdResult, type Province, type Table, calculateYear } from '@charles/tax-engine';
+import { typedCents } from './format.ts';
+
+/** The most pay the calculator takes. The box, the slider and the chart all stop here. */
+export const TRY_MOST = 25_000_000;
+export type TryInput = { kind: 'empty' } | { kind: 'bad' } | { kind: 'amount'; cents: number };
+/** What was typed in the pay box. Cents are rounded to whole dollars first, so the parts shown always add up to the pay. */
+export function tryInput(text: string): TryInput {
+  if (text.trim() === '') return { kind: 'empty' };
+  const typed = typedCents(text);
+  if (typed === null || typed < 0) return { kind: 'bad' };
+  const cents = Math.round(typed / 100) * 100;
+  return cents > TRY_MOST ? { kind: 'bad' } : { kind: 'amount', cents };
+}
 
 export interface Sample {
   year: number;
@@ -22,6 +35,6 @@ export function samplePay(cents: number, year: number, federal: Table, ontario: 
 }
 
 /** Take-home pay at each step from nothing to the top of the chart, with the visitor's own pay added as a point. */
-export function payCurve(year: number, federal: Table, ontario: Table, place: Place = ONTARIO, topCents = 15_000_000, steps = 30): Sample[] {
+export function payCurve(year: number, federal: Table, ontario: Table, place: Place = ONTARIO, topCents = TRY_MOST, steps = 25): Sample[] {
   return Array.from({ length: steps + 1 }, (_, i) => samplePay(Math.round((topCents / steps) * i), year, federal, ontario, place));
 }

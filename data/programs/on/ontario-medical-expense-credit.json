@@ -56,6 +56,10 @@
   "amount": {
     "kind": "formula",
     "period": "year",
+    "duration": {
+      "en": "5.05% of your medical costs above $2,940 or 3% of your net income, whichever is less.",
+      "fr": "5,05 % de vos frais médicaux au-delà de 2 940 $ ou de 3 % de votre revenu net, selon le moins élevé des deux."
+    },
     "formula": {
       "min": [
         {

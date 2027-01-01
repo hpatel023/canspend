@@ -1,0 +1,195 @@
+{
+  "id": "bc-farmers-food-donation-tax-credit",
+  "name": {
+    "en": "B.C. farmers’ food donation tax credit",
+    "fr": "Crédit d’impôt pour dons d’aliments des agriculteurs de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "non-refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.farmProductsDonatedToFoodPrograms",
+        "is": "gt",
+        "value": {
+          "cents": 0
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.farmProductsDonatedToFoodPrograms",
+    "person.isResidentForTax",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The farmer, or the farmer’s spouse or partner",
+    "fr": "L’agriculteur, ou son époux ou conjoint"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "formula",
+    "period": "year",
+    "duration": {
+      "en": "25% of the value of farm products you gave, on top of the charitable donations credit. It lowers your B.C. income tax. It is not paid out if you owe no B.C. tax.",
+      "fr": "25 % de la valeur des produits agricoles donnés, en plus du crédit pour dons de bienfaisance. Il réduit votre impôt de la Colombie-Britannique. Il n’est pas remboursé si vous ne devez pas d’impôt provincial."
+    },
+    "formula": {
+      "times": {
+        "input": "person.farmProductsDonatedToFoodPrograms"
+      },
+      "rate": "0.25"
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "The food must be grown, raised or harvested on a farm in B.C. and given to a registered charity that gives food to people in need in B.C. or helps run a school meal program.",
+        "fr": "Les aliments doivent être cultivés, élevés ou récoltés dans une ferme de la Colombie-Britannique et donnés à un organisme de bienfaisance enregistré qui distribue des aliments aux personnes dans le besoin dans la province ou aide à offrir des repas scolaires."
+      },
+      {
+        "en": "Get a donation receipt that describes the products and their value.",
+        "fr": "Obtenez un reçu de don qui décrit les produits et leur valeur."
+      },
+      {
+        "en": "Claim the charitable donations credit for the same gift, and enter this credit on Form BC428.",
+        "fr": "Demandez le crédit pour dons de bienfaisance pour le même don, et inscrivez ce crédit dans le formulaire BC428."
+      },
+      {
+        "en": "Processed foods such as pies, sausages and preserves do not count.",
+        "fr": "Les aliments transformés comme les tartes, les saucisses et les conserves ne comptent pas."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/farmers-food-donation",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous le demandez dans votre déclaration de revenus. Il n’est pas accordé sans demande."
+    },
+    "forms": [
+      {
+        "number": "5010-C",
+        "title": {
+          "en": "BC428, British Columbia Tax",
+          "fr": "BC428, Impôt de la Colombie-Britannique"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/british-columbia/5010-c.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Donation receipt",
+          "fr": "Reçu de don"
+        },
+        "whereToGet": {
+          "en": "The charity",
+          "fr": "L’organisme de bienfaisance"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You must claim it within five tax years of the donation, together with the charitable donations credit.",
+    "fr": "Vous devez le demander dans les cinq années d’imposition suivant le don, avec le crédit pour dons de bienfaisance."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/farmers-food-donation",
+      "checkedOn": "2026-12-31",
+      "supports": "Who can claim, what counts as an agricultural product, 25% of the eligible amount, non-refundable, claimed with the charitable gifts credit within five tax years; made permanent",
+      "fields": [
+        "status",
+        "eligibility",
+        "amount",
+        "claim",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/corporate/credits/farmers-food-donation/faqs",
+      "checkedOn": "2026-12-31",
+      "supports": "Which foods and charities qualify",
+      "fields": [
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-31",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

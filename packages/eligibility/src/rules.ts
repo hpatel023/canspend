@@ -178,3 +178,47 @@ export function calculate(formula: Formula, answers: Answers): Calculation {
   const result = run(formula);
   return missing.size > 0 ? { missing: [...missing] } : { cents: result.round() };
 }
+
+/** A span of possible amounts. Null means there is no limit on that side. */
+interface Span { low: Exact | null; high: Exact | null }
+
+/**
+ * The most a formula can come to whatever the answers are, in whole cents, or null when the answers set no limit.
+ * It is what a program's public page shows as "up to", before anyone answers a question.
+ * Every answer is taken to be zero or more, which holds for the amounts and counts that formulas use.
+ */
+export function ceiling(formula: Formula): number | null {
+  const both = (a: Exact | null, b: Exact | null, f: (x: Exact, y: Exact) => Exact): Exact | null => (a === null || b === null ? null : f(a, b));
+  // For the smaller of two values a missing limit is no limit at all, so the other side wins.
+  const either = (a: Exact | null, b: Exact | null, f: (x: Exact, y: Exact) => Exact): Exact | null => (a === null ? b : b === null ? a : f(a, b));
+  const positive = (x: Exact | null): boolean => x === null || x.isMoreThan(Exact.ZERO);
+  const negative = (x: Exact | null): boolean => x === null || Exact.ZERO.isMoreThan(x);
+  const run = (f: Formula): Span => {
+    if ('cents' in f) return { low: Exact.of(f.cents), high: Exact.of(f.cents) };
+    if ('input' in f) return { low: Exact.ZERO, high: null };
+    if ('add' in f) return f.add.map(run).reduce((a, b) => ({ low: both(a.low, b.low, (x, y) => x.plus(y)), high: both(a.high, b.high, (x, y) => x.plus(y)) }));
+    if ('subtract' in f) {
+      const [a, b] = [run(f.subtract[0]), run(f.subtract[1])];
+      return { low: both(a.low, b.high, (x, y) => x.minus(y)), high: both(a.high, b.low, (x, y) => x.minus(y)) };
+    }
+    if ('min' in f) return f.min.map(run).reduce((a, b) => ({ low: both(a.low, b.low, (x, y) => x.min(y)), high: either(a.high, b.high, (x, y) => x.min(y)) }));
+    if ('max' in f) return f.max.map(run).reduce((a, b) => ({ low: either(a.low, b.low, (x, y) => x.max(y)), high: both(a.high, b.high, (x, y) => x.max(y)) }));
+    if ('times' in f) {
+      const of = run(f.times);
+      if ('rate' in f) {
+        const rate = Exact.rate(f.rate);
+        return { low: of.low?.times(rate) ?? null, high: of.high?.times(rate) ?? null };
+      }
+      // A count can be anything from zero up.
+      return { low: negative(of.low) ? null : Exact.ZERO, high: positive(of.high) ? null : Exact.ZERO };
+    }
+    if ('bands' in f) {
+      const of = run(f.bands);
+      return { low: Exact.ZERO, high: of.high === null ? null : Exact.of(inBands(of.high, f.size, f.each)) };
+    }
+    const [a, b] = [run(f.then), run(f.else)];
+    return { low: both(a.low, b.low, (x, y) => x.min(y)), high: both(a.high, b.high, (x, y) => x.max(y)) };
+  };
+  const { high } = run(formula);
+  return high === null ? null : Math.max(0, high.round());
+}

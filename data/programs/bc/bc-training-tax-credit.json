@@ -1,0 +1,221 @@
+{
+  "id": "bc-training-tax-credit",
+  "name": {
+    "en": "B.C. training tax credit for apprentices",
+    "fr": "Crédit d’impôt pour la formation des apprentis de la Colombie-Britannique"
+  },
+  "formerNames": [],
+  "jurisdiction": "bc",
+  "agency": {
+    "en": "Canada Revenue Agency",
+    "fr": "Agence du revenu du Canada"
+  },
+  "type": "refundable-credit",
+  "status": "active",
+  "effectiveFrom": null,
+  "effectiveTo": "2028-12-31",
+  "eligibility": {
+    "all": [
+      {
+        "input": "person.province",
+        "is": "eq",
+        "value": "bc"
+      },
+      {
+        "input": "person.isResidentForTax",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.isRegisteredBcApprentice",
+        "is": "eq",
+        "value": true
+      },
+      {
+        "input": "person.isHighSchoolStudent",
+        "is": "eq",
+        "value": false
+      },
+      {
+        "discretionary": {
+          "en": "You must have completed a level of an eligible program during the year.",
+          "fr": "Vous devez avoir terminé un niveau d’un programme admissible pendant l’année."
+        }
+      }
+    ]
+  },
+  "inputsNeeded": [
+    "person.isHighSchoolStudent",
+    "person.isRegisteredBcApprentice",
+    "person.isResidentForTax",
+    "person.province"
+  ],
+  "assessedOn": "person",
+  "claimant": {
+    "en": "The apprentice",
+    "fr": "L’apprenti"
+  },
+  "definitions": [],
+  "amount": {
+    "kind": "range",
+    "period": "once",
+    "minCents": 50000,
+    "maxCents": 375000,
+    "duration": {
+      "en": "For each level you complete: $1,000 for level 1 or 2 of a non-Red Seal program, $2,000 for level 3 and $2,500 for level 4 of any program. If you are registered under the Indian Act or qualify for the disability tax credit, add $500 for levels 1 and 2 (Red Seal levels finished after March 31, 2025 included), $1,000 for level 3 and $1,250 for level 4. You get it even if you owe no tax. The credit ends on December 31, 2028.",
+      "fr": "Pour chaque niveau terminé : 1 000 $ pour le niveau 1 ou 2 d’un programme sans Sceau rouge, 2 000 $ pour le niveau 3 et 2 500 $ pour le niveau 4 de tout programme. Si vous êtes inscrit en vertu de la Loi sur les Indiens ou avez droit au crédit d’impôt pour personnes handicapées, ajoutez 500 $ pour les niveaux 1 et 2 (y compris les niveaux Sceau rouge terminés après le 31 mars 2025), 1 000 $ pour le niveau 3 et 1 250 $ pour le niveau 4. Vous le recevez même sans impôt à payer. Le crédit prend fin le 31 décembre 2028."
+    }
+  },
+  "incomeYearUsed": null,
+  "delivery": "automatic-after-filing",
+  "claim": {
+    "steps": [
+      {
+        "en": "Get your transcript from SkilledTradesBC. It shows the level or hours you completed.",
+        "fr": "Obtenez votre relevé de SkilledTradesBC. Il indique le niveau ou les heures terminés."
+      },
+      {
+        "en": "Fill out Form T1014 and file it with your tax return for the year you completed the level.",
+        "fr": "Remplissez le formulaire T1014 et joignez-le à votre déclaration de revenus de l’année où vous avez terminé le niveau."
+      },
+      {
+        "en": "You cannot claim it while enrolled in a high school, a home schooling program or an independent school.",
+        "fr": "Vous ne pouvez pas le demander si vous êtes inscrit dans une école secondaire, un programme d’école à la maison ou une école indépendante."
+      },
+      {
+        "en": "Keep your receipts and documents. CRA may ask for them later.",
+        "fr": "Conservez vos reçus et documents. L’ARC peut les demander plus tard."
+      }
+    ],
+    "applyUrl": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/training",
+    "automaticTrigger": {
+      "en": "You claim it on your tax return. It is not given unless you claim it.",
+      "fr": "Vous le demandez dans votre déclaration de revenus. Il n’est pas accordé sans demande."
+    },
+    "forms": [
+      {
+        "number": "T1014",
+        "title": {
+          "en": "British Columbia Training Tax Credit (Individuals)",
+          "fr": "Crédit d’impôt pour la formation de la Colombie-Britannique (particuliers)"
+        },
+        "pageUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1014.html",
+        "completedBy": [
+          {
+            "who": "applicant",
+            "part": {
+              "en": "All of it",
+              "fr": "Au complet"
+            }
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "item": {
+          "en": "Your apprenticeship transcript or certificate",
+          "fr": "Votre relevé ou certificat d’apprentissage"
+        },
+        "whereToGet": {
+          "en": "SkilledTradesBC",
+          "fr": "SkilledTradesBC"
+        }
+      }
+    ],
+    "submitTo": {
+      "en": "CRA, with your tax return",
+      "fr": "L’ARC, avec votre déclaration de revenus"
+    },
+    "phone": "1-800-959-8281",
+    "processingTime": null,
+    "ifRefused": {
+      "en": "You can file an objection with the Canada Revenue Agency.",
+      "fr": "Vous pouvez présenter une opposition à l’Agence du revenu du Canada."
+    },
+    "barriers": [
+      {
+        "barrier": "no-online-access",
+        "alternative": {
+          "en": "File a paper tax return by mail.",
+          "fr": "Postez une déclaration de revenus papier."
+        }
+      }
+    ]
+  },
+  "deadline": {
+    "en": "File your tax return by April 30 of the next year, or June 15 if you or your partner are self-employed.",
+    "fr": "Produisez votre déclaration au plus tard le 30 avril de l’année suivante, ou le 15 juin si vous ou votre conjoint travaillez à votre compte."
+  },
+  "lookback": {
+    "en": "You can usually ask CRA to change returns for the 10 previous calendar years.",
+    "fr": "Vous pouvez habituellement demander à l’ARC de modifier les déclarations des 10 années civiles précédentes."
+  },
+  "excludes": [],
+  "reduces": [],
+  "unlocks": [],
+  "sources": [
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/training",
+      "checkedOn": "2026-12-31",
+      "supports": "Who can claim and how; the credit ends December 31, 2028",
+      "fields": [
+        "status",
+        "eligibility",
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/corporate/credits/training/apprentice",
+      "checkedOn": "2026-12-31",
+      "supports": "Basic, completion and enhanced credit amounts by level and who gets the enhanced credit",
+      "fields": [
+        "amount",
+        "eligibility"
+      ]
+    },
+    {
+      "url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/corporate/credits/training/apprentice/faqs",
+      "checkedOn": "2026-12-31",
+      "supports": "Hours and levels done before registering, challengers, and amending a return",
+      "fields": [
+        "eligibility",
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1014.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Form T1014, British Columbia Training Tax Credit (Individuals)",
+      "fields": [
+        "claim"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Filing deadlines",
+      "fields": [
+        "deadline"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/change-your-return.html",
+      "checkedOn": "2026-12-31",
+      "supports": "Changing an earlier return, up to 10 years back",
+      "fields": [
+        "lookback"
+      ]
+    },
+    {
+      "url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/complaints-disputes/file-objection-cppei-appeal-minister/income-tax.html",
+      "checkedOn": "2026-12-31",
+      "supports": "How to object",
+      "fields": [
+        "claim"
+      ]
+    }
+  ],
+  "verifiedOn": "2026-12-31",
+  "reviewStatus": "verified"
+}

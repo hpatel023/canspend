@@ -1,12 +1,13 @@
 'use client';
 import { FREQUENCIES, type Frequency } from '@charles/budget';
 import { QUESTIONS, TOPICS, type TopicId, ageOn, isSensitive } from '@charles/eligibility';
-import { INCOME_KINDS, type Province } from '@charles/tax-engine';
+import { INCOME_KINDS } from '@charles/tax-engine';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { LIFE, type LifeId, PRIVATE_TOPICS, SOURCES, type Screen, type Source, lifeOf, screensFor, sourcesOf } from '../lib/flow.ts';
-import { money } from '../lib/format.ts';
+import { byName, money, percent } from '../lib/format.ts';
+import { payCheck, savingsCheck } from '../lib/limits.ts';
 import { kidName, newId, replace, without } from '../lib/people.ts';
 import { kept, suggested, worthChecking } from '../lib/results.ts';
 import { type Kid, type Person, type Saved, isCouple, newPerson } from '../lib/saved.ts';
@@ -44,6 +45,8 @@ export function Start() {
   const [life, setLife] = useState<Partial<Record<number, LifeId[] | 'none'>>>({});
   const [placed, setPlaced] = useState(false);
   const [noKids, setNoKids] = useState(false);
+  /** Jobs whose unusually high pay the visitor has confirmed. Not saved. */
+  const [surePay, setSurePay] = useState<readonly string[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const moved = useRef(false);
@@ -115,10 +118,11 @@ export function Start() {
   const check = (): string | null => {
     switch (screen.id) {
       case 'place': return !placed && !saved.ready ? f.needPlace : people[0]?.answers['person.residency'] === undefined ? f.needChoice : null;
-      case 'you': case 'partner': return badBirth(person.birthDate) ? t.common.badDate : tooYoung(person) ? t.common.needAdult : null;
+      case 'you': case 'partner': return person.birthDate === '' ? t.common.needBirth : badBirth(person.birthDate) ? t.common.badDate : tooYoung(person) ? t.common.needAdult : null;
       case 'couple': return couple && !saved.partnerAgreed ? o.consentNeeded : null;
-      case 'kids': return saved.kids.some((k) => badBirth(k.birthDate)) ? t.common.badDate : null;
+      case 'kids': return saved.kids.some((k) => k.birthDate === '') ? t.common.needKidBirth : saved.kids.some((k) => badBirth(k.birthDate)) ? t.common.badDate : null;
       case 'sources': return sourcesFor(adult).length === 0 ? f.needSource : null;
+      case 'amounts': return person.pays.some((j) => payCheck(j).unlikely && !surePay.includes(j.id)) ? o.needPayConfirm : null;
       default: return null;
     }
   };
@@ -172,13 +176,13 @@ export function Start() {
         {f.chapters.map((name, i) => <li key={name} className={i < screen.chapter ? 'done' : undefined} aria-current={i === screen.chapter ? 'step' : undefined}>{name}</li>)}
       </ol>
       <section className="qcard">
-        <p className="hint step">{o.step(index + 1, screens.length)}{count > 1 && screen.chapter >= 2 && screen.id !== 'result' ? <> · <strong className="cap">{who ?? t.common.you}</strong></> : null}</p>
+        <p className="hint step">{o.step(index + 1)}{count > 1 && screen.chapter >= 2 && screen.id !== 'result' ? <> · <strong className="cap">{who ?? t.common.you}</strong></> : null}</p>
         <h1 ref={heading} tabIndex={-1}>{title}</h1>
         {who !== null && ['basics', 'topics', 'health'].includes(screen.id) ? <p className="note">{f.partnerNote(who)}</p> : null}
 
         {screen.id === 'place' ? (
           <>
-            <Select label={t.pay.provinceTitle} invalid={invalid && !placed && !saved.ready} value={placed || saved.ready ? saved.province : ''} options={[['', t.common.choose], ...(Object.entries(t.provinces) as [Province, string][])]} onChange={(province) => { if (province !== '') { setPlaced(true); setProblem(null); set({ province }); } }} />
+            <Select label={t.pay.provinceTitle} invalid={invalid && !placed && !saved.ready} value={placed || saved.ready ? saved.province : ''} options={[['', t.common.choose], ...byName(t.provinces, locale)]} onChange={(province) => { if (province !== '') { setPlaced(true); setProblem(null); set({ province }); } }} />
             {RESIDENCY ? <Radios legend={RESIDENCY.text[locale]} value={person.answers['person.residency'] as string | undefined} options={(RESIDENCY.choices ?? []).map((c) => [c.value, c.label[locale]] as const)} onChange={(v) => { setProblem(null); answer('person.residency', v); }} /> : null}
             {person.answers['person.residency'] === 'outside' ? <p className="note">{t.overview.notSupported}</p> : null}
           </>
@@ -252,10 +256,16 @@ export function Start() {
                       <MoneyField label={o.pay} value={j.cents} onChange={(cents) => { setPerson(adult, { pays: replace(person.pays, k, { cents }) }); }} />
                       <Select label={t.common.howOften} value={j.every} options={(Object.keys(FREQUENCIES) as Frequency[]).map((x) => [x, t.frequency[x]] as const)} onChange={(every) => { setPerson(adult, { pays: replace(person.pays, k, { every }) }); }} />
                     </div>
+                    {((pay) => (j.cents > 0 && (j.every !== 'yearly' || pay.unlikely) ? (
+                      <div className={pay.unlikely ? 'note warn' : undefined} aria-live="polite">
+                        <p className="hint" data-pay-year>{o.payYear(money(pay.yearly, locale, true))}{pay.unlikely ? ` ${o.payUnlikely}` : ''}</p>
+                        {pay.unlikely ? <Check label={o.payConfirm(money(pay.yearly, locale, true))} checked={surePay.includes(j.id)} onChange={(on) => { setProblem(null); setSurePay(on ? [...surePay, j.id] : surePay.filter((x) => x !== j.id)); }} /> : null}
+                      </div>
+                    ) : null))(payCheck(j))}
                     <p className="hint">{o.hourly}</p>
                     <details open={j.province !== saved.province}>
                       <summary>{f.otherProvince}</summary>
-                      <Select label={o.workProvince} value={j.province} options={Object.entries(t.provinces) as [Province, string][]} onChange={(province) => { setPerson(adult, { pays: replace(person.pays, k, { province }) }); }} />
+                      <Select label={o.workProvince} value={j.province} options={byName(t.provinces, locale)} onChange={(province) => { setPerson(adult, { pays: replace(person.pays, k, { province }) }); }} />
                     </details>
                     {person.pays.length > 1 ? <button type="button" className="quiet" aria-label={`${t.common.remove}: ${o.job} ${String(k + 1)}`} onClick={() => { setPerson(adult, { pays: person.pays.filter((x) => x.id !== j.id) }); }}>{t.common.remove}</button> : null}
                   </fieldset>
@@ -360,6 +370,13 @@ export function Start() {
               <MoneyField key={`pension${String(adult)}`} label={o.retirementPlan} value={person.retirementPlanCents} onChange={(retirementPlanCents) => { setPerson(adult, { retirementPlanCents }); }} />
               <MoneyField key={`rrsp${String(adult)}`} label={o.rrsp} value={person.rrspCents} onChange={(rrspCents) => { setPerson(adult, { rrspCents }); }} />
               <MoneyField key={`fhsa${String(adult)}`} label={o.fhsa} value={person.fhsaCents} onChange={(fhsaCents) => { setPerson(adult, { fhsaCents }); }} />
+              {((limits) => (limits ? (
+                <div aria-live="polite" data-savings-notes>
+                  {limits.rrsp === 'limit' ? <p className="note warn">{o.rrspLimit(money(limits.rrspLimit, locale, true))}</p> : limits.rrsp === 'rate' ? <p className="note warn">{o.rrspRate(percent(limits.rrspShare, locale))}</p> : null}
+                  {limits.fhsa === 'over' ? <p className="note warn">{o.fhsaOver(money(limits.fhsaYear, locale, true), money(limits.fhsaMost, locale, true))}</p> : limits.fhsa === 'carry' ? <p className="note warn">{o.fhsaCarry(money(limits.fhsaYear, locale, true), money(limits.fhsaMost, locale, true))}</p> : null}
+                  {limits.overIncome ? <p className="note warn">{o.overIncome}</p> : null}
+                </div>
+              ) : null))(((table) => (table ? savingsCheck(person, table) : null))(facts?.tables[String(year)]?.federal))}
             </details>
           </>
         ) : null}
